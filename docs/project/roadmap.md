@@ -383,46 +383,14 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   (`keysInText` y `keyResolver`, keyboard-shortcuts.md § 7.4; 21 · E44 a E46): E1a.38 dejó la pieza y
   la prueba con un texto armado en la prueba, pero ninguna ayuda la usa y ningún paquete la conecta. El
   manual la toma en E1b.05; la ayuda va con la entrega de la pieza de ayuda de cada pantalla.
-- [ ] T193 [carlos] Usuarios y Roles de la 1.5 (E1a.39) contra sus pruebas de hoy: la maqueta final
+- [x] T193 [carlos] Usuarios y Roles de la 1.5 (E1a.39) contra sus pruebas de hoy: la maqueta final
   (`v15/desktop|phone/users/` y `…/roles/`) choca con lo que miran las pruebas de los escenarios de
-  `src/app/modules/users/`, que se escribieron sobre la forma de la vista básica y no cambian (ADR-026).
-  Con la regla nueva (constitución XV: la pantalla igual a la maqueta), no se puede cumplir las dos cosas:
-  1. **Los roles de una persona:** las pruebas los tildan en la tarjeta, con «Guardar los roles» y
-     «Deshacer» ahí mismo (02 · E43); la maqueta pone en la tarjeta los roles como fichas y «Cambiar los
-     roles», que abre un diálogo con «Con este cambio» (lo que suma y lo que pierde) y «Cancelar».
-  2. **Las cuentas y los filtros:** las pruebas miran las cuentas de arriba («Sin entrar aún», sesiones y
-     celulares) y el filtro «Sin entrar»; la maqueta no tiene cuentas en la computadora, y sus filtros son
-     Todas, Activas y De baja, con «Todos los roles» como lista.
-  3. **Cambiar el nombre:** las pruebas tocan un lápiz que vuelve el nombre una caja (Enter guarda, Esc
-     cancela); la maqueta tiene el botón «Cambiar el nombre» arriba a la derecha, con «Guardar» y
-     «Cancelar».
-  4. **Los diálogos:** las pruebas los buscan como `alertdialog` (40 veces); el diálogo de la 1.5
-     (`ui/dialog/`) es `dialog`.
-  5. **Las pestañas:** las pruebas tocan Usuarios, Roles y Quién hizo qué dentro de la pantalla; en la
-     1.5 son la tira de pestañas del marco.
-  6. **La tarjeta propia:** las pruebas miran sus sesiones con la nota de la propia; la maqueta lleva a
-     Configuración («Tus sesiones y celulares», 02 · R5.1), que en la 1.5 llega con E1b.
-  7. **Lo que la maqueta tiene y el modelo no:** la versión corta de la descripción de un rol (02 · R7.3),
-     el ícono propio de cada rol y la tabla de la lista de roles en la computadora; «Guardar rol» y el «…»
-     en la cabecera del marco (T184, sin diseño).
-  Opciones: (a) las pruebas de Usuarios y Roles se reescriben sobre las reglas (lo que se ve y se puede
-  hacer, no la forma) y la 1.5 sigue la maqueta; las que solo existen por la forma de la vista básica se
-  borran cuando se borre `views/basic/` (E1b.22). (b) La 1.5 suma lo que las pruebas miran (fichas y
-  diálogo, cuentas, lápiz), apartándose de la maqueta donde choca. (c) Las pruebas de Usuarios no corren
-  con la 1.5 hasta E1b.22, y la 1.5 se prueba con pruebas propias, nuevas, sobre las reglas. Recomiendo
-  la (a): es lo que pide la guía del proceso («pruebas escritas sobre la forma de una vista»). Lo que
-  falta de E1a.39 espera esta respuesta; lo cerrado (T187) ya está.
-- [ ] T194 [agente] Administración de la 1.5 (E1a.45) contra la maqueta, lo que sigue distinto en las
-  capturas lado a lado y no es de ese paquete: los accesos directos (Anomalías, IA, IA conectadas,
-  Archivos de listas, Lectores) y «Días de un costo viejo» llegan con sus módulos (T190); los grupos sin
-  ajustes todavía (IA, Vender, La factura y los demás) no se listan hasta que llegan sus ajustes; los
-  ajustes de un grupo no van en tarjetas con título como la maqueta («Las fotos de los productos», «La
-  entrada») ni en su orden (en Acceso, «Días del vínculo» va después de los intentos), porque el registro de
-  los ajustes (`src/shared/assembly/settings.ts`) no dice la tarjeta ni el orden dentro del grupo; el «…» de
-  la cabecera y, en el celular, «‹ Administración» arriba en lugar de «Atrás», que son del marco; en el
-  celular, el rango sin el «De» («De 1 a 365 días»). La maqueta de la computadora muestra todos los grupos
-  uno debajo del otro y la lista de la izquierda los recorre; la 1.5 muestra uno a la vez (administration.md
-  § 13.5): que Carlos confirme cuál vale.
+  `src/app/modules/users/`, escritas sobre la forma de la vista básica (los roles tildados en la tarjeta,
+  el lápiz del nombre, las cuentas de arriba y el filtro «Sin entrar», `alertdialog`, las pestañas dentro
+  de la pantalla, las sesiones de la tarjeta propia). Decidido (constitución XV, «Las pruebas de una
+  pantalla miran lo que pide la regla»): esas pruebas corren solo con la vista básica; la 1.5 sigue su
+  maqueta de manera exacta, con pruebas propias que usan su conductor; lo que pide una regla y la maqueta
+  no dibuja se suma plegado o detrás de «?». Lo hace E1a.39.
 
 ## Tareas futuras
 

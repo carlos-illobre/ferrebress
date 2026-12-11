@@ -63,7 +63,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.36 | Las reglas y el modelo de Configuración → Atajos | 5 | E1a.27 | Hecho | medio |
 | E1a.37 | Las flechas y «Otras cosas» en la 1.5 | 6 | E1a.08, E1a.17, E1a.25 | Hecho | medio |
 | E1a.38 | Las teclas en los textos | 5 | E1a.27 | Hecho | medio |
-| E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | Espera a Carlos (T193) | medio |
+| E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | En curso | medio |
 | E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Hecho | medio |
 | E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Hecho | alto |
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
@@ -1195,9 +1195,9 @@ La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ojo:** los textos que nombran permisos usan el nombre del catálogo. Lo que se ve según el permiso lo
   decide el modelo con `can()`; la vista solo dibuja. Se partió al empezar: lo de Quién hizo qué que la
   maqueta muestra y el modelo no daba («Otras N» y las fechas en botones, T182) pasó a E1a.46, y las
-  capturas de referencia de Usuarios y Roles (en la imagen de Playwright de Docker), a E1a.44. **Frenado:**
-  lo cerrado (T187) está hecho; las pantallas de la 1.5 esperan a que Carlos decida T193 (la maqueta choca
-  con lo que miran las pruebas de hoy de Usuarios y Roles).
+  capturas de referencia de Usuarios y Roles (en la imagen de Playwright de Docker), a E1a.44. Lo cerrado
+  (T187) está hecho. Las pruebas de hoy de Usuarios y Roles que miran la forma de la vista básica corren
+  solo con la vista básica; la 1.5 sigue la maqueta con pruebas propias (T193, constitución XV).
 
 ### E1a.46 · Quién hizo qué: «Otras N» y las fechas en botones (T182)
 
