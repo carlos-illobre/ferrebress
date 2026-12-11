@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createDevice } from '../../../testing/sign-in/sign-in-server.ts';
 import { createRolesKit, type RolesKit } from '../../../testing/users/roles-kit.ts';
 
-describe('la ruta que pide solo la sesión (Zócalo 02 · R7.8)', () => {
+describe('la ruta que pide solo la sesión (02 · R7.8)', () => {
   let kit: RolesKit;
   beforeAll(async () => {
     kit = await createRolesKit();

@@ -37,7 +37,7 @@ describe('Usuarios sin los permisos de «Usuarios completo» (02 · R9.2)', () =
     expect(screen.getByText('Lucía Fernández')).toBeTruthy();
   });
 
-  it('users-Zócalo-E85: sin «Cortar sesiones y huellas», la tarjeta muestra nombre, correo, roles y última entrada, sin sesiones ni celulares, y no los pide', async () => {
+  it('users-E85: sin «Cortar sesiones y huellas», la tarjeta muestra nombre, correo, roles y última entrada, sin sesiones ni celulares, y no los pide', async () => {
     as(['users.view', 'users.manage']);
     const plain = ({ sessions, phones, ...rest }: typeof graciela) => rest;
     const server = openUsers({

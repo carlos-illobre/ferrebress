@@ -1,6 +1,6 @@
 // Lo que decide el modelo del marco y la vista de la 1.5 solo dibuja (ADR-019): la marca de cada parte,
 // pestaña y opción de Más, qué no se abre, si Más va marcado, lo que va en el área con su título y la tira
-// con su «Más» (Zócalo 00 · R1.2, R1.3, R1.9, R1.11, R4.4; frame.md § 7.2).
+// con su «Más» (00 · R1.2, R1.3, R1.9, R1.11, R4.4; frame.md § 7.2).
 import { describe, expect, it } from 'vitest';
 import { tab } from '../../../testing/menu-registry/menus.ts';
 import { texts } from '../texts.ts';

@@ -1,4 +1,4 @@
-// Los atajos de arranque de lo que abre el indicador del vínculo (Zócalo 13 · R3, R4.1), como los deja
+// Los atajos de arranque de lo que abre el indicador del vínculo (21 · R3, R4.1), como los deja
 // normalizeCombo. «Volver» del código va con V porque Alt + O es el modo claro u oscuro en toda la
 // aplicación (R3.5).
 export const keys: Record<string, string> = {

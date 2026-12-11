@@ -1,4 +1,4 @@
-// Las pastillas con número que filtran (Zócalo 00 · R3.7): el modelo da los filtros que se ven (los
+// Las pastillas con número que filtran (00 · R3.7): el modelo da los filtros que se ven (los
 // elige con `shownFilters` del marco), cada uno con su número y su tono, y cuál está elegido. Tocar una
 // avisa cuál; elegir o soltar lo decide el modelo.
 import type { IconName } from '../../../../platform/view/icon-name.ts';

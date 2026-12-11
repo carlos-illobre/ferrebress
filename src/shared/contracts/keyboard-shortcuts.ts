@@ -1,4 +1,4 @@
-// La forma de los atajos que eligió cada persona (Zócalo 13 · R5; diseño de keyboard-shortcuts, § 3):
+// La forma de los atajos que eligió cada persona (21 · R5; diseño de keyboard-shortcuts, § 3):
 // lo que se apartó del arranque, con «Sin tecla» como nulo (R5.9). La usan el servidor para validar y
 // la aplicación para armar el pedido y leer la respuesta.
 import * as z from 'zod/mini';

@@ -1,4 +1,4 @@
-// La tira de pestañas de la parte abierta (Zócalo 00 · R1.2, R1.11; frame.md § 7.2), con la pieza
+// La tira de pestañas de la parte abierta (00 · R1.2, R1.11; frame.md § 7.2), con la pieza
 // `tabs/`: mide cuánto entra (una fila escondida con cada pestaña y «Más» al final, `useFit`) y el modelo
 // decide qué se ve, qué va a «Más», cómo se llama y su número, cuál va marcada y si hay tira
 // (`frame.strip`); la fija nunca va a «Más».

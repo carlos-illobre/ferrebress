@@ -1,4 +1,4 @@
-// «Otras cosas», el «…» de un renglón, de una ficha o de la pantalla (Zócalo 00 · R2.14, R2.15): se abre
+// «Otras cosas», el «…» de un renglón, de una ficha o de la pantalla (00 · R2.14, R2.15): se abre
 // al lado de lo que lo abrió, tocar afuera lo cierra sin hacer nada, y elegir una opción lo cierra y hace
 // lo mismo que su botón. Recibe las acciones con nombre del modelo, ya agrupadas; qué va acá y qué a la
 // vista lo decide la pantalla.

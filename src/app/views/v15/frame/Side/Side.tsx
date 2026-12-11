@@ -1,4 +1,4 @@
-// El menú de la computadora (Zócalo 00 · R1; frame.md § 7.2): 232 px con el logo, el sol y la luna, el
+// El menú de la computadora (00 · R1; frame.md § 7.2): 232 px con el logo, el sol y la luna, el
 // botón de minimizar, las partes con su número, Más y, al pie, la persona y la luz de la conexión.
 // Minimizado queda con solo los íconos, y cada uno dice su nombre al pasar el mouse o al llegar con Tab
 // (R1.6, E03b); el sol y la luna siguen a la vista (R11.2).

@@ -1,4 +1,4 @@
-// El «Para vos» del espejo (Zócalo 03 · R6.1, R11.2; 02 · R9.2, R9.5), en el grupo Configuración.
+// El «Para vos» del espejo (03 · R6.1, R11.2; 02 · R9.2, R9.5), en el grupo Configuración.
 import type { PermissionDef } from './permission-catalog/create-permission-catalog.ts';
 
 export const deviceLinkPermissions = [

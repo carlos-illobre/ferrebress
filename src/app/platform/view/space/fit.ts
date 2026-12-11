@@ -1,4 +1,4 @@
-// Cuánto entra en una fila (Zócalo 00 · R1.11): mide el lugar de un elemento y el ancho de cada uno de sus
+// Cuánto entra en una fila (00 · R1.11): mide el lugar de un elemento y el ancho de cada uno de sus
 // hijos, para que el modelo decida qué se ve y qué va a «Más» (la tira de pestañas, con `fitTabs`). Vuelve
 // a medir cuando cambia el ancho, con el observador del navegador y sin temporizador, y cuando cambia
 // lo que dibuja (`changes`), no en cada dibujo. Parte del contrato de las vistas (ADR-019).

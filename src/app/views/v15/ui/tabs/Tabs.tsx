@@ -1,7 +1,7 @@
 // Las pestañas segmentadas de la 1.5: la elegida es una píldora llena que se desliza hasta ella, así se
 // nota que son botones. La píldora se mueve solo con transform (su ancho cambia sin animarse) y se
 // queda quieta con las animaciones apagadas. Un selector muestra todas sus opciones con su número,
-// también las que están en 0 (Zócalo 00 · R3.7).
+// también las que están en 0 (00 · R3.7).
 import { useLayoutEffect, useRef } from 'preact/hooks';
 import './tabs.css';
 

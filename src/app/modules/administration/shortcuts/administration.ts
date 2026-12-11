@@ -1,6 +1,6 @@
 // Los atajos de Administración (06 · pantalla 1): elegir cada ajuste y reintentar. Las teclas de
 // arranque están en keys.ts. Un ajuste que no llegó (06 · R23.4) no se elige. La entrada no tiene
-// letra: Alt + E es escanear en toda la aplicación (Zócalo 13 · R3.5), y con ella la pantalla pasaría
+// letra: Alt + E es escanear en toda la aplicación (21 · R3.5), y con ella la pantalla pasaría
 // de ocho (R3.1); se alcanza con las flechas o Tab.
 import { defineShortcuts } from '@ferrebress/keyboard';
 import { names, texts } from '../texts.ts';

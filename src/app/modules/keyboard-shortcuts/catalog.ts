@@ -10,7 +10,7 @@ export type ShortcutCatalog = {
 
 export const shortcutCatalog = createStore<ShortcutCatalog | undefined>(undefined);
 
-// Mientras la lista espera la tecla nueva de una acción (Zócalo 13 · R5.1), quién la recibe: los atajos
+// Mientras la lista espera la tecla nueva de una acción (21 · R5.1), quién la recibe: los atajos
 // no andan y la capa de los atajos, que es la que escucha el teclado (ADR-019), le pasa la combinación
 // apretada. Sin nadie esperando, no hay nada.
 export const capturing = createStore<((combo: string) => void) | undefined>(undefined);

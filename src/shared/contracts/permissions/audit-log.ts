@@ -1,4 +1,4 @@
-// El permiso de Quién hizo qué (Zócalo 05 · R3.1), en el grupo de Usuarios. No incluye ningún permiso de
+// El permiso de Quién hizo qué (05 · R3.5), en el grupo de Usuarios. No incluye ningún permiso de
 // ver de la aplicación: los importes que no se pueden ver se tapan (05 · R3.1, R3.2).
 import type { PermissionDef } from './permission-catalog/create-permission-catalog.ts';
 

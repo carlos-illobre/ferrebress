@@ -1,9 +1,9 @@
-// El marco de la 1.5 (Zócalo 00 · R1; frame.md § 7.2): en la computadora, el menú a la izquierda y la
+// El marco de la 1.5 (00 · R1; frame.md § 7.2): en la computadora, el menú a la izquierda y la
 // cabecera con la pantalla abierta; en el celular (menos de 900 px), la cabecera, la pantalla y la barra
 // de abajo. La pantalla es la de la pestaña abierta, que se baja al abrirla; una pestaña que todavía no
 // está dice «Próximamente». Sin conexión, lo que la necesita se pone gris, se lee y no se toca, y vuelve
 // solo con la conexión (R4.4 a R4.6). Una dirección de una pestaña que la persona no ve dice «Sin
-// permiso»; si se lo sacan con la pantalla abierta, «Ya no tenés permiso» (Zócalo 02 · R7.7, R7.8). Abajo
+// permiso»; si se lo sacan con la pantalla abierta, «Ya no tenés permiso» (02 · R7.7, R7.8). Abajo
 // van los avisos y, en el ambiente de pruebas, su marco (00 · R5, R9, R10).
 import type { ComponentChildren, ComponentType } from 'preact';
 import {

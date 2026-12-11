@@ -39,7 +39,7 @@ function recordIn(dir: string, event: AuditEvent) {
 }
 
 describe('quién hizo qué: lo personal de alguien de afuera se saca al anotar', () => {
-  it('05 · E60 y Zócalo 05 · E60: del teléfono y el domicilio de un cliente queda que cambiaron, sin el antes ni el después', () => {
+  it('05 · E60: del teléfono y el domicilio de un cliente queda que cambiaron, sin el antes ni el después', () => {
     const dir = tempDir();
     recordIn(dir, {
       type: 'test.customer-changed',

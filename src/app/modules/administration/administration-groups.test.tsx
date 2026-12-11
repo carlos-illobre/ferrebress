@@ -32,7 +32,7 @@ describe('Administración en la 1.5', () => {
     forgetFields();
   });
 
-  it('Zócalo 06 · E91, 06 · E91: en el celular, la lista de los grupos; «Vender» abre una página con solo sus ajustes y «‹ Atrás» vuelve', async () => {
+  it('06 · E91: en el celular, la lista de los grupos; «Vender» abre una página con solo sus ajustes y «‹ Atrás» vuelve', async () => {
     samplePanel({ id: 'discount', group: 'sell', need: 'session' }, 'Tope de descuento');
     sampleScreen({ id: 'list-files', need: 'session', title: 'Archivos', jump: true });
     openAdministration({ phone: true });
@@ -49,7 +49,7 @@ describe('Administración en la 1.5', () => {
     expect(await screen.findByText('Los ajustes')).toBeTruthy();
   });
 
-  it('Zócalo 06 · E92: Alt + G y la letra del grupo, sola, llevan a ese grupo, y ↓ recorre sus ajustes; en el celular no hay letras', async () => {
+  it('06 · E92: Alt + G y la letra del grupo, sola, llevan a ese grupo, y ↓ recorre sus ajustes; en el celular no hay letras', async () => {
     const stop = startKeyboard();
     openAdministration();
     await screen.findByText('Redondeo');
@@ -70,7 +70,7 @@ describe('Administración en la 1.5', () => {
     expect(all('letters')).toEqual([]);
   });
 
-  it('Zócalo 06 · E95: los días del vínculo muestran su rango corto, «1 a 365 días», y su «?», sin la línea que explica; la ayuda dice qué cambia', async () => {
+  it('06 · E95: los días del vínculo muestran su rango corto, «1 a 365 días», y su «?», sin la línea que explica; la ayuda dice qué cambia', async () => {
     openAdministration();
     fireEvent.click(await screen.findByRole('radio', { name: /^Acceso/ }));
     const help =
@@ -81,7 +81,7 @@ describe('Administración en la 1.5', () => {
     expect(screen.getByText(help)).toBeTruthy();
   });
 
-  it('Zócalo 06 · E97, 06 · E97: con «Revisar las anomalías», su acceso, con su número, abre Anomalías sin pasar por Más, y desde ahí se llega a los ajustes, a IA y a Archivos de listas; sin el permiso no está', async () => {
+  it('06 · E97: con «Revisar las anomalías», su acceso, con su número, abre Anomalías sin pasar por Más, y desde ahí se llega a los ajustes, a IA y a Archivos de listas; sin el permiso no está', async () => {
     sampleScreen({
       id: 'anomalies',
       need: 'anomalies.review',
@@ -122,7 +122,7 @@ describe('Administración en la 1.5', () => {
     expect(jump('Anomalías')).toBeNull();
   });
 
-  it('Zócalo 06 · E104, E105: el acceso a IA está con su permiso, y sin él no está', async () => {
+  it('06 · E104, E105: el acceso a IA está con su permiso, y sin él no está', async () => {
     const ai = () => sampleScreen({ id: 'ai', need: 'ai.use', title: 'IA', jump: true });
     ai();
     openAdministration({ who: withPermissions('ai.use') });
@@ -134,7 +134,7 @@ describe('Administración en la 1.5', () => {
     expect(jump('IA')).toBeNull();
   });
 
-  it('Zócalo 06 · E103, 06 · E103: lo que suma otro módulo va en su grupo; con «Administración completa» y «Conteos», está el depósito con los ajustes de los conteos', async () => {
+  it('06 · E103: lo que suma otro módulo va en su grupo; con «Administración completa» y «Conteos», está el depósito con los ajustes de los conteos', async () => {
     samplePanel(
       {
         id: 'counts',

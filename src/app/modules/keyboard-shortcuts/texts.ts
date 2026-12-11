@@ -1,4 +1,4 @@
-// Los nombres de las acciones que valen en toda la aplicación (Zócalo 13 · R3.5), para la lista de los
+// Los nombres de las acciones que valen en toda la aplicación (21 · R3.5), para la lista de los
 // atajos: dicen lo mismo que el botón de cada una.
 export const appKeyNames = {
   menu: 'Ir al menú',
@@ -9,7 +9,7 @@ export const appKeyNames = {
   scan: 'Escanear',
 };
 
-// Los textos de Configuración → Atajos de teclado (Zócalo 13 · R5; la maqueta de la 1.5).
+// Los textos de Configuración → Atajos de teclado (21 · R5; la maqueta de la 1.5).
 export const listTexts = {
   appGroup: 'En toda la aplicación',
   more: 'Más',

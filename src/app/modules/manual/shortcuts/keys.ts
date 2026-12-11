@@ -1,4 +1,4 @@
-// Los atajos de arranque del manual (Zócalo 13 · R3, R4.1), como los deja normalizeCombo. «Volver» va
+// Los atajos de arranque del manual (21 · R3, R4.1), como los deja normalizeCombo. «Volver» va
 // con R, la de salir del manual (manual.md § 5), porque Alt + O es el modo claro u oscuro en toda la
 // aplicación (R3.5).
 export const keys: Record<string, string> = {

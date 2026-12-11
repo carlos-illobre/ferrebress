@@ -48,7 +48,7 @@ describe('las reglas de los roles (02 · R7, R1.3)', () => {
     expect(administrationProblem(outsider, outsider)).toBeUndefined();
   });
 
-  it('Zócalo 02 · R7.15: sacarse el rol es «self»; dejar sin nadie con él, «last-superadmin», salvo si ya no había', () => {
+  it('02 · R7.15: sacarse el rol es «self»; dejar sin nadie con él, «last-superadmin», salvo si ya no había', () => {
     const one = {
       managers: 2,
       roleManagers: 2,
@@ -64,9 +64,9 @@ describe('las reglas de los roles (02 · R7, R1.3)', () => {
     expect(administrationProblem(none, none)).toBeUndefined();
   });
 
-  it('Zócalo 02 · R7.14, R7.15: lo cerrado que se da sin tenerlo, y lo que perdería el Superadministrador', () => {
+  it('02 · R7.14, R7.15: lo cerrado que se da sin tenerlo, y lo que perdería el Superadministrador', () => {
     const [first] = superadminPermissions as [string];
-    // La clave de la IA (Zócalo 02 · R7.4) y el certificado de ARCA (02 · R7.4).
+    // La clave de la IA (02 · R7.4) y el certificado de ARCA (02 · R7.4).
     expect([...superadminPermissions].sort()).toEqual(['ai.key', 'sales.arca-certificate']);
     expect(closedMissing(['users.view', first], ['users.view'])).toBe(first);
     expect(closedMissing(['users.view', first], [first])).toBeUndefined();

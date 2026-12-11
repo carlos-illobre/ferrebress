@@ -48,7 +48,7 @@ describe('el control del registro del menú (frame.md § 7.1)', () => {
     expect(() => checkMenu(menu(all, []), testCatalog)).toThrow(/made\.up\.too/);
   });
 
-  it('falla con una opción de Más que Zócalo no tiene', () => {
+  it('falla con una opción de Más que no está en la lista de 00 · R1.2', () => {
     expect(() =>
       checkMenu(menu([], [option('extras', 'Extras', [tab('extras', 'Extras')])])),
     ).toThrow(/extras/);

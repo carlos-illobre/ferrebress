@@ -40,7 +40,7 @@ export function saidOf(event: AuditView, afterName = false): SaidPiece[] {
 
 export const iconOf = (event: AuditView) => entryOf(event.type).icon;
 
-// Lo que pidió una IA conectada, con su nombre (Zócalo 05 · E67).
+// Lo que pidió una IA conectada, con su nombre (05 · E67).
 export const viaOf = (event: AuditView) => event.via && texts.byAi(event.via.name);
 
 export function rowLines(event: AuditView, today: string) {
@@ -51,8 +51,8 @@ export function rowLines(event: AuditView, today: string) {
     time: timeOf(event.deviceTime ?? event.at),
     // De otro día, la fecha al lado de la hora.
     date: businessDay(event.at) !== today ? shortDateOf(event.at) : undefined,
-    // Lo hecho sin conexión (Zócalo 05 · E57) y, si su hora es la del celular, además esa marca (E09;
-    // Zócalo 05 · R2.2, E59).
+    // Lo hecho sin conexión (05 · E57) y, si su hora es la del celular, además esa marca (E09;
+    // 05 · R2.2, E59).
     note: event.deviceTime
       ? `${texts.doneOffline} · ${texts.deviceTime}`
       : event.arrivedAt

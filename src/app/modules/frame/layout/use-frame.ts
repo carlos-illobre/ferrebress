@@ -1,7 +1,7 @@
 // El modelo del marco de la 1.5 (frame.md § 7.2): lo que dibujan el menú de la computadora, la barra de
 // abajo del celular, la cabecera con su tira y Más, desde el registro del menú y lo que ve la persona
 // (registry/). La pestaña abierta es la de la dirección o, en cualquier otra, la primera opción
-// (Zócalo 00 · R1.4). Se espeja Más abierto (`frame.more`); el menú minimizado queda en el dispositivo y
+// (00 · R1.4). Se espeja Más abierto (`frame.more`); el menú minimizado queda en el dispositivo y
 // arranca agrandado cada vez que se abre la aplicación (R1.6).
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { useMemo, useState } from 'preact/hooks';

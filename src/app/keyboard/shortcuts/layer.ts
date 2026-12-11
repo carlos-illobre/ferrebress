@@ -1,4 +1,4 @@
-// Los atajos prendidos (00 · R12.2; Zócalo 13 · R3, R4; ADR-040): el motor es el paquete
+// Los atajos prendidos (00 · R12.2; 21 · R3, R4; ADR-040): el motor es el paquete
 // @ferrebress/keyboard; acá se le pasan los atajos que declara cada pantalla
 // (modules/<module>/shortcuts/), las teclas de arranque de cada módulo (shortcuts/keys.ts) con las de toda
 // la aplicación, con lo que eligió la persona encima (R5.7 a R5.9), qué pantalla está arriba y dónde dejar

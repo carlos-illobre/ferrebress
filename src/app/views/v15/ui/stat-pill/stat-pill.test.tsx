@@ -18,7 +18,7 @@ it('la pastilla sin tono lleva el número en el color del texto', () => {
   expect(screen.getByRole('button', { name: /Todos/ }).className).toBe('stat-pill');
 });
 
-// Qué pastillas se ven lo decide el modelo (frame/kit/filters.ts, con Zócalo 00 · E79): la pieza dibuja
+// Qué pastillas se ven lo decide el modelo (frame/kit/filters.ts, con 00 · E79): la pieza dibuja
 // las que recibe.
 describe('las pastillas con número de la 1.5', () => {
   it('dibuja las que le da el modelo, con su número, y tocar una avisa cuál', () => {

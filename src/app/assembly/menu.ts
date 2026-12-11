@@ -1,6 +1,6 @@
 // Las partes del menú de la ferretería (00 · R1.1 y R1.2; frame.md § 7.1; assembly.md § 3.3): el marco
 // no las nombra, las registra el armado. Cada pestaña pide lo que fija el diseño de su dueño; sin
-// pantalla en la 1.5 todavía, va sin dirección y dice «Pronto» (Zócalo 00 · R1.3): el módulo que llega le
+// pantalla en la 1.5 todavía, va sin dirección y dice «Pronto» (00 · R1.3): el módulo que llega le
 // pone su `path` y su `lazy`. Lo que anda sin conexión es lo que dice «Qué necesita internet».
 import type { MenuPart, MenuTab, TabNeed } from '../modules/frame/registry/registry.ts';
 

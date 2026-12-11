@@ -1,4 +1,4 @@
-// El permiso de trabajar sin conexión (Zócalo 08 · R1.2; 02 · R9.2), con su grupo.
+// El permiso de trabajar sin conexión (15 · R1.2; 02 · R9.2), con su grupo.
 import type {
   PermissionDef,
   PermissionGroupDef,

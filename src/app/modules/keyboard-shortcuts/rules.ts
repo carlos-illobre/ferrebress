@@ -1,4 +1,4 @@
-// Las reglas de la lista de Configuración → Atajos de teclado (Zócalo 13 · R5, R6.1; diseño de
+// Las reglas de la lista de Configuración → Atajos de teclado (21 · R5, R6.1; diseño de
 // keyboard-shortcuts, § 7.5), sin tecnología: cómo se agrupa la lista en el orden del menú, con quién
 // choca una tecla (la misma pantalla o las de toda la aplicación, nunca otra pantalla) y cómo queda lo
 // elegido al poner, cambiar de lugar o volver a como viene. Lo elegido es solo lo que se aparta del

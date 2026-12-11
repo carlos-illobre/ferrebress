@@ -1,5 +1,5 @@
 // La tabla de los atajos que eligió cada persona (diseño de keyboard-shortcuts, § 2): solo lo que se
-// apartó del arranque; `combo` nulo es «Sin tecla» (Zócalo 13 · R5.9). Al borrar a la persona se van
+// apartó del arranque; `combo` nulo es «Sin tecla» (21 · R5.9). Al borrar a la persona se van
 // sus filas; sacarle el permiso no las toca (02 · R9.5).
 import { type Kysely, sql } from 'kysely';
 import type { Migration } from 'kysely/migration';

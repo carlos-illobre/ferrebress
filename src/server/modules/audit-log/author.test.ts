@@ -1,4 +1,4 @@
-// El autor de lo anotado en Quién hizo qué (05 · E66, E67; Zócalo 05 · E57, E66 a E68; Zócalo 08 · E48):
+// El autor de lo anotado en Quién hizo qué (05 · E57, E66, E67, E70; 15 · E48):
 // lo que pide una IA conectada queda de la persona, marcado «vía IA» con el nombre de la IA, y se
 // filtra; mirar sin IA no se anota; lo hecho sin conexión lleva sus dos horas.
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
@@ -56,7 +56,7 @@ describe('Quién hizo qué: el autor, «vía IA» y lo hecho sin conexión', () 
   const byType = async (type: string) =>
     (await list(`by=${seller.id}`)).filter((one) => one.type === type);
 
-  it('Zócalo 05 · E66 y 05 · E66: lo que consulta una IA queda de la persona, vía IA, sin lo que contestó', async () => {
+  it('05 · E66: lo que consulta una IA queda de la persona, vía IA, sin lo que contestó', async () => {
     const answer = await seller.device.request('/api/test-mcp/sales.week', {});
     expect(answer.body).toEqual({ total: weekTotal });
     const [queried] = kit.audited('sales.week-queried');
@@ -74,7 +74,7 @@ describe('Quién hizo qué: el autor, «vía IA» y lo hecho sin conexión', () 
     expect(JSON.stringify(shown)).not.toContain(String(weekTotal));
   });
 
-  it('Zócalo 05 · E67 y 05 · E67: lo que arma una IA está, de esa persona, marcado «vía IA» con el nombre de la IA', async () => {
+  it('05 · E67: lo que arma una IA está, de esa persona, marcado «vía IA» con el nombre de la IA', async () => {
     await seller.device.request('/api/test-mcp/quotes.create', {});
     const [shown] = await byType('quotes.created');
     expect(shown).toMatchObject({
@@ -95,14 +95,14 @@ describe('Quién hizo qué: el autor, «vía IA» y lo hecho sin conexión', () 
     expect((await kit.admin.request('/api/audit-log?via=human')).status).toBe(400);
   });
 
-  it('Zócalo 05 · E68: mirar una ficha en la aplicación, sin IA, no se anota', async () => {
+  it('05 · E70: mirar una ficha en la aplicación, sin IA, no se anota', async () => {
     const before = kit.server.platform.audit.read(2026).length;
     expect((await kit.admin.request(`/api/users`)).status).toBe(200);
     expect((await kit.admin.request(`/api/users/${seller.id}`)).status).toBeLessThan(500);
     expect(kit.server.platform.audit.read(2026)).toHaveLength(before);
   });
 
-  it('Zócalo 05 · E57 y Zócalo 08 · E48 (lo de Quién hizo qué): lo hecho sin conexión 2 h 25 min antes de llegar se ve con las dos horas, sin «vía IA»', async () => {
+  it('05 · E57 y 15 · E48 (lo de Quién hizo qué): lo hecho sin conexión 2 h 25 min antes de llegar se ve con las dos horas, sin «vía IA»', async () => {
     expect((await seller.device.request('/api/test-offline', {})).status).toBe(200);
     // La más vieja: va en la hora en que se hizo, no en la de llegada.
     const shown = (await byType('quotes.created')).at(-1);

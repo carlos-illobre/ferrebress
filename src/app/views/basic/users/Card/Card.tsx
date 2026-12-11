@@ -102,7 +102,7 @@ function Middle({ person, card }: { person: PersonRow; card: CardLines }) {
         <span>{card.neverHint}</span>
       </p>
     );
-  // Las sesiones y los celulares, solo con «Cortar sesiones y huellas» (Zócalo 02 · E85).
+  // Las sesiones y los celulares, solo con «Cortar sesiones y huellas» (02 · E85).
   return (
     <>
       <Tiles person={person} />

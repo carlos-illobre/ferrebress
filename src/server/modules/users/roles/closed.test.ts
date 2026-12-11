@@ -45,7 +45,7 @@ describe('lo cerrado y el Superadministrador (users.md § 25.5)', () => {
   });
   afterAll(() => kit.server.close());
 
-  it('02 · E83 y Zócalo 02 · E83: un Administrador sin los permisos del Superadministrador autoriza eligiendo entre Administrador y Vendedor; el Superadministrador, no', async () => {
+  it('02 · E83: un Administrador sin los permisos del Superadministrador autoriza eligiendo entre Administrador y Vendedor; el Superadministrador, no', async () => {
     const boss = await kit.person([fixed.admin.id]);
     const authorize = (email: string, roles: string[]) =>
       boss.device.request('/api/users', { email, roles });
@@ -68,7 +68,7 @@ describe('lo cerrado y el Superadministrador (users.md § 25.5)', () => {
     expect(given.status).toBe(200);
   });
 
-  it('Zócalo 02 · R7.14, E68: sin los permisos del Superadministrador no se suman a un rol, no se crea ni se duplica uno con ellos, ni se da un rol que los tiene', async () => {
+  it('02 · R7.14, E68: sin los permisos del Superadministrador no se suman a un rol, no se crea ni se duplica uno con ellos, ni se da un rol que los tiene', async () => {
     const roles = await kit.person([await kit.role('Arma roles', ['roles.manage', 'users.view'])]);
     const ask = (path: string, body: object) => roles.device.request(path, body);
     const plain = await kit.role('Sin lo cerrado', ['users.view']);
@@ -105,7 +105,7 @@ describe('lo cerrado y el Superadministrador (users.md § 25.5)', () => {
     expect(kit.audited('users.rejected').at(-1)?.data).toMatchObject({ reason: 'superadmin-only' });
   });
 
-  it('Zócalo 02 · R7.15, E72; 02 · E96: el rol Superadministrador no se borra ni pierde lo suyo; se renombra', async () => {
+  it('02 · R7.15, E72, E96: el rol Superadministrador no se borra ni pierde lo suyo; se renombra', async () => {
     const { version, permissions } = await roleOf(fixed.superadmin.id);
     const path = `/api/roles/${fixed.superadmin.id}`;
     expect((await kit.admin.request(`${path}/delete`, { version })).body).toEqual({
@@ -127,7 +127,7 @@ describe('lo cerrado y el Superadministrador (users.md § 25.5)', () => {
     expect(back.status).toBe(200);
   });
 
-  it('Zócalo 02 · R7.14: un permiso del Superadministrador lo da solo quien lo tiene, no cualquiera con «Administrar roles»', async () => {
+  it('02 · R7.14: un permiso del Superadministrador lo da solo quien lo tiene, no cualquiera con «Administrar roles»', async () => {
     const boss = await kit.person([fixed.admin.id], { name: 'Benito' });
     const path = (permission: string) => `/api/permissions/${permission}/holders`;
     const closedOne = (await boss.device.request(path(superadminOnly[0] as string))).body;
@@ -148,8 +148,8 @@ describe('lo cerrado y el Superadministrador (users.md § 25.5)', () => {
   });
 });
 
-describe('siempre hay un Superadministrador activo que ya entró (Zócalo 02 · R7.15)', () => {
-  it('Zócalo 02 · E73: al único no se lo da de baja ni se le saca el rol, tampoco desde el rol', async () => {
+describe('siempre hay un Superadministrador activo que ya entró (02 · R7.15)', () => {
+  it('02 · E73: al único no se lo da de baja ni se le saca el rol, tampoco desde el rol', async () => {
     const kit = await createRolesKit();
     const { superadmin, full } = await setUp(kit);
     const lastOne = { error: 'last-superadmin' };
@@ -167,7 +167,7 @@ describe('siempre hay un Superadministrador activo que ya entró (Zócalo 02 · 
     await kit.server.close();
   });
 
-  it('Zócalo 02 · E74: con dos que ya entraron, nadie se lo saca a sí mismo; se lo saca la otra', async () => {
+  it('02 · E74: con dos que ya entraron, nadie se lo saca a sí mismo; se lo saca la otra', async () => {
     const kit = await createRolesKit();
     const { superadmin, admin } = await setUp(kit);
     const other = await kit.person([superadmin.id, admin.id]);
@@ -180,7 +180,7 @@ describe('siempre hay un Superadministrador activo que ya entró (Zócalo 02 · 
     await kit.server.close();
   });
 
-  it('Zócalo 02 · E75: quien nunca entró no cuenta', async () => {
+  it('02 · E75: quien nunca entró no cuenta', async () => {
     const kit = await createRolesKit();
     const { superadmin, admin, full } = await setUp(kit);
     await kit.person([superadmin.id, admin.id], { signIn: false });
@@ -191,7 +191,7 @@ describe('siempre hay un Superadministrador activo que ya entró (Zócalo 02 · 
   });
 });
 
-describe('el único Superadministrador activo (Zócalo 02 · R7.11)', () => {
+describe('el único Superadministrador activo (02 · R7.11)', () => {
   it('02 · E95 (la parte del servidor): la lista lo marca; nadie lo da de baja ni le corta sesiones o celulares, tampoco él mismo se da de baja', async () => {
     const kit = await createRolesKit();
     const { superadmin, admin } = await setUp(kit);

@@ -1,5 +1,5 @@
 /* Lo impreso sale siempre en claro y con colores neutros, sea cual sea el modo y la paleta
-   (Zócalo 00 · R11.8, E83, E86): grises sobre blanco, sin sombras. Se carga al final; el selector
+   (00 · R11.8, E83, E86): grises sobre blanco, sin sombras. Se carga al final; el selector
    :root:root:root:root pesa más que cualquier hoja de modo o de paleta, así que no depende del orden. */
 @media print {
   :root:root:root:root {

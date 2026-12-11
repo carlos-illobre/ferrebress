@@ -35,9 +35,9 @@ export type SignInServerOptions = {
 };
 
 // Da de baja a alguien como lo hace Usuarios, desde otra persona activa que se suma para eso, es
-// Superadministrador y ya entró: así la regla de no quedarse sin nadie (02 · R1.3; Zócalo 02 · R7.15)
+// Superadministrador y ya entró: así la regla de no quedarse sin nadie (02 · R1.3, R7.15)
 // no frena las pruebas que dan de baja a la única. La otra se carga directo en la base: autorizar pide
-// que quien lo hace tenga lo que da (Zócalo 02 · R7.14).
+// que quien lo hace tenga lo que da (02 · R7.14).
 function deactivator(
   server: Awaited<ReturnType<typeof createServer>>,
   users: Modules['users'],

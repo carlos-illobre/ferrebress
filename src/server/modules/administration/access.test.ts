@@ -1,4 +1,4 @@
-// Quién ve y quién cambia cada ajuste (Zócalo 06 · R23; 06 · R23; diseño de 06, § 13.3 y § 13.6): el
+// Quién ve y quién cambia cada ajuste (06 · R23; diseño de 06, § 13.3 y § 13.6): el
 // servidor no manda lo que la persona no ve, un ajuste que no ve no existe para ella, y lo que no se ve
 // vale igual.
 import { gzipSync } from 'node:zlib';
@@ -27,7 +27,7 @@ describe('lo que ve cada uno en Administración', () => {
   const save = (key: string, body: object, device = kit.admin) =>
     device.request(`/api/administration/settings/${key}`, body);
 
-  it('Zócalo 06 · E100 y 06 · E100: sin «Administración completa» ve solo la versión simplificada', async () => {
+  it('06 · E100: sin «Administración completa» ve solo la versión simplificada', async () => {
     const { device } = await kit.person([manager]);
     const response = (await device.request('/api/administration')).body;
     expect(Object.keys(response.settings).sort()).toEqual([...simpleKeys].sort());
@@ -89,7 +89,7 @@ describe('lo que ve cada uno en Administración', () => {
     ).toBe(200);
   });
 
-  it('Zócalo 06 · E101 y 06 · E101: lo que no se ve vale con su valor de arranque', async () => {
+  it('06 · E101: lo que no se ve vale con su valor de arranque', async () => {
     const { device } = await kit.person([manager]);
     expect(await settingsOf(device)).not.toHaveProperty('sessionIdle');
     expect(kit.server.administration.settings().sessionIdle).toBe(60);
@@ -98,7 +98,7 @@ describe('lo que ve cada uno en Administración', () => {
     await kit.reconfirm();
   });
 
-  it('Zócalo 06 · E107 y 06 · E107: lo cambiado vale sin verse y se vuelve a ver con el permiso', async () => {
+  it('06 · E107: lo cambiado vale sin verse y se vuelve a ver con el permiso', async () => {
     expect((await save('sessionIdle', { value: 30, version: 0 })).status).toBe(200);
     const { id, device } = await kit.person([manager]);
     expect(await settingsOf(device)).not.toHaveProperty('sessionIdle');

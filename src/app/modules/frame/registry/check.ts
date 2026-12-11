@@ -1,7 +1,7 @@
 // El control del registro del menú (frame.md § 7.1): un menú mal armado rompe el arranque y las pruebas,
 // no la pantalla de alguien. Mira que cada `id` sea único en toda la aplicación (lo usan la dirección y
 // los atajos), que una dirección no sea de dos pestañas, que la parte que nombra `pinnedBeside` exista,
-// que Más tenga solo opciones de Zócalo y, con el catálogo, que cada `need` nombre permisos que existen.
+// que Más tenga solo las opciones de 00 · R1.2 y, con el catálogo, que cada `need` nombre permisos que existen.
 import { isMoreOption } from './more-order.ts';
 import type { Menu, MenuTab, TabNeed } from './types.ts';
 

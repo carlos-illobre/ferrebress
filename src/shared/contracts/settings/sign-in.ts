@@ -1,4 +1,4 @@
-// Los ajustes de la entrada y de la sesión (Zócalo 06 · R6 y R11), en el grupo del acceso: los tiempos
+// Los ajustes de la entrada y de la sesión (06 · R6 y R11), en el grupo del acceso: los tiempos
 // de la sesión, las horas sin conexión y los intentos. Las claves son las de siempre.
 import type { SettingDef } from './setting-registry/create-setting-registry.ts';
 import { between, oneOf } from './setting-registry/schemas.ts';

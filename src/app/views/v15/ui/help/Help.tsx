@@ -1,4 +1,4 @@
-// La ayuda «?» (Zócalo 00 · R3.2): al lado de lo que explica, dice la forma larga del texto, la misma
+// La ayuda «?» (00 · R3.2): al lado de lo que explica, dice la forma larga del texto, la misma
 // en la computadora y en el celular. En la computadora abre un globo que se cierra con otro toque o
 // tocando afuera; en el celular, una hoja con «Entendido». La «?» no lleva letra fija (13 · R3.1). Sin
 // forma larga no hay «?» (R3.4): lo que se explica solo no lleva ayuda.

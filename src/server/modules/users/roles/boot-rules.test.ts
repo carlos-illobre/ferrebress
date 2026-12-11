@@ -9,7 +9,7 @@ const permissions = [
 ];
 const seller = { key: 'seller', name: 'Vendedor', description: 'Atiende', permissions: ['b'] };
 
-describe('las reglas del arranque de los roles (users.md § 25.3; Zócalo 02 · R7.4, R7.15)', () => {
+describe('las reglas del arranque de los roles (users.md § 25.3; 02 · R7.4, R7.15)', () => {
   it('los fijos son el Superadministrador con todo, el Administrador sin lo del Superadministrador y los de la aplicación con lo que incluyen', () => {
     expect(fixedRoleSeeds(permissions, [seller]).map((one) => [one.key, one.permissions])).toEqual([
       ['superadmin', ['a', 'b', 'key']],

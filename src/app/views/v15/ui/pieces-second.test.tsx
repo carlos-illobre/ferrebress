@@ -48,7 +48,7 @@ describe('las piezas de la 1.5, segunda parte', () => {
     );
   });
 
-  it('Zócalo 00 · R7.2, E41: pasados 300 ms el botón muestra la marca y no se vuelve a tocar', async () => {
+  it('00 · R7.2, E41: pasados 300 ms el botón muestra la marca y no se vuelve a tocar', async () => {
     vi.useFakeTimers();
     const onPress = vi.fn(() => new Promise((resolve) => setTimeout(resolve, 1000)));
     render(
@@ -184,7 +184,7 @@ describe('las piezas de la 1.5, segunda parte', () => {
     expect(screen.getByRole('tooltip').textContent).toContain('límite de $ 10.000');
   });
 
-  it('Zócalo 00 · R7.3: la espera dice qué hace, cuánto lleva si se mide, que sigue si no, y «Listo»', () => {
+  it('00 · R7.3: la espera dice qué hace, cuánto lleva si se mide, que sigue si no, y «Listo»', () => {
     const { rerender } = render(<ProgressWait doing="Esperando al servidor" />);
     expect(screen.getByRole('status').textContent).toBe('Esperando al servidor');
     expect(screen.queryByRole('progressbar')).toBeNull();

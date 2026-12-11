@@ -1,4 +1,4 @@
-// La acción con nombre que el modelo da a «Otras cosas» (Zócalo 00 · R2.14, R2.15): la misma que hace
+// La acción con nombre que el modelo da a «Otras cosas» (00 · R2.14, R2.15): la misma que hace
 // su botón, con sus reglas ya resueltas por el modelo (si la persona no tiene el permiso no llega; si no
 // anda sin conexión llega apagada; si pide confirmar, `run` abre la confirmación). La pieza no decide.
 import type { IconName } from '../../../../platform/view/icon-name.ts';

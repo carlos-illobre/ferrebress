@@ -1,4 +1,4 @@
-// La tecla nueva de un atajo (Zócalo 13 · R5.1): mientras la lista de Configuración espera una, la capa
+// La tecla nueva de un atajo (21 · R5.1): mientras la lista de Configuración espera una, la capa
 // escucha el teclado antes que nadie y le pasa la combinación apretada (ADR-019: en modules/ no se
 // escuchan teclas). La tecla es para el atajo: no sigue a la pantalla ni a la navegación. Las que se
 // aprietan solas mientras se arma una combinación no cuentan: se sigue esperando.

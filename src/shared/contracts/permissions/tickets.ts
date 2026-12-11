@@ -1,4 +1,4 @@
-// El permiso de Mejoras y errores (Zócalo 09 · R1.3). Avisar y ver los avisos propios no pide permiso.
+// El permiso de Mejoras y errores (12 · R1.3). Avisar y ver los avisos propios no pide permiso.
 import type {
   PermissionDef,
   PermissionGroupDef,

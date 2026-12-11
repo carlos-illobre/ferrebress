@@ -35,8 +35,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('el ojo (Zócalo 00 · R1.13 a R1.15; 00 · R1.15)', () => {
-  it('Zócalo 00 · E99: tocarlo tapa los importes sensibles; tocarlo de nuevo los muestra', () => {
+describe('el ojo (00 · R1.13 a R1.15)', () => {
+  it('00 · E99: tocarlo tapa los importes sensibles; tocarlo de nuevo los muestra', () => {
     enter(ana);
     expect(eye.get()).toEqual({ hidden: false });
     toggleEye();
@@ -47,7 +47,7 @@ describe('el ojo (Zócalo 00 · R1.13 a R1.15; 00 · R1.15)', () => {
     expect(covered()).toBe(false);
   });
 
-  it('Zócalo 00 · E100: al salir y volver a entrar en ese dispositivo queda como lo dejó', () => {
+  it('00 · E100: al salir y volver a entrar en ese dispositivo queda como lo dejó', () => {
     enter(ana);
     toggleEye();
     enter(undefined);
@@ -60,7 +60,7 @@ describe('el ojo (Zócalo 00 · R1.13 a R1.15; 00 · R1.15)', () => {
     expect(eye.get()).toEqual({ hidden: false });
   });
 
-  it('Zócalo 00 · E101: otro dispositivo, u otra persona en el mismo, tiene el suyo', () => {
+  it('00 · E101: otro dispositivo, u otra persona en el mismo, tiene el suyo', () => {
     enter(ana);
     toggleEye();
     enter(beto);

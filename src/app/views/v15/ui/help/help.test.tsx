@@ -19,7 +19,7 @@ function asPhone(): void {
 describe('la ayuda «?» de la 1.5', () => {
   afterEach(() => Reflect.deleteProperty(navigator, 'userAgentData'));
 
-  it('Zócalo 00 · E18: en la computadora, el texto corto, su «?» sin letra fija y el globo con el largo', () => {
+  it('00 · E18: en la computadora, el texto corto, su «?» sin letra fija y el globo con el largo', () => {
     render(<Said words={words} ok="Entendido" />);
     const help = screen.getByRole('button', { name: 'Margen' });
     expect(help.textContent).toBe('?');
@@ -30,7 +30,7 @@ describe('la ayuda «?» de la 1.5', () => {
     expect(screen.queryByRole('tooltip')).toBeNull();
   });
 
-  it('Zócalo 00 · E18: en el celular, la misma «?» abre una hoja con el mismo texto largo y «Entendido»', () => {
+  it('00 · E18: en el celular, la misma «?» abre una hoja con el mismo texto largo y «Entendido»', () => {
     asPhone();
     // La hoja deja inerte la aplicación, que vive en #app.
     const app = document.body.appendChild(
@@ -45,7 +45,7 @@ describe('la ayuda «?» de la 1.5', () => {
     app.remove();
   });
 
-  it('Zócalo 00 · E19: con la ventana angosta se ve la forma corta y la ayuda dice lo mismo que en la ancha', () => {
+  it('00 · E19: con la ventana angosta se ve la forma corta y la ayuda dice lo mismo que en la ancha', () => {
     const said = () => {
       const view = render(<Said words={words} ok="Entendido" />);
       const shown = view.container.textContent;
@@ -62,7 +62,7 @@ describe('la ayuda «?» de la 1.5', () => {
     expect(wide[0]).not.toContain('Lo que se le suma');
   });
 
-  it('Zócalo 00 · E62: lo que se explica solo no lleva «?» ni texto que explique', () => {
+  it('00 · E62: lo que se explica solo no lleva «?» ni texto que explique', () => {
     const { container } = render(
       <>
         <Said words={{ short: 'Nombre', long: 'Nombre' }} ok="Entendido" />

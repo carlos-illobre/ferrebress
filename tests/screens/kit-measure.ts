@@ -1,5 +1,5 @@
 // Lo que mide la prueba del kit dentro de la página: el contraste de cada texto contra lo que tiene
-// detrás (Zócalo 00 · R11.11) y los colores con significado ya resueltos por la paleta y el modo
+// detrás (00 · R11.11) y los colores con significado ya resueltos por la paleta y el modo
 // (00 · R11.10). Las funciones de la página se le cargan con `measuring` y se llaman por su nombre; cada
 // color se lee pintándolo en un lienzo, así vale cualquier forma en que el navegador lo devuelva (rgb,
 // color-mix, oklab).

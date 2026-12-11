@@ -33,7 +33,7 @@ describe('las reglas de los atajos elegidos', () => {
       expect(invalidRow([{ ...ok, combo }])).toBe(0);
   });
 
-  it('Zócalo 13 · R5.3: rechaza una tecla con Mayús sola, con Meta o con Ctrl y Alt juntas', () => {
+  it('21 · R5.3: rechaza una tecla con Mayús sola, con Meta o con Ctrl y Alt juntas', () => {
     for (const combo of ['Shift+A', 'Meta+K', 'Ctrl+Alt+1'])
       expect(invalidRow([{ ...ok, combo }])).toBe(0);
   });

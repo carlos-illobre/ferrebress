@@ -1,4 +1,4 @@
-// Los avisos del marco de la 1.5 (maqueta, common/frame.js, «La versión nueva», «Algo salió mal»; Zócalo
+// Los avisos del marco de la 1.5 (maqueta, common/frame.js, «La versión nueva», «Algo salió mal»;
 // 00 · R5, R7.3, R9; frame.md § 7.7), con los modelos de hoy: la espera con su avance, «Hay una versión
 // nueva» con «Actualizar» y la cruz, el bloqueo de «Hay que actualizar», «Algo salió mal» con lo que se
 // manda en su «?», las tostadas y el aviso de «Sin conexión» en cada paso de lo que se abre encima.
@@ -108,7 +108,7 @@ export function Notices() {
   );
 }
 
-// Sin conexión, en cada paso de un recorrido abierto encima (Zócalo 00 · R3.5; 14 · E148): lo pone cada
+// Sin conexión, en cada paso de un recorrido abierto encima (00 · R3.5; 14 · E148): lo pone cada
 // paso, arriba, y se ve sin tocar nada.
 export function OfflineStep() {
   if (!useOffline()) return null;

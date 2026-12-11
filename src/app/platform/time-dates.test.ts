@@ -7,10 +7,10 @@ const now = Date.UTC(2026, 11, 9, 17);
 const at = (y: number, m: number, d: number, h = 10) => Date.UTC(y, m - 1, d, h + 3);
 const plain = (text: string) => text.replace(/\s/g, ' ');
 
-describe('las fechas de la zona del negocio (Zócalo 00 · R8.4 y R8.5)', () => {
+describe('las fechas de la zona del negocio (00 · R8.4 y R8.5)', () => {
   afterEach(() => timeFormat.set('h24'));
 
-  it('Zócalo 00 · E47: la misma hora del negocio, cada una en su formato, y el mismo «hoy»', () => {
+  it('00 · E47: la misma hora del negocio, cada una en su formato, y el mismo «hoy»', () => {
     const action = at(2026, 12, 9, 9);
     const inH24 = { time: formatTime(action), day: listDateOf(action, now) };
     timeFormat.set('h12');
@@ -19,13 +19,13 @@ describe('las fechas de la zona del negocio (Zócalo 00 · R8.4 y R8.5)', () => 
     expect(listDateOf(action, now)).toBe('hoy');
   });
 
-  it('Zócalo 00 · E66: en la ficha, la planilla y lo impreso, la fecha entera, con cualquier formato de hora', () => {
+  it('00 · E66: en la ficha, la planilla y lo impreso, la fecha entera, con cualquier formato de hora', () => {
     expect(fullDateOf(at(2026, 12, 9))).toBe('09/12/2026');
     timeFormat.set('h12');
     expect(fullDateOf(at(2026, 12, 9))).toBe('09/12/2026');
   });
 
-  it('Zócalo 00 · E87: en una lista, «hoy», «ayer», el día y el mes, y el año en dos cifras si es de otro', () => {
+  it('00 · E87: en una lista, «hoy», «ayer», el día y el mes, y el año en dos cifras si es de otro', () => {
     expect(listDateOf(at(2026, 12, 9), now)).toBe('hoy');
     expect(listDateOf(at(2026, 12, 8), now)).toBe('ayer');
     expect(listDateOf(at(2026, 12, 7), now)).toBe('07/12');

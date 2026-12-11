@@ -58,7 +58,7 @@ describe('el marco de la 1.5: el menú, la cabecera y Más', () => {
     provideReport();
   });
 
-  it('Zócalo 00 · E01d: sin ningún permiso, el menú de la persona tiene «Avisar» y «Salir»', async () => {
+  it('00 · E01d: sin ningún permiso, el menú de la persona tiene «Avisar» y «Salir»', async () => {
     const { onSignOut } = openFrame({ who: nobody });
     expect(kit.toast()).toBe('');
     kit.openPerson('Vera Paz');
@@ -73,7 +73,7 @@ describe('el marco de la 1.5: el menú, la cabecera y Más', () => {
     expect(onSignOut).toHaveBeenCalledOnce();
   });
 
-  it('Zócalo 00 · E01d: en el celular, «Avisar» y «Salir» están en Más, y Avisar hace lo que pone Mejoras y errores', () => {
+  it('00 · E01d: en el celular, «Avisar» y «Salir» están en Más, y Avisar hace lo que pone Mejoras y errores', () => {
     let reported = 0;
     provideReport(() => {
       reported += 1;
@@ -85,7 +85,7 @@ describe('el marco de la 1.5: el menú, la cabecera y Más', () => {
     expect(reported).toBe(1);
   });
 
-  it('Zócalo 00 · E03b: minimizado queda con los íconos, cada uno con su nombre; vuelve a agrandarse y arranca agrandado', () => {
+  it('00 · E03b: minimizado queda con los íconos, cada uno con su nombre; vuelve a agrandarse y arranca agrandado', () => {
     const { unmount } = openFrame({ who: admin });
     expect(kit.isMinimized()).toBe(false);
     kit.toggleMinimized();
@@ -101,7 +101,7 @@ describe('el marco de la 1.5: el menú, la cabecera y Más', () => {
     expect(kit.isMinimized()).toBe(false);
   });
 
-  it('Zócalo 00 · E24, E67: sin trabajo sin conexión, se corta la red: todo gris con «Sin conexión», se sigue leyendo y deja salir y avisar', async () => {
+  it('00 · E24, E67: sin trabajo sin conexión, se corta la red: todo gris con «Sin conexión», se sigue leyendo y deja salir y avisar', async () => {
     const { onSignOut } = openFrame({ who: admin, parts: counterParts });
     await kit.settle();
     cut();
@@ -120,7 +120,7 @@ describe('el marco de la 1.5: el menú, la cabecera y Más', () => {
     expect(onSignOut).toHaveBeenCalledOnce();
   });
 
-  it('Zócalo 00 · E25: con trabajo sin conexión, lo que anda sin conexión sigue y lo demás se pone gris', async () => {
+  it('00 · E25: con trabajo sin conexión, lo que anda sin conexión sigue y lo demás se pone gris', async () => {
     openFrame({ who: admin, parts: counterParts, worksOffline: true });
     await kit.settle();
     cut();
@@ -133,7 +133,7 @@ describe('el marco de la 1.5: el menú, la cabecera y Más', () => {
     expect(kit.title()).toBe('Ventas del día');
   });
 
-  it('Zócalo 00 · E26: con la conexión de vuelta anda sola, sin recargar y sin perder lo que había', async () => {
+  it('00 · E26: con la conexión de vuelta anda sola, sin recargar y sin perder lo que había', async () => {
     openFrame({ who: admin, parts: counterParts });
     await kit.settle();
     const shown = screen.getByText('Lo de Vender');
@@ -145,7 +145,7 @@ describe('el marco de la 1.5: el menú, la cabecera y Más', () => {
     expect(screen.getByText('Lo de Vender')).toBe(shown);
   });
 
-  it('Zócalo 00 · E71: el sol y la luna en el menú, también minimizado, y en la cabecera del celular; su nombre dice a qué modo lleva', () => {
+  it('00 · E71: el sol y la luna en el menú, también minimizado, y en la cabecera del celular; su nombre dice a qué modo lleva', () => {
     const { unmount } = openFrame({ who: admin });
     expect(kit.themeButton().getAttribute('aria-label')).toBe('Modo oscuro');
     kit.toggleMinimized();

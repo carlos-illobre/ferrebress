@@ -1,4 +1,4 @@
-// Los atajos de arranque que valen en toda la aplicación (Zócalo 13 · R3.5), escritos como los deja
+// Los atajos de arranque que valen en toda la aplicación (21 · R3.5), escritos como los deja
 // normalizeCombo. Ninguna pantalla usa una de estas teclas para otra cosa: lo controla keys.test.ts de
 // la capa de los atajos. Llevar la marca al menú y abrir «Otras cosas» son de la navegación; los demás,
 // comandos de la pantalla «app» (o de la de arriba, si tiene uno con ese nombre, como escanear).

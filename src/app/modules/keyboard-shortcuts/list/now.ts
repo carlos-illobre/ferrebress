@@ -1,5 +1,5 @@
 // Lo que la lista mira en cada momento: las teclas de arranque que dejó la capa, lo elegido por quien
-// está adentro y las teclas resueltas (Zócalo 13 · R5.9), y si se puede cambiar algo ahora (con
+// está adentro y las teclas resueltas (21 · R5.9), y si se puede cambiar algo ahora (con
 // conexión, R5.8; con la capa prendida y alguien adentro).
 import { resolveKeymap } from '@ferrebress/keyboard';
 import { online } from '../../../platform/server/api.ts';

@@ -1,4 +1,4 @@
-// Lo de «Otras cosas» que además se ve a la vista (Zócalo 00 · R2.14): una acción principal, como botón
+// Lo de «Otras cosas» que además se ve a la vista (00 · R2.14): una acción principal, como botón
 // menos destacado que la acción principal de la pantalla; un filtro de un toque, como interruptor. Los
 // dos hacen lo mismo que su opción del «…», porque son la misma acción del modelo.
 import type { NamedActionGroup } from './action.ts';

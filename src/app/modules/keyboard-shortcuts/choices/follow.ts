@@ -1,4 +1,4 @@
-// Lo que eligió quien está adentro, al día (Zócalo 13 · R5.7, R5.8; diseño de keyboard-shortcuts, § 3 y
+// Lo que eligió quien está adentro, al día (21 · R5.7, R5.8; diseño de keyboard-shortcuts, § 3 y
 // § 6): arranca con la copia del dispositivo, que anda sin conexión, y la vuelve a bajar solo cuando la
 // huella `k` de una respuesta no es la de la copia: así un cambio hecho en otra computadora llega con el
 // próximo pedido, sin recargar y sin temporizador. Si la bajada no llega, se intenta con la próxima

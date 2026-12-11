@@ -1,4 +1,4 @@
-// «Sin permiso» y «Ya no tenés permiso» de la 1.5, sobre el registro (Zócalo 02 · R7.7 y R7.8; frame.md
+// «Sin permiso» y «Ya no tenés permiso» de la 1.5, sobre el registro (02 · R7.7 y R7.8; frame.md
 // § 7.7), sin HTML. Si la dirección es de una pestaña que la persona no ve, va «Sin permiso»: nombra el
 // primero de `all` que falta o, si están todos, el primero de `any`; a la vista, qué falta, «Ir a» la
 // primera opción y «Copiar el pedido». Quién lo tiene y quién lo da, en el desplegable, solo para quien
@@ -56,7 +56,7 @@ const anyOf = new Intl.ListFormat('es', { type: 'disjunction' });
 
 // El desplegable: quién lo da en el resumen; adentro, los roles que lo tienen con sus personas, quién
 // lo puede dar y los roles propios (maqueta, common/frame.js, «Sin permiso»). Solo nombres. Lo da quien
-// tiene «Administrar roles»; uno del Superadministrador, solo quien lo tiene (Zócalo 02 · R7.14).
+// tiene «Administrar roles»; uno del Superadministrador, solo quien lo tiene (02 · R7.14).
 function whoLines(holders: HoldersResponse, person: Person, missing: PermissionId) {
   const closed = catalog.permissionOf(missing).superadmin;
   const granter = catalog.permissionOf(closed ? missing : 'roles.manage').name;
@@ -163,5 +163,5 @@ export function useNoLongerAllowed(person: Person) {
 
 export type NoLongerAllowed = NonNullable<ReturnType<typeof useNoLongerAllowed>>;
 
-// Sin conexión, el aviso que va en cada paso de lo que se abre encima (Zócalo 00 · R3.5; 14 · E148).
+// Sin conexión, el aviso que va en cada paso de lo que se abre encima (00 · R3.5; 14 · E148).
 export const useOffline = () => !useStore(online);

@@ -93,7 +93,7 @@ describe('los cambios de roles', () => {
     // Que administre solo por ese rol: el primero tiene también el Administrador (users.md § 25.2).
     expect((await kit.setRoles(kit.adminId, [system])).status).toBe(200);
     const { version, permissions } = await roleOf(system);
-    // Lo propio del Superadministrador no se le saca (Zócalo 02 · R7.15): se le saca solo el permiso.
+    // Lo propio del Superadministrador no se le saca (02 · R7.15): se le saca solo el permiso.
     const removing = {
       version,
       permissions: permissions.filter((id: string) => id !== 'roles.manage'),

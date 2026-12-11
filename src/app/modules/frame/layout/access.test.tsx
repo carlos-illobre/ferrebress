@@ -66,7 +66,7 @@ describe('el marco de la 1.5: «Sin permiso» y «Ya no tenés permiso»', () =>
     sessionStorage.clear();
   });
 
-  it('Zócalo 02 · E45 (sin «Ver las personas», sin el desplegable): por la dirección, qué falta, «Ir a» la primera opción y «Copiar el pedido»', async () => {
+  it('02 · E45 (sin «Ver las personas», sin el desplegable): por la dirección, qué falta, «Ir a» la primera opción y «Copiar el pedido»', async () => {
     const copied = vi.fn(async () => {});
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText: copied } });
     openFrame({ who: seller, parts: counter, more: guarded, path: '/users' });
@@ -127,7 +127,7 @@ describe('el marco de la 1.5: «Sin permiso» y «Ya no tenés permiso»', () =>
     expect(server.sent.map((sent) => sent.path)).toContain('/api/permissions/users.manage/holders');
   });
 
-  it('Zócalo 02 · R7.14: uno del Superadministrador lo da quien lo tiene, no quien tiene «Administrar roles»', async () => {
+  it('02 · R7.14: uno del Superadministrador lo da quien lo tiene, no quien tiene «Administrar roles»', async () => {
     const closed = catalog.permissions.find((one) => one.superadmin) as {
       id: string;
       name: string;
@@ -184,7 +184,7 @@ describe('el marco de la 1.5: «Sin permiso» y «Ya no tenés permiso»', () =>
     expect(await screen.findByText('Te lo da Ana Sosa')).toBeTruthy();
   });
 
-  it('Zócalo 02 · R7.7: nombra el primero de «todos» que falta o, si no, el primero de «alguno»; sin primera opción, solo copia', () => {
+  it('02 · R7.7: nombra el primero de «todos» que falta o, si no, el primero de «alguno»; sin primera opción, solo copia', () => {
     const viewer: Person = { ...seller, permissions: ['users.view'] as Person['permissions'] };
     const { unmount } = openFrame({ who: viewer, parts: counter, more: guarded, path: '/people' });
     expect(screen.getByText(/Falta «Administrar personas»\./)).toBeTruthy();

@@ -1,4 +1,4 @@
-// «Próximamente» (maqueta, desktop/soon/ y phone/soon/; Zócalo 00 · R1.3): lo que el marco abre en lugar de
+// «Próximamente» (maqueta, desktop/soon/ y phone/soon/; 00 · R1.3): lo que el marco abre en lugar de
 // una pantalla que todavía no está, con el menú y las pestañas de su parte, y dos partes adonde ir.
 import type { FrameModel } from '../../../../modules/frame/model.ts';
 import { layoutTexts } from '../../../../modules/frame/model.ts';

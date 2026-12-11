@@ -1,4 +1,4 @@
-// Qué ve cada persona del menú registrado (frame.md § 7.1; Zócalo 00 · R1.3, R1.4, R1.8, R12.2): reglas
+// Qué ve cada persona del menú registrado (frame.md § 7.1; 00 · R1.3, R1.4, R1.8, R12.1): reglas
 // puras, iguales en el celular y en la computadora. Una pestaña sin el permiso no está, sin hueco ni
 // «Pronto»; una parte o una opción de Más se ve si le queda alguna pestaña; lo que no tiene dirección
 // todavía no existe y dice «Pronto».

@@ -1,4 +1,4 @@
-// Los permisos de Administración (Zócalo 06 · R1.4, R23.4; 02 · R9.2), con su grupo. Otros módulos suman
+// Los permisos de Administración (06 · R1.4, R23.4; 02 · R9.2), con su grupo. Otros módulos suman
 // los suyos al mismo grupo.
 import type {
   PermissionDef,

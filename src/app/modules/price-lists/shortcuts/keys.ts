@@ -1,5 +1,5 @@
 // Los atajos de arranque de Listas: los proveedores, uno abierto, ver qué cambia, Lectores y Archivos de
-// listas (Zócalo 13 · R3, R4.1; 08 · pantallas), como los deja normalizeCombo.
+// listas (21 · R3, R4.1; 08 · pantallas), como los deja normalizeCombo.
 export const keys: Record<string, string> = {
   'price-lists-suppliers.retry': 'Alt+R',
   'price-lists-suppliers.add': 'Alt+N',

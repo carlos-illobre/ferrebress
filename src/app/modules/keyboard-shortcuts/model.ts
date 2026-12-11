@@ -1,4 +1,4 @@
-// El modelo de Configuración → Atajos de teclado (Zócalo 13 · R5, R6.1; diseño de keyboard-shortcuts,
+// El modelo de Configuración → Atajos de teclado (21 · R5, R6.1; diseño de keyboard-shortcuts,
 // § 7.5), lo único que usa su vista (ADR-019): la lista en el orden del menú con su buscador, esperar la
 // tecla nueva, lo que no se puede elegir, lo que choca con «Cambiarlas de lugar» o «Cancelar», y
 // «Volver a como viene» de una y de todas, con «Deshacer». Sin «Guardar»: cada cambio vale en el

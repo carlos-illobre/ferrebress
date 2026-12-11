@@ -1,4 +1,4 @@
-// El «Para vos» de la configuración del dispositivo (Zócalo 04 · R12.3; 02 · R9.2, R9.5), con el grupo
+// El «Para vos» de la configuración del dispositivo (04 · R12.3; 02 · R9.2, R9.5), con el grupo
 // Configuración, donde van los «Para vos».
 import type {
   PermissionDef,

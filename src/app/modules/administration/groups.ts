@@ -1,6 +1,6 @@
-// Administración por grupos, como la dibuja la 1.5 (administration.md § 13.5; Zócalo 06 · R1.3, R1.8,
+// Administración por grupos, como la dibuja la 1.5 (administration.md § 13.5; 06 · R1.3, R1.8,
 // R1.9): los grupos del registro en su orden, con su letra, y en cada uno sus ajustes que llegaron, cada
-// uno con su nombre, su ayuda «?», su rango corto («1 a 365 días», Zócalo 06 · E95) y su control; más
+// uno con su nombre, su ayuda «?», su rango corto («1 a 365 días», 06 · E95) y su control; más
 // los paneles que ponen otros módulos en ese grupo. Un grupo sin nada no va. Puro, sin pedidos.
 import { settings as registry } from '@ferrebress/shared/assembly/settings';
 import {
@@ -48,7 +48,7 @@ const optionsOf: Partial<Record<SettingKey, readonly number[]>> = {
   offlineHours: offlineHoursOptions,
 };
 
-// El rango corto y la unidad de los que se escriben (Zócalo 06 · R1.3).
+// El rango corto y la unidad de los que se escriben (06 · R1.3).
 const ranges: Partial<Record<SettingKey, { min: number; max: number; unit: string }>> = {
   ...Object.fromEntries(
     Object.entries(numberSettings).map(([key, range]) => [
@@ -72,7 +72,7 @@ export type SettingRow = {
   range?: string;
   unit?: string;
   options?: { value: number; label: string; now: boolean }[];
-  // Los cinco márgenes rápidos, cada uno con su caja y su tecla (Zócalo 06 · R4).
+  // Los cinco márgenes rápidos, cada uno con su caja y su tecla (06 · R4).
   margins?: { index: number; value: string; label: string; key: string }[];
   // Lo que se dice debajo de la fila: lo que no vale, el cambio de otro o un error (R2.2).
   said?: string;
@@ -106,7 +106,7 @@ const rowOf = <K extends SettingKey>(key: K, value: Settings[K] | undefined): Se
   };
 };
 
-// La zona del negocio no es un ajuste: la ve cualquiera, en «El negocio», y no se toca (Zócalo 06 · R5).
+// La zona del negocio no es un ajuste: la ve cualquiera, en «El negocio», y no se toca (06 · R5).
 export type ZoneRow = { name: string; help: string; place: string; clock: string };
 
 export type SettingGroup = {

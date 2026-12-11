@@ -1,5 +1,5 @@
 // La luz y la tarjeta de la conexión en el menú de la computadora (maqueta, common/frame.js, «La luz de
-// conexión y lo pendiente»; Zócalo 00 · R4.1; frame.md § 7.5): la luz, al pie, con el color de su estado;
+// conexión y lo pendiente»; 00 · R4.1; frame.md § 7.5): la luz, al pie, con el color de su estado;
 // la tarjeta, arriba de la persona, con el estado en palabras y el indicador del vínculo (`link`, que pone
 // el armado). Cuándo se abre lo decide el modelo (`cardOpen`).
 import type { ComponentChildren } from 'preact';

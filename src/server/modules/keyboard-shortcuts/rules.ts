@@ -1,6 +1,6 @@
 // Lo que controla el servidor de los atajos elegidos (diseño de keyboard-shortcuts, § 3), sin
 // tecnología: cada acción con forma de identificador, cada tecla escrita como la deja `normalizeCombo`
-// y fuera de las reservadas, armada con las teclas que se pueden elegir (Zócalo 13 · R5.3; las dos, lo
+// y fuera de las reservadas, armada con las teclas que se pueden elegir (21 · R5.3; las dos, lo
 // mismo que usa la aplicación), y ninguna acción dos veces. Que dos acciones de una pantalla compartan
 // tecla no se controla acá: depende del mapa de la versión.
 import { allowedShape, normalizeCombo, reservedKind } from '@ferrebress/keyboard/combos';

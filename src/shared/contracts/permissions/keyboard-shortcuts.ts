@@ -1,4 +1,4 @@
-// El «Para vos» de los atajos de teclado (Zócalo 13 · R1.1; 02 · R9.2, R9.5), en el grupo Configuración.
+// El «Para vos» de los atajos de teclado (21 · R1.1; 02 · R9.2, R9.5), en el grupo Configuración.
 import type { PermissionDef } from './permission-catalog/create-permission-catalog.ts';
 
 export const keyboardShortcutsPermissions = [

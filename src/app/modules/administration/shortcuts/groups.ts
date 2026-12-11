@@ -1,4 +1,4 @@
-// Los atajos de Administración en la 1.5 (Zócalo 06 · R1.8): Alt + G lleva la marca a la lista de los
+// Los atajos de Administración en la 1.5 (06 · R1.8): Alt + G lleva la marca a la lista de los
 // grupos, donde la letra de cada grupo, sola, lo elige (las letras no cuentan en las 8 de la pantalla);
 // y «Reintentar». Las teclas de arranque están en keys.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';

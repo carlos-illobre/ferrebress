@@ -30,7 +30,7 @@ export function Person({ person }: { person: TargetView }) {
 }
 
 // Una persona, el sistema o alguien sin entrar (con el correo que usó); `via`, la marca de lo que pidió
-// una IA conectada (Zócalo 05 · E67).
+// una IA conectada (05 · E67).
 export function Author({ actor, via }: { actor: ActorView; via?: string | undefined }) {
   if (actor.kind === 'system') return <span class="who">{texts.system}</span>;
   if (actor.kind === 'outsider')

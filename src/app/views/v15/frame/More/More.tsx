@@ -1,4 +1,4 @@
-// Más (Zócalo 00 · R1.2, R1.10; frame.md § 7.2): sus opciones en el orden de Zócalo, con su número, y
+// Más (00 · R1.2, R1.10; frame.md § 7.2): sus opciones en el orden de 00 · R1.2, con su número, y
 // «Pronto» en lo que todavía no existe, que no se abre. En la computadora es un menú flotante al lado del
 // botón; en el celular, una hoja con la persona arriba, sus opciones, «Avisar» y «Salir». Abierto o
 // cerrado lo dice el modelo (`frame.more`, que se espeja); tocar afuera lo cierra.

@@ -1,4 +1,4 @@
-// El permiso de conectar una IA (Zócalo 11 · R2.1), con su grupo, que va último.
+// El permiso de conectar una IA (19 · R2.1), con su grupo, que va último.
 import type {
   PermissionDef,
   PermissionGroupDef,

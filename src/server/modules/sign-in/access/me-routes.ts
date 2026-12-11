@@ -19,7 +19,7 @@ export function registerMyAccessRoutes(ctx: SignInContext) {
   );
   const me = (c: Parameters<typeof sessionOf>[0]) => sessionOf(c).userId;
   // Que la sesión sigue: sin datos ni consultas. La pide una pantalla a la que le sacaron el permiso,
-  // para enterarse de los nuevos por la huella de la cabecera sin anotar un rechazo (Zócalo 02 · R7.8).
+  // para enterarse de los nuevos por la huella de la cabecera sin anotar un rechazo (02 · R7.8).
   http.get('/api/session', sessions.require, (c) => c.json({}));
   http.get('/api/me/devices', sessions.require, async (c) =>
     c.json<MyDevicesResponse>(await myDevices(ctx, sessionOf(c))),

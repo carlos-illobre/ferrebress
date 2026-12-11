@@ -1,4 +1,4 @@
-// Los permisos de la IA (Zócalo 10 · R2.4, R4.1; 02 · R9.2), en el grupo Administración. La clave es solo
+// Los permisos de la IA (06 · R13.2, R13.20; 02 · R9.2), en el grupo Administración. La clave es solo
 // del Superadministrador.
 import type { PermissionDef } from './permission-catalog/create-permission-catalog.ts';
 

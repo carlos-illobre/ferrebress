@@ -55,7 +55,7 @@ export const settingKeys = settings.settings.map((one) => one.id) as SettingKey[
 export const settingKeyOf = (raw: string): SettingKey | undefined => settings.keyOf(raw);
 
 // Lo de la versión completa pide además «Administración completa», para verlo y para cambiarlo
-// (06 · R23.4; Zócalo 06 · R23.2).
+// (06 · R23.4, R23.2).
 const withEdition = (need: Need<string>, edition: SettingDef['edition']): Need => {
   if (edition === 'simple') return need as Need;
   const { all = [], any } = typeof need === 'string' ? { all: [need] } : need;

@@ -72,7 +72,7 @@ describe('el marco de la 1.5: la luz y la tarjeta de la conexión', () => {
     expect(cardOpen(false, 'sending', false, 'offline')).toBe(true);
   });
 
-  it('Zócalo 00 · E20: en línea se ve solo la luz; al tocarla, «En línea · todo enviado» con el vínculo; en el celular, el vínculo y no la luz', () => {
+  it('00 · E20: en línea se ve solo la luz; al tocarla, «En línea · todo enviado» con el vínculo; en el celular, el vínculo y no la luz', () => {
     const link = { wantsCard: false, desk: <span>Directo</span>, phone: <span>Directo</span> };
     const { unmount } = openFrame({ who: admin, parts: counter, link });
     expect(card()).toBeNull();
@@ -85,7 +85,7 @@ describe('el marco de la 1.5: la luz y la tarjeta de la conexión', () => {
     expect(screen.queryByLabelText(/^La conexión/)).toBeNull();
   });
 
-  it('Zócalo 00 · E21, E68: se corta la red con algo por enviar y la tarjeta aparece sola; al volver y mandar todo, se cierra', () => {
+  it('00 · E21, E68: se corta la red con algo por enviar y la tarjeta aparece sola; al volver y mandar todo, se cierra', () => {
     openFrame({ who: admin, parts: counter });
     act(() => {
       pending.set(2);
@@ -99,7 +99,7 @@ describe('el marco de la 1.5: la luz y la tarjeta de la conexión', () => {
     expect(card()).toBeNull();
   });
 
-  it('Zócalo 00 · E80: cerrada a mano queda cerrada aunque se sume algo; con «Enviando…» se abre sola de nuevo', () => {
+  it('00 · E80: cerrada a mano queda cerrada aunque se sume algo; con «Enviando…» se abre sola de nuevo', () => {
     openFrame({ who: admin, parts: counter });
     act(() => {
       pending.set(2);
@@ -116,7 +116,7 @@ describe('el marco de la 1.5: la luz y la tarjeta de la conexión', () => {
     expect(card()).not.toBeNull();
   });
 
-  it('Zócalo 00 · E20, E21: en el celular, sin conexión, la luz aparece debajo del título; el vínculo pide la tarjeta en la computadora', () => {
+  it('00 · E20, E21: en el celular, sin conexión, la luz aparece debajo del título; el vínculo pide la tarjeta en la computadora', () => {
     const { unmount } = openFrame({ who: admin, parts: counter, phone: true });
     act(() => online.set(false));
     expect(screen.getByLabelText('La conexión: Sin conexión · 0 por enviar')).toBeTruthy();
@@ -126,7 +126,7 @@ describe('el marco de la 1.5: la luz y la tarjeta de la conexión', () => {
     expect(card()).not.toBeNull();
   });
 
-  it('Zócalo 00 · E23: abierta sin usarse, no le pide nada al servidor', () => {
+  it('00 · E23: abierta sin usarse, no le pide nada al servidor', () => {
     vi.useFakeTimers();
     const asked = vi.fn();
     vi.stubGlobal('fetch', asked);

@@ -1,4 +1,4 @@
-// Los renglones de la lista (Zócalo 13 · R5.1, R6.1): los grupos «Parte · Pantalla» en el orden del
+// Los renglones de la lista (21 · R5.1, R6.1): los grupos «Parte · Pantalla» en el orden del
 // menú, cada acción con su nombre y su tecla como se dice, y lo que muestra el buscador. Cada renglón
 // guarda su texto ya preparado para buscar, así buscar es solo filtrar (meta: menos de 5 ms por tecla).
 import { online } from '../../../platform/server/api.ts';

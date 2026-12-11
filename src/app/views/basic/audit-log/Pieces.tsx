@@ -28,7 +28,7 @@ export function PersonName({ person }: { person: TargetView }) {
 }
 
 // Quién la hizo: una persona, el sistema o alguien sin entrar (con el correo que usó); `via`, la marca
-// de lo que pidió una IA conectada, junto al nombre (Zócalo 05 · E67).
+// de lo que pidió una IA conectada, junto al nombre (05 · E67).
 export function Actor({ actor, via }: { actor: ActorView; via?: string | undefined }) {
   if (actor.kind === 'person')
     return (

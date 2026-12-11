@@ -1,5 +1,5 @@
 // Cómo se ve cada parte, pestaña y opción de Más en el marco de la 1.5 (frame.md § 6 y § 7.2): su
-// número, «Pronto» si todavía no existe (Zócalo 00 · R1.3) y gris con «Sin conexión» si sin conexión no
+// número, «Pronto» si todavía no existe (00 · R1.3) y gris con «Sin conexión» si sin conexión no
 // anda (R4.4, R4.5). Puro: lo arma el modelo del marco con el menú que ve la persona. La marca de cada
 // cosa ya viene elegida (`mark`) y lo que no se abre, dicho (`closed`): la vista solo los dibuja.
 import type { MenuCounts } from '../registry/counts.ts';

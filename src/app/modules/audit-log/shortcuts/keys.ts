@@ -1,4 +1,4 @@
-// Los atajos de arranque de Quién hizo qué y de su cinta (Zócalo 13 · R3, R4.1), como los deja
+// Los atajos de arranque de Quién hizo qué y de su cinta (21 · R3, R4.1), como los deja
 // normalizeCombo.
 export const keys: Record<string, string> = {
   'audit-log.by': 'Alt+P',

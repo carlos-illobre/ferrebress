@@ -95,7 +95,7 @@ export const cardTexts = {
   linked: (date: string) => `Vinculado el ${date}`,
   usedPhone: (since: string | undefined) => (since ? `Usado ${since}` : 'Todavía no se usó'),
   selfNote: 'No te podés dar de baja vos: lo tiene que hacer otro Administrador.',
-  // El único Superadministrador activo (02 · R7.4; Zócalo 02 · R7.11): lo pone la ferretería.
+  // El único Superadministrador activo (02 · R7.4, R7.11): lo pone la ferretería.
   soleSuperadminNote,
   activate: 'Dar de alta',
   deactivate: 'Dar de baja',

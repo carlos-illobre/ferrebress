@@ -4,7 +4,7 @@
 import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { RoleRow, RoleSummary } from '@ferrebress/shared/contracts/roles';
 
-// `locked`: lo tiene o no, y no se puede cambiar (Zócalo 02 · R7.14).
+// `locked`: lo tiene o no, y no se puede cambiar (02 · R7.14).
 export const picksOf = (
   roles: readonly RoleSummary[],
   chosen: readonly string[],
@@ -19,7 +19,7 @@ export const picksOf = (
   }));
 
 // Los roles que tienen algún permiso del Superadministrador que quien mira no tiene: se ven sin poder
-// tocarse (Zócalo 02 · R7.14). Mientras no llegaron los roles, ninguno: el servidor igual lo rechaza.
+// tocarse (02 · R7.14). Mientras no llegaron los roles, ninguno: el servidor igual lo rechaza.
 export function closedRoles(
   roleRows: readonly RoleRow[] | undefined,
   has: (id: PermissionId) => boolean,

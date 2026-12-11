@@ -1,4 +1,4 @@
-// Los permisos de Procesos (Zócalo 12 · R1.2), con su grupo.
+// Los permisos de Procesos (17 · R1.2), con su grupo.
 import type {
   PermissionDef,
   PermissionGroupDef,

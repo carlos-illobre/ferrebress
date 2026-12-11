@@ -4,7 +4,7 @@
 export type ShortcutRow = {
   command: string;
   name: string;
-  // La tecla como se dice («Alt + G»); nula es «Sin tecla» (Zócalo 13 · R5.9).
+  // La tecla como se dice («Alt + G»); nula es «Sin tecla» (21 · R5.9).
   key: string | null;
   changed: boolean;
   waiting: boolean;

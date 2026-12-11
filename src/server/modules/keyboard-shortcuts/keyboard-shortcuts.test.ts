@@ -1,4 +1,4 @@
-// Los atajos que elige cada persona, en el servidor (Zócalo 13 · R5; diseño de keyboard-shortcuts,
+// Los atajos que elige cada persona, en el servidor (21 · R5; diseño de keyboard-shortcuts,
 // §§ 2 a 4 y 8): `GET` y `PUT /api/me/shortcuts` sobre la persona de la sesión, y la huella en el
 // campo `k` de la cabecera, para que otra computadora suya se entere sin recargar.
 

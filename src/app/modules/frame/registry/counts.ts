@@ -1,4 +1,4 @@
-// Los números del menú, desde el registro (frame.md § 7.3; Zócalo 00 · R1.9): cada pestaña que declara
+// Los números del menú, desde el registro (frame.md § 7.3; 00 · R1.9): cada pestaña que declara
 // un `count` escucha su campo de la cabecera, y el número se arma sobre el menú que ve la persona, así
 // una pestaña que no ve no suma aunque el campo llegue. La parte suma sus pestañas con `toPart`; una
 // opción de Más muestra lo de sus pestañas, y Más suma solo lo que va a la parte (las anomalías). Los

@@ -43,7 +43,7 @@ function withIncluded(ids: readonly string[], permissions: readonly CatalogPermi
 const superadminIds = (permissions: readonly CatalogPermission[]) =>
   permissions.filter((one) => one.superadmin).map((one) => one.id);
 
-// Los permisos del Administrador: todos salvo los del Superadministrador (Zócalo 02 · R7.4).
+// Los permisos del Administrador: todos salvo los del Superadministrador (02 · R7.4).
 export const adminPermissionsOf = (permissions: readonly CatalogPermission[]) =>
   sorted(permissions.filter((one) => !one.superadmin).map((one) => one.id));
 
@@ -73,7 +73,7 @@ export function fixedRoleSeeds(
 // Los permisos de un rol después del arranque: `withNew` con los permisos nuevos que le tocan (al
 // Superadministrador todos; al Administrador, los que no son del Superadministrador; a los demás,
 // ninguno), y `settled` además con lo que incluyen y lo cerrado: lo del Superadministrador solo lo
-// tiene él, y él tiene todo el catálogo, también lo que no es nuevo (Zócalo 02 · R7.15).
+// tiene él, y él tiene todo el catálogo, también lo que no es nuevo (02 · R7.15).
 export function settledPermissions(
   role: RoleNow,
   newly: readonly string[],

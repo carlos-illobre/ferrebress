@@ -1,7 +1,7 @@
 // El modelo de Administración en la 1.5 (administration.md § 13.5): el de siempre (useModel), más lo que
 // la 1.5 dibuja por grupo. El grupo elegido es un valor con nombre, así el espejo lo lleva al otro
 // dispositivo: en la computadora es el que se ve al lado de la lista, y en el celular, la página abierta
-// («‹ Atrás» lo deja sin elegir, Zócalo 06 · R1.9). Arriba, los accesos directos a las pantallas que
+// («‹ Atrás» lo deja sin elegir, 06 · R1.9). Arriba, los accesos directos a las pantallas que
 // ponen otros módulos en `administration.screens`, cada uno solo con su `need` (R1.10); la abierta sale
 // de la dirección, adentro de la de Administración. Lo que pusieron otros módulos lo lee este modelo de
 // los lugares con nombre (frame.md § 7.12), y da resuelto lo que la vista dibuja: qué dice cada fila,

@@ -1,4 +1,4 @@
-// El sol y la luna (Zócalo 00 · R11.2; frame.md § 7.10): un toque pasa al otro modo, y su nombre dice a
+// El sol y la luna (00 · R11.2; frame.md § 7.10): un toque pasa al otro modo, y su nombre dice a
 // cuál lleva. Está en el menú de la computadora (también minimizado) y en la cabecera del celular. El sol
 // y la luna giran al cambiar, solo con transform y opacidad; los dibujos son los de la maqueta.
 import { useThemeToggle } from '../../../../modules/frame/model.ts';

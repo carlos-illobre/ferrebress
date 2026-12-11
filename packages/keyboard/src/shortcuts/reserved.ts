@@ -1,6 +1,6 @@
 // La lista única de teclas que ninguna persona puede elegir para un atajo: las que toma el navegador
 // o el sistema, las de editar texto y las de moverse. La usan el servidor, al validar lo elegido, y la
-// aplicación, al capturar la tecla (Zócalo 13 · R3.4, R5.2, R5.5). Vive acá, en un solo lugar, para
+// aplicación, al capturar la tecla (21 · R3.4, R5.2, R5.5). Vive acá, en un solo lugar, para
 // que los dos digan siempre lo mismo.
 import { normalizeCombo } from './combo.ts';
 

@@ -4,7 +4,7 @@ import { groupActions } from './actions.ts';
 const titlesAndIds = (groups: ReturnType<typeof groupActions<{ id: string; group?: string }>>) =>
   groups.map((one) => [one.title, one.actions.map((action) => action.id)]);
 
-describe('las opciones de «Otras cosas», por grupos (Zócalo 00 · R2.14)', () => {
+describe('las opciones de «Otras cosas», por grupos (00 · R2.14)', () => {
   it('con más de un grupo y más de tres opciones, las agrupa con su título, en el orden en que aparecen', () => {
     const actions = [
       { id: 'Actualizar', group: 'Acciones' },

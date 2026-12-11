@@ -49,7 +49,7 @@ const offline =
     doneOffline(actor, { madeAt, sentAt: at('13:40'), timeUnconfirmed });
 
 describe('el autor de lo anotado, desde el actor que recibe la fachada (ADR-033)', () => {
-  it('Zócalo 05 · E67: lo pedido por una IA queda de la persona, marcado «vía IA» con el nombre de la IA', async () => {
+  it('05 · E67: lo pedido por una IA queda de la persona, marcado «vía IA» con el nombre de la IA', async () => {
     const { send, events } = server((actor) =>
       viaAi(actor, { name: 'Claude', connectionId: 'c1' }),
     );
@@ -67,7 +67,7 @@ describe('el autor de lo anotado, desde el actor que recibe la fachada (ADR-033)
     ]);
   });
 
-  it('Zócalo 05 · E57: lo hecho sin conexión lleva la hora en que se hizo y la de llegada', async () => {
+  it('05 · E57: lo hecho sin conexión lleva la hora en que se hizo y la de llegada', async () => {
     const { send, events } = server(offline(at('10:15')));
     await send();
     expect(events[0]).toMatchObject({ at: at('10:15'), arrivedAt: at('13:40') });
@@ -75,7 +75,7 @@ describe('el autor de lo anotado, desde el actor que recibe la fachada (ADR-033)
     expect(events[0]?.via).toBeUndefined();
   });
 
-  it('Zócalo 05 · E59: con la hora no confirmada, la del dispositivo va marcada y la acción, en la de llegada', async () => {
+  it('05 · E59: con la hora no confirmada, la del dispositivo va marcada y la acción, en la de llegada', async () => {
     const { send, events } = server(offline(at('08:55'), true));
     await send();
     expect(events[0]).toMatchObject({

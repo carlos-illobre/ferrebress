@@ -20,7 +20,7 @@ const parts = [
   ]),
 ];
 
-// Más con las anomalías (suman a Más) y lo nuevo de Mejoras y errores (no suma: Zócalo 00 · R1.9).
+// Más con las anomalías (suman a Más) y lo nuevo de Mejoras y errores (no suma: 00 · R1.9).
 const more = [
   option('administration', 'Administración', [
     tab('administration', 'Administración', {
@@ -65,7 +65,7 @@ describe('los números del menú, desde el registro (frame.md § 7.3)', () => {
     expect(hidden.current.groups.catalog).toBeUndefined();
   });
 
-  it('Zócalo 00 · E01c: una opción con tres cosas para mirar lleva un 3 y la otra no lleva número; quien no puede abrirla no ve el número', () => {
+  it('00 · E01c: una opción con tres cosas para mirar lleva un 3 y la otra no lleva número; quien no puede abrirla no ve el número', () => {
     const menu: Menu = {
       parts: [
         part('front', 'Atender', [
@@ -83,7 +83,7 @@ describe('los números del menú, desde el registro (frame.md § 7.3)', () => {
     expect(without.groups).toEqual({});
   });
 
-  it('00 · E59 y Zócalo 00 · E59: con 2 anomalías y 3 avisos nuevos, Más lleva un 2; Administración, un 2, y Mejoras y errores, un 3', async () => {
+  it('00 · E59: con 2 anomalías y 3 avisos nuevos, Más lleva un 2; Administración, un 2, y Mejoras y errores, un 3', async () => {
     provideMenu(parts, more);
     const counts = countsOf(everything);
     await act(() => readFields({ a: '2', n: '3' }));

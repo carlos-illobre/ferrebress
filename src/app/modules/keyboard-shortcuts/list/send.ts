@@ -1,4 +1,4 @@
-// Mandar lo elegido (Zócalo 13 · R5.7; diseño de keyboard-shortcuts, § 7.5): vale en el momento en esta
+// Mandar lo elegido (21 · R5.7; diseño de keyboard-shortcuts, § 7.5): vale en el momento en esta
 // computadora y va al servidor como la lista entera; si no lo acepta, vuelve a como estaba y avisa (la
 // forma de 06 · R2.1). Con dos cambios seguidos vale la respuesta del último; lo que contesta cuando ya
 // entró otra persona no se aplica.

@@ -1,4 +1,4 @@
-// La ficha cuyo «Otras cosas» es su dorso (Zócalo 00 · R2.14): tocar «…» la da vuelta y muestra atrás
+// La ficha cuyo «Otras cosas» es su dorso (00 · R2.14): tocar «…» la da vuelta y muestra atrás
 // sus acciones, con las mismas reglas de R2.15; tocar afuera, o elegir una, la vuelve al frente.
 import type { ComponentChildren } from 'preact';
 import { useId, useState } from 'preact/hooks';

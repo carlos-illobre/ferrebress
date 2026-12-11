@@ -1,5 +1,5 @@
 // Los atajos de cada acción, resueltos: los de arranque de la versión con lo que eligió la persona
-// encima (Zócalo 13 · R5.9). Lo que no se tocó sigue al arranque; si una tecla elegida choca con la
+// encima (21 · R5.9). Lo que no se tocó sigue al arranque; si una tecla elegida choca con la
 // de arranque de otra acción, gana la elegida y la otra queda «Sin tecla» (nulo). Sin conocer las
 // pantallas: una acción es «<pantalla>.<comando>», y las «app.*» valen en toda la aplicación.
 export type Choice = { command: string; combo: string | null };

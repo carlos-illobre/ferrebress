@@ -1,6 +1,6 @@
-// Administración en la 1.5 con el servidor de mentira: cada control guarda al cambiarlo (Zócalo 06 ·
+// Administración en la 1.5 con el servidor de mentira: cada control guarda al cambiarlo (06 ·
 // R2.1, R2.2), el redondeo se confirma (06 · E18 a E22), y sin conexión se ve gris o pide conexión
-// (Zócalo 06 · E06, E07).
+// (06 · E06, E07).
 import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { online } from '../../platform/server/api.ts';
@@ -30,7 +30,7 @@ describe('Administración en la 1.5, guardar', () => {
     online.set(true);
   });
 
-  it('Zócalo 06 · R2.1, R2.2: un número se guarda al salir o con Enter; lo que no vale lo dice en el lugar; lo mismo no se manda', async () => {
+  it('06 · R2.1, R2.2: un número se guarda al salir o con Enter; lo que no vale lo dice en el lugar; lo mismo no se manda', async () => {
     const stop = startKeyboard();
     const server = openAdministration({ routes: { [saveOf('pairingDays')]: ok(45) } });
     fireEvent.click(await group('Acceso'));
@@ -45,7 +45,7 @@ describe('Administración en la 1.5, guardar', () => {
     stop();
   });
 
-  it('Zócalo 06 · R2.1: una opción y un margen rápido se guardan al tocarlos', async () => {
+  it('06 · R2.1: una opción y un margen rápido se guardan al tocarlos', async () => {
     const server = openAdministration({
       routes: {
         [saveOf('sessionIdle')]: ok(30),
@@ -109,7 +109,7 @@ describe('Administración en la 1.5, guardar', () => {
     await waitFor(() => expect(screen.queryByRole('button', { name: /Reintentar/ })).toBeNull());
   });
 
-  it('Zócalo 06 · E06: sin conexión, gris con lo último que se vio, sin poder cambiar', async () => {
+  it('06 · E06: sin conexión, gris con lo último que se vio, sin poder cambiar', async () => {
     openAdministration();
     await screen.findByText('Redondeo');
     act(() => online.set(false));
@@ -119,7 +119,7 @@ describe('Administración en la 1.5, guardar', () => {
     );
   });
 
-  it('Zócalo 06 · E07: sin conexión y sin haberla visto, dice que hace falta, y Alt + R reintenta', async () => {
+  it('06 · E07: sin conexión y sin haberla visto, dice que hace falta, y Alt + R reintenta', async () => {
     const stop = startKeyboard();
     const server = openAdministration({
       routes: {

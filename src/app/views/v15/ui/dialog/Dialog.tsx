@@ -1,4 +1,4 @@
-// El diálogo de la 1.5: otra pantalla encima, con su título y su acción principal (Zócalo 00 · R1.12); el
+// El diálogo de la 1.5: otra pantalla encima, con su título y su acción principal (00 · R1.12); el
 // modelo lo anuncia con su nombre (platform/screens.ts). Lo de atrás queda inerte mientras está abierto,
 // y en la computadora el cursor arranca en su caja principal o en su botón principal. Tocar afuera no lo
 // cierra: lo cierran sus botones, que el modelo da.

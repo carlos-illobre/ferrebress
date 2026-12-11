@@ -41,7 +41,7 @@
   font-weight: 600;
 }
 /* Sobre la píldora, el número va sin fondo propio y con un borde: un blanco translúcido debajo lo
-   dejaba por debajo de 4,5:1 en todas las paletas (Zócalo 00 · R11.11, medido en E1a.34). */
+   dejaba por debajo de 4,5:1 en todas las paletas (00 · R11.11, medido en E1a.34). */
 .tab[aria-selected="true"] .tab-count {
   border: 1px solid color-mix(in srgb, var(--on-selected) 45%, transparent);
   background: none;

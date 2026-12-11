@@ -100,7 +100,7 @@ describe('los atajos de arranque de cada módulo', () => {
     ).toEqual([]);
   });
 
-  it('E27 (R3.5): las de toda la aplicación son las de Zócalo', () => {
+  it('21 · E27 (R3.5): las de toda la aplicación son las de la regla', () => {
     expect(appKeys).toEqual({
       'app.menu': 'Alt+0',
       'app.dots': 'Alt+.',

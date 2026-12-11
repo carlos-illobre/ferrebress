@@ -1,4 +1,4 @@
-// El ajuste del vínculo entre el celular y la computadora (Zócalo 06 · R7), en el grupo del acceso.
+// El ajuste del vínculo entre el celular y la computadora (06 · R7), en el grupo del acceso.
 import type { SettingDef } from './setting-registry/create-setting-registry.ts';
 import { between } from './setting-registry/schemas.ts';
 

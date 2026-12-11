@@ -1,7 +1,7 @@
 // Elegir los roles de una persona (R7.5; maqueta users-person-roles, variante 1): cada rol con su
 // descripción, tildado si lo tiene, y su número, que lo tilda con el teclado si el cursor está en
 // la lista. Lo usan autorizar y la tarjeta. No guarda nada: avisa el conjunto nuevo. Uno cerrado se ve
-// sin poder tocarse (Zócalo 02 · R7.14).
+// sin poder tocarse (02 · R7.14).
 import { Icon } from '../../ui/icon/Icon.tsx';
 import './RolePicker.css';
 

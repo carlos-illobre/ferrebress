@@ -65,7 +65,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     sessionStorage.clear();
   });
 
-  it('Zócalo 00 · E28, E29: en uso avisa la versión nueva, sin recargar; cerrada, no vuelve hasta la próxima vez', () => {
+  it('00 · E28, E29: en uso avisa la versión nueva, sin recargar; cerrada, no vuelve hasta la próxima vez', () => {
     const reloaded = reload();
     openFrame({ who: admin, parts: counter });
     act(() => newVersion.set(true));
@@ -76,7 +76,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     expect(kit.toast()).toBe('Se actualiza sola la próxima vez.');
   });
 
-  it('Zócalo 00 · E30: «Actualizar» vuelve a cargar la aplicación en la misma parte', async () => {
+  it('00 · E30: «Actualizar» vuelve a cargar la aplicación en la misma parte', async () => {
     const reloaded = reload();
     openFrame({ who: admin, parts: counter, path: '/sell' });
     act(() => newVersion.set(true));
@@ -85,7 +85,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     expect(route.get().path).toBe('/sell');
   });
 
-  it('Zócalo 00 · E31: si el servidor ya no la entiende, se bloquea y solo deja tocar «Actualizar»', async () => {
+  it('00 · E31: si el servidor ya no la entiende, se bloquea y solo deja tocar «Actualizar»', async () => {
     const reloaded = reload();
     openFrame({ who: admin, parts: counter });
     act(() => updateRequired.set(true));
@@ -95,7 +95,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     await waitFor(() => expect(reloaded).toHaveBeenCalledOnce());
   });
 
-  it('Zócalo 00 · E42, E56: lo que tarda dice qué hace y, al terminar, «Listo»; la espera de entrar no se ve', () => {
+  it('00 · E42, E56: lo que tarda dice qué hace y, al terminar, «Listo»; la espera de entrar no se ve', () => {
     act(() => waitBar.set('Entrando'));
     const { unmount } = openFrame({ who: admin, parts: counter });
     expect(screen.queryByText('Entrando')).toBeNull();
@@ -109,7 +109,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     expect(screen.getByText('Listo')).toBeTruthy();
   });
 
-  it('Zócalo 00 · E49, E50: «Algo salió mal» dice qué hacer y deja avisar; «Avisar y seguir» lo guarda y vuelve', async () => {
+  it('00 · E49, E50: «Algo salió mal» dice qué hacer y deja avisar; «Avisar y seguir» lo guarda y vuelve', async () => {
     openFrame({ who: admin, parts: counter });
     await act(() => reportCrash());
     const dialog = screen.getByRole('dialog', { name: 'Algo salió mal' });
@@ -123,7 +123,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     expect(screen.queryByRole('dialog', { name: 'Algo salió mal' })).toBeNull();
   });
 
-  it('Zócalo 00 · E51, E76: en el ambiente de pruebas, la cinta de obra y el cartel, iguales en claro y en oscuro', () => {
+  it('00 · E51, E76: en el ambiente de pruebas, la cinta de obra y el cartel, iguales en claro y en oscuro', () => {
     openFrame({ who: admin, parts: counter, testing: true });
     // El cartel se lee también sin ver la pantalla: no está escondido para el lector.
     expect(kit.testSign()).toBe('Ambiente de prueba · nada de esto es real');
@@ -134,7 +134,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     // Que la cinta sea amarilla y negra, igual en claro y en oscuro, lo mira la captura (T176).
   });
 
-  it('Zócalo 00 · E52: en producción no hay cinta ni cartel', () => {
+  it('00 · E52: en producción no hay cinta ni cartel', () => {
     openFrame({ who: admin, parts: counter });
     expect(screen.queryByText('Ambiente de prueba · nada de esto es real')).toBeNull();
     expect(kit.testTape()).toBe(false);

@@ -1,4 +1,4 @@
-// Con qué teclas apretadas se puede armar un atajo elegido (Zócalo 13 · R5.3): con Alt, con Ctrl, con
+// Con qué teclas apretadas se puede armar un atajo elegido (21 · R5.3): con Alt, con Ctrl, con
 // Alt y Mayús, con Ctrl y Mayús, o una tecla sola (las de función, F1 a F12, entran ahí). Mayús sola,
 // Meta o Ctrl con Alt, no. Vive junto a las reservadas porque la usan igual el servidor, al validar lo
 // elegido, y la aplicación, al capturar la tecla.

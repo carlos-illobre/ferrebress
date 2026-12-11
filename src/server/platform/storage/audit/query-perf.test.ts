@@ -9,7 +9,7 @@ const minute = 60_000;
 
 // Dos años de una ferretería con mucho movimiento: 1.000 acciones por día, una de cada 50 pedida por
 // una IA conectada. Tarda en armarse, así que corre solo con AUDIT_PERF=1 (diseño de 05, § 9); el peor
-// caso pide con todos los filtros a la vez, también «vía IA» (Zócalo 05 · R7.4).
+// caso pide con todos los filtros a la vez, también «vía IA» (05 · R7.4).
 describe.skipIf(!process.env.AUDIT_PERF)('quién hizo qué: con 730.000 acciones', () => {
   it('metas: la primera página, sus días y el resumen, en menos de un segundo', () => {
     const audit = openAuditLog(inMemoryAudit);

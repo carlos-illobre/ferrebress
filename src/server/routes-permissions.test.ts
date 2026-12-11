@@ -122,7 +122,7 @@ const routes: Record<string, Needs> = {
   'GET /api/audit-log/new': 'audit-log.view',
   'GET /api/audit-log/people': 'audit-log.view',
   'GET /api/audit-log/day': 'audit-log.view',
-  // Los atajos elegidos (Zócalo 13 · R5): solo los de la persona de la sesión, con su permiso.
+  // Los atajos elegidos (21 · R5): solo los de la persona de la sesión, con su permiso.
   'GET /api/me/shortcuts': 'keyboard-shortcuts.use',
   'PUT /api/me/shortcuts': 'keyboard-shortcuts.use',
 };

@@ -1,7 +1,7 @@
 // Lo que users sabe de los permisos de cada persona (diseño de 02, §§ 16 y 17): los de una persona
 // activa (la unión de sus roles), guardados en memoria hasta que cambian; si una persona tiene más
 // que otra (R7.11); los roles de cada una para las pastillas (R3.1); quiénes tienen un permiso y
-// quiénes lo dan («Sin permiso», R7.7; lo cerrado, Zócalo 02 · R7.14). Lo que cambia los roles al arrancar está en boot.ts.
+// quiénes lo dan («Sin permiso», R7.7; lo cerrado, 02 · R7.14). Lo que cambia los roles al arrancar está en boot.ts.
 import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { HoldersResponse, RoleSummary } from '@ferrebress/shared/contracts/roles';
 import type { Kysely } from 'kysely';
@@ -104,7 +104,7 @@ const closed = (permission: string) =>
   catalog.permissions.some((one) => one.id === permission && one.superadmin);
 
 // Quiénes lo pueden dar: quien tiene «Administrar roles» y, si es del Superadministrador, también ese
-// permiso, aunque le venga de otro rol (Zócalo 02 · R7.14). Cada persona una vez.
+// permiso, aunque le venga de otro rol (02 · R7.14). Cada persona una vez.
 function grantorsOf(
   holders: readonly { userId: string; roleId: string }[],
   managing: ReadonlySet<string>,

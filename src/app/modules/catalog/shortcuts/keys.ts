@@ -1,4 +1,4 @@
-// Los atajos de arranque de Catálogo → Productos y la ficha (Zócalo 13 · R3, R4.1; 07 · pantallas), como
+// Los atajos de arranque de Catálogo → Productos y la ficha (21 · R3, R4.1; 07 · pantallas), como
 // los deja normalizeCombo. Escanear no está: es Alt + E, la de toda la aplicación (R3.5), que hace el
 // «scan» de esta pantalla. La foto va con H, como en la maqueta elegida, porque Alt + O es el modo
 // claro u oscuro en toda la aplicación.

@@ -1,4 +1,4 @@
-// Las teclas de la persona para las ayudas y el manual (Zócalo 13 · R6.2; ADR-041): la capa de los
+// Las teclas de la persona para las ayudas y el manual (21 · R6.2; ADR-041): la capa de los
 // atajos deja en `keyResolver` cómo decir la tecla de cada acción, con lo que eligió la persona, y lo
 // saca al apagarse; sin la capa (sin el permiso, en el celular) no hay teclas. `resolverOf` arma lo
 // mismo con cualquier mapa, como el de arranque para el manual sin haber entrado.

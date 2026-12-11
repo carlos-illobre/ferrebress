@@ -83,7 +83,7 @@ function useList(filtersByRole: boolean) {
 // la anterior, lo de la anterior no llega a la tarjeta.
 // La persona elegida viaja al otro dispositivo (diseño de 03, § 5.1); la que la computadora abre
 // sola, por su ancho, no (`auto`). Cada uno pide su tarjeta. Sus sesiones y celulares, solo con
-// «Cortar sesiones y huellas» (02 · R9.2; Zócalo 02 · E85): sin el permiso no se piden.
+// «Cortar sesiones y huellas» (02 · R9.2, E85): sin el permiso no se piden.
 function useCard(cut: boolean) {
   const [chosen, choose] = useMirrored('users.list.selected', null, z.nullable(personId));
   const selected = chosen ?? undefined;

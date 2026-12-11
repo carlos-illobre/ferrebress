@@ -1,4 +1,4 @@
-// La lista vacía de la 1.5 (Zócalo 00 · R3.6): su título y la acción que la llena, si la tiene; por qué
+// La lista vacía de la 1.5 (00 · R3.6): su título y la acción que la llena, si la tiene; por qué
 // está vacía o cómo se llena va en su «?», no a la vista. Un capítulo puede pedir además una línea corta.
 import type { ComponentChildren } from 'preact';
 import type { IconName } from '../../../../platform/view/icon-name.ts';

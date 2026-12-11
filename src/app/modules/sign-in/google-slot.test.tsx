@@ -57,7 +57,7 @@ describe('el lugar del botón de Google mientras carga («El hilo»)', () => {
     expect(place.dataset.phase).toBe('ready');
   });
 
-  it('Zócalo 13 · R1.5, E49: en la entrada no hay atajos; aunque lleguen teclas de «sign-in», «Reintentar» y «Ver el manual» no las muestran', async () => {
+  it('21 · R1.5, E49: en la entrada no hay atajos; aunque lleguen teclas de «sign-in», «Reintentar» y «Ver el manual» no las muestran', async () => {
     shortcutHints.set({ 'sign-in': { retryGoogle: 'R', manual: 'M' } });
     googleFrame();
     open();

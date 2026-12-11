@@ -1,5 +1,5 @@
-// El buscador grande de la 1.5, con «Escanear» al lado: un formulario, así Enter manda lo escrito (Zócalo
-// 00 · R2.16). Avisa cada cambio de lo escrito; esperar antes de buscar y abrir el lector son del modelo
+// El buscador grande de la 1.5, con «Escanear» al lado: un formulario, así Enter manda lo escrito
+// (00 · R2.16). Avisa cada cambio de lo escrito; esperar antes de buscar y abrir el lector son del modelo
 // (`scanner.open`). Lo de buscar con una foto lo pone quien lo tiene, en `photo`.
 import type { ComponentChildren } from 'preact';
 import { addShapes, Icon } from '../icon/Icon.tsx';

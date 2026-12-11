@@ -136,7 +136,7 @@ function readingPeople(db: Db) {
 }
 
 // Quién administra (R1.3), en una consulta: las personas activas que ya entraron con cada permiso y
-// con el rol Superadministrador (Zócalo 02 · R7.15), y si quien hace el cambio tiene cada uno. Con
+// con el rol Superadministrador (02 · R7.15), y si quien hace el cambio tiene cada uno. Con
 // `lock`, antes bloquea la fila del Superadministrador, el bloqueo de todo lo que puede dejar sin
 // quien administre (§ 19).
 async function administration(db: Db, asking: string, lock: boolean): Promise<Administration> {

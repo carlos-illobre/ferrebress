@@ -51,7 +51,7 @@ export function openFrame({
     </div>
   );
   const view = render(shown(who));
-  // Le cambian los roles con la aplicación abierta (Zócalo 02 · R7.8).
+  // Le cambian los roles con la aplicación abierta (02 · R7.8).
   const change = (other: Person) => {
     signedIn.set(other);
     view.rerender(shown(other));

@@ -75,7 +75,7 @@ export type LockOutcome<T> =
   | { result: T; audit?: AuditFields; people: PersonChange[] }
   | { refused: Refused; detail: RefusalDetail };
 
-// R1.3 y Zócalo 02 · R7.15 después del cambio: si quien lo hace se sacó lo suyo, dice qué permiso
+// R1.3 y 02 · R7.15 después del cambio: si quien lo hace se sacó lo suyo, dice qué permiso
 // (diseño de 02, § 18); si fue el rol Superadministrador, el primero de los suyos.
 async function checkAdministration(data: Data, before: Administration, asking: string) {
   const after = await data.administration(asking);

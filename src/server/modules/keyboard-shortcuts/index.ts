@@ -1,4 +1,4 @@
-// Los atajos que elige cada persona, en el servidor (Zócalo 13 · R5; diseño de keyboard-shortcuts):
+// Los atajos que elige cada persona, en el servidor (21 · R5; diseño de keyboard-shortcuts):
 // la tabla, las dos rutas y la huella en el campo `k` de la cabecera, solo para quien tiene «Atajos de
 // teclado». La huella de cada persona vive en memoria: se calcula al arrancar y con cada cambio, y la
 // cabecera la lee sin consultar la base. No publica eventos ni conoce a otros módulos.

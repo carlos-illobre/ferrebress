@@ -51,7 +51,7 @@ describe('la 1.5 con ?view=v15 (ADR-026; 00 · R1.1)', () => {
     expect(shownParts(menu)).toEqual(['Vender', 'Catálogo', 'Depósito', 'Negocio', 'Más']);
   });
 
-  it('en el ambiente de pruebas, con su cinta de obra; en producción, sin ella (Zócalo 00 · R10.1)', async () => {
+  it('en el ambiente de pruebas, con su cinta de obra; en producción, sin ella (00 · R10.1)', async () => {
     await open();
     expect(frameKit.testTape()).toBe(true);
     cleanup();

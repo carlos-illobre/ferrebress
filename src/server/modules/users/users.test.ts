@@ -103,7 +103,7 @@ describe('las personas', () => {
 
   it('dos primeras entradas con Google a la vez: una ata la cuenta y la otra no entra (02, § 5)', async () => {
     const system = await rolesData(server.platform.db as Kysely<RolesTables>).systemRoleId();
-    // Lo autoriza el primer Administrador, que es Superadministrador (Zócalo 02 · R7.14).
+    // Lo autoriza el primer Administrador, que es Superadministrador (02 · R7.14).
     const admin = await users.matchGoogle('sub-admin', 'admin@example.com', 'Ana');
     if (admin.kind !== 'found') throw new Error('sin primer Administrador');
     await people.authorize(admin.user.id, 'doble@example.com', null, [system]);

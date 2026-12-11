@@ -45,7 +45,7 @@ describe('Quién hizo qué', () => {
     expect(screen.getByText('página 1 de 2')).toBeTruthy();
   });
 
-  it('audit-log-E21, E09, Zócalo 05 · E59: rojo lo que saca, ámbar los rechazos y lo no confirmado, con la hora del celular', async () => {
+  it('audit-log-E21, E09, 05 · E59: rojo lo que saca, ámbar los rechazos y lo no confirmado, con la hora del celular', async () => {
     openAuditLog();
     await screen.findByText('25 acciones');
     expect(rows().map((row) => row.className.match(/audit-(plain|amber|red)/)?.[1])).toEqual([
@@ -56,7 +56,7 @@ describe('Quién hizo qué', () => {
       'plain',
     ]);
     expect(rows()[3]?.textContent).toContain('08:55');
-    // audit-log-E09, Zócalo 05 · R2.2, E59: hecho sin conexión y, además, con la hora sin confirmar.
+    // audit-log-E09, 05 · R2.2, E59: hecho sin conexión y, además, con la hora sin confirmar.
     expect(one('note', rows()[3] as HTMLElement)?.textContent).toBe(
       'Hecho sin conexión · hora del celular, sin confirmar',
     );

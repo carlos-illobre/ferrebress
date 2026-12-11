@@ -1,5 +1,5 @@
 // La hoja de la 1.5: sube desde abajo sobre un fondo velado y es otra pantalla, con su título y su
-// acción principal (Zócalo 00 · R1.12); el modelo la anuncia con su nombre (platform/screens.ts). Es una
+// acción principal (00 · R1.12); el modelo la anuncia con su nombre (platform/screens.ts). Es una
 // capa nueva para el teclado: mientras está abierta solo vale lo de adentro, y lo de atrás queda inerte,
 // como con el diálogo. Se dibuja arriba de todo, no adentro de quien la abre (una ficha que se da vuelta
 // la dejaría girada). Tocar afuera, deslizarla hacia abajo o un botón con `closes` la cierran; trabada

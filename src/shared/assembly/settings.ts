@@ -1,6 +1,6 @@
 // Los ajustes para todos de la ferretería (ADR-042; diseño de 06, § 13.2): junta lo que declara cada
 // módulo y fija los grupos, con su tecla, en el orden de la pantalla: los ocho de la ferretería antes de
-// los cuatro de Zócalo (06 · R1.3). El de la IA no se lista: lo muestra la pantalla IA. Si algo no
+// los cuatro genéricos (06 · R1.3). El de la IA no se lista: lo muestra la pantalla IA. Si algo no
 // cierra, falla al arrancar.
 import { administrationSettings } from '../contracts/settings/administration.ts';
 import { catalogSettings } from '../contracts/settings/catalog.ts';

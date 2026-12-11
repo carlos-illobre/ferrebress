@@ -38,7 +38,7 @@ describe('el modo claro u oscuro de la aplicación', () => {
     vi.unstubAllGlobals();
   });
 
-  it('Zócalo 00 · E69: sin elección arranca como el sistema, en la entrada o adentro', () => {
+  it('00 · E69: sin elección arranca como el sistema, en la entrada o adentro', () => {
     systemDark = true;
     stop = bootTheme();
     expect(marked()).toBe('dark');
@@ -49,14 +49,14 @@ describe('el modo claro u oscuro de la aplicación', () => {
     expect(marked()).toBe('light');
   });
 
-  it('Zócalo 00 · E69: sin elección, si el sistema cambia con la aplicación abierta, cambia con él', () => {
+  it('00 · E69: sin elección, si el sistema cambia con la aplicación abierta, cambia con él', () => {
     stop = bootTheme();
     systemDark = true;
     media.changed();
     expect(marked()).toBe('dark');
   });
 
-  it('Zócalo 00 · E70: tocar el sol y la luna pasa a oscuro con un fundido, sin pedir nada al servidor', () => {
+  it('00 · E70: tocar el sol y la luna pasa a oscuro con un fundido, sin pedir nada al servidor', () => {
     const fade = stubFade();
     const request = vi.fn();
     vi.stubGlobal('fetch', request);
@@ -69,7 +69,7 @@ describe('el modo claro u oscuro de la aplicación', () => {
     expect(nextMode(mode.get())).toBe('light');
   });
 
-  it('Zócalo 00 · E72: lo elegido gana al sistema, al volver a abrir y en la entrada', () => {
+  it('00 · E72: lo elegido gana al sistema, al volver a abrir y en la entrada', () => {
     systemDark = true;
     stop = bootTheme();
     setMode('light');
@@ -81,7 +81,7 @@ describe('el modo claro u oscuro de la aplicación', () => {
     expect(marked()).toBe('light');
   });
 
-  it('Zócalo 00 · E74: con las animaciones apagadas, el modo cambia en el acto, sin fundido', () => {
+  it('00 · E74: con las animaciones apagadas, el modo cambia en el acto, sin fundido', () => {
     const fade = stubFade();
     stop = bootTheme();
     motionOff.set(true);
@@ -90,7 +90,7 @@ describe('el modo claro u oscuro de la aplicación', () => {
     expect(fade).not.toHaveBeenCalled();
   });
 
-  it('Zócalo 00 · E74: si el sistema pide no animar, tampoco hay fundido', () => {
+  it('00 · E74: si el sistema pide no animar, tampoco hay fundido', () => {
     const fade = stubFade();
     media = stubMedia((query) => query.includes('reduce'));
     stop = bootTheme();
@@ -99,7 +99,7 @@ describe('el modo claro u oscuro de la aplicación', () => {
     expect(fade).not.toHaveBeenCalled();
   });
 
-  it('Zócalo 00 · E77: en una ventana privada cambia y vale mientras siga abierta, sin error', () => {
+  it('00 · E77: en una ventana privada cambia y vale mientras siga abierta, sin error', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('sin lugar');
     });
@@ -112,7 +112,7 @@ describe('el modo claro u oscuro de la aplicación', () => {
     expect(mode.get()).toBe('dark');
   });
 
-  it('Zócalo 00 · E77: en una ventana privada, lo elegido gana al sistema mientras siga abierta', () => {
+  it('00 · E77: en una ventana privada, lo elegido gana al sistema mientras siga abierta', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('sin lugar');
     });
@@ -130,7 +130,7 @@ describe('el modo claro u oscuro de la aplicación', () => {
     expect(marked()).toBe('light');
   });
 
-  it('Zócalo 00 · E73: en espejo, pasar un dispositivo a oscuro no cambia el otro', () => {
+  it('00 · E73: en espejo, pasar un dispositivo a oscuro no cambia el otro', () => {
     const sent: Patch[] = [];
     mirror.attach({ leader: true, over: 'direct', send: (patches) => sent.push(...patches) });
     try {
@@ -145,7 +145,7 @@ describe('el modo claro u oscuro de la aplicación', () => {
     }
   });
 
-  it('Zócalo 00 · E82: «Volver a como viene» deja el modo siguiendo al sistema', () => {
+  it('00 · E82: «Volver a como viene» deja el modo siguiendo al sistema', () => {
     systemDark = true;
     stop = bootTheme();
     setMode('light');

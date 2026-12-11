@@ -1,4 +1,4 @@
-// El menú de la persona (Zócalo 00 · R1.10; frame.md § 7.2): quién entró, con sus roles, «Avisar» y
+// El menú de la persona (00 · R1.10; frame.md § 7.2): quién entró, con sus roles, «Avisar» y
 // «Salir», en cualquier pantalla y tenga los permisos que tenga (E01d). En la computadora se abre al
 // tocar su nombre, al pie del menú; en el celular, lo mismo va en la hoja de Más.
 import type { FrameModel } from '../../../../modules/frame/model.ts';

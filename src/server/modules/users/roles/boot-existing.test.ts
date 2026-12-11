@@ -76,7 +76,7 @@ describe('al pasar a los roles fijos una instalación con personas (02 · R7.10)
         join users.roles r on r.id = rp.role_id where r.key = ${key} order by 1`.execute(db)
     ).rows.map((row) => row.permission);
 
-  it('el Superadministrador queda con todo el catálogo y el Administrador con todo menos lo suyo (Zócalo 02 · R7.15)', async () => {
+  it('el Superadministrador queda con todo el catálogo y el Administrador con todo menos lo suyo (02 · R7.15)', async () => {
     const db = await installation(true);
     expect(await permissionsOf(db, 'superadmin')).toEqual(
       catalog.permissions.map((one) => one.id).sort(),

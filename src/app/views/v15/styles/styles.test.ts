@@ -82,7 +82,7 @@ describe('los estilos de la 1.5', () => {
     }
   });
 
-  it('Zócalo 00 · E83, E86: lo impreso pone neutros todos los colores, sea cual sea el modo y la paleta', () => {
+  it('00 · E83, E86: lo impreso pone neutros todos los colores, sea cual sea el modo y la paleta', () => {
     const css = read('print.css');
     expect(css).toContain('@media print');
     const printed = new Map(rules(css.replace('@media print', ''))[0]?.declarations);

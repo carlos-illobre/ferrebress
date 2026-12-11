@@ -1,4 +1,4 @@
-// «Ya no tenés permiso» en el marco de la 1.5 (Zócalo 02 · R7.8, E48, E77): le sacan el permiso de lo que
+// «Ya no tenés permiso» en el marco de la 1.5 (02 · R7.8, E48, E77): le sacan el permiso de lo que
 // tiene abierto, el aviso dice quién y por qué, y a los 5 segundos lo lleva a la primera opción.
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { act, fireEvent, screen, within } from '@testing-library/preact';
@@ -32,7 +32,7 @@ describe('el marco de la 1.5: «Ya no tenés permiso»', () => {
     navigate('/', { replace: true });
   });
 
-  it('Zócalo 02 · E48, E77: le sacan el rol con Usuarios abierto; la cuenta se detiene con el mouse encima y después va sola', () => {
+  it('02 · E48, E77: le sacan el rol con Usuarios abierto; la cuenta se detiene con el mouse encima y después va sola', () => {
     vi.useFakeTimers();
     const { change } = openFrame({ who: admin, parts: counter, more: guarded, path: '/users' });
     change(seller);
@@ -59,7 +59,7 @@ describe('el marco de la 1.5: «Ya no tenés permiso»', () => {
     expect(route.get().path).toBe('/sell');
   });
 
-  it('Zócalo 02 · R7.8: la cuenta se detiene con el mouse o el dedo en cualquier parte del aviso, también el título y el botón', () => {
+  it('02 · R7.8: la cuenta se detiene con el mouse o el dedo en cualquier parte del aviso, también el título y el botón', () => {
     vi.useFakeTimers();
     const { change } = openFrame({ who: admin, parts: counter, more: guarded, path: '/users' });
     change(seller);
@@ -79,7 +79,7 @@ describe('el marco de la 1.5: «Ya no tenés permiso»', () => {
     expect(screen.queryByRole('dialog', { name: 'Ya no tenés permiso para Usuarios' })).toBeNull();
   });
 
-  it('Zócalo 02 · R7.8: si cambió un rol que tiene, no nombra a nadie, y «Ir a» va antes de la cuenta', () => {
+  it('02 · R7.8: si cambió un rol que tiene, no nombra a nadie, y «Ir a» va antes de la cuenta', () => {
     navigate('/', { replace: true });
     const { change } = openFrame({ who: admin, parts: counter, more: guarded, path: '/users' });
     change({ ...admin, permissions: [] });
@@ -90,7 +90,7 @@ describe('el marco de la 1.5: «Ya no tenés permiso»', () => {
     expect(screen.queryByRole('dialog', { name: 'Ya no tenés permiso para Usuarios' })).toBeNull();
   });
 
-  it('Zócalo 02 · R7.8: sin saber quién, dice «Alguien»; sin ninguna opción, el botón solo cierra', () => {
+  it('02 · R7.8: sin saber quién, dice «Alguien»; sin ninguna opción, el botón solo cierra', () => {
     const { change } = openFrame({ who: admin, parts: [], more: guarded, path: '/users' });
     change({ ...seller, rolesChangedBy: null });
     expect(

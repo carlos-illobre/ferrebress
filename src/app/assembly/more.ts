@@ -1,4 +1,4 @@
-// Las opciones de Más (Zócalo 00 · R1.2; frame.md § 7.1), con el permiso y el texto de hoy
+// Las opciones de Más (00 · R1.2; frame.md § 7.1), con el permiso y el texto de hoy
 // (`modules/frame/menu.ts`). Una pestaña sin pantalla en la 1.5 va sin dirección («Pronto»: Usuarios y
 // Roles hasta E1a.39, Configuración hasta E1b); la que ya la tiene lleva su dirección y su `import()`, y
 // se baja al abrirla: Quién hizo qué (audit-log.md § 10) y Administración (E1a.32). El marco las ordena.
@@ -28,7 +28,7 @@ const administration: MenuTab = {
   path: '/administration',
   need: 'session',
   screens: ['administration', 'anomalies'],
-  // Las anomalías abiertas: lo único que suma a Más (Zócalo 00 · R1.9, E59).
+  // Las anomalías abiertas: lo único que suma a Más (00 · R1.9, E59).
   count: { field: 'a' },
   offline: 'needs-internet',
   lazy: () =>
@@ -52,7 +52,7 @@ export const more: MoreOption[] = [
     soon('processes', 'Procesos', { need: 'processes.view' }),
   ]),
   option('tickets', 'Mejoras y errores', 'bug', 'Avisá algo que falla o una idea', [
-    // Lo nuevo en Mejoras y errores no suma a Más: no pide hacer algo (Zócalo 00 · R1.9).
+    // Lo nuevo en Mejoras y errores no suma a Más: no pide hacer algo (00 · R1.9).
     soon('tickets', 'Mejoras y errores', { need: 'session', count: { field: 'n', toPart: false } }),
   ]),
   option('users', 'Usuarios', 'users', 'Quién entra y desde dónde', [

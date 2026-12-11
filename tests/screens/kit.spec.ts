@@ -16,7 +16,7 @@ const palettes = ['lavender', 'clay', 'steel', 'forest'] as const;
 const modes = ['light', 'dark'] as const;
 const devices = { desktop: { width: 1366, height: 768 }, phone: { width: 390, height: 844 } };
 
-// Zócalo 00 · R11.11: el mínimo de todo texto, salvo el de un botón apagado.
+// 00 · R11.11: el mínimo de todo texto, salvo el de un botón apagado.
 const minimumContrast = 4.5;
 // La distancia de color mínima entre dos colores con significado, y con la acción (00 · R11.10). Las
 // reglas no dan un número: es el ΔE de 1976 desde el que dos colores se toman por distintos de un
@@ -55,7 +55,7 @@ const farApart = (colors: Record<string, Rgba>, names: string[]) =>
 
 for (const palette of palettes)
   for (const mode of modes) {
-    test(`00 · E75, E85; Zócalo 00 · E75, E85: con ${palette} en ${mode}, todo texto se lee y cada color con significado se distingue`, async ({
+    test(`00 · E75, E85: con ${palette} en ${mode}, todo texto se lee y cada color con significado se distingue`, async ({
       page,
     }) => {
       for (const device of ['desktop', 'phone'] as const) {
@@ -70,7 +70,7 @@ for (const palette of palettes)
     });
   }
 
-test('Zócalo 00 · E83, E86: en oscuro y con otra paleta, lo impreso sale en claro y con los mismos neutros que Lavanda', async ({
+test('00 · E83, E86: en oscuro y con otra paleta, lo impreso sale en claro y con los mismos neutros que Lavanda', async ({
   page,
 }) => {
   const printed = async (asked: Open) => {
@@ -121,7 +121,7 @@ for (const device of ['desktop', 'phone'] as const)
         );
     });
 
-    test(`Zócalo 00 · E99: con el ojo cerrado, el importe sensible es «$ ••••» y los demás siguen a la vista, en ${mode}, ${device}`, async ({
+    test(`00 · E99: con el ojo cerrado, el importe sensible es «$ ••••» y los demás siguen a la vista, en ${mode}, ${device}`, async ({
       page,
     }) => {
       await openKit(page, { theme: mode, eye: 'hidden' }, device);

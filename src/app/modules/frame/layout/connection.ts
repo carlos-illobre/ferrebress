@@ -1,4 +1,4 @@
-// La luz y la tarjeta de la conexión (Zócalo 00 · R4; frame.md § 7.5), sin HTML. La luz dice lo que
+// La luz y la tarjeta de la conexión (00 · R4; frame.md § 7.5), sin HTML. La luz dice lo que
 // contestó el servidor la última vez y lo que avisa el navegador, sin preguntar nada (R4.3, E23). La
 // tarjeta se abre al tocar la luz y sola mientras hay algo pendiente o el vínculo la pide (`wantsCard`,
 // device-link.md § 13); cerrada a mano, queda cerrada hasta que cambia el estado (E20, E68, E80).

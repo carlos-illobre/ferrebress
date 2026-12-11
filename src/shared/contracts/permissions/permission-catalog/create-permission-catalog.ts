@@ -8,7 +8,7 @@ export type PermissionDef<Id extends string = string> = {
   readonly name: string;
   readonly explanation: string;
   readonly includes: readonly string[];
-  // Solo lo tiene el Superadministrador (Zócalo 02 · R7.4).
+  // Solo lo tiene el Superadministrador (02 · R7.4).
   readonly superadmin?: boolean;
   // Un «Para vos»: prende algo entero para quien lo tiene (02 · R9.5).
   readonly personal?: boolean;

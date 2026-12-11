@@ -14,7 +14,7 @@ export type MenuTab = {
   // Único en toda la aplicación: lo usan el menú, la dirección y los atajos.
   id: string;
   name: Words;
-  // Sin dirección, todavía no existe: «Pronto» (Zócalo 00 · R1.3).
+  // Sin dirección, todavía no existe: «Pronto» (00 · R1.3).
   path?: string;
   need: TabNeed;
   // El prefijo de las pantallas que son de esta pestaña: de ahí sacan los atajos «Parte · Pantalla».
@@ -30,7 +30,7 @@ export type MenuPart = {
   id: string;
   name: Words;
   icon: IconName;
-  // En el celular, su primera pestaña va al lado de la primera de esta parte (Zócalo 00 · R1.1).
+  // En el celular, su primera pestaña va al lado de la primera de esta parte (00 · R1.1).
   pinnedBeside?: string;
   tabs: readonly MenuTab[];
 };
@@ -38,7 +38,7 @@ export type MenuPart = {
 export type MoreOption = MenuPart & {
   detail: Words;
   tone: 'urgent' | 'neutral';
-  // Se abre encima de lo demás (el manual): no cuenta como la primera opción (Zócalo 00 · R1.4).
+  // Se abre encima de lo demás (el manual): no cuenta como la primera opción (00 · R1.4).
   over?: boolean;
 };
 

@@ -6,7 +6,7 @@ import { Empty } from './Empty.tsx';
 const why = 'Acá aparecen los productos que quedaron debajo del mínimo; ahora no hay ninguno.';
 
 describe('la lista vacía de la 1.5', () => {
-  it('Zócalo 00 · E78: se ven su título y la acción que la llena, y la explicación está en su «?»', () => {
+  it('00 · E78: se ven su título y la acción que la llena, y la explicación está en su «?»', () => {
     const add = vi.fn();
     render(
       <Empty

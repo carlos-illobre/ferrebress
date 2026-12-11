@@ -1,5 +1,5 @@
 // La cabecera de cada pantalla (frame.md § 7.2): el título, los botones de la pantalla, el ojo y el «…» y,
-// debajo, la tira de pestañas de la parte. En el celular suma el sol y la luna (Zócalo 00 · R11.2) y,
+// debajo, la tira de pestañas de la parte. En el celular suma el sol y la luna (00 · R11.2) y,
 // debajo del título, el indicador del vínculo y la luz (`status`, R4.1). Un título largo se corta con «…»
 // sin empujar los botones fuera de la pantalla. Sin permiso, la pantalla no pone sus botones.
 import type { ComponentChildren } from 'preact';

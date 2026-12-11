@@ -4,16 +4,16 @@
 import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { cleanText } from '@ferrebress/shared/text/clean';
 
-// Los permisos del Superadministrador (Zócalo 02 · R7.4): lo cerrado.
+// Los permisos del Superadministrador (02 · R7.4): lo cerrado.
 export const superadminPermissions: readonly string[] = catalog.permissions
   .filter((one) => one.superadmin)
   .map((one) => one.id);
 
-// Zócalo 02 · R7.14: el primer permiso del Superadministrador que se da y quien lo da no tiene.
+// 02 · R7.14: el primer permiso del Superadministrador que se da y quien lo da no tiene.
 export const closedMissing = (granted: readonly string[], asking: readonly string[]) =>
   superadminPermissions.find((id) => granted.includes(id) && !asking.includes(id));
 
-// Zócalo 02 · R7.15: al rol Superadministrador le faltaría alguno de los suyos.
+// 02 · R7.15: al rol Superadministrador le faltaría alguno de los suyos.
 export const losesOwn = (permissions: readonly string[]): boolean =>
   superadminPermissions.some((id) => !permissions.includes(id));
 
@@ -46,7 +46,7 @@ type Holding = 'askingManages' | 'askingManagesRoles' | 'askingSuperadmin';
 export const lostByAsking = (before: Administration, after: Administration, what: Holding) =>
   before[what] && !after[what];
 
-// R1.3 y Zócalo 02 · R7.15: nadie se quita a sí mismo esos permisos ni el rol Superadministrador,
+// R1.3 y 02 · R7.15: nadie se quita a sí mismo esos permisos ni el rol Superadministrador,
 // nunca queda nadie con alguno de esos permisos, y quien tenía el rol no queda sin nadie.
 export function administrationProblem(
   before: Administration,

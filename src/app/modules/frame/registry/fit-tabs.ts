@@ -1,4 +1,4 @@
-// Qué pestañas entran en la tira y cuáles van a «Más» (Zócalo 00 · R1.11): con lo que mide la vista con
+// Qué pestañas entran en la tira y cuáles van a «Más» (00 · R1.11): con lo que mide la vista con
 // `useFit` (platform/view/space/fit.ts), el ancho de cada pestaña y, al final, el de «Más», y el lugar.
 // Si entran todas, no hay «Más». Si no, se ven las primeras que entran enteras, en su orden, dejando
 // lugar para «Más» y para la fija, que siempre está en la tira; las demás van a «Más», en el mismo

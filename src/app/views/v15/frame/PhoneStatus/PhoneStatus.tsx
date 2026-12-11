@@ -1,4 +1,4 @@
-// Debajo del título, en el celular (maqueta, common/phone-frame.js, `.ph-status`; Zócalo 00 · R4.1;
+// Debajo del título, en el celular (maqueta, common/phone-frame.js, `.ph-status`; 00 · R4.1;
 // frame.md § 7.5): el indicador del vínculo (`link`, que pone el armado) y, solo si no está todo en línea,
 // la luz con su estado corto (E20).
 import type { ComponentChildren } from 'preact';

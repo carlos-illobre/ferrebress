@@ -3,13 +3,13 @@ import { normalizeCombo } from './combo.ts';
 import { reservedKind } from './reserved.ts';
 
 describe('las teclas reservadas', () => {
-  it('Zócalo 13 · E34: las que toma el navegador o el sistema no se eligen', () => {
+  it('21 · E34: las que toma el navegador o el sistema no se eligen', () => {
     for (const combo of ['Ctrl+W', 'Ctrl+T', 'Ctrl+L', 'F5', 'Alt+F4', 'Ctrl+Shift+T', 'Ctrl+Tab']) {
       expect(reservedKind(combo)).toBe('browser');
     }
   });
 
-  it('Zócalo 13 · E34: también las demás que Chrome no deja tomar a una página', () => {
+  it('21 · E34: también las demás que Chrome no deja tomar a una página', () => {
     for (const combo of [
       'Ctrl+Shift+W',
       'Ctrl+Shift+Tab',
@@ -22,11 +22,11 @@ describe('las teclas reservadas', () => {
     }
   });
 
-  it('Zócalo 13 · E26: las de editar texto tampoco, así ningún atajo las pisa', () => {
+  it('21 · E26: las de editar texto tampoco, así ningún atajo las pisa', () => {
     for (const key of ['C', 'V', 'X', 'Z', 'A']) expect(reservedKind(`Ctrl+${key}`)).toBe('browser');
   });
 
-  it('Zócalo 13 · E35: las de moverse son de la navegación', () => {
+  it('21 · E35: las de moverse son de la navegación', () => {
     for (const combo of ['ArrowDown', 'ArrowUp', 'Enter', 'Escape', 'Tab', 'Shift+Tab']) {
       expect(reservedKind(combo)).toBe('navigation');
     }

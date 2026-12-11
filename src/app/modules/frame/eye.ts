@@ -1,4 +1,4 @@
-// El ojo que tapa los importes sensibles (Zócalo 00 · R1.13 a R1.15; 00 · R1.15; frame.md § 7.4): uno
+// El ojo que tapa los importes sensibles (00 · R1.13 a R1.15; frame.md § 7.4): uno
 // por persona en cada dispositivo, guardado ahí y no en el servidor ni en el espejo. Lo que se ve lo
 // decide el atributo `data-eye` de <html>, que lee la pieza `ui/amount/`: cambiarlo no vuelve a dibujar
 // ni a pedir nada. El ojo no es un permiso: lo que el permiso no deja ver ni siquiera llega.

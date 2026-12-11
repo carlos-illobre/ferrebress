@@ -1,4 +1,4 @@
-// El ojo que tapa los importes (Zócalo 00 · R1.13 a R1.15; frame.md § 7.4): uno solo, arriba, en la
+// El ojo que tapa los importes (00 · R1.13 a R1.15; frame.md § 7.4): uno solo, arriba, en la
 // computadora y en el celular. Sigue a quien entró (le engancha la sesión de `sign-in`, que `frame` no
 // conoce) y su nombre dice qué hace. Sin sesión no hay ojo; con sesión está siempre (00 · R1.15).
 import { useEye } from '../../../../modules/frame/model.ts';

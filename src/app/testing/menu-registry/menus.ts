@@ -47,7 +47,7 @@ export const option = (id: string, name: string, tabs: MenuTab[], over = false):
   ...(over && { over }),
 });
 
-// Más, con las opciones de los módulos genéricos (Zócalo 00 · R1.2), registradas en otro orden a
+// Más, con las opciones de los módulos genéricos (00 · R1.2), registradas en otro orden a
 // propósito: el marco las ordena.
 export const genericMore: MoreOption[] = [
   option('manual', 'Manual', [tab('manual', 'Manual')], true),

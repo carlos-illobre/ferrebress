@@ -1,6 +1,6 @@
 // El registro del menú (frame.md § 7.1; ADR-028, punto 4): el marco es genérico y no nombra ninguna
 // parte de la aplicación; quien la arma le da sus partes con `provideMenu(parts, more)`, y los módulos
-// genéricos, sus opciones de Más. Más va siempre en el orden fijo de Zócalo 00 · R1.2, lo registre
+// genéricos, sus opciones de Más. Más va siempre en el orden fijo de 00 · R1.2, lo registre
 // quien lo registre.
 import { checkMenu } from './check.ts';
 import { watchCounts } from './counts.ts';

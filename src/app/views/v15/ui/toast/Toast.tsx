@@ -1,5 +1,5 @@
 // La tostada de la 1.5: el aviso corto al pie que pidió la lógica (platform/view/notify.ts), en su forma
-// corta (Zócalo 00 · R3.2), con su botón si trae uno. Quien la dibuja le da el aviso y qué hacer con el
+// corta (00 · R3.2), con su botón si trae uno. Quien la dibuja le da el aviso y qué hacer con el
 // botón; la pieza no lee nada.
 import type { Notice } from '../../../../platform/view/notify.ts';
 import { privateProps } from '../../../../platform/view/private.ts';

@@ -1,4 +1,4 @@
-// «Ya no tenés permiso» (Zócalo 02 · R7.8; frame.md § 7.7): le sacaron el permiso de la pantalla abierta.
+// «Ya no tenés permiso» (02 · R7.8; frame.md § 7.7): le sacaron el permiso de la pantalla abierta.
 // Dice quién le sacó qué rol, los roles que tenía y los que tiene, que lo demás sigue como lo dejó, y la
 // cuenta hasta la primera opción, que se detiene con el mouse o el dedo en cualquier parte del aviso.
 import type { NoLongerAllowed as Model } from '../../../../modules/frame/model.ts';

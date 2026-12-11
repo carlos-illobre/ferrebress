@@ -25,7 +25,7 @@ const card = () => null;
 describe('el armado de la aplicación (assembly.md § 3.3 y § 4)', () => {
   afterEach(() => forgetSlots());
 
-  it('le da al marco las seis partes de la ferretería y Más en el orden de Zócalo', () => {
+  it('le da al marco las seis partes de la ferretería y Más en el orden de 00 · R1.2', () => {
     assembleApp();
     const menu = registeredMenu();
     expect(menu.parts.map((one) => one.id)).toEqual([

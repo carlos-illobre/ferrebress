@@ -1,4 +1,4 @@
-// Lo cerrado lo da solo quien lo tiene (Zócalo 02 · R7.14; diseño de 02, § 25.5): corre dentro del
+// Lo cerrado lo da solo quien lo tiene (02 · R7.14; diseño de 02, § 25.5): corre dentro del
 // bloqueo de lock.ts, contra los permisos que quien lo pide tiene en la base en ese momento, así un
 // pedido que estaba en camino cuando se los sacaron no se guarda. La aplicación solo lo muestra apagado.
 import { type Data, refuse } from './lock.ts';

@@ -65,7 +65,7 @@ export function counts(people: PersonRow[]) {
 }
 
 // Qué va al pie de la tarjeta (R4, R7.11): el aviso del único Superadministrador activo, que nadie da
-// de baja (Zócalo 02 · R7.11); la nota de la propia; dar de alta a quien está de baja, borrar el alta
+// de baja (02 · R7.11); la nota de la propia; dar de alta a quien está de baja, borrar el alta
 // de quien nunca entró o dar de baja, con «Administrar personas» y no sobre quien tiene más. Nada, si
 // no puede.
 export type Foot = 'sole-superadmin' | 'self' | 'activate' | 'delete' | 'deactivate' | undefined;

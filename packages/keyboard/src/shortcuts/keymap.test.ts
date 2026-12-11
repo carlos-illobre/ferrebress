@@ -13,14 +13,14 @@ describe('resolveKeymap: los atajos de arranque con lo elegido encima', () => {
     expect(resolveKeymap(defaults, [])).toEqual(defaults);
   });
 
-  it('Zócalo 13 · E41: lo que no se tocó sigue al arranque nuevo, y lo elegido se mantiene', () => {
+  it('21 · E41: lo que no se tocó sigue al arranque nuevo, y lo elegido se mantiene', () => {
     const next = { ...defaults, 'sales.search': 'Alt+M' };
     expect(resolveKeymap(next, [])['sales.search']).toBe('Alt+M');
     const chosen = [{ command: 'sales.search', combo: 'Alt+K' }];
     expect(resolveKeymap(next, chosen)['sales.search']).toBe('Alt+K');
   });
 
-  it('Zócalo 13 · E42: si la de arranque nueva choca con una elegida, gana la elegida y la otra queda «Sin tecla»', () => {
+  it('21 · E42: si la de arranque nueva choca con una elegida, gana la elegida y la otra queda «Sin tecla»', () => {
     const next = { ...defaults, 'sales.search': 'Alt+N' };
     const map = resolveKeymap(next, [{ command: 'sales.note', combo: 'Alt+N' }]);
     expect(map['sales.note']).toBe('Alt+N');

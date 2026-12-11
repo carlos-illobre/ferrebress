@@ -1,4 +1,4 @@
-// Las partes del menú de abajo del celular (frame.md § 7.1; Zócalo 00 · R1.1): la parte que se fija al
+// Las partes del menú de abajo del celular (frame.md § 7.1; 00 · R1.1): la parte que se fija al
 // lado de otra (`pinnedBeside`) no es una parte en el celular; su primera pestaña va en la tira de la
 // parte que nombra, justo después de la primera, marcada como fija para que nunca vaya a «Más». Sus
 // otras pestañas no van a la tira: se abren desde su pantalla. Si la persona no ve la parte que la

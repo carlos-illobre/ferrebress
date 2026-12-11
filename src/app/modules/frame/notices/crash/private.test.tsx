@@ -47,7 +47,7 @@ function SampleScreen() {
 afterEach(() => crash.set(undefined));
 
 describe('lo privado en la captura (00 · R9.4; frame.md § 7.9)', () => {
-  it('Zócalo 00 · E54: el aviso de «Algo salió mal» lleva la captura y los pasos, sin la sesión ni lo privado', async () => {
+  it('00 · E54: el aviso de «Algo salió mal» lleva la captura y los pasos, sin la sesión ni lo privado', async () => {
     render(<SampleScreen />);
     const stop = watchCrashes();
     fireEvent.click(screen.getByText('Guardar'));

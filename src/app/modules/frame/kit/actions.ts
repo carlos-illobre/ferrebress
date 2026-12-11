@@ -1,4 +1,4 @@
-// Cómo se ordenan las opciones de «Otras cosas» (Zócalo 00 · R2.14): con más de un grupo y más de tres
+// Cómo se ordenan las opciones de «Otras cosas» (00 · R2.14): con más de un grupo y más de tres
 // opciones, juntas por grupo, cada grupo con su título, en el orden en que aparece; si no, en una sola
 // lista sin títulos. Lo decide el modelo de cada pantalla con esta función, así la pieza solo dibuja.
 export type ActionGroup<Action> = { title: string; actions: Action[] };

@@ -1,4 +1,4 @@
-// Los permisos con que el arranque deja al rol Administrador (Zócalo 02 · R7.4), ordenados: los
+// Los permisos con que el arranque deja al rol Administrador (02 · R7.4), ordenados: los
 // comparan las pruebas que miran al primer Administrador. Salen del mismo filtro que usa el arranque.
 import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { adminPermissionsOf } from '../../modules/users/roles/boot-rules.ts';

@@ -1,4 +1,4 @@
-// Los atajos de arranque de Administración y de la confirmación del redondeo (Zócalo 13 · R3, R4.1):
+// Los atajos de arranque de Administración y de la confirmación del redondeo (21 · R3, R4.1):
 // «<pantalla>.<comando>» y su tecla, como la deja normalizeCombo. «Reintentar» comparte la R con el
 // redondeo porque nunca se usan a la vez: se prueba primero el que está antes en su archivo.
 export const keys: Record<string, string> = {

@@ -1,4 +1,4 @@
-// La barra de abajo del celular (Zócalo 00 · R1.1; frame.md § 7.2): las partes del celular, donde la que
+// La barra de abajo del celular (00 · R1.1; frame.md § 7.2): las partes del celular, donde la que
 // se fija al lado de otra (Caja) es una pestaña de esa (`phoneParts`), y Más al final, que abre su hoja
 // con la persona, «Avisar» y «Salir» (R1.10). Con Más abierto, la marcada es Más.
 import type { FrameModel, ShownPart } from '../../../../modules/frame/model.ts';

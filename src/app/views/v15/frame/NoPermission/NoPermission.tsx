@@ -1,4 +1,4 @@
-// «Sin permiso» en el lugar de la pantalla (maqueta, common/frame.js, «Sin permiso»; Zócalo 02 · R7.7;
+// «Sin permiso» en el lugar de la pantalla (maqueta, common/frame.js, «Sin permiso»; 02 · R7.7;
 // frame.md § 7.7): la puerta con el candado, qué falta (su porqué en la «?»), «Ir a» la primera opción y
 // «Copiar el pedido». Quién lo tiene y quién lo da, en un desplegable cerrado, si el modelo lo trae
 // (solo con «Ver las personas», 02 · R9.2).

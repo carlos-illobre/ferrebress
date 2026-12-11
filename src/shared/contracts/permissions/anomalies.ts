@@ -1,4 +1,4 @@
-// El permiso de las anomalías (Zócalo 06 · R9.3), en el grupo Administración.
+// El permiso de las anomalías (06 · R9.3), en el grupo Administración.
 import type { PermissionDef } from './permission-catalog/create-permission-catalog.ts';
 
 export const anomaliesPermissions = [

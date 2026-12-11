@@ -22,7 +22,7 @@ function ToBuy() {
 describe('la acción de un renglón de la 1.5', () => {
   it.each([
     ['00 · E60: en Para comprar en el celular'],
-    ['Zócalo 00 · E60: en una lista con una acción en cada renglón'],
+    ['00 · E60: en una lista con una acción en cada renglón'],
   ])('%s, se destaca solo la del primer renglón y ninguna otra como ella', () => {
     render(<ToBuy />);
     const looks = screen

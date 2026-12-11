@@ -26,7 +26,7 @@ describe('los ajustes para todos de la ferretería (06 · R1.3; diseño de 06, �
     );
   });
 
-  it('06 · R1.3: los ocho grupos de la ferretería van antes que los cuatro de Zócalo; el de la IA no se lista', () => {
+  it('06 · R1.3: los ocho grupos de la ferretería van antes que los cuatro genéricos; el de la IA no se lista', () => {
     expect(settings.listedGroups.map((one) => one.name)).toEqual([
       'Precios',
       'Listas de precios',

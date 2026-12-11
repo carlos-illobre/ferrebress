@@ -1,5 +1,5 @@
 // La copia de lo que eligió cada persona en este dispositivo (`localStorage` `shortcuts`, diseño de
-// keyboard-shortcuts, § 2): lo último que se bajó, para que los atajos anden sin conexión (Zócalo 13 ·
+// keyboard-shortcuts, § 2): lo último que se bajó, para que los atajos anden sin conexión (21 ·
 // R5.8). Se valida al leer con la misma forma que la respuesta del servidor; lo roto se descarta.
 import { shortcutsBody } from '@ferrebress/shared/contracts/keyboard-shortcuts';
 import * as z from 'zod/mini';

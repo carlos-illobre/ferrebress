@@ -21,10 +21,10 @@ export type Change =
   | { before: unknown; after: unknown }
   | { changed: true; before?: never; after?: never };
 
-// La IA conectada que lo pidió en nombre de la persona: la marca «vía IA» con su nombre (Zócalo 05 · E67).
+// La IA conectada que lo pidió en nombre de la persona: la marca «vía IA» con su nombre (05 · E67).
 export type ViaView = { kind: 'ai'; name: string };
 
-// `arrivedAt`, solo lo hecho sin conexión: `at` es cuándo se hizo (Zócalo 05 · R2.2, E57).
+// `arrivedAt`, solo lo hecho sin conexión: `at` es cuándo se hizo (05 · R2.2, E57).
 export type AuditView = {
   id: string;
   at: string;

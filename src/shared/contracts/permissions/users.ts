@@ -1,4 +1,4 @@
-// Los permisos de Usuarios (Zócalo 02 · R7.1; 02 · R9.2), con su grupo, que va primero.
+// Los permisos de Usuarios (02 · R7.1, R9.2), con su grupo, que va primero.
 import type {
   PermissionDef,
   PermissionGroupDef,

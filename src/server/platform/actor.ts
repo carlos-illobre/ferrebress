@@ -11,7 +11,7 @@ import type { Via } from './storage/audit/event.ts';
 
 export type { Via } from './storage/audit/event.ts';
 
-// `madeAt`: la hora del servidor en que se hizo (Zócalo 08 · R7.6), o la del reloj del dispositivo con
+// `madeAt`: la hora del servidor en que se hizo (15 · R7.6), o la del reloj del dispositivo con
 // `timeUnconfirmed`; `sentAt`: cuándo llegó al servidor.
 export type Offline = { madeAt: Date; sentAt: Date; timeUnconfirmed: boolean };
 
@@ -30,7 +30,7 @@ export const actorOf = (c: Context): Actor => {
   return { userId, deviceId, ip: c.get('ipAddress') as string } as Actor;
 };
 
-// Las horas que se anotan (Zócalo 05 · R2.2): con conexión, la del servidor; sin conexión, cuándo se
+// Las horas que se anotan (05 · R2.2): con conexión, la del servidor; sin conexión, cuándo se
 // hizo, nunca después de que llegó, y cuándo llegó. Si no se pudo confirmar, la acción va en la de
 // llegada y la del dispositivo queda aparte, marcada.
 export function timesOf(actor: Actor | undefined, now: Date) {

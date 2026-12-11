@@ -1,7 +1,7 @@
 // Lo que se hace con los roles (02 · R7, R1.3, R3.8; diseño de 02, §§ 18, 19 y 25.5): crearlos,
 // cambiarlos, borrarlos y darle roles a una persona. Todo corre bajo el bloqueo de lock.ts, con
 // «Administrar roles». Dar algo sin haber confirmado quién es (R3.8), o lo cerrado sin tenerlo
-// (Zócalo 02 · R7.14), se deshace; el Superadministrador no pierde lo suyo (R7.15). Cada cambio deja en la
+// (02 · R7.14), se deshace; el Superadministrador no pierde lo suyo (R7.15). Cada cambio deja en la
 // auditoría lo de antes y lo de después, con nombres e id, así se lee aunque el rol se renombre o se
 // borre.
 import { catalog } from '@ferrebress/shared/assembly/permissions';
@@ -136,7 +136,7 @@ type Change = {
   asking: string;
 };
 
-// Zócalo 02 · R7.15: al Superadministrador no se le destilda lo suyo. R7.14: lo cerrado que se le suma
+// 02 · R7.15: al Superadministrador no se le destilda lo suyo. R7.14: lo cerrado que se le suma
 // al rol, o el rol que lo tiene dado a alguien, pide tenerlo. 02 · R7.16: a otro rol no se le suma.
 async function refuseClosedChange(data: Data, old: Role, change: Change) {
   const { before, permissions, fields, asking } = change;

@@ -25,7 +25,7 @@ describe('los permisos que reemplazan a «Usuarios completo» (02 · R9.2; dise�
     ]);
   });
 
-  it('users-Zócalo-E85: sin «Cortar sesiones y huellas», ni las sesiones ni los celulares de otra persona viajan, tampoco su cuenta en la lista', async () => {
+  it('users-E85: sin «Cortar sesiones y huellas», ni las sesiones ni los celulares de otra persona viajan, tampoco su cuenta en la lista', async () => {
     const viewer = await kit.person([await kit.role('Solo ve', ['users.view'])]);
     expect((await viewer.device.request(`/api/users/${kit.adminId}/access`)).body).toEqual({
       error: 'forbidden',

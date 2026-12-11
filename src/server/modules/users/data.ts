@@ -32,7 +32,7 @@ const columns = [
 const signedIn = (table: string) =>
   sql`(${sql.ref(`${table}.google_subject`)} is not null or ${sql.ref(`${table}.last_sign_in_at`)} is not null)`;
 
-// Es el único Superadministrador activo que ya entró (Zócalo 02 · R7.11, R7.15), en la misma consulta
+// Es el único Superadministrador activo que ya entró (02 · R7.11, R7.15), en la misma consulta
 // de la lista: la cuenta de todos se calcula una vez.
 const soleSuperadmin = sql<boolean>`users.active and ${signedIn('users')}
   and exists (select 1 from users.user_roles ur join users.roles r on r.id = ur.role_id

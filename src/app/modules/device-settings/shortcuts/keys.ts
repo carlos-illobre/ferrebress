@@ -1,4 +1,4 @@
-// Los atajos de arranque de Más → Configuración (Zócalo 13 · R3, R4.1), como los deja normalizeCombo.
+// Los atajos de arranque de Más → Configuración (21 · R3, R4.1), como los deja normalizeCombo.
 // «Volver a como viene» va con V porque Alt + O es el modo claro u oscuro en toda la aplicación (R3.5).
 export const keys: Record<string, string> = {
   'device-settings.animations': 'Alt+D',

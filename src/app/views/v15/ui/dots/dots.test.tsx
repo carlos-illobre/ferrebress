@@ -17,7 +17,7 @@ const action = (id: string, more: Partial<NamedAction> = {}): NamedAction => ({
 const inOne = (actions: NamedAction[]): NamedActionGroup[] => [{ title: '', actions }];
 
 describe('«Otras cosas» de la 1.5', () => {
-  it('Zócalo 00 · E12g: se abre al lado del renglón, afuera cierra sin hacer nada y una opción hace lo de su botón', () => {
+  it('00 · E12g: se abre al lado del renglón, afuera cierra sin hacer nada y una opción hace lo de su botón', () => {
     const remove = action('Borrar');
     render(
       <ul>
@@ -39,7 +39,7 @@ describe('«Otras cosas» de la 1.5', () => {
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
-  it('Zócalo 00 · E64: el filtro a la vista como interruptor filtra igual que en «Otras cosas», que lo muestra prendido', () => {
+  it('00 · E64: el filtro a la vista como interruptor filtra igual que en «Otras cosas», que lo muestra prendido', () => {
     function Screen() {
       const [late, setLate] = useState(false);
       const filter = action('Solo atrasados', {
@@ -69,7 +69,7 @@ describe('«Otras cosas» de la 1.5', () => {
     expect(toggle.getAttribute('aria-checked')).toBe('false');
   });
 
-  it('Zócalo 00 · E65: la ficha con dorso se da vuelta con «…» y tocar afuera vuelve al frente', () => {
+  it('00 · E65: la ficha con dorso se da vuelta con «…» y tocar afuera vuelve al frente', () => {
     const history = action('Ver el historial');
     render(
       <>
@@ -91,7 +91,7 @@ describe('«Otras cosas» de la 1.5', () => {
     expect(screen.getByRole('heading', { name: 'Martillo' })).toBeTruthy();
   });
 
-  it('Zócalo 00 · E89: la acción principal de «Otras cosas» a la vista es un botón menos destacado y hace lo mismo', () => {
+  it('00 · E89: la acción principal de «Otras cosas» a la vista es un botón menos destacado y hace lo mismo', () => {
     const newRole = action('Nuevo rol', { alsoShown: true });
     render(
       <>

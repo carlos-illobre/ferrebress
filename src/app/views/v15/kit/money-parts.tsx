@@ -1,6 +1,6 @@
-// Las partes de la página del kit con los colores con significado (00 · R11.10; Zócalo 00 · R11.10,
+// Las partes de la página del kit con los colores con significado (00 · R11.10,
 // R11.11): los cuatro medios de pago junto a la acción principal, las señales (bien, aviso, mal), cada
-// texto sobre cada fondo y los importes que tapa el ojo (Zócalo 00 · R1.13).
+// texto sobre cada fondo y los importes que tapa el ojo (00 · R1.13).
 import { formatExact } from '@ferrebress/shared/money/format';
 import { Amount } from '../ui/amount/Amount.tsx';
 import { Button } from '../ui/button/Button.tsx';

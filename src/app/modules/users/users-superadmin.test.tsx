@@ -44,7 +44,7 @@ describe('el Superadministrador en Usuarios (users.md § 25.5)', () => {
     me.set(undefined);
   });
 
-  it('02 · E95 (Zócalo 02 · R7.11): en la tarjeta del único Superadministrador activo no están dar de baja, cerrar sesiones ni quitar el celular, y un aviso dice por qué', async () => {
+  it('02 · E95 (02 · R7.11): en la tarjeta del único Superadministrador activo no están dar de baja, cerrar sesiones ni quitar el celular, y un aviso dice por qué', async () => {
     const sole = { ...graciela, soleSuperadmin: true };
     openUsers({
       ...withPeople(people.map((one) => (one.id === sole.id ? sole : one))),
@@ -65,7 +65,7 @@ describe('el Superadministrador en Usuarios (users.md § 25.5)', () => {
     expect(await inCard().findByText(soleSuperadminNote)).toBeTruthy();
   });
 
-  it('02 · E83 y Zócalo 02 · E83: un Administrador sin los permisos del Superadministrador autoriza eligiendo entre Administrador y Vendedor', async () => {
+  it('02 · E83: un Administrador sin los permisos del Superadministrador autoriza eligiendo entre Administrador y Vendedor', async () => {
     me.set({ ...viewer, permissions: all.filter((id) => !own.includes(id)) as never });
     openUsers({ ...withPeople(people), '/api/roles': { body: { roles: roleRows } } });
     await screen.findByText('Rubén Paredes');

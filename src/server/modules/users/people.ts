@@ -78,7 +78,7 @@ export function createPeople(platform: Platform) {
 
 // Autorizar con sus roles (R3.3), en una sola sentencia: el correo repetido no guarda nada, y un rol
 // que no existe tampoco. Corre bajo el bloqueo de lock.ts, porque dar un rol que tiene lo cerrado pide
-// tenerlo, contra la base (Zócalo 02 · R7.14).
+// tenerlo, contra la base (02 · R7.14).
 async function authorize(
   platform: Platform,
   asking: string,
