@@ -1,11 +1,10 @@
 # 06 · Administración: reglas
 
 Lo que Ferrebress pone en Administración de Zócalo: sus ajustes para todos, en sus grupos, sus tipos
-de anomalía y lo que las resuelve, sus pantallas de Administración y los usos de la IA. La pantalla,
-cómo se guarda un ajuste, los ajustes de Zócalo, las anomalías y la pantalla de la IA son de Zócalo
-([capítulo 06 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/06-administration/rules.md) y
-[capítulo 10](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/rules.md)). Los números de las reglas son los mismos que en
-Zócalo; R3, R4, R8, R10, R12 y R14 a R20 son solo de Ferrebress, y R13 pone lo de Zócalo 10 · R1.
+de anomalía y lo que las resuelve, sus pantallas de Administración y la IA. La pantalla,
+cómo se guarda un ajuste, los ajustes de Zócalo y las anomalías son de Zócalo
+([capítulo 06 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/06-administration/rules.md)). Los números de las reglas son los mismos que en
+Zócalo; R3, R4, R8, R10, R12 y R14 a R20 son solo de Ferrebress, y R13, la IA, es entera de Ferrebress.
 
 **Estado:** aprobado y programado; R8 y los tipos de anomalía, con el capítulo 08; R12 (las fotos de
 los productos), aprobada.
@@ -262,21 +261,48 @@ Van en el grupo de los precios (R1.3).
   desde «No inventariado» se abre el «Hay N» de ese producto, con «Ajustar stock» (09 · R7.4); desde
   «Posible cliente duplicado», unir los dos clientes (13 · R12.2).
 
-## 13. La IA (punto «Los usos de la IA»)
+## 13. La IA
 
+La clave, los modelos, el tope mensual, los interruptores y cómo sigue todo sin la IA. La aplicación
+funciona entera sin IA (constitución, XIV): la IA ahorra trabajo, con un tope de gasto que nunca se
+pasa.
+
+- **R13.1** **Más → Administración → IA** junta todo lo de la IA del sistema, en un solo lugar: la
+  clave, el interruptor general y el de cada funcionalidad (R13.7), el modelo de cada uso, el tope
+  mensual (R13.12) y lo gastado en el mes, en total y por uso. La ve quien tiene «IA» (R13.20), como
+  Administración (R1), sin la clave, y necesita conexión: sin ella se ve gris, con «Reintentar».
+- **R13.2** **La clave de la IA la pone, la cambia, la quita y la prueba solo quien tiene «Cambiar la
+  clave de la IA»,** un permiso propio del grupo «Administración» que no se le suma al rol
+  Administrador. Lo tiene el rol **«Superadministrador»**: todo lo del Administrador más los permisos
+  que solo él tiene, este y «Cargar el certificado de ARCA» (R1.4). Al instalar, el rol lo recibe el
+  primer Administrador, y esos permisos los da solo quien los tiene (02 · R7.4, R7.14).
 - **R13.3** **El modelo de cada uso** (los lectores, el chat con la IA, los comprobantes de compra, los
-  duplicados y buscar con una foto), como dice Zócalo 10 · R1.3.
-- **R13.4** **Además del tope del mes (Zócalo 10 · R1.4), un tope por persona y por día,** en
+  duplicados y buscar con una foto) se elige de la lista de modelos de Claude, en el renglón de su uso
+  (R13.7), con «Cambiar los ajustes», y vale desde el próximo pedido. **Estas reglas no le escriben un
+  valor de arranque:** para cada uso va el modelo más barato que alcance, y cuál es lo fija el diseño
+  técnico, probándolo con datos reales.
+- **R13.12** **El tope mensual de la IA** es un importe en dólares, para todos los usos juntos: un
+  entero de US$ 1 a US$ 500; de arranque, US$ 20. Lo fija quien tiene «Cambiar los ajustes». El mes es
+  el del calendario, en la zona del negocio. Lo gastado se calcula con lo que consumió cada pedido a
+  Claude, y la pantalla lo muestra en total y por uso. Al llegar al 80 % avisa (R13.15), y alcanzado el
+  tope lo que usa IA deja de usarla (R13.16).
+- **R13.4** **Además del tope del mes (R13.12), un tope por persona y por día,** en
   dólares, para todos sus usos juntos: un entero de US$ 1 a US$ 100; de arranque, US$ 2. Lo cambia quien
   tiene «Cambiar los ajustes», como el tope del mes, en la misma pantalla, debajo de él; quien solo
   tiene «IA» lo ve sin poder cambiarlo. Una persona que lo alcanza deja
-  de usar la IA hasta el día siguiente, con lo mismo que pasa con el tope del mes alcanzado (Zócalo
-  10 · R2.8) pero solo para ella; los demás siguen. Lo que la IA hace sola, sin que nadie la pida, no
+  de usar la IA hasta el día siguiente, con lo mismo que pasa con el tope del mes alcanzado (R13.16)
+  pero solo para ella; los demás siguen. Lo que la IA hace sola, sin que nadie la pida, no
   cuenta para ninguna persona.
 - **R13.5** **Los intentos de la IA para corregir un lector** (08 · R10.4): de 1 a 10; de arranque,
   3.
-- **R13.7** **Los usos de la IA de Ferrebress** (Zócalo 10 · R1.7), cada uno con su renglón, su
-  interruptor y su modelo:
+- **R13.6** **Cada cambio va a Quién hizo qué** (05 · R1.1), en el grupo «Administración»: poner,
+  cambiar, quitar y probar la clave, sin la clave; cambiar un modelo o el tope, con el valor anterior
+  y el nuevo; prender o apagar la IA o uno de sus usos (R13.11).
+- **R13.7** **La aplicación funciona entera sin IA, y la IA se prende y se apaga acá**
+  (constitución, XIV). Arriba hay un **interruptor general,** «Usar la IA», con lo gastado en el mes
+  entre todas las funcionalidades frente al tope (R13.12). Debajo, un renglón por cada funcionalidad
+  que usa IA, cada uno con su interruptor, lo que lleva gastado en el mes, en dólares, y el modelo
+  con que trabaja (R13.3):
 
   | Funcionalidad | Qué hace la IA | Apagada |
   |---|---|---|
@@ -286,8 +312,46 @@ Van en el grupo de los precios (R1.3).
   | Buscar con una foto | Describe la pieza de la foto, en Catálogo y en Vender (07 · R15; 10 · R2.16) | Se busca tipeando (07 · R15.3) |
   | Comprobantes de compra | Lee la foto o el PDF de un remito o una factura (11 · R7) | El comprobante se carga a mano (11 · R7.8) |
 
-  Son las cinco funcionalidades que usan IA. Una funcionalidad nueva que la use suma acá su renglón,
-  con su camino sin IA escrito en su capítulo.
+  Son las cinco funcionalidades que usan IA. **De arranque están todos prendidos,** el general y los
+  cinco: sin clave cargada no gastan nada, y al cargarla ya andan. Una funcionalidad nueva que la use
+  suma acá su renglón, con su camino sin IA escrito en su capítulo.
+- **R13.8** **Con el interruptor general apagado, todas las funcionalidades quedan apagadas,** sin
+  perder cómo estaba cada una: sus interruptores se ven como estaban, sin poder tocarse, y al
+  prender el general cada una vuelve a su estado. Una funcionalidad usa la IA solo si están
+  prendidos el general y el suyo.
+- **R13.9** **Apagar vale desde el próximo pedido:** no sale ningún pedido nuevo a Claude por esa
+  funcionalidad, y uno que ya salió, termina. Apagar no cambia la clave, el tope ni el modelo, y lo
+  gastado en el mes se sigue contando y mostrando por uso.
+- **R13.10** **Apagada, una funcionalidad sigue por su camino sin IA** (la tabla de R13.7), igual
+  que con el tope alcanzado (R13.16), con una diferencia: **no es un error.** No suma ninguna
+  anomalía de la IA (R13.19), y cada lugar dice «La IA está apagada» en vez del aviso del tope. Con la
+  funcionalidad prendida y sin clave, o con el tope alcanzado, vale lo de siempre (R13.16 a R13.18).
+- **R13.11** **Los interruptores los cambia quien tiene «Cambiar los ajustes»,** como el modelo y
+  el tope, con las reglas de cualquier ajuste (R2): se guardan al tocarlos, con «Deshacer». Cada
+  cambio va a Quién hizo qué, con el interruptor, cómo estaba y cómo quedó.
+- **R13.13** **El servicio es Claude, con una clave de API** (constitución, XIV). El servidor es el
+  único que habla con Claude: la clave se guarda cifrada y nunca llega a la aplicación.
+- **R13.14** **La clave nunca se vuelve a mostrar:** se ven solo sus últimos 4 caracteres, con
+  «Cambiar», «Quitar» y «Probar» para quien tiene «Cambiar la clave de la IA» (R13.2). «Probar» le
+  hace a Claude un pedido mínimo y dice el resultado: «La clave anda», «La clave no vale», «La cuenta
+  no tiene crédito» o «No se pudo llegar a Claude».
+- **R13.15** **Al llegar al 80 % del tope, avisa:** en la pantalla de la IA y con una anomalía
+  (R13.19).
+- **R13.16** **Alcanzado el tope, lo que usa IA deja de usarla y lo dice,** hasta el mes siguiente o
+  hasta que se suba el tope: cada uso sigue por su camino sin IA (la tabla de R13.7). Un pedido que ya
+  salió, termina. Nada de lo que no usa IA se frena: nada del mostrador.
+- **R13.17** **Sin clave** pasa lo mismo que con el tope alcanzado, y cada lugar dice «Falta cargar la
+  clave de la IA».
+- **R13.18** **Si Claude rechaza la clave o la cuenta se queda sin crédito,** lo que usa IA se
+  comporta igual, dice cuál fue, y queda una anomalía (R13.19).
+- **R13.19** **Las anomalías de la IA** (R9):
+  - **«La IA llegó al 80 % del tope»** y **«Se alcanzó el tope de la IA»:** con lo gastado por uso.
+    Se cierran solas al empezar el mes siguiente o al subir el tope.
+  - **«La clave de la IA no anda»:** Claude la rechazó o la cuenta no tiene crédito. Se cierra sola
+    cuando un pedido vuelve a andar.
+  - Un uso apagado no suma ninguna de estas (R13.10).
+- **R13.20** **Toda la IA es del permiso «IA»** (02 · R9.2): quien no lo tiene no usa nada con IA y
+  no ve la pantalla IA de Administración. Con él, la ve aunque no tenga «Administración completa».
 
 ## 23. Lo que ve cada rol
 
@@ -413,6 +477,12 @@ Van en el grupo de los precios (R1.3).
   **entonces** no se guarda: juntos pasarían de 100 %.
 - **E80** **Dado** la lista de cuotas de Crédito con 1, 3 y 6, **cuando** se agrega otra vez 3
   cuotas o una de 30 cuotas, **entonces** no se guarda y se dice por qué.
+- **E62** **Dado** una persona con «Cambiar los ajustes» y sin «Cambiar la clave de la IA»,
+  **cuando** abre Más → Administración → IA, **entonces** ve los últimos 4 caracteres de la clave,
+  lo gastado en el mes y el tope de US$ 20, cambia el modelo de un uso y el tope, y no ve «Cambiar»,
+  «Quitar» ni «Probar» de la clave.
+- **E63** **Dado** el Superadministrador, **cuando** cambia la clave de la IA, **entonces** se
+  guarda, se ven solo sus últimos 4 caracteres y en Quién hizo qué queda el cambio, sin la clave.
 - **E83** **Dado** la pantalla de la IA, **cuando** se la mira, **entonces** arriba está el
   interruptor general con lo gastado en el mes frente al tope («US$ 6,40 de US$ 20»), y debajo los
   cinco renglones (Lectores de listas, Chat con la IA, Duplicados, Buscar con una foto y
@@ -424,6 +494,9 @@ Van en el grupo de los precios (R1.3).
   prender, Duplicados sigue apagado y las otras cuatro, prendidas.
 - **E85** **Dado** «Comprobantes de compra» apagado, **cuando** se abre Anomalías, **entonces** no
   hay ninguna anomalía por eso, y al recibir se carga a mano (11 · R7.8).
+- **E86** **Dado** una persona con «IA» y sin «Cambiar los ajustes», **cuando** abre la pantalla de
+  la IA, **entonces** ve los interruptores, lo gastado y los modelos sin poder tocarlos; si le manda el
+  cambio al servidor, lo rechaza diciendo qué permiso falta.
 - **E87** **Dado** quien tiene «Cambiar los ajustes», **cuando** apaga «Buscar con una foto»,
   **entonces** se guarda con «Deshacer», queda en Quién hizo qué con cómo estaba y cómo quedó, y lo
   gastado en el mes por esa funcionalidad se sigue viendo.
@@ -435,6 +508,32 @@ Van en el grupo de los precios (R1.3).
   clave, las cinco andan sin tocar ningún interruptor.
 - **E90** **Dado** «Lectores de listas» prendido y «Chat con la IA» apagado, **cuando** se mira la
   pantalla, **entonces** cada uno muestra su gasto del mes y su modelo por separado.
+- **E116** **Dado** quien tiene «Cambiar la clave de la IA», **cuando** carga una clave,
+  **entonces** queda guardada, se ven solo sus últimos 4 caracteres y Quién hizo qué dice que la
+  puso, sin la clave.
+- **E117** **Dado** una clave cargada, **cuando** cualquiera pide la pantalla de la IA o lo que sea
+  al servidor, **entonces** nunca recibe la clave entera.
+- **E118** **Dado** un Administrador sin «Cambiar la clave de la IA», **cuando** abre la pantalla,
+  **entonces** cambia los modelos y el tope, y no ve «Cambiar», «Quitar» ni «Probar»; si manda una
+  clave al servidor, la rechaza.
+- **E119** **Dado** una instalación nueva, **cuando** se miran los roles, **entonces** el primer
+  Administrador tiene el rol «Superadministrador», y el rol Administrador no tiene «Cambiar la clave
+  de la IA».
+- **E120** **Dado** una clave que no vale, **cuando** se toca «Probar», **entonces** dice «La clave
+  no vale»; con una cuenta sin crédito, «La cuenta no tiene crédito».
+- **E121** **Dado** el tope en US$ 20 y US$ 16 gastados en el mes, **cuando** se abre la pantalla,
+  **entonces** avisa que se llegó al 80 %, y hay una anomalía «La IA llegó al 80 % del tope».
+- **E122** **Dado** el tope alcanzado, **cuando** se pide algo que usa IA, **entonces** no sale ningún
+  pedido a Claude, ese uso sigue por su camino sin IA y dice por qué, y lo que no usa IA anda como
+  siempre.
+- **E123** **Dado** E122, **cuando** empieza el mes siguiente o se sube el tope, **entonces** la IA
+  vuelve a usarse y la anomalía del tope se cierra sola.
+- **E124** **Dado** quien tiene «Cambiar los ajustes», **cuando** escribe un tope negativo o un
+  texto, **entonces** no se guarda y se dice en el lugar por qué.
+- **E125** **Dado** una clave cargada, **cuando** se toca «Quitar», **entonces** lo que usa IA deja
+  de usarla y cada lugar dice «Falta cargar la clave de la IA».
+- **E126** **Dado** el modelo de un uso, **cuando** se lo cambia, **entonces** el próximo
+  pedido de ese uso sale con el nuevo, y queda en Quién hizo qué el anterior y el nuevo.
 - **E100** **Dado** un Administrador sin «Administración completa», **cuando** abre Más → Administración, **entonces** ve el redondeo, los márgenes rápidos, la zona horaria, los datos del negocio y la factura (el monto para pedir el DNI), las categorías de gastos, el fondo para el cambio, Anomalías y Lectores, y nada más.
 - **E101** **Dado** el tope de descuento sin cambiar, **cuando** quien no tiene «Administración completa» vende con un descuento del 12 %, **entonces** vale el tope de arranque, 10 %, aunque no lo pueda ver ni cambiar.
 - **E103** **Dado** una persona con «Administración completa» y «Conteos», **cuando** abre Administración, **entonces** está el grupo del depósito con los ajustes de los conteos.

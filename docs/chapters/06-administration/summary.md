@@ -1,6 +1,6 @@
 # 06 · Administración: resumen
 
-Lo que Ferrebress pone en Administración de Zócalo (Zócalo 06, y la IA, Zócalo 10): sus ajustes para
+Lo que Ferrebress pone en Administración de Zócalo (Zócalo 06), y la IA: sus ajustes para
 todos, sus tipos de anomalía, sus pantallas y los usos de la IA. Reglas completas en
 [rules.md](rules.md).
 
@@ -8,7 +8,8 @@ todos, sus tipos de anomalía, sus pantallas y los usos de la IA. Reglas complet
 capítulo 08.
 
 **Lo que ve cada rol:** la versión simplificada de Zócalo, quien entra a Administración; lo demás,
-quien tiene además «Administración completa» (R23; 02 · R9.2).
+quien tiene además «Administración completa» (R23; 02 · R9.2). La pantalla IA y todo lo que usa IA, quien
+tiene «IA» (R13.20).
 
 ## Cada regla en una línea
 
@@ -34,6 +35,17 @@ quien tiene además «Administración completa» (R23; 02 · R9.2).
 - **Las anomalías:** los tipos de la ferretería (R9.8); «Ventas que llegaron después del cierre»
   junta también cobros y movimientos; lo que las resuelve, como «Hay N» o unir dos clientes
   (R9.10).
+- **La IA:** Más → Administración → IA, con «IA»: un interruptor general, con lo gastado frente al
+  tope, y uno por uso, con lo gastado en el mes y su modelo, todos prendidos de arranque; con el
+  general apagado quedan todos apagados sin perder cómo estaba cada uno; apagado, cada uso sigue por
+  su camino sin IA y no es un error ni suma anomalías; los cambia quien tiene «Cambiar los ajustes»,
+  con «Deshacer», y van a Quién hizo qué (R13.1, R13.6 a R13.11, R13.20). El servicio es Claude, con
+  una clave de API que solo usa el servidor, cifrada, que nunca se vuelve a mostrar (sus últimos 4
+  caracteres, con «Cambiar», «Quitar» y «Probar»); la cambia solo el Superadministrador (R13.2,
+  R13.13, R13.14). El tope mensual, en dólares, para todos los usos juntos, de US$ 1 a 500, 20 de
+  arranque: al 80 % avisa, y alcanzado, cada uso sigue sin IA hasta el mes siguiente o hasta subirlo;
+  sin clave o con la clave rechazada, lo mismo; las anomalías del 80 %, del tope y de la clave que no
+  anda (R13.12, R13.15 a R13.19).
 - **Los usos de la IA:** Lectores de listas, Chat con la IA, Duplicados, Buscar con una foto y
   Comprobantes de compra, cada uno con su camino sin IA (la única excepción: una lista que ningún
   lector lee espera un lector de una versión nueva); el modelo de cada uso, el más barato que
