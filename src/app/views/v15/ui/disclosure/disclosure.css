@@ -65,7 +65,10 @@
     transform: translateY(-6px);
   }
 }
-html[data-motion="off"] .disclosure * {
+/* Con las reglas que mueven, una por una: `.disclosure *` pesaba menos que la del fundido y el cuerpo
+   seguía bajando con las animaciones apagadas, y no alcanzaba al chevrón (::after). */
+html[data-motion="off"] .disclosure > summary::after,
+html[data-motion="off"] .disclosure[open] > .disclosure-body {
   animation: none;
   transition: none;
 }

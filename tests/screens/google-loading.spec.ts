@@ -53,6 +53,16 @@ test.describe('en el celular', () => {
 
   test('sin conexión: «Sin internet, Google no carga»', async ({ page, context }) => {
     await waiting(page, 500, 'loading');
+    // La letra del cartel del ambiente de prueba solo la usa el cartel en la entrada oscura, y se baja
+    // recién al dibujarlo: cortar la red a mitad de camino lo dejaba con la de reserva, una vez de
+    // cada tres. Se la espera bajada, como en un celular que ya la tiene guardada.
+    await page.locator('.test-banner').evaluate(async (banner) => {
+      const { fontWeight, fontSize, fontFamily } = getComputedStyle(banner);
+      await document.fonts.load(
+        `${fontWeight} ${fontSize} ${fontFamily}`,
+        banner.textContent ?? '',
+      );
+    });
     await context.setOffline(true);
     await expect(page.locator('.google[data-phase="offline"]')).toBeVisible();
     await expect(page).toHaveScreenshot('google-offline-phone.png');
