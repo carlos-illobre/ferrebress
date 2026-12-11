@@ -1,0 +1,5 @@
+/* La caja del buscador es de búsqueda (type=search) y el navegador le suma su cruz para borrar, que la maqueta
+   no dibuja: la cruz es button.clear, solo donde la pantalla la pide. */
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+}

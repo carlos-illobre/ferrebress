@@ -10,6 +10,7 @@
   display: grid;
   gap: 4px;
 }
+.audit .field > label,
 .audit .field .label {
   font-size: 13px;
   font-weight: 700;

@@ -4,6 +4,8 @@
 // aparece. Cada paquete de la biblioteca le pone a su sección la muestra (`sample`) y ajusta el lugar.
 import type { ComponentChildren } from 'preact';
 import { ButtonSample, IconSample, KeySample } from './samples/buttons.tsx';
+import { CheckSample, FieldSample } from './samples/fields.tsx';
+import { ChipSample, PickButtonSample, SearchSample, SegmentedSample } from './samples/filters.tsx';
 import {
   CountSample,
   FigureSample,
@@ -146,13 +148,43 @@ export const sections: readonly ShowcasePiece[] = [
     name: 'Field, Input, Select, Textarea, InputGroup',
     pack: c5,
     desktop: kit('.field'),
-    phone: phoneKit('.field'),
+    phone: phoneKit('.field:has(.input-group)'),
+    sample: FieldSample,
   },
-  { name: 'Check, Switch, Qty', pack: c5, desktop: kit('.check'), phone: phoneKit('.switch') },
-  { name: 'Search', pack: c5, desktop: kit('.search'), phone: phoneKit('.search') },
-  { name: 'Chip, Chips', pack: c5, desktop: kit('.chips'), phone: phoneKit('.chips') },
-  { name: 'Segmented', pack: c5, desktop: kit('.segmented'), phone: phoneKit('.segmented') },
-  { name: 'PickButton', pack: c5, phone: phone('administration', '.pick-btn') },
+  {
+    name: 'Check, Switch, Qty',
+    pack: c5,
+    desktop: kit('.check'),
+    phone: phoneKit('.qty'),
+    sample: CheckSample,
+  },
+  {
+    name: 'Search',
+    pack: c5,
+    desktop: desktop('sale', '.search'),
+    phone: phoneKit('.search:has(.in-btn)'),
+    sample: SearchSample,
+  },
+  {
+    name: 'Chip, Chips',
+    pack: c5,
+    desktop: kit('.chips'),
+    phone: phoneKit('.chips'),
+    sample: ChipSample,
+  },
+  {
+    name: 'Segmented',
+    pack: c5,
+    desktop: kit('.segmented'),
+    phone: phoneKit('.segmented'),
+    sample: SegmentedSample,
+  },
+  {
+    name: 'PickButton',
+    pack: c5,
+    phone: phoneKit('.pick-btn'),
+    sample: PickButtonSample,
+  },
   { name: 'Card', pack: c6, desktop: kit('.card'), phone: phoneKit('.card') },
   { name: 'SectionHead', pack: c6, desktop: kit('.group-head'), phone: phone('customer') },
   { name: 'Facts', pack: c6, desktop: kit('.facts'), phone: phone('sale', '.facts') },

@@ -10,7 +10,7 @@ import { Help } from '../ui/help/Help.tsx';
 import { deviceSettingsShapes } from '../ui/icon/device-settings-shapes.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { peopleShapes } from '../ui/icon/people-shapes.tsx';
-import { SearchTop } from '../ui/search-top/SearchTop.tsx';
+import { Search } from '../ui/search/Search.tsx';
 import { Row } from './Row.tsx';
 import './keyboard-shortcuts.css';
 
@@ -30,7 +30,7 @@ export function KeyboardShortcuts() {
         </p>
       )}
       <div class="ks-top">
-        <SearchTop label={listTexts.search} query={list.term} onInput={list.search} />
+        <Search label={listTexts.search} value={list.term} onInput={list.search} />
         <Help label={listTexts.helpTitle} text={listTexts.help} ok={listTexts.ok} />
         <span class="grow" />
         {list.anyChanged && !list.offline && (

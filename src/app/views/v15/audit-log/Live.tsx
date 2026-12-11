@@ -8,6 +8,7 @@ import {
   useAuditLogContext,
 } from '../../../modules/audit-log/model.ts';
 import { kbPerMinute } from '../../../platform/view/meter.ts';
+import { Switch } from '../ui/check/Switch.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
 import { ShortcutKey } from '../ui/key/ShortcutKey.tsx';
 
@@ -37,7 +38,7 @@ export function LiveSwitch() {
     <div class="auto-box">
       <button class={`auto-toggle${live.on ? ' is-on' : ''}`} {...liveSwitchProps(live, online)}>
         <Icon name="refresh-cw" />
-        <span class={`switch${live.on ? ' is-on' : ''}`} aria-hidden="true" />
+        <Switch on={live.on} />
         <ShortcutKey screen="audit-log" command="live" />
       </button>
       <p class="kb-meter" id="audit-live-rate" title={texts.liveRate}>

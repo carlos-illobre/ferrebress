@@ -1,4 +1,5 @@
-// Los íconos de las pantallas: entrar, avisos, estados de la conexión y del dispositivo.
+// Los íconos de las pantallas: entrar, avisos, estados de la conexión y del dispositivo, y los de los
+// campos (el error en el lugar, buscar con una foto).
 // Lucide 0.460 (licencia ISC), salvo los dos de la entrada oscura del celular. Uno nuevo se copia de
 // docs/design/common/icons/, solo cuando una pantalla lo usa.
 export const shapes = {
@@ -16,6 +17,19 @@ export const shapes = {
   'chevron-right': (
     <>
       <path d="m9 18 6-6-6-6" />
+    </>
+  ),
+  camera: (
+    <>
+      <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+      <circle cx="12" cy="13" r="3" />
+    </>
+  ),
+  'circle-alert': (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" x2="12" y1="8" y2="12" />
+      <line x1="12" x2="12.01" y1="16" y2="16" />
     </>
   ),
   clock: (

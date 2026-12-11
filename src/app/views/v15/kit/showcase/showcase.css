@@ -86,3 +86,8 @@ body {
   display: grid;
   width: 160px;
 }
+/* Una caja suelta en una fila de muestras, del ancho que le da su pantalla (la vitrina le pone 180 px a la
+   lista), no del ancho de la fila. */
+.kit-showcase-row > :is(.input, .select, .input-group) {
+  width: 220px;
+}

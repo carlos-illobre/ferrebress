@@ -15,6 +15,8 @@ import {
 } from '../../../modules/audit-log/model.ts';
 import { privateProps } from '../../../platform/view/private.ts';
 import { Button } from '../ui/button/Button.tsx';
+import { Field } from '../ui/field/Field.tsx';
+import { Input } from '../ui/field/Input.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
 import { ShortcutKey } from '../ui/key/ShortcutKey.tsx';
 import './filters.css';
@@ -26,16 +28,14 @@ function Days({ done }: { done: () => void }) {
   // vista: los dos días a medio elegir.
   const [days, setDays] = useState({ from: today, until: today });
   const day = (side: 'from' | 'until') => (
-    <label class="field">
-      <span class="label">{texts[side]}</span>
-      <input
-        class="input"
+    <Field label={texts[side]}>
+      <Input
         type="date"
         value={days[side]}
         max={today}
-        onInput={(e) => setDays({ ...days, [side]: e.currentTarget.value })}
+        onInput={(day) => setDays({ ...days, [side]: day })}
       />
-    </label>
+    </Field>
   );
   const wrong = !datesChosen(days.from, days.until);
   return (
@@ -88,7 +88,7 @@ function Choices({ which }: { which: Which }) {
   );
 }
 
-function Field({ which }: { which: Which }) {
+function Filter({ which }: { which: Which }) {
   const log = useAuditLogContext();
   const open = log.openFilter === which;
   const value = shownValue(which, log.filters, log.people);
@@ -124,10 +124,10 @@ export function Filters() {
   const log = useAuditLogContext();
   return (
     <div class="filters">
-      <Field which="by" />
-      <Field which="to" />
-      <Field which="dates" />
-      <Field which="kind" />
+      <Filter which="by" />
+      <Filter which="to" />
+      <Filter which="dates" />
+      <Filter which="kind" />
       {log.viaAi && (
         <button
           type="button"

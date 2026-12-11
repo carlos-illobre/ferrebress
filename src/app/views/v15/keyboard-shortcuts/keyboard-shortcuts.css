@@ -31,21 +31,15 @@
   gap: 10px;
   align-items: center;
 }
-.ks-top search {
+/* El buscador de todos (v15-components.md § 5, I10). La maqueta pone la lupa encima de la caja, a 14 px del
+   borde, y el texto a 58 (shortcuts.css): lo mismo sale del lugar de cada una. */
+.ks-top .search {
   flex: 1;
   max-width: 420px;
-}
-.ks-top .search-box {
-  height: 48px;
   padding-left: 14px;
-  border-radius: 16px;
 }
-.ks-top .search-box input {
-  font-size: 15px;
-}
-/* La maqueta no tiene la cruz del navegador para borrar. */
-.ks-top .search-box input::-webkit-search-cancel-button {
-  appearance: none;
+.ks-top .search input {
+  padding-left: 12px;
 }
 .ks-list {
   display: grid;

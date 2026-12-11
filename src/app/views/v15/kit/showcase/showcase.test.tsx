@@ -73,6 +73,45 @@ describe('la página de muestra de la biblioteca de la 1.5 (diseño de los compo
     }
   });
 
+  it('E1a.64: las secciones de los campos y los filtros tienen su muestra, en los dos anchos, y se tocan', () => {
+    for (const answer of [() => false, narrowOnly]) {
+      stubMedia(answer);
+      const { unmount } = render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} />);
+      const fields = sections.filter((piece) => piece.pack === 'C5 (E1a.64)');
+      expect(fields.map((piece) => piece.name)).toEqual([
+        'Field, Input, Select, Textarea, InputGroup',
+        'Check, Switch, Qty',
+        'Search',
+        'Chip, Chips',
+        'Segmented',
+        'PickButton',
+      ]);
+      for (const piece of fields) {
+        const section = within(screen.getByRole('region', { name: piece.name }));
+        expect(section.queryByText(/^Todavía no está/)).toBeNull();
+      }
+      const marked = screen.getByRole('checkbox', { name: 'Marcado' }) as HTMLInputElement;
+      fireEvent.click(marked);
+      expect(marked.checked).toBe(false);
+      fireEvent.click(screen.getByRole('radio', { name: 'Otro' }));
+      expect((screen.getByRole('radio', { name: 'Otro' }) as HTMLInputElement).checked).toBe(true);
+      const motion = screen.getByRole('switch', { name: 'Animaciones' });
+      fireEvent.click(motion);
+      expect(motion.getAttribute('aria-checked')).toBe('false');
+      fireEvent.click(screen.getByRole('button', { name: 'Sacar la marca' }));
+      expect((screen.getByRole('searchbox', { name: 'Marca' }) as HTMLInputElement).value).toBe('');
+      fireEvent.input(screen.getByRole('searchbox', { name: 'Marca' }), {
+        target: { value: 'Tramontina' },
+      });
+      expect(screen.getByRole('button', { name: 'Sacar la marca' })).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Bajo 5' }));
+      expect(screen.getByRole('button', { name: 'Bajo 5', pressed: true })).toBeTruthy();
+      fireEvent.click(screen.getAllByRole('button', { name: 'Mes' })[0] as HTMLElement);
+      expect(screen.getAllByRole('button', { name: 'Mes', pressed: true })).toHaveLength(2);
+      unmount();
+    }
+  });
+
   it('E1a.59: el modo cambia en los dos lados a la vez', () => {
     stubMedia(() => false);
     const onLook = vi.fn();

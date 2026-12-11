@@ -512,6 +512,37 @@ nav.ph-nav`, y `div.layer-root`, `div.toast-stack`.
 - **Dibuja:** `button.pick-btn[.sm] > svg.icon-s, span.grow, svg.icon-s` (la flecha), que abre `Choose`.
 - **Dónde:** `administration`, `ai-settings`.
 
+#### Lo que precisó el código de los campos
+
+- **`Field` y su control:** el rótulo es `label[for]` con el id del control (`useId`: el componente no fija ids);
+  con `group` es `span.label`, para lo que no es una caja (unos botones, el `PickButton`). El control toma del
+  campo, sin que la pantalla lo repita, el id, lo que lo explica (`aria-describedby` con la ayuda y el error) y
+  si no vale (`is-invalid` y `aria-invalid`); suelto, se nombra con `label`. La letra con Alt llega como
+  `shortcut`, como en `Button`, y va al final del rótulo, donde la pone `frame.js`.
+- **`Input`, `Textarea`, `InputGroup`:** avisan lo escrito (`onInput`) y lo que quedó al salir (`onBlur`), con el
+  texto; `commit` es el `data-commit` de la navegación del teclado. En `InputGroup` el rojo es del grupo, no de
+  la caja. `Select` recibe las opciones y la elegida del modelo; `placeholder` es la primera, vacía, mientras no
+  hay ninguna.
+- **`Switch`:** dos dibujos. Con acción, `button.switch[role=switch][aria-checked]`, con su nombre y su letra;
+  sin acción, el `span.switch` que va dentro de otro botón que la prende («Actualizar solo»).
+  `label.switch > input + span` lo dibuja solo la vitrina del celular, ninguna pantalla: no entra (I1).
+- **`Qty`:** la caja es siempre `input.num`, la forma de la mayoría; «menos» y «más» van solo si la pantalla
+  los da; `inline` es el `span.qty` de una celda.
+- **`Search`:** la caja es `type="search"` (el lector de pantalla y el teclado del celular), sin la cruz que le
+  pone el navegador (`ui/search/search.css`): la cruz es `button.clear`, a la vista solo con algo escrito. Su
+  nombre (`label`) es obligatorio y, sin `placeholder`, también lo que se ve vacío. El botón de adentro
+  (`action`) es cualquiera de la maqueta: la cámara de buscar con una foto o «Mandar» del lector. Buscar con
+  una foto en la computadora lo pone quien lo tiene, adentro (`children`).
+- **`Chip` y `Segmented`:** el elegido lleva `is-selected` y `aria-pressed`. `Segmented` avisa también la
+  opción que se mira con el mouse o el foco (`onLook`), para mostrar lo que haría (Administración). El
+  `role="radiogroup"` que la maqueta de Administración le pone no se toma: las demás pantallas no lo llevan.
+- **`PickButton`:** dentro de un `Field` de grupo lo nombran el rótulo y lo elegido (`aria-labelledby`); lo que
+  abre lo da la pantalla como acción.
+- **Los íconos de los campos:** `circle-alert` (el error en el lugar) y `camera` (buscar con una foto) entran
+  al contrato de los íconos; `search`, `minus`, `plus` y `chevron-down` los suma cada componente que los usa.
+  El lint sabe que `Input`, `InputGroup`, `Select`, `Textarea` y `Qty` son cajas, para un `label` que las
+  envuelve (`biome.json`).
+
 ### 4.7 Las tarjetas, los títulos y los avisos
 
 #### `Card`

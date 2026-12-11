@@ -8,6 +8,9 @@ import type {
   ZoneRow,
 } from '../../../modules/administration/model.ts';
 import { groupTexts } from '../../../modules/administration/model.ts';
+import { Field } from '../ui/field/Field.tsx';
+import { Input } from '../ui/field/Input.tsx';
+import { Select } from '../ui/field/Select.tsx';
 import { Help } from '../ui/help/Help.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
 import { SettingRow } from '../ui/setting-row/SettingRow.tsx';
@@ -30,19 +33,14 @@ function Fields({ business, editable }: { business: BusinessPanel; editable: boo
   return (
     <>
       {business.fields.map((field) => (
-        <label class="field" key={field.id}>
-          <span class="label">{field.label}</span>
-          <input
-            class="input"
+        <Field label={field.label} key={field.id}>
+          <Input
             value={field.value}
             placeholder={field.hint}
             readOnly={!editable}
-            onBlur={(event) =>
-              event.currentTarget.value !== field.value &&
-              business.type(field.id, event.currentTarget.value)
-            }
+            onBlur={(text) => text !== field.value && business.type(field.id, text)}
           />
-        </label>
+        </Field>
       ))}
     </>
   );
@@ -60,27 +58,16 @@ export function Business({ model, row: name }: { model: AdministrationGroups; ro
       </div>
       <div class="biz-grid">
         <Fields business={business} editable={editable} />
-        <label class="field">
-          <span class="label">{business.vat.label}</span>
-          <select
-            class="select"
+        <Field label={business.vat.label}>
+          <Select
+            options={business.vat.options}
+            value={business.vat.value || undefined}
+            placeholder={business.vat.hint}
             disabled={!editable}
-            onChange={(event) => business.chooseVat(event.currentTarget.value)}
-          >
-            {!business.vat.value && <option value="">{business.vat.hint}</option>}
-            {business.vat.options.map((option) => (
-              <option
-                key={option.value}
-                value={option.value}
-                selected={option.value === business.vat.value}
-              >
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div class="field">
-          <span class="label">{words.logo}</span>
+            onChange={business.chooseVat}
+          />
+        </Field>
+        <Field label={words.logo} group>
           <span class="logo-row">
             <span class="logo-box">
               <Icon name="image" />
@@ -101,7 +88,7 @@ export function Business({ model, row: name }: { model: AdministrationGroups; ro
               </span>
             )}
           </span>
-        </div>
+        </Field>
       </div>
     </div>
   );

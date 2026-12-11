@@ -86,7 +86,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.61 | La biblioteca C2: las capas | 10 | E1a.60 | En curso | alto |
 | E1a.62 | La biblioteca C3: el marco de la computadora | 11 | E1a.60, E1a.61 | Libre | alto |
 | E1a.63 | La biblioteca C4: el marco del celular | 11 | E1a.60, E1a.61 | Libre | alto |
-| E1a.64 | La biblioteca C5: los campos y los filtros | 10 | E1a.60 | En curso | alto |
+| E1a.64 | La biblioteca C5: los campos y los filtros | 10 | E1a.60 | Hecho | alto |
 | E1a.65 | La biblioteca C6: tarjetas, listas y avisos | 11 | E1a.60, E1a.64 | Libre | alto |
 | E1a.66 | La biblioteca C7: los números | 12 | E1a.65 | Libre | alto |
 | E1a.67 | La biblioteca C8: cómo se arma una lista | 13 | E1a.64, E1a.65, E1a.66 | Libre | alto |
@@ -1481,7 +1481,8 @@ Roles (E1a.47 a E1a.49) nacen así.
   1. `docs/technical/v15-components.md` § 2, § 4.6, § 5 (I10), § 6 y § 8.
   2. ADR-034; ADR-019.
   3. Maqueta: `common/index.html` y `common/phone.html` (campos, buscador, chips, segmentado) y las pantallas
-     que da el catálogo.
+     que da el catálogo; `common/frame.js` (`decorate`: dónde pone la letra de un campo; buscar con una foto) y
+     `common/phone-frame.js` (`chooseButton`).
 - **Entrega:** `Field`, `Input`, `Select`, `Textarea`, `InputGroup`, `Check`, `Switch`, `Qty`, `Search`,
   `Chip`, `Chips`, `Segmented` y `PickButton`, con el HTML de la maqueta y sin hoja propia. Lo de I10 que toca
   (`label.search`, `button.clear`, el `input` del buscador de `keyboard-shortcuts`) se unifica en la copia.

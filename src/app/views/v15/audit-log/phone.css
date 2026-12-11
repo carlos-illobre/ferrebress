@@ -28,6 +28,7 @@
   .audit .field {
     flex: none;
   }
+  .audit .field > label,
   .audit .field .label {
     position: absolute;
     width: 1px;
