@@ -95,8 +95,6 @@ equivalencia.
 
 ## Escenarios
 
-- **E02** **Dado** una persona con solo el rol Vendedor, **cuando** abre Más → Extensiones,
-  **entonces** ve la tienda: «Espejo» con «Instalar» y «Conteos» con «Pedírsela al administrador».
 - **E03** **Dado** la tienda abierta, **cuando** se corta la conexión, **entonces** se ve gris con
   «Sin conexión»; vuelve sola al volver la conexión.
 - **E05** **Dado** la tienda, **cuando** se abre, **entonces** están las 17 extensiones de R7.2, cada
@@ -104,32 +102,10 @@ equivalencia.
 - **E06** **Dado** la ficha de «Lectores generados por IA», **cuando** se abre, **entonces** dice que
   agrega el lector que escribe la IA y el chat con la IA, que necesita «IA» e internet, y tiene
   capturas.
-- **E08** **Dado** «Conteos» sin instalar, **cuando** se toca «Instalar», **entonces** se instala sin
-  preguntar y Depósito tiene la pestaña Conteos.
-- **E09** **Dado** «Lectores generados por IA» e «IA» sin instalar, **cuando** se toca «Instalar» en
-  «Lectores generados por IA», **entonces** dice que necesita «IA» y ofrece «Instalar las 2», que
-  instala las dos.
-- **E10** **Dado** «Instalar las 2» y una falla al instalar la segunda, **cuando** termina,
-  **entonces** no quedó ninguna instalada y dice que no se pudo.
-- **E11** **Dado** «Conteos» recién instalada, **cuando** se miran los roles, **entonces** «Contar
-  stock» lo tienen Administrador y Superadministrador, y Vendedor no.
-- **E12** **Dado** «Conteos» instalada y «Administración completa» sin instalar, **cuando** se cierra
-  un conteo, **entonces** valen los números de arranque de los conteos.
-- **E15** **Dado** «IA» y «Lectores generados por IA» instaladas, **cuando** se quiere desinstalar
-  «IA», **entonces** no deja y dice que la necesita «Lectores generados por IA».
-- **E16** **Dado** un conteo abierto, **cuando** se quiere desinstalar «Conteos», **entonces** no deja
-  y dice qué conteo hay que cerrar.
 - **E22** **Dado** ninguna extensión instalada, **cuando** se vende, se cobra, se recibe mercadería y
   se cierra la caja, **entonces** todo anda.
 - **E23** **Dado** cualquier extensión, **cuando** se mira su precio, **entonces** dice «Gratis» y no
   se pide ningún pago.
-- **E37** **Dado** un Vendedor, **cuando** instala «Configuración completa», **entonces** él elige sus
-  colores en todos sus dispositivos y los demás siguen sin la extensión.
-- **E39** **Dado** un Vendedor, **cuando** toca «Pedírsela al administrador» en «Conteos» y escribe
-  «para el inventario de fin de mes», **entonces** la ficha dice «Pedida» y los Administradores ven
-  en Más → Extensiones el número 1 y el pedido arriba de la lista, con quién, cuándo y para qué.
-- **E42** **Dado** un Vendedor, **cuando** manda al servidor el pedido de instalar «Conteos»,
-  **entonces** se rechaza y queda anotado el intento.
 - **E47** **Dado** la tienda, **cuando** se abre y el catálogo no contesta, **entonces** las
   extensiones dicen «Para toda la ferretería» y el aviso dice «La tienda de Ferrebress no contesta;
   lo instalado sigue andando».
