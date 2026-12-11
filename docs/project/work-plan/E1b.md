@@ -199,7 +199,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 ### E1b.05 · Las teclas en el texto del manual
 
 - **Diseño:** `manual.md` § 12.7, tareas 9 y 10.
-- **Depende de:** de otras entregas, E1a.38 (`keysInText` y `defaultKeys()`).
+- **Depende de:** de otras entregas, E1a.38 (`keysInText` y `loadDefaultKeys()`).
 - **Ola:** 1 (va a la vez que E1b.01 a E1b.04, E1b.23 y E1b.26).
 - **Código común:** ninguno (toca `tools/manual/` y `src/app/modules/manual/`).
 - **Esfuerzo:** medio.
@@ -209,7 +209,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   3. `docs/technical/modules/keyboard-shortcuts.md` § 7.4.
   4. ADR-041 (las teclas en los textos).
   5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
-  6. Reutiliza: `keysInText` y `defaultKeys()` de `keyboard-shortcuts`; el buscador de hoy
+  6. Reutiliza: `keysInText` y `loadDefaultKeys()` de `keyboard-shortcuts`; el buscador de hoy
      (`modules/manual/search.ts`).
 - **Entrega:** el manual nombra las teclas que tiene cada persona, y sin «Atajos de teclado» no nombra
   ninguna; el buscador encuentra por lo que se lee.

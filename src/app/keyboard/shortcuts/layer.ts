@@ -4,8 +4,9 @@
 // la aplicación, con lo que eligió la persona encima (R5.7 a R5.9), qué pantalla está arriba y dónde dejar
 // las teclas para que la vista las muestre. Cuando cambia lo elegido, se vuelve a prender con el mapa
 // nuevo, sin recargar. Al prenderse deja la lista de las acciones con sus nombres para Configuración y
-// las teclas de la persona para las ayudas y el manual (ADR-041), y apaga los atajos mientras esa lista
-// espera una tecla nueva. Se baja solo con la puerta abierta (index.ts).
+// las teclas de la persona para las ayudas y el manual (ADR-041), y mientras esa lista espera una tecla
+// nueva apaga los atajos y le pasa la tecla apretada (capture.ts). Se baja solo con la puerta abierta
+// (index.ts).
 import {
   type ResolvedKeymap,
   resolveKeymap,
@@ -24,6 +25,7 @@ import {
 } from '../../modules/keyboard-shortcuts/index.ts';
 import { topScreen } from '../../platform/screens.ts';
 import { shortcutHints } from '../../platform/view/shortcut-hints.ts';
+import { captureKeys } from './capture.ts';
 
 export const declared = Object.values(
   import.meta.glob<{ shortcuts: ScreenShortcuts }>(
@@ -33,8 +35,6 @@ export const declared = Object.values(
 ).map((file) => file.shortcuts);
 
 // Las teclas de cada acción, sin las que quedaron «Sin tecla».
-export { defaultKeys };
-
 const keymapOf = (resolved: ResolvedKeymap): Record<string, string> =>
   Object.fromEntries(
     Object.entries(resolved).filter((entry): entry is [string, string] => entry[1] !== null),
@@ -69,9 +69,11 @@ export function start(): () => void {
     restart();
   });
   const stopCapturing = capturing.subscribe(restart);
+  const stopCapture = captureKeys();
   return () => {
     stopChoices();
     stopCapturing();
+    stopCapture();
     stopKeys();
     shortcutCatalog.set(undefined);
     keyResolver.set(undefined);

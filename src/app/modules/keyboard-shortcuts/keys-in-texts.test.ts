@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { keysInText } from '../../platform/view/keys-in-text.ts';
 import { fakeServer } from '../../testing/fake-server.ts';
 import { person } from '../sign-in/index.ts';
-import { defaultKeys, keyResolver, resolverOf } from './index.ts';
+import { keyResolver, loadDefaultKeys, resolverOf } from './index.ts';
 
 const ana = {
   userId: '0190a000-0000-7000-8000-0000000000a1',
@@ -66,7 +66,7 @@ describe('las teclas de la persona en las ayudas y el manual', () => {
   it('E45: el manual abierto sin haber entrado muestra las de arranque, sin leer la sesión ni pedir nada', async () => {
     const server = fakeServer({});
     altY();
-    const keys = await defaultKeys();
+    const keys = await loadDefaultKeys();
     expect(keys['role.save']).toBe('Alt+G');
     expect(keysInText(help, resolverOf(keys))).toBe('Apretá Alt + G para guardar.');
     expect(server.sent).toEqual([]);

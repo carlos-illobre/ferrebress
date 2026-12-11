@@ -1,15 +1,17 @@
 // Lo que controla el servidor de los atajos elegidos (diseño de keyboard-shortcuts, § 3), sin
 // tecnología: cada acción con forma de identificador, cada tecla escrita como la deja `normalizeCombo`
-// y fuera de las reservadas (la misma lista que usa la aplicación), y ninguna acción dos veces. Que dos
-// acciones de una pantalla compartan tecla no se controla acá: depende del mapa de la versión.
-import { normalizeCombo, reservedKind } from '@ferrebress/keyboard/combos';
+// y fuera de las reservadas, armada con las teclas que se pueden elegir (Zócalo 13 · R5.3; las dos, lo
+// mismo que usa la aplicación), y ninguna acción dos veces. Que dos acciones de una pantalla compartan
+// tecla no se controla acá: depende del mapa de la versión.
+import { allowedShape, normalizeCombo, reservedKind } from '@ferrebress/keyboard/combos';
 import { permissionsHash } from '@ferrebress/shared/contracts/can';
 import type { ShortcutChoice } from '@ferrebress/shared/contracts/keyboard-shortcuts';
 
 const command = /^[a-z0-9-]+(\.[a-zA-Z0-9-]+)+$/;
 
 const validCombo = (combo: string | null) =>
-  combo === null || (combo === normalizeCombo(combo) && reservedKind(combo) === null);
+  combo === null ||
+  (combo === normalizeCombo(combo) && reservedKind(combo) === null && allowedShape(combo));
 
 // El primer renglón que no sirve; si sirven todos, ninguno.
 export function invalidRow(choices: readonly ShortcutChoice[]): number | undefined {

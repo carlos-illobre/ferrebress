@@ -79,7 +79,9 @@ Las dos rutas actúan siempre sobre la persona de la sesión: no reciben un iden
   atómico y no queda un estado a medias.
 - **Lo que controla el servidor** (`rules.ts`, puro): la forma (`schema.ts`); cada `command` con la forma
   de un identificador (`^[a-z0-9-]+(\.[a-zA-Z0-9-]+)+$`); cada `combo` normalizado por `combo.ts` del
-  paquete y **fuera de las reservadas** (las del navegador, las de editar y las de moverse, R3.4, R5.2,
+  paquete, **armado con las teclas que se pueden elegir** (R5.3: con Alt, con Ctrl, con Alt y Mayús, con
+  Ctrl y Mayús, o sola; `allowedShape` de `packages/keyboard/src/shortcuts/shape.ts`, la misma que usa la
+  aplicación) y **fuera de las reservadas** (las del navegador, las de editar y las de moverse, R3.4, R5.2,
   R5.5, con las que Chrome se guarda aunque R5.5 no las nombre: Ctrl + Mayús + W, Ctrl + Mayús + Tab, Ctrl + RePág, Ctrl + AvPág y Ctrl + Mayús + Q; la misma lista que usa la aplicación, en `packages/keyboard/src/shortcuts/reserved.ts`; `reservedKind(combo)` dice si es del navegador o de moverse, y `normalizeCombo` da la forma única de la combinación; `resolveKeymap` compara las teclas tal como llegan, así que lo elegido llega normalizado del servidor y cada tecla de arranque de un `keys.ts` se escribe ya normalizada, lo que controla una prueba de E1a.17); sin
   `command` repetido; como mucho 500. Lo que no cumple, 400 con el renglón (`{ error: 'bad-request',
   row }`, desde 0); lo que no tiene la forma del esquema, 400 sin renglón. Una tecla que no llega escrita
@@ -94,7 +96,7 @@ Las dos rutas actúan siempre sobre la persona de la sesión: no reciben un iden
   no cambió conserva su `updated_at`. La respuesta de los dos lleva las filas ordenadas por acción, letra
   por letra (`byCommand` de `rules.ts`, en JavaScript: la base ordenaría con el idioma de su intercalación).
 - **La forma** (el cuerpo, los topes y la respuesta) está en `src/shared/contracts/keyboard-shortcuts.ts`,
-  que usan el servidor y la aplicación. El servidor importa `reservedKind` y `normalizeCombo` de
+  que usan el servidor y la aplicación. El servidor importa `reservedKind`, `allowedShape` y `normalizeCombo` de
   `@ferrebress/keyboard/combos`, la entrada del paquete sin la navegación ni el motor de los atajos (lo
   controla `pnpm imports`), así que su imagen lleva ese paquete.
 
@@ -216,7 +218,7 @@ E17 a E21): hoy `app.dots` solo está en `app-keys.ts`. Lo que cambia con la 1.5
   lista («Alt + Y»; una acción «Sin tecla» dice «Sin tecla»), y lo saca al apagarse. Sin la capa (sin el
   permiso, en el celular), `keyResolver` está vacío, `keysInText` recibe nada y usa la forma «con el
   mouse» (E46); una marca suelta, fuera de `{{…||…}}`, no dice nada. **En el manual abierto sin haber
-  entrado** (R6.2, E45), el manual pide las de arranque a la fachada: `defaultKeys()` las baja recién
+  entrado** (R6.2, E45), el manual pide las de arranque a la fachada: `loadDefaultKeys()` las baja recién
   entonces (devuelve una promesa, así no suman al arranque) y no lee la sesión; `resolverOf(keymap)` las
   convierte en `resolve`.
 - **«Escapa lo que inserta»:** los textos se dibujan como texto, nunca como HTML, así que no se pasan a
@@ -234,14 +236,16 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
 
 **El modelo** (`modules/keyboard-shortcuts/model.ts`, sin la vista) y **las reglas** (`rules.ts`, puras):
 
-| Regla | Función | Escenarios |
+| Regla | Dónde | Escenarios |
 |---|---|---|
-| La lista: primero las de toda la aplicación y después cada «Parte · Pantalla», en el orden del menú, con el nombre de la acción y su tecla; buscador por nombre o por tecla | `shortcutMap(defaults, names, choices)` | R5.1, R6.1 |
-| Apretar una tecla: «Apretá la tecla nueva»; Esc la deja como estaba | `capture(state, key)` | E30 |
-| Una tecla reservada del navegador o de editar: «Esa tecla la usa el navegador; elegí otra» | `check(combo)` → `'browser'` | E34 |
-| Una de moverse: «Esa tecla es para moverse» | `check(combo)` → `'navigation'` | E35 |
-| Una que ya usa otra acción de la misma pantalla o de toda la aplicación: «Alt + B ya es “Buscar”», con «Cambiarlas de lugar» o «Cancelar»; de otra pantalla no choca | `clash(map, command, combo)` y `swap(...)` | E31, E32, E33, R3.3, E25 |
-| «Volver a como viene» de una y de todas, con «Deshacer» 5 s; si la de arranque ya la usa otra, como en R5.4 | `restore(map, command)`, `restoreAll(map)` | E36 a E38 |
+| La lista: primero las de toda la aplicación y después cada «Parte · Pantalla», en el orden del menú, con el nombre de la acción y su tecla; buscador por nombre o por tecla | `shortcutMap(defaults, names, places)` en `rules.ts`; los renglones y el buscador, en `list/rows.ts` | R5.1, R6.1 |
+| Tocar una acción: «Apretá la tecla nueva»; tocarla otra vez deja de esperar | `wait(command)` del modelo | E30 |
+| La tecla apretada: si es reservada, por qué no; si no se arma con Alt, Ctrl, Alt y Mayús, Ctrl y Mayús o sola, se sigue esperando; si no, se elige | `pressedOutcome(combo)` en `rules.ts` → `'browser'`, `'navigation'`, `'wait'` o `'take'` | E34, E35, R5.3 |
+| Una tecla reservada del navegador o de editar: «Esa tecla la usa el navegador; elegí otra» | `pressedOutcome(combo)` → `'browser'` | E34 |
+| Una de moverse (también Esc, que la deja como estaba): «Esa tecla es para moverse» | `pressedOutcome(combo)` → `'navigation'` | E35, R5.1 |
+| Una que ya usa otra acción de la misma pantalla o de toda la aplicación: «Alt + B ya es “Buscar”», con «Cambiarlas de lugar» o «Cancelar»; de otra pantalla no choca | `clash(keymap, command, combo)` y `swap(choices, defaults, keymap, change)` en `rules.ts`; `swap()` y `cancel()` del modelo | E31, E32, E33, R3.3, E25 |
+| Lo elegido con una tecla nueva: si es la de arranque, sale de la lista | `choose(choices, defaults, command, combo)` en `rules.ts` | E30, E36 |
+| «Volver a como viene» de una y de todas, con «Deshacer» 5 s; si la de arranque ya la usa otra, como en R5.4 | `restore(command)` y `restoreAll()` del modelo, con `choose` y `clash`; `changed(keymap, defaults, command)` dice qué renglón lo muestra | E36 a E38 |
 | Lo resuelto: las de arranque, con lo elegido encima; una de arranque nueva que choca con una elegida queda «Sin tecla» (R5.9) | `resolveKeymap(defaults, choices)` en `packages/keyboard` | E41, E42 |
 
 - **Se aplica en el momento** (R5.7): el modelo cambia el mapa en memoria, prende la tecla nueva y manda
@@ -256,12 +260,15 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
   `followChoices` y lo cambia la lista en el momento; `sending` cuenta los `PUT` sin contestar, y mientras
   haya alguno la huella `k` de su respuesta no hace bajar la lista otra vez. Con dos cambios seguidos vale
   la respuesta del último.
-- **Mientras espera la tecla nueva, los atajos no andan:** el motor escucha en la captura de `window` y
-  llega antes que la lista, así que la lista prende `capturing` y la capa apaga el motor hasta que la
-  tecla llega o se deja de esperar.
+- **Mientras espera la tecla nueva, los atajos no andan y la tecla la escucha la capa** (ADR-019: en
+  `modules/` no se escuchan teclas): el modelo deja en `capturing` (`catalog.ts`) a quién pasarle la
+  tecla; la capa de los atajos apaga el motor y escucha en la captura de `window`
+  (`keyboard/shortcuts/capture.ts`), sin que la tecla siga a la pantalla, saltea Alt, Ctrl, Mayús y Meta
+  solas y le pasa al modelo la combinación ya hecha (`comboOf`), hasta que la tecla llega o se deja de
+  esperar.
 - **Esc mientras espera** deja la acción como estaba (R5.1) y dice «Esa tecla es para moverse» (E35).
-- **El `PUT`** va con `fetch` en `api.ts` del módulo, con `requestHeaders` y `settle` de la plataforma
-  (como `upload.ts`): `api()` manda los cuerpos solo con `POST`.
+- **El `PUT`** va con `api()` de la plataforma, que recibe el método: así pasa por la misma traba de
+  las escrituras del espejo que cualquier pedido.
 - **Imprimir el mapa** (R6.1): `documents` arma el PDF con la lista resuelta, en claro (ADR-029); el
   modelo le pasa las filas.
 - **La vista:** `views/v15/keyboard-shortcuts/`, según la maqueta (la tira de búsqueda, los grupos
@@ -308,7 +315,7 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
 - **La puerta** `keyboardOn` para las dos capas del teclado.
 - **A los módulos con pantallas:** el archivo `shortcuts/keys.ts` y el `name` de cada atajo; la
   prueba que controla las 8 letras.
-- **A las ayudas y al manual:** `keysInText` y la fachada `defaultKeys()` (las de arranque, sin
+- **A las ayudas y al manual:** `keysInText` y la fachada `loadDefaultKeys()` (las de arranque, sin
   sesión).
 - **A `device-settings`:** la sección «Atajos de teclado» por `device-settings.sections`.
 - **A `documents`:** las filas del mapa para imprimirlo.
@@ -321,7 +328,7 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
 - **Las flechas de una pantalla:** un contexto puede declarar `arrows: 'screen'`, y entonces las flechas y
   Alt + ↑ ↓ van a la pantalla (el editor de `processes`), no a la lista.
 - **Alt + Mayús + A** vale con el `need` de «Avisar» de `tickets` (`'session'`).
-- **`defaultKeys()` sin sesión y `keysInText`** (§ 7.4), para el manual.
+- **`loadDefaultKeys()` sin sesión y `keysInText`** (§ 7.4), para el manual.
 
 ## 11. Lo que pido a otros módulos
 
@@ -353,7 +360,7 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
    mapa impreso. Pruebas: E46; R6.1. Depende de 6, de `device-settings.sections` y de `documents`.
 8. **La navegación y «Otras cosas» en la 1.5** (las pestañas del registro, `ui/dots/`). Pruebas: E05 a
    E21. Depende del marco (frame.md, tarea 7).
-9. **Las teclas en los textos** (`keys-in-text.ts`, `defaultKeys()`). Pruebas: E44 a E46. Depende de 5;
+9. **Las teclas en los textos** (`keys-in-text.ts`, `loadDefaultKeys()`). Pruebas: E44 a E46. Depende de 5;
    la usa manual.md (tarea de la 1.5).
 10. **La prueba de punta a punta** de cambiar un atajo en una computadora y usarlo en otra (E39): se le
     justifica a Carlos antes de escribirla (CLAUDE.md).

@@ -11,7 +11,8 @@ describe('las reglas de los atajos elegidos', () => {
         ok,
         { command: 'app.menu', combo: null },
         { command: 'users-roles.newRole', combo: 'Alt+Shift+N' },
-        { command: 'a.b.c', combo: 'Ctrl+Alt+1' },
+        { command: 'a.b.c', combo: 'Ctrl+Shift+1' },
+        { command: 'app.report', combo: 'F2' },
       ]),
     ).toBeUndefined();
     expect(invalidRow([])).toBeUndefined();
@@ -29,6 +30,11 @@ describe('las reglas de los atajos elegidos', () => {
 
   it('rechaza las teclas reservadas: las del navegador y las de moverse', () => {
     for (const combo of ['Ctrl+W', 'Ctrl+Shift+Q', 'Ctrl+C', 'Tab', 'ArrowUp'])
+      expect(invalidRow([{ ...ok, combo }])).toBe(0);
+  });
+
+  it('Zócalo 13 · R5.3: rechaza una tecla con Mayús sola, con Meta o con Ctrl y Alt juntas', () => {
+    for (const combo of ['Shift+A', 'Meta+K', 'Ctrl+Alt+1'])
       expect(invalidRow([{ ...ok, combo }])).toBe(0);
   });
 

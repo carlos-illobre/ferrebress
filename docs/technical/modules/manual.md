@@ -480,7 +480,7 @@ lector (`tools/manual/`) no cambia: la lista es de datos.
   - **con sesión, la capa de atajos prendida y el dispositivo Computadora:** `resolve` es el de la capa,
     con las teclas de la persona (E44). **El manual no lee la sesión ni pide nada a `/api`** (00 · E53):
     recibe la función que ya llenó la capa en memoria;
-  - **sin haber entrado:** las teclas de arranque, con `defaultKeys()` de la fachada de
+  - **sin haber entrado:** las teclas de arranque, con `loadDefaultKeys()` de la fachada de
     `keyboard-shortcuts` (E45);
   - **con la capa cerrada** (sin el permiso) **o con el manual en «Celular»:** ninguna tecla; se usa la
     forma «con el mouse» (E46; R6.2). **En el capítulo de Atajos de teclado** se ven siempre las de
@@ -520,13 +520,13 @@ ya dieron su capítulo con su ícono.
 
 - **A cada grupo:** el capítulo de cada módulo para la lista: resuelto en el «Lo que ofrezco» de cada diseño
   cuando Carlos pida el manual (`offline` y `mcp` ya lo dieron).
-- **A `keyboard-shortcuts`:** `defaultKeys()` y `keysInText`: resuelto en [keyboard-shortcuts.md](keyboard-shortcuts.md), § 10.
+- **A `keyboard-shortcuts`:** `loadDefaultKeys()` y `keysInText`: resuelto en [keyboard-shortcuts.md](keyboard-shortcuts.md), § 10.
 
 ### 12.7. Tareas
 
 9. **Las marcas de teclas en el lector** (`tools/manual/`: aceptarlas y frenar las rotas). Sin
    dependencias.
-10. **Resolver las teclas en la pantalla** (`keysInText`, `defaultKeys()`, el buscador sobre lo
+10. **Resolver las teclas en la pantalla** (`keysInText`, `loadDefaultKeys()`, el buscador sobre lo
     resuelto). Pruebas: Zócalo 13 · E44 a E46; 00 · E53. Depende de 9 y de keyboard-shortcuts.md, tarea 9.
 11. **La pantalla en la 1.5** (`views/v15/manual/`, la opción `over` de Más, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md)),
     con sus capturas de referencia con el manual de prueba. Depende del marco (frame.md, tarea 7).

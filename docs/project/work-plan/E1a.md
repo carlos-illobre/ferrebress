@@ -1116,7 +1116,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   3. ADR-041.
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
 - **Entrega:** las ayudas escriben la tecla de cada acción con la marca `[[…]]` y eligen el texto con o
-  sin teclado; el manual sin haber entrado usa las de arranque (`defaultKeys()`).
+  sin teclado; el manual sin haber entrado usa las de arranque (`loadDefaultKeys()`).
 - **Terminado cuando:** Zócalo 13 · E44 a E46; `pnpm check`.
 - **Ojo:** `keysInText` no evalúa nada y escapa lo que inserta. Sin la capa (sin el permiso, en el
   celular), siempre la forma «con el mouse».

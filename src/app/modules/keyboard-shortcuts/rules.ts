@@ -3,6 +3,7 @@
 // choca una tecla (la misma pantalla o las de toda la aplicación, nunca otra pantalla) y cómo queda lo
 // elegido al poner, cambiar de lugar o volver a como viene. Lo elegido es solo lo que se aparta del
 // arranque: volver a como viene saca el renglón.
+import { allowedShape, type ReservedKind, reservedKind } from '@ferrebress/keyboard/combos';
 import type { ShortcutChoice } from '@ferrebress/shared/contracts/keyboard-shortcuts';
 
 export type Defaults = Readonly<Record<string, string>>;
@@ -59,6 +60,13 @@ export function clash(keymap: Keymap, command: string, combo: string): string | 
       (screen === appWide || where === appWide || where === screen)
     );
   });
+}
+
+// Qué pasa con la tecla apretada mientras se espera: si la toma el navegador o es de moverse, por qué no
+// se elige (R5.5); si no se arma con las teclas que se pueden elegir (R5.3), se sigue esperando; si no,
+// se elige.
+export function pressedOutcome(combo: string): ReservedKind | 'wait' | 'take' {
+  return reservedKind(combo) ?? (allowedShape(combo) ? 'take' : 'wait');
 }
 
 // Lo elegido con una tecla nueva para una acción: si es la de arranque, sale de la lista.

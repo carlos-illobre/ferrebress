@@ -4,8 +4,6 @@
 // «Volver a como viene» de una y de todas, con «Deshacer». Sin «Guardar»: cada cambio vale en el
 // momento (la capa vuelve a prender los atajos con lo elegido) y se manda (list/send.ts). Sin conexión
 // no se cambia nada (R5.8).
-import { comboOf } from '@ferrebress/keyboard';
-import { reservedKind } from '@ferrebress/keyboard/combos';
 import { useEffect, useMemo } from 'preact/hooks';
 import { online } from '../../platform/server/api.ts';
 import { createStore, useStore } from '../../platform/store.ts';
@@ -16,15 +14,12 @@ import { canChange, choicesNow, defaultsNow, keymapNow } from './list/now.ts';
 import { buildList, menuPlaces, shownList } from './list/rows.ts';
 import { sendChoices } from './list/send.ts';
 import type { Change, ListState, ShortcutsScreen } from './list/types.ts';
-import { choose, clash, swap } from './rules.ts';
+import { choose, clash, pressedOutcome, swap } from './rules.ts';
 import { keyboardShortcutsSettings } from './settings.ts';
 import { listTexts } from './texts.ts';
 
 export type { ShortcutGroup, ShortcutRow, ShortcutsScreen } from './list/types.ts';
 export { listTexts } from './texts.ts';
-
-// Las teclas que se aprietan solas mientras se arma una combinación: se sigue esperando.
-const holding = new Set(['Alt', 'Control', 'Shift', 'Meta', 'AltGraph', 'CapsLock']);
 
 class ShortcutsList {
   private readonly places = menuPlaces();
@@ -42,8 +37,7 @@ class ShortcutsList {
 
   private stopWaiting() {
     this.state.waiting = undefined;
-    removeEventListener('keydown', this.pressed, true);
-    capturing.set(false);
+    capturing.set(undefined);
   }
 
   // Elegir una tecla, o volver a la de arranque: si ya la usa otra donde choca, pregunta (R5.4, R5.6).
@@ -53,16 +47,13 @@ class ShortcutsList {
     else void sendChoices(choose(choicesNow(), defaultsNow(), command, combo));
   }
 
-  // La tecla apretada mientras espera es para el atajo: no sigue a la pantalla ni a la navegación.
-  private readonly pressed = (event: KeyboardEvent) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    if (holding.has(event.key)) return;
+  // La combinación apretada mientras espera, que le pasa la capa de los atajos (catalog.ts).
+  private readonly pressed = (combo: string) => {
+    const outcome = pressedOutcome(combo);
+    if (outcome === 'wait') return;
     const command = this.state.waiting as string;
     this.stopWaiting();
-    const combo = comboOf(event);
-    const kind = reservedKind(combo);
-    if (kind) this.state.note = { command, text: listTexts[kind] };
+    if (outcome !== 'take') this.state.note = { command, text: listTexts[outcome] };
     else if (keymapNow()[command] !== combo) this.give(command, combo);
     this.rebuild();
   };
@@ -80,8 +71,7 @@ class ShortcutsList {
     Object.assign(this.state, { note: undefined, pending: undefined });
     if (!again) {
       this.state.waiting = command;
-      capturing.set(true);
-      addEventListener('keydown', this.pressed, true);
+      capturing.set(this.pressed);
     }
     this.rebuild();
   };

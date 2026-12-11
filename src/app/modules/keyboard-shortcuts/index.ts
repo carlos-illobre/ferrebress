@@ -7,5 +7,5 @@ export { capturing, shortcutCatalog } from './catalog.ts';
 export { followChoices } from './choices/follow.ts';
 export { hearHash } from './choices/heard.ts';
 export { keyboardGate, keyboardOn } from './gate.ts';
-export { keyResolver, loadDefaultKeys as defaultKeys, resolverOf } from './key-texts.ts';
+export { keyResolver, loadDefaultKeys, resolverOf } from './key-texts.ts';
 export { appKeyNames } from './texts.ts';

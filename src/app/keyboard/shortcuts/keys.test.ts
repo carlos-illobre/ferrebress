@@ -1,7 +1,9 @@
 import { normalizeCombo, reservedKind } from '@ferrebress/keyboard';
+import { allowedShape } from '@ferrebress/keyboard/combos';
 import { describe, expect, it } from 'vitest';
+import { defaultKeys } from '../../modules/keyboard-shortcuts/defaults.ts';
 import { appKeys, navigationCommands } from '../../modules/keyboard-shortcuts/index.ts';
-import { declared, defaultKeys } from './layer.ts';
+import { declared } from './layer.ts';
 
 const appWide = 'app';
 const screenOf = (command: string) => command.slice(0, command.lastIndexOf('.'));
@@ -86,6 +88,10 @@ describe('los atajos de arranque de cada módulo', () => {
 
   it('E26 (R3.4): ninguna es del navegador, de editar texto ni de moverse', () => {
     expect(Object.entries(defaultKeys).filter(([, combo]) => reservedKind(combo))).toEqual([]);
+  });
+
+  it('R5.3: cada una se arma con Alt, con Ctrl, con Alt y Mayús, con Ctrl y Mayús, o sola', () => {
+    expect(Object.entries(defaultKeys).filter(([, combo]) => !allowedShape(combo))).toEqual([]);
   });
 
   it('cada tecla está escrita como la deja normalizeCombo, que es como la compara resolveKeymap', () => {
