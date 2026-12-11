@@ -4,8 +4,7 @@
 // roles de la ferretería (users.md § 25.3); y, solo en las pruebas de punta a punta, la primera persona,
 // con la misma regla que el comando de la instalación (diseño de 02, § 7).
 import { createServer } from '../app.ts';
-import { addFirstAdministrator } from '../modules/users/first.ts';
-import { bootRoles } from '../modules/users/roles/boot.ts';
+import { addFirstAdministrator, bootRoles } from '../modules/users/index.ts';
 import type { Config } from '../platform/config.ts';
 import { checkRegistries } from './check.ts';
 import type { Assembled } from './modules.ts';
