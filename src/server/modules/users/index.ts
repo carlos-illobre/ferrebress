@@ -41,11 +41,11 @@ declare module '../../platform/events.ts' {
   }
 }
 
-export type { AccessCounts, GoogleMatch, User };
-export { displayName };
 // Lo que corre el armado al arrancar (server/assembly/boot.ts): los roles fijos y la primera persona.
 export { addFirstAdministrator } from './first.ts';
 export { bootRoles } from './roles/boot.ts';
+export type { AccessCounts, GoogleMatch, User };
+export { displayName };
 
 // `accessCounts`: cuántas sesiones y celulares tiene cada persona, que da sign-in (02, § 3).
 export function create({ accessCounts }: { accessCounts: AccessCounts }) {
