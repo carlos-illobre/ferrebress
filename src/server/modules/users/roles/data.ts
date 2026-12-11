@@ -32,6 +32,15 @@ function readingRoles(db: Db) {
 
     rolePermissions: () =>
       db.selectFrom('users.role_permissions').select(['role_id as roleId', 'permission']).execute(),
+    // Los permisos que dan unos roles (al menos uno), sin traer la tabla entera.
+    permissionsOfRoles: async (roleIds: readonly string[]) =>
+      (
+        await db
+          .selectFrom('users.role_permissions')
+          .select('permission')
+          .where('role_id', 'in', roleIds)
+          .execute()
+      ).map((row) => row.permission),
     rolePermissionsOf: async (roleId: string) =>
       (
         await db

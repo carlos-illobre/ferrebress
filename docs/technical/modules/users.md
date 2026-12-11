@@ -100,7 +100,7 @@ una sola vez para el servidor y la aplicación.
 | Ruta | Qué hace | Consultas | Módulo |
 |---|---|---|---|
 | `GET /api/users` | Todas las personas: id, nombre escrito, nombre que se muestra, correo, activa, autorizada el y por quién (o «la instalación»), dada de baja el, última entrada, nunca entró, versión y sus cantidades | 3 | users |
-| `POST /api/users` | Autorizar: `{ email, name? }`. `409 email-taken` | 1 | users |
+| `POST /api/users` | Autorizar: `{ email, name? }`. `409 email-taken` | 7: corre bajo el bloqueo de § 19 (§ 25.5): el comienzo, el bloqueo con el conteo, los permisos de los roles que da, los de quien lo pide, la sentencia, el conteo de después y la confirmación; 6 si los roles no dan nada del Superadministrador | users |
 | `POST /api/users/:id` | Cambiar: `{ version, name?, email? }`. Sin `name`, no cambia; `name` vacío, vuelve al de Google. El correo, solo si nunca entró (`409 already-entered`) | 1 el correo; 3 el nombre, que se avisa en una transacción; una más si se rechaza | users |
 | `POST /api/users/:id/delete` | `{ version }`. Borrar, solo si nunca entró | 1 a 2 | users |
 | `POST /api/users/:id/deactivate` | `{ version }`. `409 self` si es la propia | 6, con el comienzo y la confirmación de la transacción | users |
@@ -475,7 +475,10 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
     mira no tiene (`outranks`, R7.11), así sus botones no aparecen. Dos consultas más (5).
   - Autorizar pide `users.manage` y `roles.manage` y suma `roles` (al menos uno), en la misma
     sentencia que guarda a la persona: un rol que no existe la frena por la clave foránea (`400`).
-    Sigue en 1 consulta.
+    Son 7 consultas y no 1, porque lo cerrado se controla dentro del bloqueo de § 19, contra los
+    permisos que quien lo pide tiene en ese momento (§ 25.5): el bloqueo con su conteo, los permisos
+    de solo los roles que da, los de quien lo pide (si dan algo del Superadministrador), la sentencia,
+    el conteo de después, y el comienzo y la confirmación de la transacción.
   - Cambiar el nombre y borrar piden `users.manage`. Borrar no necesita el control de § 19 (E59):
     solo se borra a quien nunca entró, que no cuenta como quien administra, y la condición se
     comprueba en la misma sentencia que borra.

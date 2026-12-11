@@ -15,10 +15,5 @@ export async function refuseClosed(data: Data, asking: string, granted: readonly
 // rol a sí mismo no cuenta con lo que recibe.
 export async function refuseClosedRoles(data: Data, asking: string, roleIds: readonly string[]) {
   if (roleIds.length === 0) return;
-  const granted = (await data.rolePermissions()).filter((row) => roleIds.includes(row.roleId));
-  await refuseClosed(
-    data,
-    asking,
-    granted.map((row) => row.permission),
-  );
+  await refuseClosed(data, asking, await data.permissionsOfRoles(roleIds));
 }
