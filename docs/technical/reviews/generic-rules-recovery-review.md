@@ -133,3 +133,31 @@ de origen, ni en el contenido ni en los nombres de archivo. `pnpm -s links` pasa
 8. **Confirmar 01 · R6.2 y E37** (líneas 161 y 353): al entrar se abre la primera opción que existe,
    y «Pronto» queda solo para lo que todavía no existe. En el origen, la regla era para el comienzo,
    con todo en «Pronto».
+
+## Lo que se corrigió
+
+Todo lo de Corregir y Mejora, con lo que decidió Carlos.
+
+- **Corregir 1** (`72ce253`): ADR-019 cita 21 · R2.5, R2.7, R3.1, R3.2, R3.3, R3.5 y 21 § 2.
+- **Corregir 2** (`72ce253`): `offline-b.md` nombra 15 · R14 («Lo que ve cada rol») y prueba R14.1
+  con el permiso; `tickets.md` y `processes.md` prueban sacar y dar el permiso sin número de
+  escenario; `keyboard-shortcuts.md` cita 21 · E47 y E48 con su texto de hoy. También se borraron las
+  filas de 07 · E165 (`catalog-c.md`) y 16 · E92 (`stock-counts.md`).
+- **Corregir 3** (`72ce253`): no hace falta anotar tareas: Carlos aprobó todo lo de «Lo que decide
+  Carlos» (puntos 2 a 5, 7 y 8), y las reglas quedan como están, aprobadas. T192, hecha.
+- **Corregir 4** (`72ce253`): `roadmap.md` (fila 19 y T137) y la constitución (etapa 5).
+- **Mejora 1** (`72ce253`): instalar o desinstalar pasa a dar o sacar el permiso donde tiene sentido
+  (08 · E187, 18 · E22); lo demás se borró sin reusar los números: 02 · R8.9, E91; 07 · R17.4, E165;
+  08 · R17.7, E186, E189 a E191; 14 · R18.4; 16 · R10.2, E92; 18 · R4.3. 02 · R9.6 dice que sacar un
+  permiso no se frena por lo que esté en curso.
+- **Mejora 2** (`72ce253`): sin las marcas «(punto «…»)» en 08 y 13.
+- **Mejora 3** (`f4829a5`): las citas del teclado en `src/` van a 21; `users-permissions.test.tsx`
+  cita 02 · E85; la maqueta 1.5 cita 00 · R1.1 y 06 · R13.20.
+- **Mejora 4** (`f4829a5`): el nombre de la prueba de 01 · E37 dice la regla de hoy.
+- **Mejora 5 y 6:** nada que cambiar en el repositorio.
+- **Lo que decide Carlos 1:** el capítulo de atajos se queda en 21.
+
+**El código y las reglas aprobadas:** 04 · R9.2 (nombrar el dispositivo pide «Configuración
+completa») todavía no se cumple: `POST /api/me/device-name` pide solo la sesión. Es lo que entrega el
+paquete E1b.08, que está libre. La pantalla IA de 06 · R13.1 todavía no existe (08b). Lo demás ya se
+cumple y tiene su prueba.
