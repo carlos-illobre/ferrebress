@@ -11,7 +11,7 @@ type Plugin = {
 
 // El manifiesto del ambiente de pruebas lo arma el armado de la aplicación (src/app/vite.config.ts).
 describe('la aplicación instalada en el ambiente de pruebas', () => {
-  it('Zócalo 00 · E126: se instala como «Ferrebress pruebas», con los mismos íconos', () => {
+  it('00 · E126: se instala como «Ferrebress pruebas», con los mismos íconos', () => {
     const emitted: Emitted[] = [];
     const plugin = (config.plugins as unknown as Plugin[]).find(
       (one) => one.name === 'ferrebress-testing-manifest',

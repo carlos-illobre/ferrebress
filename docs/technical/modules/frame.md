@@ -207,10 +207,10 @@ componentes; ADR-026). Cada pieza dibuja lo que le da el modelo del marco (`useF
 
 | Pieza | Dónde | Qué recibe |
 |---|---|---|
-| `Side/` | La computadora: el menú de 232 px, con la marca, el sol y la luna, las partes con su número y, abajo, la persona y la luz | `parts`, `open`, `minimized` y `minimize()`; minimizado, cada ícono dice su nombre al pasar el mouse o con Tab (R1.6, E03b) |
+| `Side/` | La computadora: el menú de 232 px, con la marca, el sol y la luna, las partes con su número y, abajo, la persona y la luz | `parts`, `open`, `minimized` y `minimize()`; minimizado, de 72 px como la maqueta, cada ícono dice su nombre al pasar el mouse o con Tab (R1.6, E03b). Minimizar no se anima: la maqueta anima el ancho de la grilla, y solo se anima transformar y la transparencia (constitución, XII) |
 | `BottomBar/` | El celular: las cinco partes, con Más al final | `phoneParts` |
 | `Header/` | Arriba de cada pantalla: el título, la tira, los botones de la pantalla, el ojo y el «…»; en el celular, el sol y la luna y, debajo, el indicador del vínculo y la luz | Lo de la pantalla abierta (`Screen`) y `eye` |
-| `TabStrip/` | La tira de pestañas segmentadas con la píldora | `tabs` (con su número) y la elegida; mide cuántas entran con `useFit(changes)` (`platform/view/space/fit.ts`: el lugar `room` del elemento y el ancho `widths` de cada hijo, al día con el ancho y con `changes`) y le pide al modelo `fitTabs(widths, room)`, que devuelve las que se ven y las de «Más» (Zócalo 00 · R1.11, E57, E58, E61); la pestaña fija nunca va a «Más» |
+| `TabStrip/` | La tira de pestañas segmentadas con la píldora | `tabs` (con su número y su nombre con la marca, `label`); mide cuántas entran con `useFit(changes)` (`platform/view/space/fit.ts`: el lugar `room` del elemento y el ancho `widths` de cada hijo, al día con el ancho y con `changes`) y le pide al modelo `strip(tabs, medida)` (`layout/strip.ts`, con `fitTabs`), que devuelve las que se ven, las de «Más», la pestaña «Más» con la suma de sus números y, si la abierta es de las suyas, su nombre («Más · Cierres»), cuál va marcada, y nada con una sola pestaña (Zócalo 00 · R1.11, E57, E58, E61); la pestaña fija nunca va a «Más» |
 | `More/` | Más: menú flotante en la computadora; hoja en el celular, con el menú de la persona («Avisar» y «Salir», R1.10) | `more` con sus números; la persona y sus roles |
 | `PersonMenu/` | La computadora: el menú de la persona, al tocar su nombre | La persona, sus roles, «Avisar» (sin permiso, E01d) y «Salir» |
 | `ConnectionCard/`, `PhoneStatus/` | § 7.5 | `connection` y el vínculo |
@@ -229,8 +229,12 @@ componentes; ADR-026). Cada pieza dibuja lo que le da el modelo del marco (`useF
 - **El modelo de la vista** está en `modules/frame/layout/` y sale por `model.ts`: `useFrame({ person,
   worksOffline, onSignOut })` arma, sobre el menú que ve la persona, las partes, las de la barra de abajo
   y las opciones de Más con su número y sus marcas (`soon`: todas sus pestañas están pronto; `off`: sin
-  conexión, ninguna de las que existen anda), la pestaña abierta, las dos partes adonde ir desde
-  «Próximamente» (las dos primeras que abren algo, sin la abierta), la tira (`tabs`, `partName`, `fit`),
+  conexión, ninguna de las que existen anda), con la marca ya elegida (`mark`: «Pronto» gana a «Sin
+  conexión», y «Sin conexión» al número) y lo que no se abre (`closed`); la marca de Más (`moreMark`) y si
+  va marcado (`moreActive`, en el menú y en la barra de abajo), la pestaña abierta, lo que va en el área y
+  el título de la cabecera (`area(sinPermiso)`, `layout/area.ts`: «Sin permiso», la pantalla o
+  «Próximamente», y si va gris), las dos partes adonde ir desde
+  «Próximamente» (las dos primeras que abren algo, sin la abierta), la tira (`tabs`, `partName`, `strip`),
   `go(tab)` (no hace nada con una pestaña pronto o gris, y cierra Más), Más abierto, el menú minimizado,
   «Avisar» y «Salir». `worksOffline` dice si el dispositivo tiene «Trabajar sin conexión»: con él, sin red,
   sigue lo que declara `offline: 'works'`; sin él, todo se pone gris (E24, E25). Lo pasa el armado.

@@ -498,6 +498,13 @@ del kit.
   solo con `translateX`; el ancho se pone sin animar.
 - **Sin permiso** (02 · R7.7): con la pantalla negada, el marco no copia los botones de su
   cabecera ni de la barra del celular, y muestra el aviso del kit.
+- **El menú minimizado** mide 72 px (`--sidebar-collapsed`). La maqueta anima el ancho de la grilla al
+  minimizar; la aplicación no lo anima, porque solo se anima transformar y la transparencia (ver
+  «Movimiento»).
+- **El menú de la persona** muestra, en la maqueta, cómo y cuándo entró debajo del nombre («Entró con
+  Google · hoy 8:10», `common/frame.js`). Es de muestra: ninguna regla lo pide y el modelo del marco no
+  lo da, así que la aplicación pone solo el nombre y los roles. Sumarlo es un cambio del diseño del marco
+  (frame.md) y de lo que manda la sesión.
 
 #### En el celular
 

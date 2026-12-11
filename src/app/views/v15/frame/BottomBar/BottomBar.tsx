@@ -9,7 +9,7 @@ import { MoreSheet } from '../More/More.tsx';
 import { Marks } from '../Side/Marks.tsx';
 import './bottom-bar.css';
 
-type Item = Pick<ShownPart, 'number' | 'soon' | 'off'> & { name: string; icon: IconName };
+type Item = Pick<ShownPart, 'mark' | 'closed'> & { name: string; icon: IconName };
 
 function Button({ item, on, onPress }: { item: Item; on: boolean; onPress: () => void }) {
   return (
@@ -17,12 +17,12 @@ function Button({ item, on, onPress }: { item: Item; on: boolean; onPress: () =>
       type="button"
       class={on ? 'nav-part is-active' : 'nav-part'}
       aria-current={on ? 'page' : undefined}
-      aria-disabled={item.soon || item.off}
+      aria-disabled={item.closed}
       onClick={onPress}
     >
       <span class="pip">
         <Icon name={item.icon} size="large" />
-        <Marks item={item} />
+        <Marks mark={item.mark} />
       </span>
       {item.name}
     </button>
@@ -30,8 +30,7 @@ function Button({ item, on, onPress }: { item: Item; on: boolean; onPress: () =>
 }
 
 export function BottomBar({ frame }: { frame: FrameModel }) {
-  const moreOn =
-    frame.moreMenu.open || frame.more.some((option) => option.id === frame.openPhoneId);
+  const moreOn = frame.moreActive(true);
   return (
     <>
       <nav class="ph-nav" aria-label={texts.menu}>
@@ -39,7 +38,7 @@ export function BottomBar({ frame }: { frame: FrameModel }) {
           <Button
             key={part.id}
             item={{ ...part, name: part.name.short }}
-            on={!frame.moreMenu.open && part.id === frame.openPhoneId}
+            on={frame.phoneOn(part.id)}
             onPress={() => frame.openPart(part)}
           />
         ))}
@@ -47,9 +46,8 @@ export function BottomBar({ frame }: { frame: FrameModel }) {
           item={{
             name: texts.more,
             icon: 'menu',
-            soon: false,
-            off: false,
-            number: frame.moreCount,
+            closed: false,
+            ...(frame.moreMark && { mark: frame.moreMark }),
           }}
           on={moreOn}
           onPress={frame.moreMenu.toggle}

@@ -12,12 +12,14 @@ import { online } from '../../../platform/server/api.ts';
 import { useStore } from '../../../platform/store.ts';
 import { initials } from '../names.ts';
 import { useMenuCounts } from '../registry/counts.ts';
-import { type Fitted, fitTabs } from '../registry/fit-tabs.ts';
 import { phoneParts } from '../registry/phone.ts';
 import { registeredMenu } from '../registry/registry.ts';
 import { firstTab, menuFor, tabAt } from '../registry/visible.ts';
+import type { NoPermission } from './access.ts';
+import { areaOf } from './area.ts';
 import { report } from './report.ts';
-import { openerOf, type ShownPart, type ShownTab, shownPart } from './shown.ts';
+import { markOf, moreActive, openerOf, type ShownPart, type ShownTab, shownPart } from './shown.ts';
+import { stripOf } from './strip.ts';
 
 export type FrameInput = { person: Person; worksOffline?: boolean; onSignOut: () => unknown };
 
@@ -55,7 +57,35 @@ const personOf = (person: Person) => ({
 function opened({ current, parts, phone, more }: ReturnType<typeof useParts>) {
   const desk = [...parts, ...more].find(holding(current));
   const onPhone = [...phone, ...more].find(holding(current));
-  return { desk, onPhone, side: (phoneSide: boolean) => (phoneSide ? onPhone : desk) ?? noPart };
+  const tab = desk?.tabs.find((one) => one.id === current);
+  return {
+    desk,
+    onPhone,
+    tab,
+    side: (phoneSide: boolean) => (phoneSide ? onPhone : desk) ?? noPart,
+  };
+}
+
+// Lo que va marcado y lo que va en el área, ya decidido para la vista.
+function marking(
+  { desk, onPhone, tab: current }: ReturnType<typeof opened>,
+  moreOpen: boolean,
+  more: readonly ShownPart[],
+  moreNumber: number,
+) {
+  return {
+    // La marca del botón Más: la suma de los números de sus opciones (R1.9).
+    moreMark: markOf({ number: moreNumber, soon: false, off: false }),
+    openId: desk?.id,
+    // En la barra del celular, con Más abierto, la marcada es Más.
+    phoneOn: (id: string) => !moreOpen && id === onPhone?.id,
+    // Más va marcado en el menú de la computadora o en la barra del celular.
+    moreActive: (phoneSide: boolean) =>
+      moreActive(moreOpen, more, phoneSide ? onPhone?.id : desk?.id),
+    current,
+    // Lo que va en el área y el título de la cabecera, con «Sin permiso» si toca.
+    area: (blocked: NoPermission | undefined) => areaOf(current, blocked),
+  };
 }
 
 export function useFrame(input: FrameInput) {
@@ -64,9 +94,11 @@ export function useFrame(input: FrameInput) {
   const [moreOpen, setMoreOpen] = useMirrored('frame.more', false, z.boolean());
   // local: del dispositivo, como lo dejó quien lo minimizó en esta apertura (R1.6).
   const [minimized, setMinimized] = useState(false);
-  const { desk, onPhone, side } = opened(shown);
+  const opening = opened(shown);
+  const { desk, side } = opening;
+  const currentId = current ?? '';
   const go = (tab: ShownTab | undefined) => {
-    if (!tab || tab.soon || tab.off) return;
+    if (!tab || tab.closed) return;
     setMoreOpen(false);
     navigate(tab.path as string);
   };
@@ -75,19 +107,15 @@ export function useFrame(input: FrameInput) {
     parts,
     phoneParts: phone,
     more,
-    moreCount: counts.more,
-    openId: desk?.id,
-    openPhoneId: onPhone?.id,
-    current: desk?.tabs.find((tab) => tab.id === current),
-    currentId: current ?? '',
+    ...marking(opening, moreOpen, more, counts.more),
+    currentId,
     offline: !reach.online,
     // Adónde ir desde «Próximamente»: las dos primeras partes que abren algo, sin la abierta.
     exits: parts.filter((part) => part.id !== desk?.id && openerOf(part)).slice(0, 2),
     // Las pestañas de la parte abierta, en la tira de la computadora o del celular.
     tabs: (phoneSide: boolean) => side(phoneSide).tabs,
     partName: (phoneSide: boolean) => side(phoneSide).name.short,
-    fit: (tabs: readonly ShownTab[], measure: Measure): Fitted<ShownTab> =>
-      fitTabs(tabs, measure, current),
+    strip: (tabs: readonly ShownTab[], measure: Measure) => stripOf(tabs, measure, currentId),
     go,
     openPart: (part: ShownPart) => go(openerOf(part)),
     moreMenu: {

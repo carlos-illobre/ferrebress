@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -130,12 +128,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     expect(screen.getByText('Ambiente de prueba · nada de esto es real')).toBeTruthy();
     setMode('dark');
     expect(screen.getByText('Ambiente de prueba · nada de esto es real')).toBeTruthy();
-    const css = readFileSync(
-      join(import.meta.dirname, '../../../views/v15/frame/TestRibbon/test-ribbon.css'),
-      'utf8',
-    );
-    expect(css).not.toMatch(/(border|background|color)[^;]*var\(/);
-    expect(css).not.toContain('data-theme');
+    // Que el marco tenga los mismos colores en claro y en oscuro lo mira la captura (T176).
   });
 
   it('Zócalo 00 · E52: en producción no hay cinta ni cartel', () => {

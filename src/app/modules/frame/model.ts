@@ -11,8 +11,10 @@ export {
   useNoPermission as useNoPermissionHere,
   useOffline,
 } from './layout/access.ts';
+export type { Area } from './layout/area.ts';
 export { type Connection, cardOpen, type LightState, useConnection } from './layout/connection.ts';
-export type { ShownOption, ShownPart, ShownTab } from './layout/shown.ts';
+export type { Mark, ShownOption, ShownPart, ShownTab } from './layout/shown.ts';
+export type { Strip } from './layout/strip.ts';
 export { layoutTexts } from './layout/texts.ts';
 export { useEye, useThemeToggle } from './layout/use-appearance.ts';
 export { type FrameInput, type FrameModel, type Measure, useFrame } from './layout/use-frame.ts';

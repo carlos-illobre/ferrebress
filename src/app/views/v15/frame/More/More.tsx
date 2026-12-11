@@ -20,19 +20,18 @@ function Option({
   frame: FrameModel;
   phone?: boolean;
 }) {
-  const closed = option.soon || option.off;
   return (
     <button
       type="button"
       role="menuitem"
-      class={closed ? 'menu-item is-disabled' : 'menu-item'}
-      aria-disabled={closed}
+      class={option.closed ? 'menu-item is-disabled' : 'menu-item'}
+      aria-disabled={option.closed}
       onClick={() => frame.openPart(option)}
     >
       <Icon name={option.icon} />
       <span class="grow">{option.name.short}</span>
-      <Marks item={option} />
-      {phone && !closed && <Icon name="chevron-right" size="small" />}
+      <Marks mark={option.mark} />
+      {phone && !option.closed && <Icon name="chevron-right" size="small" />}
     </button>
   );
 }

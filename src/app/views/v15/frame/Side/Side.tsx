@@ -22,18 +22,18 @@ function Part({ part, frame }: { part: ShownPart; frame: FrameModel }) {
       type="button"
       class={open ? 'nav-part is-active' : 'nav-part'}
       aria-current={open ? 'page' : undefined}
-      aria-disabled={part.soon || part.off}
+      aria-disabled={part.closed}
       onClick={() => frame.openPart(part)}
     >
       <Icon name={part.icon} />
       <span class="label">{part.name.short}</span>
-      <Marks item={part} />
+      <Marks mark={part.mark} />
     </button>
   );
 }
 
 function MoreButton({ frame }: { frame: FrameModel }) {
-  const open = frame.moreMenu.open || frame.more.some((option) => option.id === frame.openId);
+  const open = frame.moreActive(false);
   return (
     <div class="side-anchor" data-more="">
       <button
@@ -45,7 +45,7 @@ function MoreButton({ frame }: { frame: FrameModel }) {
       >
         <Icon name="ellipsis" />
         <span class="label">{texts.more}</span>
-        <Marks item={{ soon: false, off: false, number: frame.moreCount }} />
+        <Marks mark={frame.moreMark} />
       </button>
       <MorePop frame={frame} />
     </div>

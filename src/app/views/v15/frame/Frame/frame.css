@@ -1,14 +1,15 @@
 /* El marco (maqueta, v15.css «El marco» y phone.css «.ph-app»): la grilla del menú y lo principal en la
-   computadora, que se achica al minimizar; la columna con la barra de abajo en el celular. Sin conexión,
-   lo que no anda se ve gris (00 · R4.4). */
+   computadora, que se achica al minimizar (a 72 px, `--sidebar-collapsed` de la maqueta); la columna con
+   la barra de abajo en el celular. Sin conexión, lo que no anda se ve gris (00 · R4.4). Minimizar no se
+   anima: la maqueta animaba el ancho de la grilla, y solo se anima transformar y la transparencia
+   (constitución, XII, «La batería»). */
 .app {
   display: grid;
   grid-template-columns: 232px 1fr;
   height: 100vh;
-  transition: grid-template-columns var(--time-nav) var(--ease);
 }
 .app.is-collapsed {
-  grid-template-columns: 64px 1fr;
+  grid-template-columns: 72px 1fr;
 }
 .main {
   position: relative;

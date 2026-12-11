@@ -7,6 +7,7 @@
 // van los avisos y, en el ambiente de pruebas, su marco (00 · R5, R9, R10).
 import type { ComponentChildren, ComponentType } from 'preact';
 import {
+  type Area,
   type NoPermission as Blocked,
   type Connection,
   type FrameInput,
@@ -46,9 +47,15 @@ function Loaded({ tab, frame }: { tab: ShownTab; frame: FrameModel }) {
   return Screen ? <Screen /> : null;
 }
 
-function Work({ frame, blocked }: { frame: FrameModel; blocked: Blocked | undefined }) {
-  const tab = frame.current;
-  const off = !blocked && !!tab?.off;
+// Qué va en el área lo decide el modelo (`frame.area`); acá se elige el dibujo de cada caso.
+function Shown({ area, frame }: { area: Area; frame: FrameModel }) {
+  if (area.show === 'no-permission') return <NoPermission blocked={area.blocked} />;
+  if (area.show === 'screen') return <Loaded key={area.tab.id} tab={area.tab} frame={frame} />;
+  return <Soon frame={frame} />;
+}
+
+function Work({ frame, area }: { frame: FrameModel; area: Area }) {
+  const { off } = area;
   return (
     <>
       {off && (
@@ -62,13 +69,7 @@ function Work({ frame, blocked }: { frame: FrameModel; blocked: Blocked | undefi
         aria-label={texts.workArea}
         inert={off}
       >
-        {blocked ? (
-          <NoPermission blocked={blocked} />
-        ) : tab && !tab.soon ? (
-          <Loaded key={tab.id} tab={tab} frame={frame} />
-        ) : (
-          <Soon frame={frame} />
-        )}
+        <Shown area={area} frame={frame} />
       </main>
     </>
   );
@@ -86,7 +87,8 @@ function Layout({
   link: FrameProps['link'];
 }) {
   const phone = useNarrow();
-  const title = blocked?.screen ?? frame.current?.name.short ?? '';
+  const area = frame.area(blocked);
+  const { title } = area;
   if (phone)
     return (
       <div class="ph-app">
@@ -97,7 +99,7 @@ function Layout({
             title={title}
             status={<PhoneStatus connection={connection} link={link?.phone} />}
           />
-          <Work frame={frame} blocked={blocked} />
+          <Work frame={frame} area={area} />
         </div>
         <BottomBar frame={frame} />
       </div>
@@ -111,7 +113,7 @@ function Layout({
       />
       <div class="main">
         <Header frame={frame} phone={false} title={title} />
-        <Work frame={frame} blocked={blocked} />
+        <Work frame={frame} area={area} />
       </div>
     </div>
   );
