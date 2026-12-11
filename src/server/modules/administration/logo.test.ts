@@ -7,13 +7,13 @@ import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { memoryFiles } from '../../platform/storage/files.ts';
+import { memoryFiles, type Stored, single } from '../../platform/storage/files.ts';
 import { held } from '../../testing/catalog/photo-scene.ts';
 import { appHeaders, testConfig } from '../../testing/config.ts';
 import { claimsHuge, noise, plain } from '../../testing/images.ts';
 import { createRolesKit, type RolesKit } from '../../testing/users/roles-kit.ts';
 import { catalogSettings } from '../catalog/settings.ts';
-import { logoOf } from './logo.ts';
+import { logoOf, removeUnnamedLogos } from './logo.ts';
 import { administrationSettings } from './settings.ts';
 
 const octets = { 'Content-Type': 'application/octet-stream' };
@@ -159,5 +159,18 @@ describe('el logo del negocio', () => {
     expect(await kit.server.administration.business.logo('../x')).toBeUndefined();
     // En el disco no estar es un error; en la memoria (las pruebas), nada.
     expect(await logoOf({ logos: memoryFiles() }, 'f'.repeat(64))).toBeUndefined();
+  });
+});
+
+describe('los logos que ningún ajuste nombra', () => {
+  it('se borran al arrancar: los que se subieron y no se guardaron, y los que otro reemplazó', async () => {
+    const logos = memoryFiles();
+    const one = (await logos.save(single(new Uint8Array([1])), 10)) as Stored;
+    const other = (await logos.save(single(new Uint8Array([2])), 10)) as Stored;
+    await removeUnnamedLogos(logos, other.sha256);
+    expect(await logos.list()).toEqual([other.sha256]);
+    await removeUnnamedLogos(logos, undefined);
+    expect(await logos.list()).toEqual([]);
+    expect(one.sha256).not.toBe(other.sha256);
   });
 });

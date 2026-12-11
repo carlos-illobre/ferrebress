@@ -2,13 +2,19 @@
 // de hasta 1 MB. Antes de leer el cuerpo: el permiso del ajuste `business`, el límite, que el proceso de
 // las imágenes no esté lleno y el tamaño que dice el pedido. Después: recibir a un temporal, mirar los
 // primeros bytes, achicarlo en otro proceso (ADR-023) y guardar la WebP. Devuelve su huella, que es lo
-// que guarda el ajuste; el original nunca se guarda y se borra siempre.
+// que guarda el ajuste; el original nunca se guarda y se borra siempre. Al arrancar se borran los logos
+// que ningún ajuste nombra.
 import { megabyte, settingList } from '@ferrebress/shared/contracts/administration';
 import { sniff } from '@ferrebress/shared/images/sniff';
 import type { Context } from 'hono';
 import { fail } from '../../platform/http.ts';
 import { sessionOf } from '../../platform/session.ts';
-import { type Received, type Stored, single } from '../../platform/storage/files.ts';
+import {
+  type FileStore,
+  type Received,
+  type Stored,
+  single,
+} from '../../platform/storage/files.ts';
 import { type Head, incoming } from '../../platform/storage/receive.ts';
 import type { AdministrationContext } from './context.ts';
 import { administrationSettings } from './settings.ts';
@@ -75,4 +81,11 @@ export async function logoOf(ctx: Pick<AdministrationContext, 'logos'>, id: stri
     return undefined;
   }
   return parts.length > 0 ? new Uint8Array(Buffer.concat(parts)) : undefined;
+}
+
+// Los logos que se subieron y no se guardaron, o que otro reemplazó: ningún ajuste los nombra, y la
+// factura guarda la imagen, no la huella (ADR-029; diseño de 06, § 13.10). `list` deja los de la última
+// hora, que pueden ser de una subida que todavía no se guardó.
+export async function removeUnnamedLogos(logos: FileStore, named: string | undefined) {
+  for (const sha of await logos.list()) if (sha !== named) await logos.remove(sha);
 }

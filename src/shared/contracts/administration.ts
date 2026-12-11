@@ -75,9 +75,11 @@ export const initialSettings = (): Settings =>
     settingKeys.map((key) => [key, structuredClone(settings.initialOf(key))]),
   ) as Settings;
 
-// Solo los valores, sin las versiones.
-export const valuesOf = (settings: AdministrationResponse['settings']): Settings =>
-  Object.fromEntries(settingKeys.map((key) => [key, settings[key].value])) as Settings;
+// Solo los valores, sin las versiones, de los ajustes que llegaron.
+export const valuesOf = (settings: AdministrationResponse['settings']): Partial<Settings> =>
+  Object.fromEntries(
+    Object.entries(settings).map(([key, state]) => [key, (state as SettingState).value]),
+  );
 
 // El valor tal cual se guarda: los márgenes, de mayor a menor (R4.2). `undefined` si no vale.
 export function settingValue<K extends SettingKey>(key: K, raw: unknown): Settings[K] | undefined {
@@ -103,8 +105,11 @@ export type SettingState<K extends SettingKey = SettingKey> = {
   value: Settings[K];
   version: number;
 };
+export type SettingStates = { [K in SettingKey]: SettingState<K> };
+// Solo los ajustes que la persona ve (06 · R23.4): uno de la versión completa no llega sin
+// «Administración completa».
 export type AdministrationResponse = {
-  settings: { [K in SettingKey]: SettingState<K> };
+  settings: Partial<SettingStates>;
   businessTimeZone: string;
 };
 

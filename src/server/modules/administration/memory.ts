@@ -2,10 +2,10 @@
 // reemplazan en el mismo pedido que los cambia, solo con una versión mayor. Los leen `sign-in` y
 // `device-link` en cada pedido, sin consultar la base.
 import {
-  type AdministrationResponse,
   initialSettings,
   type SettingKey,
   type SettingState,
+  type SettingStates,
   type Settings,
   settingKeyOf,
   settingKeys,
@@ -13,7 +13,7 @@ import {
 } from '@ferrebress/shared/contracts/administration';
 import type { StoredSetting } from './data.ts';
 
-export type States = AdministrationResponse['settings'];
+export type States = SettingStates;
 
 export class InvalidSetting extends Error {}
 

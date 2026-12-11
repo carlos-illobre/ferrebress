@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { businessOf, changeNeedOf, seeNeedOf } from './administration.ts';
+import { businessOf, changeNeed, changeNeedOf, seeNeedOf } from './administration.ts';
 import { can, type Need } from './can.ts';
 
 describe('quién ve y quién cambia cada ajuste (06 · R23)', () => {
@@ -21,6 +21,13 @@ describe('quién ve y quién cambia cada ajuste (06 · R23)', () => {
       expect(full(seeNeedOf(key))).toBe(true);
       expect(full(changeNeedOf(key))).toBe(true);
     }
+  });
+
+  it('06 · R23.4: uno de la completa que pide uno de varios permisos los sigue pidiendo, con «Administración completa»', () => {
+    const need = changeNeed({ change: { any: ['settings.change', 'ai.key'] }, edition: 'full' });
+    expect(need).toEqual({ all: ['administration.full'], any: ['settings.change', 'ai.key'] });
+    expect(simple(need)).toBe(false);
+    expect(full(need)).toBe(true);
   });
 });
 

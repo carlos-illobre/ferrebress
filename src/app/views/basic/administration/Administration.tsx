@@ -90,9 +90,9 @@ function Body({ view }: { view: View }) {
         <Retry view={view} />
       </div>
     );
-  if (!settings || !view.values)
+  if (!settings || !view.panelSettings)
     return <LoadState look="admin-loading" failed={view.failed} texts={texts} retry={view.retry} />;
-  const values = view.values;
+  const values = view.panelSettings;
   return (
     <div class={`admin-body ${view.fresh && view.online ? '' : 'admin-stale'}`}>
       {!(view.fresh && view.online) && (

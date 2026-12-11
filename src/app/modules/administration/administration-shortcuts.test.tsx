@@ -4,7 +4,13 @@ import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { online } from '../../platform/server/api.ts';
 import { startKeyboard } from '../../testing/keyboard/start.ts';
-import { openAdministration, saveOf, tab } from '../../views/basic/administration/kit.tsx';
+import {
+  initial,
+  openAdministration,
+  saveOf,
+  seller,
+  tab,
+} from '../../views/basic/administration/kit.tsx';
 import { keyShown } from '../../views/basic/kit.ts';
 
 const alt = (letter: string) =>
@@ -33,6 +39,20 @@ describe('Administración con los atajos', () => {
       await waitFor(() => expect(tab(name).getAttribute('aria-selected')).toBe('true'));
       expect(keyShown(tab(name))).toBe(letter);
     }
+  });
+
+  it('06 · R23.4: la tecla de un ajuste que no llegó no hace nada', async () => {
+    const { roundingStep, quickMargins } = initial.settings;
+    openAdministration(
+      { '/api/administration': { body: { ...initial, settings: { roundingStep, quickMargins } } } },
+      { ...seller, permissions: ['settings.change'] },
+    );
+    await screen.findByRole('tab', { name: /Márgenes/ });
+    alt('M');
+    await waitFor(() => expect(tab(/Márgenes/).getAttribute('aria-selected')).toBe('true'));
+    alt('S');
+    alt('V');
+    expect(tab(/Márgenes/).getAttribute('aria-selected')).toBe('true');
   });
 
   it('app-E12: sin conexión, Alt R reintenta en lugar de elegir el redondeo', async () => {

@@ -29,7 +29,7 @@ import { administrationSettings } from './settings.ts';
 
 export type { Confirm, Note } from './schemas.ts';
 
-import { settingGroups, useAdminLinkRows } from './list-rows.ts';
+import { offers, settingGroups, shownPanel, useAdminLinkRows } from './list-rows.ts';
 import { type NumberSetting, typedNumber } from './logic.ts';
 import { confirmLines, marginLines, roundingLines } from './panel-lines.ts';
 import { type Panel, panels } from './texts.ts';
@@ -126,8 +126,8 @@ function useChoose(setPanel: Shown['setPanel']) {
 
 // Lo escrito en una caja se guarda al salir, si cambió (diseño de 06, § 7): un margen rápido (R4) o
 // un ajuste de las listas (R8).
-// Las cajas se dibujan solo con los valores a la vista: `values` siempre está al escribir.
-function typing(save: ReturnType<typeof useSave>, values: Settings | undefined) {
+// Las cajas se dibujan solo con los valores de su panel a la vista: están al escribir.
+function typing(save: ReturnType<typeof useSave>, values: Partial<Settings> | undefined) {
   const settings = values as Settings;
   return {
     typeSetting: (key: NumberSetting, text: string) => {
@@ -147,19 +147,21 @@ function typing(save: ReturnType<typeof useSave>, values: Settings | undefined) 
 }
 
 // Los paneles del redondeo, su confirmación y los márgenes, resueltos (panel-lines.ts).
+// Sin el redondeo a la vista no hay ninguno de los tres.
 function panelsOf(seen: {
-  values: Settings | undefined;
+  values: Partial<Settings> | undefined;
   prices: RoundingResponse | undefined;
   looking: { key: SettingKey; value: number } | undefined;
   asked: Confirm | null;
-  now: number | undefined;
 }) {
   const { values, prices, looking, asked } = seen;
-  const step = looking?.key === 'roundingStep' ? looking.value : values?.roundingStep;
+  const now = values?.roundingStep;
+  if (now === undefined) return {};
+  const step = looking?.key === 'roundingStep' ? looking.value : now;
   return {
-    rounding: values && roundingLines(prices, values.roundingStep, step as number),
-    confirm: asked && seen.now !== undefined ? confirmLines(prices, seen.now, asked) : undefined,
-    margins: values && marginLines(values),
+    rounding: roundingLines(prices, now, step),
+    confirm: asked ? confirmLines(prices, now, asked) : undefined,
+    margins: values?.quickMargins && marginLines(values.quickMargins, now),
   };
 }
 
@@ -175,24 +177,23 @@ function useModel() {
   const save = useSave(shown, editable);
   const seen = useLastSeen(who as object, query.data);
   const data = query.data ?? (query.failed ? seen?.data : undefined);
-  // Los valores de lo que se ve, sin sus versiones.
+  // Los valores de lo que llegó, sin sus versiones: solo los ajustes que la persona ve (R23.4).
   const values = data && valuesOf(data.settings);
   const clock = useClock();
   return {
-    ...{ data, values },
+    data,
+    // Lo que lee el panel que se muestra: siempre uno cuyos ajustes llegaron (shownPanel).
+    panelSettings: values as Settings | undefined,
     // La lista de la izquierda, resuelta: los ajustes en grupos y las páginas de abajo.
     groups: values ? settingGroups(values, clock) : [],
-    ...panelsOf({
-      values,
-      prices: preview.data,
-      looking,
-      asked,
-      now: data?.settings.roundingStep.value,
-    }),
+    ...panelsOf({ values, prices: preview.data, looking, asked }),
     links: useAdminLinkRows(),
     seenAtShown: formatTime(seen?.at as Date),
     ...{ fresh: !!query.data, failed: query.failed, retry: query.invalidate },
-    ...{ prices: preview.data, panel, setPanel, said, asked, looking, setLooking },
+    panel: values ? shownPanel(values, panel) : panel,
+    // Si el panel se ofrece: sus ajustes llegaron.
+    offers: (one: Panel) => !!values && offers(values, one),
+    ...{ prices: preview.data, setPanel, said, asked, looking, setLooking },
     ...{ canChange, editable, online, save, clock, holders: useHolders(canChange) },
     ...useChoose(setPanel),
     ...typing(save, values),

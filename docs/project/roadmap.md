@@ -325,7 +325,8 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   existe; la regla es la misma (lo que no se ve vale igual), pero el escenario nombra el tope.
 - [ ] T179 [agente] El PDF de la factura con el logo en WebP: E1a.24 guarda el logo como lo achica el
   proceso de las imágenes, una WebP de 600 px. Quien arme el PDF (sales-invoicing.md) mira que su biblioteca
-  lea WebP o lo convierte al armarlo; si no, se agrega a `platform/images/` una salida PNG.
+  lea WebP o lo convierte al armarlo; si no, se agrega a `platform/images/` una salida PNG. La factura
+  guarda en su foto la imagen del logo, no su huella: al arrancar se borran los logos que el ajuste no nombra.
 - [ ] T180 [carlos] Un ajuste de «Administración completa» pedido por quien no la tiene: el paquete pide
   `403` anotado y también que lo que no se ve dé `404` (administration.md § 13.3 y § 13.10). E1a.24 contesta
   `404` sin anotarlo, como una clave que no existe, y da `403` anotado a quien lo ve sin «Cambiar los

@@ -64,9 +64,7 @@ export function registerRoutes(ctx: AdministrationContext) {
 
   http.get('/api/administration', sessions.require, (c) =>
     c.json<AdministrationResponse>({
-      settings: shownTo(ctx.memory.states(), (key) =>
-        can(personOf(c), seeNeedOf(key)),
-      ) as AdministrationResponse['settings'],
+      settings: shownTo(ctx.memory.states(), (key) => can(personOf(c), seeNeedOf(key))),
       businessTimeZone: businessTimeZone(),
     }),
   );

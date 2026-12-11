@@ -20,11 +20,8 @@ export const vatConditions = {
 export const businessShown = (raw: unknown): string =>
   (raw as { legalName?: string } | undefined)?.legalName ?? 'sin cargar';
 
-const text = (max: number) =>
-  z.string().check(
-    z.maxLength(max),
-    z.refine((value) => value.trim() !== ''),
-  );
+// Se guardan sin los espacios de los costados; solo espacios es vacío.
+const text = (max: number) => z.string().check(z.trim(), z.minLength(1), z.maxLength(max));
 
 export const administrationSettings = [
   {
@@ -38,7 +35,7 @@ export const administrationSettings = [
     schema: z.strictObject({
       legalName: text(businessTextMax.legalName),
       // Sin decirlo, vacío.
-      name: z._default(z.string().check(z.maxLength(businessNameMax)), ''),
+      name: z._default(z.string().check(z.trim(), z.maxLength(businessNameMax)), ''),
       address: text(businessTextMax.address),
       vatCondition: z.enum(Object.keys(vatConditions) as [keyof typeof vatConditions]),
       pointOfSale: z.int().check(z.minimum(1), z.maximum(99_999)),

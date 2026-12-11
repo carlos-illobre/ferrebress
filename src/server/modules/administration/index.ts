@@ -9,7 +9,7 @@ import {
 } from '@ferrebress/shared/contracts/administration';
 import type { ServerModule } from '../../platform/modules.ts';
 import { type AdministrationDependencies, createAdministrationContext } from './context.ts';
-import { logoOf } from './logo.ts';
+import { logoOf, removeUnnamedLogos } from './logo.ts';
 import { createMemory } from './memory.ts';
 import { createSettings } from './migrations/001-settings.ts';
 import { stepInCents } from './migrations/002-step-cents.ts';
@@ -44,8 +44,9 @@ export function createAdministrationModule(dependencies: AdministrationDependenc
       const ctx = createAdministrationContext(platform, memory, dependencies);
       // Si no se pueden leer o no valen, el servidor no arranca (diseño de 06, § 2).
       memory.load(await ctx.data.all());
-      // Al arrancar, nada se está recibiendo.
+      // Al arrancar, nada se está recibiendo; y un logo que ningún ajuste nombra no se usa más.
       await ctx.logos.clearReceived();
+      await removeUnnamedLogos(ctx.logos, memory.settings().business?.logo);
       logos = ctx;
       registerRoutes(ctx);
     },

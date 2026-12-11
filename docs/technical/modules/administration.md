@@ -434,6 +434,11 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   gastos, que se dan de baja, 06 · R20.2; el CUIT y el certificado de ARCA, 06 · R16.3) lo pone su dueño en
   el lugar nuevo `administration.panels` (`{ id, group, need, panel }`), con su propia ruta.
 - **Sin permiso de cambiar** (E02, E05) y **sin conexión** (E06, E07): como hoy.
+- **Solo lo que llega:** el tipo de la respuesta dice que puede faltar cualquier ajuste
+  (`Partial<SettingStates>`). La lista muestra solo los ajustes que llegaron y un grupo sin ninguno no va;
+  un panel se ofrece (en la lista y con su atajo) solo si llegaron todos los ajustes que muestra
+  (`offers`, en `list-rows.ts`), y si el elegido no se ofrece se muestra el primero que sí. La zona no es
+  un ajuste: la ve cualquiera.
 
 ### 13.6 Seguridad
 
@@ -528,7 +533,11 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   proceso lleno, `503 logo-busy`); el servidor lo achica con `platform/images/`, en el mismo proceso que
   las fotos (lo pasa el catálogo al armarse), a una WebP de 600 px de lado más largo y 100 KB como mucho
   (`settings.ts`), la guarda en la carpeta `logos` del almacén y devuelve su huella, que es lo que guarda
-  el ajuste. El original no se guarda.
+  el ajuste. El original no se guarda. Al arrancar se borran los de `logos`
+  que el ajuste no nombra (los que se subieron y no se guardaron, y los reemplazados), salvo los de la
+  última hora. Los documentos de hoy (el presupuesto, el resumen de cuenta) leen el logo de hoy; la factura
+  y la nota de crédito se arman solo con lo que guardaron al emitirse (ADR-029), así que guardan la imagen
+  del logo, no su huella.
 - **En Quién hizo qué,** un `settings.changed` de un ajuste que la persona no ve sale con el antes y el
   después tapados, con la marca de tapado en el texto (`changeOf`).
 

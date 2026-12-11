@@ -1,7 +1,7 @@
 // Lo que muestran los paneles del redondeo, su confirmación y los márgenes rápidos (06 · R3, R4),
 // resuelto para cualquier vista: cuántos precios cambian con el paso que se mira, cómo quedan unos
 // ejemplos (sin precios, el de la regla), a cuánto vende cada tecla y dónde queda la zona del negocio.
-import type { RoundingResponse, Settings } from '@ferrebress/shared/contracts/administration';
+import type { RoundingResponse } from '@ferrebress/shared/contracts/administration';
 import { noRounding } from '@ferrebress/shared/contracts/administration';
 import { centsText, priceText, stepText } from '@ferrebress/shared/money/money';
 import { exampleCost, roundedTo, sellsAt, shown, thousands } from './logic.ts';
@@ -62,17 +62,15 @@ export const confirmLines = (
   })),
 });
 
-export const marginLines = (settings: Settings) => ({
-  keys: settings.quickMargins.map((margin, i) => ({
+// `step`, el paso del redondeo de ahora.
+export const marginLines = (margins: readonly number[], step: number) => ({
+  keys: margins.map((margin, i) => ({
     number: i + 1,
     label: texts.margins.key(i + 1),
     value: thousands(margin),
-    sells: priceText(sellsAt(margin, settings.roundingStep), settings.roundingStep),
+    sells: priceText(sellsAt(margin, step), step),
   })),
-  example: texts.margins.example(
-    priceText(exampleCost, 100),
-    shown('roundingStep', settings.roundingStep),
-  ),
+  example: texts.margins.example(priceText(exampleCost, 100), shown('roundingStep', step)),
 });
 
 // Dónde queda la zona: «America/Argentina/Buenos_Aires», «Buenos Aires».

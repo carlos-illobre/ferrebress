@@ -40,6 +40,18 @@ describe('los datos del negocio (06 · R16.2)', () => {
     expect(accepts({ ...valid, name: 'a'.repeat(121) })).toBe(false);
   });
 
+  it('06 · R16.2: los textos, también el nombre de fantasía, se guardan sin los espacios de los costados', () => {
+    const saved = (field: string, raw: string) => {
+      const parsed = settings.valueOf('business', { ...valid, [field]: raw });
+      return (parsed as { value: Record<string, string> }).value[field];
+    };
+    expect(saved('name', '  Ferretería El Tornillo ')).toBe('Ferretería El Tornillo');
+    expect(saved('name', '   ')).toBe('');
+    expect(saved('name', ` ${'a'.repeat(120)} `)).toBe('a'.repeat(120));
+    for (const [field, max] of Object.entries(businessTextMax))
+      expect(saved(field, ` ${'a'.repeat(max)} `)).toBe('a'.repeat(max));
+  });
+
   it('06 · R16.2: el país no es un dato que se carga', () => {
     expect(accepts({ ...valid, countryCode: 'AR' })).toBe(false);
   });
