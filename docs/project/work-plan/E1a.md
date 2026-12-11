@@ -81,7 +81,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.56 | Administración, armada con la biblioteca | 14 | E1a.45, E1a.62, E1a.63, E1a.67 | Libre | medio |
 | E1a.57 | Configuración → Atajos de teclado, armada con la biblioteca | 12 | E1a.40, E1a.62, E1a.64, E1a.65 | Libre | medio |
 | E1a.58 | «Sin permiso», el vacío y «Algo salió mal», armados con la biblioteca | 15 | E1a.33, E1a.54, E1a.55, E1a.65 | Libre | medio |
-| E1a.59 | La biblioteca C0: la página de muestra | 8 | E1a.50, E1a.51 | Libre | alto |
+| E1a.59 | La biblioteca C0: la página de muestra | 8 | E1a.50, E1a.51 | En curso | alto |
 | E1a.60 | La biblioteca C1: la base | 9 | E1a.59 | Libre | alto |
 | E1a.61 | La biblioteca C2: las capas | 10 | E1a.60 | Libre | alto |
 | E1a.62 | La biblioteca C3: el marco de la computadora | 11 | E1a.60, E1a.61 | Libre | alto |
