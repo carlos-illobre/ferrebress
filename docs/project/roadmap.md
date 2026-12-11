@@ -351,6 +351,12 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   mismo»): la aplicación ya no muestra cerrar sus sesiones ni quitar su celular en Usuarios, pero el servidor
   (`sign-in/access/users-routes.ts`) solo lo rechaza a quien tiene menos (`outranked`); que lo rechace
   también cuando lo pide él mismo, con su texto, y su prueba. Quedó fuera de E1a.30, que no toca `sign-in`.
+  **Antes, Carlos:** así escrita, la regla tampoco le deja cortar su propio celular perdido («Se perdió un
+  celular» es quitarle el celular con huella), y las pruebas de 02 · R5.6 (`sign-in/codes/codes.test.ts`,
+  `sign-in/access/access.test.ts`) hacen justo eso con el único Superadministrador: con un celular robado,
+  la única cuenta con todo no lo podría cortar. Opciones: que «tampoco él mismo» valga solo para cerrar
+  sesiones y quitar la huella desde la tarjeta, no para el celular perdido; o que valga para todo, y esas
+  pruebas cambien.
 - [ ] T186 [carlos] Lo cerrado en otro rol: Zócalo 02 · R7.14 deja que quien tiene un permiso del
   Superadministrador se lo sume a otro rol (E1a.30 lo controla así), pero el arranque de los roles (users.md
   § 25.3, paso 4) se lo saca a todo rol que no sea el Superadministrador en el arranque siguiente. Decidir
