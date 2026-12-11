@@ -1,6 +1,7 @@
 // Las rutas de Administración (diseño de 06, § 3 y § 13.3): ver los ajustes, con sesión y sin permiso
 // (R1.2), solo los que cada uno ve (R23.4); el panel de lo que cambia un ajuste que pide confirmar; y
-// cambiar uno, con lo que pide ese ajuste. Un ajuste que la persona no ve no existe para ella (`404`).
+// cambiar uno, con lo que pide ese ajuste. Un ajuste que la persona no ve no existe para ella (`404`), y
+// pedir cambiarlo queda anotado como rechazado (06 · R23.4, E114).
 import {
   type AdministrationResponse,
   type SettingKey,
@@ -27,11 +28,23 @@ import { changeStep } from './steps.ts';
 const personOf = (c: Context) => ({ permissions: permissionsOf(c) });
 const keyOf = (c: Context) => settingKeyOf(c.req.param('key') as string) as SettingKey;
 
-// La clave se busca en la lista fija, y solo si la persona la ve; otra no existe (§ 3, § 13.3).
-const visibleKey: MiddlewareHandler = async (c, next) => {
-  const key = settingKeyOf(c.req.param('key') as string);
-  return key && can(personOf(c), seeNeedOf(key)) ? next() : fail(c, 404, 'not-found');
-};
+// La clave se busca en la lista fija, y solo si la persona la ve; otra no existe (§ 3, § 13.3). Un ajuste
+// que existe y no ve contesta igual, pero el intento se anota, una vez por ventana y por persona: solo
+// llega armando el pedido a mano (06 · R23.4, E114). Una clave inventada no se anota.
+const visibleKey =
+  (ctx: AdministrationContext): MiddlewareHandler =>
+  async (c, next) => {
+    const key = settingKeyOf(c.req.param('key') as string);
+    if (key && can(personOf(c), seeNeedOf(key))) return next();
+    if (key)
+      ctx.recordOnce(
+        c,
+        `administration:not-visible:${sessionOf(c).userId}`,
+        'administration.rejected',
+        { data: { reason: 'not-visible' } },
+      );
+    return fail(c, 404, 'not-found');
+  };
 
 // Cambiar el redondeo recalcula todos los precios: además, su propio límite (diseño de 07, § 9).
 const roundingLimit =
@@ -85,7 +98,7 @@ export function registerRoutes(ctx: AdministrationContext) {
   http.post(
     '/api/administration/settings/:key',
     sessions.require,
-    visibleKey,
+    visibleKey(ctx),
     allowedToChange(ctx),
     limited,
     roundingLimit(ctx),

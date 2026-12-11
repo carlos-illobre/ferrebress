@@ -93,7 +93,8 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
   nombres de las personas siguen en `holders`, que pide «Ver las personas».
 - **Errores del `POST`:**
   - `403 forbidden`, con el permiso, como cualquier ruta (R1.5, E03, E05).
-  - `404`: una clave que no está en la lista.
+  - `404`: una clave que no está en la lista, o un ajuste que la persona no ve; este último queda anotado
+    como `administration.rejected` con el motivo `not-visible` (06 · R23.4, E114).
   - `400 invalid-setting`, con el rango o las opciones: un valor que no cumple § 2 (R2.2, E24, E27, E28, E37,
     E38).
   - `409 setting-changed`, con el valor y la versión de ahora y el nombre de quien lo cambió (R2.3, E12): una
@@ -390,11 +391,12 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 | Ruta | Cambia |
 |---|---|
 | `GET /api/administration` | Devuelve solo los ajustes que la persona ve: `can(person, def.see)` y, si `edition` es `full`, también `administration.full` (06 · R23.4). Sigue sin pedir un permiso para entrar (Zócalo 06 · R1.2): sin ningún ajuste visible, devuelve la zona horaria y los grupos vacíos no van |
-| `POST /api/administration/settings/:key` | Pide `def.change` y, si `edition` es `full`, `administration.full`; si `reauth`, además la confirmación reciente (`confirmed`, como Usuarios); `403` con el permiso que falta, anotado. Un ajuste que la persona no ve da `404`, igual que uno que no existe |
+| `POST /api/administration/settings/:key` | Pide `def.change` y, si `edition` es `full`, `administration.full`; si `reauth`, además la confirmación reciente (`confirmed`, como Usuarios); `403` con el permiso que falta, anotado. Un ajuste que la persona no ve da `404`, igual que uno que no existe, y el intento queda como `administration.rejected` (`reason: 'not-visible'`), una vez por ventana y por persona; una clave inventada no se anota (06 · R23.4, E114) |
 | Confirmar | Un ajuste con `confirm` sin `confirmed` da `409 confirm-prices` con cuántos precios cambian (los dos que confirman, el redondeo y la cotización, cambian precios); con el número visto, el dueño aplica dentro de la misma transacción; si ya no es el de ahora, vuelve a preguntar (E41). Sin su dueño, `503 setting-unavailable` |
 | `POST /api/administration/business/logo` | Sube el logo de los datos del negocio (abajo, § 13.10); pide lo que pide cambiar `business` |
 
-- **El orden del `POST`:** sesión; la clave, en la lista y visible para la persona (si no, `404`); lo que
+- **El orden del `POST`:** sesión; la clave, en la lista y visible para la persona (si no, `404`; si está
+  en la lista y no la ve, además el rechazo anotado); lo que
   pide cambiarla, armado una vez por clave (`steps.ts`: el permiso y, si pide `reauth`, la confirmación
   reciente); los límites; el cuerpo. Quién ve y quién cambia cada ajuste (`seeNeedOf`, `changeNeedOf`,
   en `contracts/administration.ts`) lo usan la ruta, Quién hizo qué y la pantalla.
@@ -511,7 +513,7 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 2. **El servidor:** `GET` filtrado por `see` y la edición, `POST` con `change`, `full` y `reauth`,
    `SettingConfirmations` en lugar de `PriceRecalculator`, el evento. Pruebas: Zócalo 06 · E100, E101, E107
    y 06 · E100, E101, E107 (lo que no se ve vale igual y vuelve a verse con el permiso); un ajuste `full`
-   no viaja sin el permiso y su `POST` da `403` anotado; `reauth` sin confirmación; el evento sale solo
+   no viaja sin el permiso y su `POST` da `404` anotado (E114); `reauth` sin confirmación; el evento sale solo
    después de confirmar; E18 a E22 y E41 con el puerto de mentira. Depende de 1 y del paso `reauth`
    ([sign-in.md](sign-in.md), § 18.5, tarea 14), que va en la misma entrega.
 3. **La vista 1.5,** los accesos directos y los dos lugares. Pruebas: E91, E92, E95, E96, E97, E103 a E106

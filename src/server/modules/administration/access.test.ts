@@ -48,7 +48,27 @@ describe('lo que ve cada uno en Administración', () => {
     expect(kit.server.administration.settings().pairingDays).toBe(30);
   });
 
-  it('06 · R23.4: quien lo ve pero no tiene «Administración completa» recibe `403` anotado', async () => {
+  it('06 · E114: pedir cambiar un ajuste que no ve da `404`, como una clave inventada, y queda anotado como rechazado', async () => {
+    const { id, device } = await kit.person([manager]);
+    const before = kit.audited('administration.rejected').length;
+    expect(await save('pairingDays', { value: 15, version: 0 }, device)).toMatchObject({
+      status: 404,
+      body: { error: 'not-found' },
+    });
+    expect(kit.audited('administration.rejected').at(-1)).toMatchObject({
+      actor: { userId: id },
+      data: { reason: 'not-visible' },
+    });
+    // Insistir no llena Quién hizo qué: una vez por ventana.
+    await save('pairingDays', { value: 16, version: 0 }, device);
+    expect(kit.audited('administration.rejected')).toHaveLength(before + 1);
+    // Una clave que no existe no es un intento sobre un ajuste: no se anota.
+    expect((await save('inventada', { value: 1, version: 0 }, device)).status).toBe(404);
+    expect(kit.audited('administration.rejected')).toHaveLength(before + 1);
+    expect(kit.server.administration.settings().pairingDays).toBe(30);
+  });
+
+  it('06 · R23.4: quien ve un ajuste de la completa pero no tiene «Cambiar los ajustes» recibe `403` anotado', async () => {
     // Ve los ajustes (los de la completa piden `administration.full`) pero no los cambia: sin
     // «Cambiar los ajustes», el permiso que falta es ese.
     const { id, device } = await kit.person([full]);

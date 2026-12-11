@@ -766,7 +766,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** cada persona recibe solo los ajustes que puede ver; los de «Administración completa» no
   viajan sin el permiso; cambiar el redondeo sigue pidiendo confirmar cuántos precios cambian.
 - **Terminado cuando:** Zócalo 06 · E100, E101 y E107; 06 · E100, E101 y E107; 06 · E18 a E22 y E41 con el
-  puerto de mentira; un ajuste `full` da `403` anotado; `reauth` sin confirmación, y
+  puerto de mentira; un ajuste `full` pedido por quien no lo ve da `404` anotado (06 · E114); `reauth` sin
+  confirmación, y
   `administration.rejected` en el catálogo de Quién hizo qué con el texto de `confirm-first`, como
   `users.rejected` (la prueba del catálogo lo pide en cuanto Administración usa `reauth`); un
   `settings.changed` se tapa con el `see` de su ajuste (`audit-log.md` § 14.3), con una prueba que lo
@@ -777,7 +778,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   uno más grande se rechaza, con su prueba), que el servidor achica con `platform/images/` al tamaño de la
   factura y guarda, y devuelve el identificador que guarda el ajuste `business` (06 · R16.2;
   administration.md, tarea 5); `pnpm check`.
-- **Ojo:** un ajuste que la persona no ve da `404`, igual que uno que no existe. Lo que no se ve vale
+- **Ojo:** un ajuste que la persona no ve da `404`, igual que uno que no existe, y el intento queda
+  anotado como rechazado (06 · R23.4, E114); una clave inventada no se anota. Lo que no se ve vale
   igual (quien lo usa lo lee de la fachada sin mirar quién lo ve). Sin el dueño de un ajuste con
   `confirm`, no se puede cambiar. **Lo que decidió Carlos** (§ 12): sin precios, «Todavía no hay
   precios»; si cambió el número de precios, se vuelve a preguntar; sin prueba de punta a punta de E33.

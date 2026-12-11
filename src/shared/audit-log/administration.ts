@@ -90,8 +90,9 @@ export const administrationTypes = {
       ];
     },
   },
-  // Un ajuste que pide volver a identificarse, sin la confirmación reciente (06 · R1.4): lo anota el
-  // paso `reauth` con el tema de Administración, como los rechazos de Usuarios.
+  // Un ajuste que pide volver a identificarse, sin la confirmación reciente (06 · R1.4), que anota el paso
+  // `reauth` con el tema de Administración, como los rechazos de Usuarios; o pedir cambiar uno que la
+  // persona no ve (06 · R23.4, E114), que contesta como si no existiera.
   'administration.rejected': {
     group: 'refused',
     tone: 'amber',

@@ -242,4 +242,12 @@ describe('un ajuste en Quién hizo qué, para quien no lo ve (06 · R23.4; dise�
     );
     expect(read(rejected.says({ ...event, data: {} }))).toBe('No se pudo cambiar un ajuste');
   });
+
+  it('06 · E114: pedir cambiar un ajuste que no ve queda rechazado, con su porqué', () => {
+    const rejected = entryOf('administration.rejected');
+    const event = { ...view('business'), type: 'administration.rejected' };
+    expect(read(rejected.says({ ...event, data: { reason: 'not-visible' } }))).toBe(
+      'No se pudo cambiar un ajuste: es un ajuste que no puede ver',
+    );
+  });
 });

@@ -11,6 +11,7 @@ export const refusals: Record<string, string> = {
   'email-taken': 'el correo ya lo tiene otra persona',
   'already-entered': 'esa persona ya entró',
   'not-found': 'no existe',
+  'not-visible': 'es un ajuste que no puede ver',
   'no-roles': 'le faltaba algún rol',
   'role-name-taken': 'ya hay un rol con ese nombre',
   'role-in-use': 'alguien tiene ese rol',

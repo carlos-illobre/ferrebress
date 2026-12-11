@@ -292,7 +292,7 @@ Van en el grupo de los precios (R1.3).
 ## 23. Lo que ve cada rol
 
 - **R23.1** **Lo de Ferrebress en la versión simplificada de Administración,** que ve cualquiera que entra a Administración: el redondeo (R3), los márgenes rápidos (R4), los datos del negocio, el CUIT y el certificado de ARCA y el monto para pedir el DNI (R16.1), las categorías de gastos (R20.2, R20.3) y el fondo para el cambio (R20.1), que cada cierre de caja propone (14 · R5.1); y el acceso a Lectores (08).
-- **R23.4** **Con el permiso «Administración completa»** (02 · R9.2): los demás ajustes de Ferrebress (R8, R12, R14.4, R15, R17 a R19, R20.1 salvo el fondo para el cambio, y los demás de R16.1: el plazo de una factura pendiente y los días del enlace a la factura) y Archivos de listas (R10). Quien no lo tiene no los ve ni los cambia; valen igual, con el valor que tengan, y cada archivo de una lista se borra solo, como dice R8.
+- **R23.4** **Con el permiso «Administración completa»** (02 · R9.2): los demás ajustes de Ferrebress (R8, R12, R14.4, R15, R17 a R19, R20.1 salvo el fondo para el cambio, y los demás de R16.1: el plazo de una factura pendiente y los días del enlace a la factura) y Archivos de listas (R10). Quien no lo tiene no los ve ni los cambia; valen igual, con el valor que tengan, y cada archivo de una lista se borra solo, como dice R8. Si igual pide cambiar uno, armando el pedido a mano, el servidor contesta como si el ajuste no existiera y anota el intento como rechazado en Quién hizo qué (Zócalo 06 · R1.5; 05 · R1.2).
 - **R23.6** **La cotización del dólar y los días sin cambiarla (R14.1 a R14.3):** los ve quien tiene el permiso «Productos en dólares» (02 · R9.2).
 
 ## Escenarios
@@ -451,3 +451,6 @@ Van en el grupo de los precios (R1.3).
   Administración, **entonces** arriba dice que hace falta «Cambiar los ajustes» y qué roles lo tienen
   (por ejemplo, «Administrador»), sin los nombres de las personas, y no queda ningún intento rechazado en
   Quién hizo qué (R1.2).
+- **E114** **Dado** una persona sin «Administración completa», **cuando** le manda al servidor un cambio
+  de un ajuste de la versión completa, **entonces** no cambia nada, el servidor contesta como si el
+  ajuste no existiera y en Quién hizo qué queda el intento rechazado, una vez aunque insista (R23.4).

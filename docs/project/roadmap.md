@@ -324,10 +324,9 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   proceso de las imágenes, una WebP de 600 px. Quien arme el PDF (sales-invoicing.md) mira que su biblioteca
   lea WebP o lo convierte al armarlo; si no, se agrega a `platform/images/` una salida PNG. La factura
   guarda en su foto la imagen del logo, no su huella: al arrancar se borran los logos que el ajuste no nombra.
-- [ ] T180 [carlos] Un ajuste de «Administración completa» pedido por quien no la tiene: el paquete pide
-  `403` anotado y también que lo que no se ve dé `404` (administration.md § 13.3 y § 13.10). E1a.24 contesta
-  `404` sin anotarlo, como una clave que no existe, y da `403` anotado a quien lo ve sin «Cambiar los
-  ajustes». Confirmar que así queda, o anotar también el intento.
+- [x] T180 [carlos] Un ajuste de «Administración completa» pedido por quien no la tiene: contesta `404`,
+  como una clave que no existe, y anota el intento como `administration.rejected` (06 · R23.4, E114;
+  administration.md § 13.3); a quien lo ve sin «Cambiar los ajustes», `403` anotado.
 - [ ] T181 [agente] Quién hizo qué y la cinta en la 1.5 (E1a.29), en un navegador de verdad: las capturas en
   claro y oscuro, en la computadora y el celular, con una acción tapada y una «vía IA», van con las de T172
   y T176, en E1a.34, cuando E1a.35 monte la 1.5; que la pantalla, la cinta y sus íconos se bajen al abrir la
