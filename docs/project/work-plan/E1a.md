@@ -67,11 +67,12 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | En curso | medio |
 | E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | En curso | alto |
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
-| E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
-| E1a.44 | Las capturas del marco y de Quién hizo qué en la 1.5 | 6 | E1a.32, E1a.34, E1a.35 | Libre | medio |
+| E1a.43 | Cierre de la entrega | 8 | Todos los anteriores | Libre | alto |
+| E1a.44 | Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5 | 7 | E1a.32, E1a.34, E1a.35, E1a.39 | Libre | medio |
 | E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | En curso | medio |
+| E1a.46 | Quién hizo qué: «Otras N» y las fechas en botones (T182) | 6 | E1a.29 | Libre | medio |
 
-La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.43.
+La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.44 → E1a.43.
 
 **Lo que se mudó:** E1a.42 (el paso `reauth`) llegó de E7.04; el cierre es E1a.43.
 
@@ -1157,42 +1158,66 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 
 - **Diseño:** `users.md`, tarea 16; de la tarea 17, la opción de Más de Usuarios (`moreOption`).
 - **Depende de:** E1a.22, E1a.25, E1a.29 y E1a.30.
-- **Ola:** 6 (va a la vez que E1a.37, E1a.40 y E1a.41).
-- **Código común:** toma `src/app/modules/audit-log/` (la cinta y los filtros de fecha), sus vistas
-  (`src/app/views/v15/audit-log/` y `views/basic/audit-log/`) y sus conductores de pruebas; y
-  `src/app/assembly/more.ts` (la pestaña de Usuarios y la de Roles reciben su dirección y su `import()`).
-  Los ayudantes de prueba del servidor (`src/server/testing/`) y la configuración del armado
-  (`vite.config.ts`, `vitest.config.ts`, `src/app/vitest.v15.config.ts`) no los toma: si hace falta
-  tocarlos, se avisa a quien coordina antes.
+- **Ola:** 6 (va a la vez que E1a.37, E1a.40, E1a.41, E1a.45 y E1a.46).
+- **Código común:** toma `src/app/assembly/more.ts` (la pestaña de Usuarios y la de Roles reciben su
+  dirección y su `import()`), `src/app/modules/frame/registry/visible.ts` (la pestaña de una dirección es la
+  más larga que la contiene: `/users/roles` es de Roles, no de Usuarios), `src/app/views/v15/ui/icon/` (los
+  íconos de los permisos) y `src/app/vitest.v15.config.ts` (suma `users` a `passed`, con sus dos
+  conductores; E1a.45 suma `administration` en la misma línea: quien sube segundo junta las dos). Los
+  ayudantes de prueba del servidor (`src/server/testing/`) y la configuración del armado (`vite.config.ts`,
+  `vitest.config.ts`) no los toma: si hace falta tocarlos, se avisa a quien coordina antes.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/02-users/summary.md`; `rules.md` R9.2 y R9.3; `screens.md`.
-  2. `users.md` § 20 (el teclado de hoy) y § 25.7.
+  1. `docs/chapters/02-users/summary.md`; `rules.md` R7.14 a R7.16, R9.2 y R9.3; `screens.md`.
+  2. `users.md` § 20 (el teclado de hoy), § 25.5 y § 25.7.
   3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/desktop/users/`, `phone/users/`, `desktop/roles/` y `phone/roles/`;
      `screens.md`, «02 · Personas».
   5. ADR-026.
   6. Reutiliza: los modelos de `src/app/modules/users/` y `users/roles/` (`draft.ts`, `search.ts`), que no
-     cambian; las piezas del kit; `shortcuts/keys.ts` de E1a.17.
+     cambian salvo lo cerrado (T187); las piezas del kit; `shortcuts/keys.ts` de E1a.17.
 - **Entrega:** con `?view=v15`, Más → Usuarios con sus pestañas Usuarios, Roles y Quién hizo qué, cada una
-  con su permiso; la tarjeta muestra sesiones y celulares solo con «Cortar sesiones y huellas».
-  Y lo que la maqueta de Quién hizo qué muestra y el modelo no daba, con el cambio del diseño de 05
-  (audit-log.md § 14.5): en el celular, la cinta con las seis personas con más acciones y «Otras N», que
-  se abre y se vuelve a juntar (05 · R4.11, E63); y las fechas como botones juntos (Hoy, Ayer, Esta
-  semana, Este mes y Elegir), en la computadora y en la hoja del celular, en las dos vistas.
-- **Terminado cuando:** 02 · E81, E86 y E87 (leídos con 02 · R9.3); las pruebas de los escenarios
-  de hoy de Usuarios y Roles con los conductores de la 1.5; las capturas en claro y oscuro, en el celular
-  y la computadora; la pestaña Roles se baja al abrirse (users.md § 22); cada permiso y cada grupo lleva el
-  ícono de la maqueta (`people.js`; los de `frame/permission-icons.ts`, que compara
-  `permission-icons.test.ts`), y Roles y «Sin permiso» de la 1.5 dibujan todos los de
-  `permission-icons.ts`, también los que hoy llegan solo con otras pantallas (`calculator`, `calendar`,
-  `history` y los demás de los juegos que se bajan a pedido), con una prueba que lo mira; Quién hizo qué,
-  su cinta y sus íconos se bajan al abrir su pestaña (audit-log.md § 10; T181), por debajo de 40 KB;
-  05 · E63, con su prueba en las dos vistas, y los escenarios de los filtros de fecha con los
-  botones
-  (meta «Abrir una pantalla»); `pnpm check`.
+  con su permiso; la tarjeta muestra sesiones y celulares solo con «Cortar sesiones y huellas». Y en la
+  pantalla de un rol, en las dos vistas, lo cerrado (T187; 02 · E96, R7.14 a R7.16): en el rol
+  Superadministrador, sus permisos propios tildados y sin poder destildarse; para quien no los tiene, esas
+  casillas sin poder tocarse, con el porqué en «?», también en el selector de roles; en otro rol, no se
+  ofrecen. El rol de la lista dice si es el Superadministrador (`RoleRow.superadmin`).
+- **Terminado cuando:** 02 · E81, E86, E87 y E96 (leídos con 02 · R9.3), y una prueba por cada caso de T187;
+  las pruebas de los escenarios de hoy de Usuarios y Roles con los conductores de la 1.5; la pestaña Roles
+  se baja al abrirse (users.md § 22); cada permiso y cada grupo lleva el ícono de la maqueta (`people.js`; los
+  de `frame/permission-icons.ts`, que compara `permission-icons.test.ts`), y Roles de la 1.5 dibuja todos
+  los de `permission-icons.ts`, también los que hoy llegan solo con otras pantallas (`calculator`,
+  `calendar`, `history` y los demás de los juegos que se bajan a pedido), con una prueba que lo mira;
+  capturas de la aplicación y de la maqueta lado a lado (computadora y celular) con las diferencias que
+  queden, explicadas; `pnpm check`.
 - **Ojo:** los textos que nombran permisos usan el nombre del catálogo. Lo que se ve según el permiso lo
-  decide el modelo con `can()`; la vista solo dibuja.
+  decide el modelo con `can()`; la vista solo dibuja. Se partió al empezar: lo de Quién hizo qué que la
+  maqueta muestra y el modelo no daba («Otras N» y las fechas en botones, T182) pasó a E1a.46, y las
+  capturas de referencia de Usuarios y Roles (en la imagen de Playwright de Docker), a E1a.44.
+
+### E1a.46 · Quién hizo qué: «Otras N» y las fechas en botones (T182)
+
+- **Diseño:** `audit-log.md` § 14.5 («Lo que no tiene la 1.5 todavía»), con su cambio.
+- **Depende de:** E1a.29 (Quién hizo qué en la 1.5).
+- **Ola:** 6 (va a la vez que E1a.37, E1a.39 a E1a.41 y E1a.45).
+- **Código común:** toma `src/app/modules/audit-log/` (la cinta y los filtros de fecha), sus vistas
+  (`src/app/views/v15/audit-log/` y `views/basic/audit-log/`) y sus conductores de pruebas. No toma
+  `src/app/assembly/more.ts` (es de E1a.39).
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. `docs/chapters/05-audit-log/rules.md` R4.5 (la fecha), R4.11 y E63; `screens.md`.
+  2. `audit-log.md` § 8 y § 14.5.
+  3. Maqueta: `docs/design/mockups/v15/desktop/audit-log/` (`segmented period`), `phone/audit-log/` y
+     `phone/audit-tape/`.
+  4. Reutiliza: el modelo de hoy (`filter-options.ts`, `useTape.ts`, `screen-props.ts`).
+- **Entrega:** lo que la maqueta de Quién hizo qué muestra y el modelo no daba, con el cambio del diseño de
+  05 (audit-log.md § 14.5): en el celular, la cinta con las seis personas con más acciones y «Otras N», que
+  se abre y se vuelve a juntar (05 · R4.11, E63); y las fechas como botones juntos (Hoy, Ayer, Esta semana,
+  Este mes y Elegir), en la computadora y en la hoja del celular, en las dos vistas.
+- **Terminado cuando:** 05 · E63, con su prueba en las dos vistas, y los escenarios de los filtros de fecha
+  con los botones (meta «Abrir una pantalla»); T182 marcada hecha; `pnpm check`.
+- **Ojo:** salió de E1a.39, que no entraba en una sesión. Las pruebas de los escenarios no se cambian para
+  que pase la vista; si una mira la lista que se abre (y no la regla), se le pregunta a Carlos.
 
 ### E1a.40 · Configuración → Atajos de teclado en la 1.5
 
@@ -1245,42 +1270,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `src/shared/contracts/administration.ts` importa el registro de `src/shared/assembly/settings.ts`: les
   tienen que llegar desde el `main.ts` de cada lado.
 
-### E1a.44 · Las capturas del marco y de Quién hizo qué en la 1.5
-
-- **Diseño:** `frame.md`, tarea 7 (las capturas tocando en el navegador de verdad lo que se muestra encima) y
-  § 9; `audit-log.md` § 10.
-- **Depende de:** E1a.34 (la medida y el servidor de las capturas con la 1.5), E1a.35 (la 1.5 montada con
-  `?view=v15`) y E1a.32 (Administración en la 1.5).
-- **Ola:** 6 (va a la vez que E1a.37 y E1a.39 a E1a.41).
-- **Código común:** las pruebas de `tests/screens/` y sus capturas; para corregir lo que dice «Ojo», las
-  hojas de `src/app/views/v15/frame/` y `views/v15/audit-log/`.
-- **Esfuerzo:** medio.
-- **Leer:**
-  1. `frame.md` § 7.2, § 7.5, § 7.7 y § 9 («Abrir una pantalla»).
-  2. `audit-log.md` § 10; `administration.md` § 9 y § 13.5.
-  3. Revisión de performance, «Las metas de cada pantalla».
-  4. Reutiliza: `tests/screens/kit.spec.ts` y `tests/screens/kit-measure.ts` (abrir con paleta, modo y
-     animaciones apagadas; medir el contraste), `tests/screens/serve.ts`.
-- **Entrega:** lo que E1a.25, E1a.26, E1a.29 y E1a.32 dejaron para un navegador de verdad, con la 1.5
-  montada.
-- **Terminado cuando:** las capturas del marco de la 1.5 en claro y oscuro, en la computadora y el celular,
-  tocando Más, el «…» y la tarjeta de la conexión, con la cinta de obra del ambiente de pruebas (T176); las
-  de Quién hizo qué y su cinta, con una acción tapada y una «vía IA» (T181); las de Administración en
-  claro y oscuro, en la computadora y el celular, con el panel de cada ajuste, la confirmación del redondeo
-  y sin permiso (T188); cada pantalla del marco y Quién hizo qué por debajo de 40 KB, y Administración por
-  debajo de unos 12 KB (administration.md § 9), medidas (meta «Abrir una pantalla»); `pnpm check`.
-- **Ojo:** salió de E1a.34, que no podía abrir la 1.5 porque E1a.35 iba en la misma ola. **Antes de sacar
-  las capturas de referencia,** mirar lo que la revisión de la ola 5 vio en las capturas de E1a.35 y
-  corregirlo si sigue: en Quién hizo qué de la computadora, la fila de filtros pisa el panel de la derecha
-  y los textos secundarios salen con letra con serifa (T181); en el celular, «Pronto» tapa los íconos del
-  menú de abajo y la pestaña dice «Más · Qui…» cortado. Toma lo que haga falta de
-  `src/app/views/v15/frame/` y `views/v15/audit-log/` para eso.
-
 ### E1a.45 · Administración de la 1.5 con lo que miran sus pruebas de hoy (T189)
 
 - **Diseño:** `administration.md` § 7 y § 13.5; ADR-026 («las pruebas de los escenarios no cambian»).
 - **Depende de:** E1a.32 (Administración en la 1.5) y E1a.35 (la 1.5 montada).
-- **Ola:** 6 (va a la vez que E1a.37, E1a.39 a E1a.41 y E1a.44).
+- **Ola:** 6 (va a la vez que E1a.37, E1a.39 a E1a.41 y E1a.46).
 - **Código común:** toma `src/app/views/v15/administration/` y su conductor de pruebas
   (`admin-test-kit.tsx`, que pasa a tener el mismo nombre y lugar que el básico, `kit.tsx`), lo que la vista
   pida resuelto en `src/app/modules/administration/` y `src/app/vitest.v15.config.ts` (suma
@@ -1312,11 +1306,45 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 
 ## Ola 7
 
+### E1a.44 · Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5
+
+- **Diseño:** `frame.md`, tarea 7 (las capturas tocando en el navegador de verdad lo que se muestra encima) y
+  § 9; `audit-log.md` § 10.
+- **Depende de:** E1a.34 (la medida y el servidor de las capturas con la 1.5), E1a.35 (la 1.5 montada con
+  `?view=v15`), E1a.32 (Administración en la 1.5) y E1a.39 (Usuarios y Roles en la 1.5).
+- **Ola:** 7.
+- **Código común:** las pruebas de `tests/screens/` y sus capturas; para corregir lo que dice «Ojo», las
+  hojas de `src/app/views/v15/frame/` y `views/v15/audit-log/`.
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. `frame.md` § 7.2, § 7.5, § 7.7 y § 9 («Abrir una pantalla»).
+  2. `audit-log.md` § 10; `administration.md` § 9 y § 13.5.
+  3. Revisión de performance, «Las metas de cada pantalla».
+  4. Reutiliza: `tests/screens/kit.spec.ts` y `tests/screens/kit-measure.ts` (abrir con paleta, modo y
+     animaciones apagadas; medir el contraste), `tests/screens/serve.ts`.
+- **Entrega:** lo que E1a.25, E1a.26, E1a.29, E1a.32 y E1a.39 dejaron para un navegador de verdad, con la 1.5
+  montada.
+- **Terminado cuando:** las capturas del marco de la 1.5 en claro y oscuro, en la computadora y el celular,
+  tocando Más, el «…» y la tarjeta de la conexión, con la cinta de obra del ambiente de pruebas (T176); las
+  de Quién hizo qué y su cinta, con una acción tapada y una «vía IA» (T181); las de Administración en
+  claro y oscuro, en la computadora y el celular, con el panel de cada ajuste, la confirmación del redondeo
+  y sin permiso (T188); las de Usuarios y Roles en claro y oscuro, en la computadora y el celular (con la
+  tarjeta, autorizar y un rol abierto); cada pantalla del marco y Quién hizo qué por debajo de 40 KB, y Administración por
+  debajo de unos 12 KB (administration.md § 9), medidas (meta «Abrir una pantalla»); `pnpm check`.
+- **Ojo:** salió de E1a.34, que no podía abrir la 1.5 porque E1a.35 iba en la misma ola. **Antes de sacar
+  las capturas de referencia,** mirar lo que la revisión de la ola 5 vio en las capturas de E1a.35 y
+  corregirlo si sigue: en Quién hizo qué de la computadora, la fila de filtros pisa el panel de la derecha
+  y los textos secundarios salen con letra con serifa (T181); en el celular, «Pronto» tapa los íconos del
+  menú de abajo y la pestaña dice «Más · Qui…» cortado. Toma lo que haga falta de
+  `src/app/views/v15/frame/` y `views/v15/audit-log/` para eso.
+
+## Ola 8
+
 ### E1a.43 · Cierre de la entrega
 
 - **Diseño:** `frame.md`, tarea 12; `keyboard-shortcuts.md`, tarea 10; constitución, etapas 4b y 4c.
 - **Depende de:** todos los paquetes de E1a.
-- **Ola:** 7.
+- **Ola:** 8.
 - **Código común:** ninguno, salvo lo que pidan arreglar las revisiones (se toma lo que se toque).
 - **Esfuerzo:** alto: el cierre de la entrega, con las revisiones 4b y lo que haya que arreglar.
 - **Leer:**

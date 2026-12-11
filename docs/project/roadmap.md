@@ -324,10 +324,10 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [ ] T181 [agente] Quién hizo qué y la cinta en la 1.5 (E1a.29), en un navegador de verdad: las capturas en
   claro y oscuro, en la computadora y el celular, con una acción tapada y una «vía IA», van con las de T176,
   en E1a.44, cuando E1a.35 monte la 1.5; que la pantalla, la cinta y sus íconos se bajen al abrir la
-  pestaña (audit-log.md § 10) va con E1a.39, que pone la pestaña en Usuarios de la 1.5. El paquete dejó las
+  pestaña (audit-log.md § 10) se mide en E1a.44 (la pestaña ya se baja a pedido, `assembly/more.ts`). El paquete dejó las
   pruebas de los escenarios con la 1.5, pero la 1.5 todavía no se abre y la sesión no tenía navegador.
 - [ ] T182 [agente] Lo que la maqueta de Quién hizo qué en la 1.5 muestra y el modelo no da (audit-log.md
-  § 14.5), con E1a.39: «Otras N» en la cinta del celular, que pide la regla (05 · R4.11, E63), y las
+  § 14.5), con E1a.46: «Otras N» en la cinta del celular, que pide la regla (05 · R4.11, E63), y las
   fechas como botones juntos, cada uno con el cambio del diseño de 05 y su prueba. El texto «Borró o sacó
   algo» ya es el de la maqueta; «Rechazos» queda, porque es la palabra de la regla (05 · E35c).
 - [ ] T183 [agente] Los textos que quedaron de cuando había un solo rol fijo (E1a.21): en Quién hizo qué,

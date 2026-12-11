@@ -44,7 +44,7 @@ tareas 3, 7 y 8) están en E1a; Anomalías (`anomalies` tareas 1 a 7, sin la fun
 | E1b.19 | Listas y subir una lista en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.08, E1a.09, E1a.25 | Libre | medio |
 | E1b.20 | Ver qué cambia y aplicar, en la 1.5 | 4 | E1b.10, E1b.11, E1b.15 | Libre | medio |
 | E1b.21 | El proveedor, Archivos de listas y Lectores en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.32 | Libre | medio |
-| E1b.22 | Una sola vista: se borra `views/basic/` | 5 | E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21, E1b.29; E1a.20, E1a.25, E1a.26, E1a.29, E1a.32, E1a.33, E1a.37, E1a.39, E1a.40 | Libre | medio |
+| E1b.22 | Una sola vista: se borra `views/basic/` | 5 | E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21, E1b.29; E1a.20, E1a.25, E1a.26, E1a.29, E1a.32, E1a.33, E1a.37, E1a.39, E1a.40, E1a.46 | Libre | medio |
 | E1b.23 | Los documentos: el registro y el PDF cerrado | 1 | E1a.24, E1a.31 | Libre | alto |
 | E1b.24 | Los documentos en el servidor: el enlace, las rutas y las planillas | 3 | E1b.09, E1b.23; E1a.06, E1a.24, E1a.40 | Libre | alto |
 | E1b.25 | La hoja para mandar por WhatsApp | 4 | E1b.24; E1a.08, E1a.09 | Libre | medio |
@@ -666,7 +666,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   constitución pasan a `views/v15/`).
 - **Depende de:** E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21 y E1b.29 (la vista 1.5 de Anomalías, que hoy vive en
   `views/basic/anomalies/`); de otras entregas, las vistas 1.5 de la base: E1a.25, E1a.26, E1a.29, E1a.32,
-  E1a.37, E1a.39 y E1a.40; E1a.20 (toma `src/app/views/` entero: espera a los que tocan `views/v15/ui/`);
+  E1a.37, E1a.39, E1a.40 y E1a.46; E1a.20 (toma `src/app/views/` entero: espera a los que tocan `views/v15/ui/`);
   E1a.33 (lo mismo, por `views/v15/frame/NoPermission/`).
 - **Ola:** 5.
 - **Código común:** toma `src/app/views/`, `src/app/main.ts`, `tests/screens/` y, con la tarea

@@ -861,7 +861,7 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   cada día de la semana de la cinta (`week`) y si los días elegidos a mano valen (`datesChosen`).
 - **Las pruebas:** los escenarios de `modules/audit-log/` corren con las dos vistas (arquitectura, «Pasar
   un módulo hecho a la 1.5»); los datos y el montaje, en `scenario-kit.tsx`.
-- **Lo que no tiene la 1.5 todavía** (E1a.39, T182): los filtros de fecha siguen siendo una lista que se
+- **Lo que no tiene la 1.5 todavía** (E1a.46, T182): los filtros de fecha siguen siendo una lista que se
   abre (la maqueta pone las fechas como botones juntos), y la cinta del celular muestra todas las
   personas, sin las seis con más acciones y «Otras N», que pide la regla (05 · R4.11, E63). Los
   números del resumen dicen «Rechazos», la palabra de la regla (05 · E35c), y «Borró o sacó algo»,
