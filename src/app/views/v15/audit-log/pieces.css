@@ -2,7 +2,8 @@
    las pastillas, los nombres, los datos de a pares y la letra chica. */
 :is(.audit, .tape-layer) .t-detail {
   font-size: 13px;
-  font-weight: 600;
+  line-height: 18px;
+  font-weight: 500;
   color: var(--text-2);
 }
 :is(.audit, .tape-layer) .num {

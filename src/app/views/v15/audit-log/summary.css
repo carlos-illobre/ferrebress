@@ -51,10 +51,7 @@
 }
 .audit .stat .value {
   display: block;
-  font-size: 22px;
-  line-height: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font: 600 22px / 26px var(--font-display);
 }
 .audit .stat.urgent .value {
   color: var(--urgent-text);

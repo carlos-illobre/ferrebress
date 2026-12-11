@@ -50,7 +50,7 @@
   border-radius: var(--radius);
   background: none;
   color: var(--text-2);
-  font: 500 16px / 1 var(--font-display);
+  font: 500 16px / 1.47 var(--font-display);
   text-align: left;
   cursor: pointer;
   transition: background-color var(--time-micro);

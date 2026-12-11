@@ -27,9 +27,8 @@
 .log-head {
   padding: 10px 0;
   border-bottom: 1px solid var(--border);
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: 0.04em;
+  font: 500 12px / 1.47 var(--font-display);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-2);
 }
@@ -88,13 +87,13 @@
 }
 .log-row .when {
   display: grid;
-  font-weight: 650;
+  font-weight: 500;
 }
 .log-row .by {
   display: grid;
   justify-items: start;
   gap: 2px;
-  font-weight: 700;
+  font: 500 15px / 18px var(--font-display);
   overflow: hidden;
 }
 .log-row .what {

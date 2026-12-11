@@ -1,0 +1,26 @@
+/* La letra de la raíz de la 1.5, como la maqueta (common/v15.css): Manrope y la tinta en todo lo que no
+   dice otra cosa. Los botones, los campos y las listas no heredan la letra en el navegador: sin esta hoja
+   salen con la suya (Arial) y los rótulos y el texto corrido, con serifa (Times). Kanit la pide cada
+   pieza. */
+body {
+  color: var(--ink);
+  font: 500 15px / 1.47 var(--font);
+  font-feature-settings:
+    "tnum" 1,
+    "cv11" 1;
+  -webkit-font-smoothing: antialiased;
+}
+/* En el celular, la letra de la maqueta es un punto más grande (common/phone.css). */
+@media (max-width: 899px) {
+  body {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}

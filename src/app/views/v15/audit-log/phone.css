@@ -78,9 +78,8 @@
   .log-row .by {
     grid-area: by;
     display: flex;
-    font-size: 13.5px;
+    font: 650 13.5px / 1.47 var(--font);
     color: var(--text-2);
-    font-weight: 650;
   }
   .log-row .dev {
     display: none;

@@ -18,6 +18,7 @@
 }
 .no-permission h2 {
   margin: 0 0 6px;
+  font: 600 18px / 24px var(--font-display);
 }
 .no-permission p {
   display: flex;

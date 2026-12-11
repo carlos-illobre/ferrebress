@@ -114,6 +114,39 @@ describe('los estilos de la 1.5', () => {
     }
   });
 
+  // La letra de la maqueta (common/v15.css): Manrope en todo lo que no dice otra cosa, también en los
+  // rótulos, los botones y los campos, que el navegador dibuja con su letra si no la heredan.
+  it('la letra arranca en la raíz: Manrope en body, y los controles la heredan', () => {
+    const base = rules(read('base.css'));
+    const body = base.find((r) => r.selector === 'body')?.declarations;
+    expect(body?.get('font')).toBe('500 15px / 1.47 var(--font)');
+    const controls = base.find((r) => r.selector === 'button,\ninput,\nselect,\ntextarea');
+    expect(controls?.declarations.get('font')).toBe('inherit');
+  });
+
+  // Una letra escrita a mano en una pieza se sale de Kanit y Manrope: solo los dos tokens o heredar.
+  it('ninguna hoja de la 1.5 nombra otra letra que los tokens', () => {
+    const v15 = join(here, '..');
+    const files = readdirSync(v15, { recursive: true, encoding: 'utf8' }).filter(
+      (f) => f.endsWith('.css') && !f.startsWith('kit'),
+    );
+    const fonts = files.flatMap((file) =>
+      rules(readFileSync(join(v15, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, ''))
+        .filter((r) => !r.selector.endsWith('font-face'))
+        .flatMap((r) =>
+          ['font', 'font-family'].flatMap((name) => {
+            const value = r.declarations.get(name);
+            return value === undefined ? [] : [`${file}: ${name}: ${value}`];
+          }),
+        ),
+    );
+    expect(fonts.length).toBeGreaterThan(0);
+    const stray = fonts.filter(
+      (line) => !/: (inherit|.*var\(--font(-display)?\))$/.test(line) || /["']/.test(line),
+    );
+    expect(stray).toEqual([]);
+  });
+
   it('el movimiento de las hojas respeta el tope: solo transform y opacity', () => {
     for (const file of ['tokens.css', 'dark.css', 'payment-methods.css', 'print.css']) {
       expect(read(file)).not.toMatch(/transition-property|@keyframes/);
@@ -126,6 +159,7 @@ describe('los estilos de la 1.5', () => {
     const imported = [...all.matchAll(/@import "\.\/([^"]+)"/g)].map((m) => m[1] as string);
     expect(imported).toEqual([
       'tokens.css',
+      'base.css',
       'dark.css',
       'payment-methods.css',
       'palettes/clay.css',

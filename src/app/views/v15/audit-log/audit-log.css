@@ -47,7 +47,8 @@
 .audit .t-label {
   margin: 0;
   font-size: 13px;
-  font-weight: 750;
+  line-height: 18px;
+  font-weight: 650;
   color: var(--text-2);
 }
 
@@ -120,7 +121,7 @@
 .kb-meter {
   margin: 0;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 650;
   color: var(--text-3);
   white-space: nowrap;
 }

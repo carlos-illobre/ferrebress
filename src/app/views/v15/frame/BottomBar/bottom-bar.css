@@ -20,7 +20,7 @@
   border: 0;
   background: none;
   color: var(--text-2);
-  font: 500 12px / 1.2 var(--font-display);
+  font: 500 12.5px / 1.45 var(--font-display);
   cursor: pointer;
 }
 .ph-nav .nav-part.is-active {
