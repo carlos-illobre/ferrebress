@@ -1,3 +1,4 @@
+import { fixedRoles } from '@ferrebress/shared/assembly/roles';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRolesKit, type RolesKit } from '../../testing/users/roles-kit.ts';
 
@@ -8,7 +9,7 @@ describe('los permisos que reemplazan a «Usuarios completo» (02 · R9.2; dise�
   });
   afterAll(() => kit.server.close());
 
-  it('users-E86: sin «Ver las personas», quién tiene un permiso no viaja; con él, sí', async () => {
+  it('users-E86 (la parte del servidor): sin «Ver las personas», quién tiene un permiso no viaja; con él, sí', async () => {
     const seller = await kit.person([await kit.role('Atiende', ['offline.work'])]);
     expect(
       (await seller.device.request('/api/permissions/business-overview.view/holders')).body,
@@ -61,16 +62,19 @@ describe('los permisos que reemplazan a «Usuarios completo» (02 · R9.2; dise�
     expect(await count(cutter.device)).toBe(5);
   });
 
-  it('users-E87: con «Administrar roles», se le cambian los permisos a un rol fijo', async () => {
+  it('users-E87: con «Administrar roles», se le cambian los permisos a Vendedor', async () => {
     const roles = await kit.person([await kit.role('Arma roles', ['roles.manage'])]);
-    const fixed = (await roles.device.request('/api/roles')).body.roles.find(
-      (role: { system: boolean }) => role.system,
+    // El rol fijo de clave `seller`, por el nombre con que lo crea el arranque.
+    const name = fixedRoles.find((role) => role.key === 'seller')?.name;
+    const seller = (await roles.device.request('/api/roles')).body.roles.find(
+      (role: { name: string }) => role.name === name,
     );
-    const changed = await roles.device.request(`/api/roles/${fixed.id}`, {
-      version: fixed.version,
-      permissions: fixed.permissions.filter((id: string) => id !== 'users.cut'),
+    expect(seller).toMatchObject({ system: true });
+    const changed = await roles.device.request(`/api/roles/${seller.id}`, {
+      version: seller.version,
+      permissions: seller.permissions.filter((id: string) => id !== 'sales.returns'),
     });
     expect(changed.status).toBe(200);
-    expect(changed.body.role.permissions).not.toContain('users.cut');
+    expect(changed.body.role.permissions).not.toContain('sales.returns');
   });
 });

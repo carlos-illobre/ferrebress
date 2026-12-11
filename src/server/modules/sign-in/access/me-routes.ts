@@ -1,6 +1,7 @@
-// Lo mío (04 · R6 a R8; diseño de 04b, § 3): mis dispositivos, «Cerrar», «Cerrar todas», «Quitar»,
-// «Se me perdió» y quitar la huella del celular en la mano. Con sesión y sin ningún permiso, siempre de
-// la persona de la sesión, que nunca viene en el pedido. La misma lógica y el mismo límite que Usuarios.
+// Lo mío (04 · R6 a R8; diseño de 04b, § 3): mi sesión, mis dispositivos, «Cerrar», «Cerrar todas»,
+// «Quitar», «Se me perdió» y quitar la huella del celular en la mano. Con sesión y sin ningún permiso,
+// siempre de la persona de la sesión, que nunca viene en el pedido. La misma lógica y el mismo límite
+// que Usuarios.
 import { cutMineBody, type MyDevicesResponse } from '@ferrebress/shared/contracts/device-settings';
 import { bySchema, readBody } from '../../../platform/guards.ts';
 import { uuidParams } from '../../../platform/http.ts';
@@ -17,6 +18,9 @@ export function registerMyAccessRoutes(ctx: SignInContext) {
     signInSettings.limits.accessChanges,
   );
   const me = (c: Parameters<typeof sessionOf>[0]) => sessionOf(c).userId;
+  // Que la sesión sigue: sin datos ni consultas. La pide una pantalla a la que le sacaron el permiso,
+  // para enterarse de los nuevos por la huella de la cabecera sin anotar un rechazo (Zócalo 02 · R7.8).
+  http.get('/api/session', sessions.require, (c) => c.json({}));
   http.get('/api/me/devices', sessions.require, async (c) =>
     c.json<MyDevicesResponse>(await myDevices(ctx, sessionOf(c))),
   );

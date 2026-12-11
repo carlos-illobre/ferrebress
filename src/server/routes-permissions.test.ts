@@ -49,6 +49,7 @@ const routes: Record<string, Needs> = {
   'POST /api/sign-in/codes/approve': 'public',
   'POST /api/passkeys/options': 'session',
   'POST /api/passkeys': 'session',
+  'GET /api/session': 'session',
   'POST /api/session/confirm/google': 'session',
   'POST /api/session/confirm/passkey/options': 'session',
   'POST /api/session/confirm/passkey': 'session',

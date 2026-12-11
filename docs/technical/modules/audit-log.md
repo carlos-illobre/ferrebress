@@ -461,7 +461,7 @@ su detalle.». Al arrancar se le suma solo al Administrador (diseño de 02, § 1
   `429`, no pide nada solo hasta que pase lo que dice el servidor. No muestra errores: lo que pidió la
   persona sí los muestra, como hoy (revisión, T.15).
 - **Si le sacan el permiso** (`onRefused` con `forbidden`), pide algo que solo pide la sesión
-  (`/api/permissions/audit-log.view/holders`): la respuesta trae la huella de los permisos nuevos, la
+  (`GET /api/session`, de `sign-in`, sin datos ni consultas): la respuesta trae la huella de los permisos nuevos, la
   aplicación se entera y Usuarios cierra la pestaña con «Ya no tenés permiso» (02 · R6.6, Zócalo 02 · R7.8). No pide
   la lista, que anotaría un rechazo que la persona no hizo (revisión de seguridad del código, 28).
 - **Sin conexión** (R5.1), la pestaña se pone gris como hoy. Al volver, si está prendido, el primer aviso

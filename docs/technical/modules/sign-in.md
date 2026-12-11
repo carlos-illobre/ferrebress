@@ -188,6 +188,7 @@ Todo bajo `/api`, con JSON validado con los contratos de `src/shared/contracts/`
 | `POST /api/sign-in/codes/approve` | El celular aprueba con la huella; si no tenía sesión, entra también | No (lleva la huella) |
 | `POST /api/sign-in/codes/cancel` | El celular toca «No soy yo» | No (lleva el código) |
 | `POST /api/sign-in/codes/claim` | La computadora cambia el permiso por su sesión | La cookie de la pantalla |
+| `GET /api/session` | Que la sesión sigue: `{}`, sin consultas; la cabecera trae la huella de los permisos de ahora. La pide una pantalla a la que le sacaron el permiso, para enterarse de los nuevos sin anotar un rechazo (Zócalo 02 · R7.8; [diseño de 05](audit-log.md), «Si le sacan el permiso») | Sí |
 | `POST /api/sign-out` | Cierra la sesión (la de la cookie, o la que diga el cuerpo si es una salida pendiente) | Opcional |
 | `GET /api/health` | Para el despliegue | No |
 

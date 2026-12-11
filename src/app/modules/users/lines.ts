@@ -6,7 +6,7 @@ import type { RoleSummary } from '@ferrebress/shared/contracts/roles';
 import type { AccessResponse, PersonRow } from '@ferrebress/shared/contracts/users';
 import { dateOf, nowMs, sinceOf } from '../../platform/time.ts';
 import { deviceOf, footOf, initialsOf, wayNames } from './logic.ts';
-import { cardTexts, texts } from './texts.ts';
+import { cardTexts, dialogTexts, texts } from './texts.ts';
 
 // Dos tonos que se alternan por persona, siempre el mismo para cada una (maqueta).
 const toneOf = (id: string) => [...id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 2;
@@ -84,7 +84,25 @@ export function cardLines(person: PersonRow, may: May, now: number) {
   };
 }
 
-type AccessMay = { roles: boolean; cutOver: (person: PersonRow) => boolean };
+// La confirmación de dar de baja (R4.1): sus sesiones y sus celulares solo con «Cortar sesiones y
+// huellas», el mismo criterio que la tarjeta (R9.2), y que ya no entra.
+export const deactivateLines = (person: PersonRow, cut: boolean) => [
+  ...(cut
+    ? [
+        {
+          icon: 'log-out' as const,
+          text: dialogTexts.deactivateSessions(person.sessions as number),
+        },
+        {
+          icon: 'fingerprint' as const,
+          text: dialogTexts.deactivatePhones(person.phones as number),
+        },
+      ]
+    : []),
+  { icon: 'ban' as const, text: dialogTexts.deactivateEntry },
+];
+
+type AccessMay = { roles: boolean; cut: boolean; cutOver: (person: PersonRow) => boolean };
 
 // Sus sesiones y sus celulares (R5), resueltos: cada uno con su dispositivo y desde cuándo, si se
 // pueden cerrar o quitar (R7.7), «Cerrar todas» solo si hay alguna, y los botones del celular, cada
@@ -143,6 +161,7 @@ export function shownOf(seen: {
     personLines: person && personLines(person, seen.roles, now),
     cardLines: person && cardLines(person, seen.may, now),
     accessLines: person && access && accessLines(person, access, seen.may, seen.online, now),
+    deactivateLines: (one: PersonRow) => deactivateLines(one, seen.may.cut),
     groups: listGroups(lines),
     empty: lines.length === 0 ? emptyOf(seen.search) : undefined,
   };

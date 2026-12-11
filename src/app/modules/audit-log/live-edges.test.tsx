@@ -141,8 +141,8 @@ describe('los bordes de Actualizar solo', () => {
   });
 
   it('si le sacan el permiso, pide algo que solo pide la sesión para enterarse; otro rechazo no', async () => {
-    const check = '/api/permissions/audit-log.view/holders';
-    const pc = openAuditLog({ [check]: { body: { roles: [], grantedBy: [] } } });
+    const check = '/api/session';
+    const pc = openAuditLog({ [check]: { body: {} } });
     await screen.findByText('25 acciones');
     await listening(pc);
     pc.refuse('not-found');
