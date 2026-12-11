@@ -3,14 +3,21 @@
 // (modules/<module>/shortcuts/), las teclas de arranque de cada módulo (shortcuts/keys.ts) con las de toda
 // la aplicación, con lo que eligió la persona encima (R5.7 a R5.9), qué pantalla está arriba y dónde dejar
 // las teclas para que la vista las muestre. Cuando cambia lo elegido, se vuelve a prender con el mapa
-// nuevo, sin recargar. Se baja solo con la puerta abierta (index.ts).
+// nuevo, sin recargar. Al prenderse deja la lista de las acciones con sus nombres para Configuración,
+// y la apaga mientras esa lista espera una tecla nueva. Se baja solo con la puerta abierta (index.ts).
 import {
   type Choice,
   resolveKeymap,
   type ScreenShortcuts,
   startShortcuts,
 } from '@ferrebress/keyboard';
-import { appKeys, followChoices } from '../../modules/keyboard-shortcuts/index.ts';
+import {
+  appKeyNames,
+  appKeys,
+  capturing,
+  followChoices,
+  shortcutCatalog,
+} from '../../modules/keyboard-shortcuts/index.ts';
 import { topScreen } from '../../platform/screens.ts';
 import { shortcutHints } from '../../platform/view/shortcut-hints.ts';
 
@@ -40,19 +47,38 @@ const keymapOf = (choices: readonly Choice[]): Record<string, string> =>
     ),
   );
 
+// El nombre de cada acción, para la lista: el de su botón; las de toda la aplicación, el de texts.ts.
+const names: Record<string, string> = Object.assign(
+  Object.fromEntries(Object.entries(appKeyNames).map(([id, name]) => [`app.${id}`, name])),
+  ...declared.map(({ screen, names: own }) =>
+    Object.fromEntries(Object.entries(own).map(([id, name]) => [`${screen}.${id}`, name])),
+  ),
+);
+
 export function start(): () => void {
   let stopKeys = () => {};
-  const stopChoices = followChoices((choices) => {
+  let choices: readonly Choice[] = [];
+  const restart = () => {
     stopKeys();
-    stopKeys = startShortcuts({
-      declared,
-      keymap: keymapOf(choices),
-      topScreen,
-      publishHints: (hints) => shortcutHints.set(hints),
-    });
+    stopKeys = capturing.get()
+      ? () => {}
+      : startShortcuts({
+          declared,
+          keymap: keymapOf(choices),
+          topScreen,
+          publishHints: (hints) => shortcutHints.set(hints),
+        });
+  };
+  shortcutCatalog.set({ defaults: defaultKeys, names });
+  const stopChoices = followChoices((chosen) => {
+    choices = chosen;
+    restart();
   });
+  const stopCapturing = capturing.subscribe(restart);
   return () => {
     stopChoices();
+    stopCapturing();
     stopKeys();
+    shortcutCatalog.set(undefined);
   };
 }

@@ -3,6 +3,7 @@
 // quien está adentro. Lo usan las capas del teclado (src/app/keyboard/) y el marco, que declara esas
 // acciones.
 export { appKeys, navigationCommands } from './app-keys.ts';
+export { capturing, shortcutCatalog } from './catalog.ts';
 export { followChoices } from './choices/follow.ts';
 export { hearHash } from './choices/heard.ts';
 export { keyboardGate, keyboardOn } from './gate.ts';

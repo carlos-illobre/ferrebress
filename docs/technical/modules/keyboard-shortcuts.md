@@ -239,6 +239,21 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
 - **Se aplica en el momento** (R5.7): el modelo cambia el mapa en memoria, prende la tecla nueva y manda
   el `PUT`; si falla, vuelve a como estaba y avisa (la forma de 06 · R2.1). Sin «Guardar».
 - **Sin conexión, gris** con «Sin conexión» (R5.8).
+- **De dónde saca la lista sus acciones:** las pantallas las conoce solo la capa de los atajos, así que
+  al prenderse deja en `catalog.ts` del módulo (`shortcutCatalog`) las teclas de arranque y el nombre de
+  cada acción, y lo borra al apagarse. Los grupos «Parte · Pantalla» salen de `registeredMenu()`: cada
+  pantalla va a la pestaña del prefijo más largo que la empieza; las opciones de Más se titulan
+  «Más · <pestaña>», y una pantalla que no está en el menú va al final, en «Otras pantallas».
+- **Lo elegido es uno solo para la capa y la lista:** `choices/mine.ts` (`myChoices`) lo tiene al día
+  `followChoices` y lo cambia la lista en el momento; `sending` cuenta los `PUT` sin contestar, y mientras
+  haya alguno la huella `k` de su respuesta no hace bajar la lista otra vez. Con dos cambios seguidos vale
+  la respuesta del último.
+- **Mientras espera la tecla nueva, los atajos no andan:** el motor escucha en la captura de `window` y
+  llega antes que la lista, así que la lista prende `capturing` y la capa apaga el motor hasta que la
+  tecla llega o se deja de esperar.
+- **Esc mientras espera** deja la acción como estaba (R5.1) y dice «Esa tecla es para moverse» (E35).
+- **El `PUT`** va con `fetch` en `api.ts` del módulo, con `requestHeaders` y `settle` de la plataforma
+  (como `upload.ts`): `api()` manda los cuerpos solo con `POST`.
 - **Imprimir el mapa** (R6.1): `documents` arma el PDF con la lista resuelta, en claro (ADR-029); el
   modelo le pasa las filas.
 - **La vista:** `views/v15/keyboard-shortcuts/`, según la maqueta (la tira de búsqueda, los grupos

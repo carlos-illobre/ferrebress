@@ -8,3 +8,29 @@ export const appKeyNames = {
   report: 'Avisar',
   scan: 'Escanear',
 };
+
+// Los textos de Configuración → Atajos de teclado (Zócalo 13 · R5; la maqueta de la 1.5).
+export const listTexts = {
+  appGroup: 'En toda la aplicación',
+  more: 'Más',
+  // Las pantallas que no están en el menú (los avisos del marco, una hoja suelta).
+  otherScreens: 'Otras pantallas',
+  search: 'Buscá una acción o una tecla',
+  searchLabel: 'Buscar un atajo',
+  nothing: (term: string) => `Ningún atajo con «${term}»`,
+  waiting: 'Apretá la tecla nueva',
+  noKey: 'Sin tecla',
+  browser: 'Esa tecla la usa el navegador; elegí otra',
+  navigation: 'Esa tecla es para moverse',
+  clash: (key: string, name: string) => `${key} ya es “${name}”`,
+  swap: 'Cambiarlas de lugar',
+  cancel: 'Cancelar',
+  restore: 'Volver a como viene',
+  restoredAll: 'Volvieron todos a como vienen',
+  undo: 'Deshacer',
+  offline: 'Sin conexión: los atajos andan, pero se cambian con conexión',
+  failed: 'No se pudo cambiar el atajo. Probá de nuevo.',
+  lostPermission: 'Ya no tenés «Atajos de teclado»: no se cambió.',
+  help: 'Tocá una acción y apretá la tecla nueva: queda en el momento, en todas tus computadoras. Esc la deja como estaba. Las flechas, Enter, Esc y Tab no se cambian. No va a Quién hizo qué.',
+  helpTitle: 'Cambiar un atajo',
+};
