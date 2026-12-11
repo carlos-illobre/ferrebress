@@ -59,7 +59,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | En curso | medio |
 | E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | Hecho | medio |
 | E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | En curso | medio |
-| E1a.35 | El armado de la aplicación y `?view=v15` | 5 | E1a.11, E1a.21, E1a.25, E1a.26 | En curso | medio |
+| E1a.35 | El armado de la aplicación y `?view=v15` | 5 | E1a.11, E1a.21, E1a.25, E1a.26 | Hecho | medio |
 | E1a.36 | Las reglas y el modelo de Configuración → Atajos | 5 | E1a.27 | Hecho | medio |
 | E1a.37 | Las flechas y «Otras cosas» en la 1.5 | 6 | E1a.08, E1a.17, E1a.25 | Libre | medio |
 | E1a.38 | Las teclas en los textos | 5 | E1a.27 | Hecho | medio |
@@ -1060,6 +1060,10 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   3. ADR-026 (`?view=v15`, solo en el ambiente de pruebas) y ADR-042.
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   5. Reutiliza: `src/app/main.ts` de hoy, `src/app/views/index.ts`, `src/app/platform/lazy.ts`.
+  6. El `need` de cada pestaña, en «El menú» del diseño de su dueño (`sales.md`, `business-overview-cash.md`,
+     `catalog.md`, `stock.md`, `purchases.md`, `stock-counts.md`, `business-overview.md`, `customers.md`,
+     `users.md` § 25.7) y lo que anda sin conexión, en `docs/chapters/what-needs-internet.md`; los nombres y
+     los íconos, en la maqueta `common/frame.js`; `sign-in.md` § 18.2 para `landing.ts`.
 - **Entrega:** en el ambiente de pruebas, abrir con `?view=v15` muestra la 1.5 con las seis partes de la
   ferretería (Caja como pestaña fija de Vender en el celular) y lo recuerda en el dispositivo;
   `?view=basic` vuelve. Producción sigue con la vista de hoy.

@@ -120,8 +120,7 @@ describe('los estilos de la 1.5', () => {
     }
   });
 
-  // Un control previo: ninguna página carga todavía esta hoja, así que `pnpm boot` no la mide. La
-  // medición de verdad la hace `pnpm boot` cuando el armado la cargue (E1a.35).
+  // Un control rápido: la medición de verdad la hace `pnpm boot`, con la página y la 1.5 con esta hoja.
   it('el arranque con las hojas de estilo bajo los 256 KB de pnpm boot, con mucho margen', () => {
     const all = readFileSync(join(here, 'index.css'), 'utf8');
     const imported = [...all.matchAll(/@import "\.\/([^"]+)"/g)].map((m) => m[1] as string);

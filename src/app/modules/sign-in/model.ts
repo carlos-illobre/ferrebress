@@ -19,6 +19,7 @@ export type { GooglePhase } from './google/phase.ts';
 export { minutes, type Notice, useNotice } from './notice.ts';
 export { withOfflinePasskey } from './offline/enter.ts';
 export { whenText } from './offline/when.ts';
+export { useWorksOffline } from './offline/works.ts';
 export { useOffer } from './passkeys/useOffer.ts';
 export { person } from './session.ts';
 export { texts } from './texts.ts';

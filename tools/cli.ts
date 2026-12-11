@@ -40,7 +40,7 @@ const checks: Record<string, () => string[]> = {
   boot: () => {
     const dist = join(mkdtempSync(join(tmpdir(), 'ferrebress-boot-')), 'app');
     const vite = join(root, 'src/app/node_modules/vite/bin/vite.js');
-    execFileSync(process.execPath, [vite, 'build', '--outDir', dist], {
+    execFileSync(process.execPath, [vite, 'build', '--manifest', '--outDir', dist], {
       cwd: join(root, 'src/app'),
       stdio: 'ignore',
     });

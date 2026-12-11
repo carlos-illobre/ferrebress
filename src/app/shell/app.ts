@@ -47,7 +47,7 @@ import { useStore } from '../platform/store.ts';
 
 // Sin conexión al abrir, no se sabe nada del servidor: se sigue con lo guardado (R3.6), también
 // el último ambiente, para que el de pruebas siga con su marco y su menú (00 · R10.1).
-const environmentKey = 'environment';
+export const environmentKey = 'environment';
 // La zona horaria del negocio (06 · R5): llega con /api/start y se guarda, así sin conexión las horas
 // salen igual (diseño de 06, § 5). Sin ninguna guardada, la del navegador, que en el local es la misma.
 const zoneKey = 'businessTimeZone';

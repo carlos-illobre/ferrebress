@@ -104,6 +104,30 @@ registra en los que existen antes que él o en los de la plataforma.
 - **Las capas enchufables** (el teclado, y lo que venga) siguen con su glob en `main.ts` (ADR-020), y
   cada una recibe su `enabled()` (keyboard-shortcuts.md § 7.1; device-link.md § 23.2).
 
+**Lo que el código precisó** (E1a.35):
+
+- **`assembleApp({ checkSlots })`** llama a `assemble({ parts, more, checkSlots, check })`: da el menú con
+  `frame.provideMenu` y, con `check` (de arranque, `import.meta.env.DEV`: en desarrollo y en las pruebas),
+  corre `checkRegistries` de lo compartido, `checkMenu` con los identificadores del catálogo y el control de
+  los lugares de la vista montada (`checkOfferedSlots` de `views/v15/index.tsx`; la vista de hoy no tiene
+  lugares). `provideLanding` todavía no existe: `landing.ts` tiene los textos de la maqueta (la promesa, las
+  tres funcionalidades y las tres características, cada una con su «?») y E1b.02 le suma la foto y la
+  muestra y lo conecta.
+- **Más va en `more.ts`** mientras los módulos genéricos no exportan su `moreOption`: cada uno lo trae
+  cuando su pantalla pasa a la 1.5 (Administración en E1a.32, Usuarios en E1a.39, Configuración en E1b) y
+  se borra su renglón. Las pestañas que todavía no tienen pantalla en la 1.5 van sin dirección, con su
+  `need` y su `lazy` que falla si alguien la llama; la única con pantalla es Quién hizo qué.
+- **La vista que se monta** (`view.ts`, ADR-026): `chooseView(location.search)` guarda `?view=v15` en el
+  dispositivo y `?view=basic` lo borra; `viewFor(conSesión)` da la 1.5 solo con sesión, con la elección y
+  con el ambiente que guardó el último arranque distinto de producción (sin ninguno guardado, como
+  producción). Sin sesión va la de hoy, porque la entrada de la 1.5 llega con E1b; `main.ts` recarga la
+  página cuando entrar o salir cambia la vista que va.
+- **`main.ts` baja cada vista aparte** (`import()`): las dos hojas definen las mismas variables y no se
+  pueden cargar juntas. Con la 1.5, `bootTheme()` corre antes de bajarla. Por eso `pnpm boot` arma con
+  `--manifest` y mide la página más lo que baja cada vista al arrancar, con su hoja.
+- **`worksOffline`** lo da `useWorksOffline(persona)` de `sign-in` (la opción «Trabajar sin conexión»
+  prendida y suya), y `testing`, el ambiente de `useApp()`.
+
 ## 4. El control al arrancar
 
 Una sola función por lado, `checkRegistries(...)`, que corre en el arranque y en una prueba. La de lo

@@ -94,7 +94,45 @@ describe('findHeavyBoot', () => {
     // Bytes al azar: gzip casi no los achica.
     const noise = randomBytes(maxBootBytes * 2).toString('base64');
     const heavy = project({ 'index.html': page, 'assets/main.js': noise, 'assets/main.css': '' });
-    expect(findHeavyBoot(heavy)[0]).toMatch(/El arranque pesa .* KB con gzip \(máximo 256\.0 KB\)/);
+    expect(findHeavyBoot(heavy)[0]).toMatch(
+      /El arranque con la página pesa .* KB con gzip \(máximo 256\.0 KB\)/,
+    );
+  });
+
+  it('suma lo que baja cada vista al arrancar, con lo que importa y su hoja, y no lo que se baja después', () => {
+    const noise = randomBytes(maxBootBytes * 2).toString('base64');
+    // `_shared.js` vuelve a la 1.5 (un ciclo) y `_gone.js` no está: los dos se saltan.
+    const manifest = {
+      'index.html': {
+        file: 'assets/main.js',
+        dynamicImports: ['views/index.ts', 'views/v15/index.tsx'],
+      },
+      'views/index.ts': { file: 'assets/basic.js' },
+      'views/v15/index.tsx': {
+        file: 'assets/v15.js',
+        css: ['assets/v15.css'],
+        imports: ['_shared.js', '_gone.js'],
+        dynamicImports: ['screens/Heavy.tsx'],
+      },
+      '_shared.js': { file: 'assets/shared.js', imports: ['views/v15/index.tsx'] },
+      'screens/Heavy.tsx': { file: 'assets/heavy.js' },
+    };
+    const built = (v15css: string) =>
+      project({
+        'index.html': page,
+        '.vite/manifest.json': JSON.stringify(manifest),
+        'assets/main.js': 'x',
+        'assets/main.css': 'y',
+        'assets/basic.js': 'b',
+        'assets/shared.js': 's',
+        'assets/v15.js': 'v',
+        'assets/v15.css': v15css,
+        'assets/heavy.js': noise,
+      });
+    expect(findHeavyBoot(built('z'))).toEqual([]);
+    expect(findHeavyBoot(built(noise))).toEqual([
+      expect.stringMatching(/^El arranque con views\/v15\/index\.tsx pesa/),
+    ]);
   });
 });
 

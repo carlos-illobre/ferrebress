@@ -341,6 +341,11 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   también el Superadministrador; y en Usuarios, `system-role` dice «El Administrador no se borra», y ahora
   no se borra ninguno de los tres fijos. Los catálogos son de E1a.23 (`src/shared/audit-log/`) y de las
   pantallas de Usuarios (E1a.30, E1a.39).
+- [ ] T184 [agente] Los botones de la pantalla en la cabecera de la 1.5 (frame.md § 7.2): `Header/` ya
+  recibe `actions` y `dots`, pero `Frame/` no se los pasa y ningún diseño dice cómo una pantalla le da al
+  marco sus botones y lo que va a su «…» (la arquitectura muestra un `<Screen title actions>` que no
+  existe). Hay que fijarlo en frame.md antes de la primera pantalla de la 1.5 que los ponga arriba (hoy
+  Quién hizo qué dibuja «Actualizar solo» en su cuerpo). Lo dejó anotado E1a.35.
 
 ## Separar Zócalo (etapa 2c)
 

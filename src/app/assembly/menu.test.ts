@@ -1,20 +1,19 @@
-import { describe, expect, it } from 'vitest';
-import {
-  genericMore,
-  hardwareStoreParts,
-  withEverything,
-  withPermissions,
-} from '../../../testing/menu-registry/menus.ts';
-import { fitTabs } from './fit-tabs.ts';
-import { phoneParts } from './phone.ts';
-import { provideMenu, registeredMenu } from './registry.ts';
-import { firstTab, isSoon, menuFor } from './visible.ts';
+import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { fitTabs } from '../modules/frame/registry/fit-tabs.ts';
+import { phoneParts } from '../modules/frame/registry/phone.ts';
+import { registeredMenu } from '../modules/frame/registry/registry.ts';
+import { firstTab, isSoon, menuFor } from '../modules/frame/registry/visible.ts';
+import { assembleApp } from './index.ts';
 
-const menuOf = (person: { permissions: readonly string[] }) => {
-  provideMenu(hardwareStoreParts, genericMore);
-  return menuFor(registeredMenu(), person);
-};
+// Una persona con estos permisos y lo que incluyen, como la arma el servidor (02 · R7.1).
+const withPermissions = (...ids: PermissionId[]) => ({ permissions: catalog.withIncluded(ids) });
+const everything = withPermissions(...catalog.permissions.map((one) => one.id));
+const allBut = (...left: PermissionId[]) => ({
+  permissions: everything.permissions.filter((id) => !left.includes(id)),
+});
 
+const menuOf = (person: { permissions: readonly string[] }) => menuFor(registeredMenu(), person);
 const names = (list: readonly { name: { short: string } }[]) => list.map((one) => one.name.short);
 const tabsOf = (menu: ReturnType<typeof menuOf>, id: string) =>
   menu.parts.find((one) => one.id === id)?.tabs ?? [];
@@ -25,9 +24,11 @@ const measure = (tabs: readonly { name: { short: string } }[], room: number) => 
   room,
 });
 
-describe('el menú de la ferretería (00 · R1 y R12)', () => {
-  it('00 · E01: Vender · Caja · Catálogo · Depósito · Negocio en la computadora; en el celular, Caja como pestaña de Vender; abre la primera opción', () => {
-    const menu = menuOf(withEverything);
+describe('el menú registrado de la ferretería (00 · R1 y R12)', () => {
+  beforeAll(() => assembleApp());
+
+  it('00 · E01: Vender · Caja · Catálogo · Depósito · Negocio en la computadora; en el celular, Caja como pestaña de Vender; abre la primera opción que existe', () => {
+    const menu = menuOf(everything);
     expect(names(menu.parts)).toEqual(['Vender', 'Caja', 'Catálogo', 'Depósito', 'Negocio']);
     const phone = phoneParts(menu.parts);
     expect(names(phone)).toEqual(['Vender', 'Catálogo', 'Depósito', 'Negocio']);
@@ -38,11 +39,12 @@ describe('el menú de la ferretería (00 · R1 y R12)', () => {
       'Presupuestos',
       'Pedidos de clientes',
     ]);
-    expect(firstTab(menu)?.id).toBe('sell');
+    // Las partes de la ferretería todavía dicen «Pronto»: la primera que existe es Quién hizo qué.
+    expect(firstTab(menu)?.id).toBe('auditLog');
   });
 
   it('00 · E01b: con todo, las pestañas de Vender y de Depósito en el orden de R1.2', () => {
-    const menu = menuOf(withEverything);
+    const menu = menuOf(everything);
     expect(names(tabsOf(menu, 'sell'))).toEqual([
       'Vender',
       'Ventas del día',
@@ -60,7 +62,7 @@ describe('el menú de la ferretería (00 · R1 y R12)', () => {
   });
 
   it('00 · E57: Negocio en 390 px: las primeras que entran y «Más» con las que faltan, en el orden de R1.2; la elegida marca «Más»', () => {
-    const business = tabsOf(menuOf(withEverything), 'business');
+    const business = tabsOf(menuOf(everything), 'business');
     const { shown, more, openInMore } = fitTabs(business, measure(business, 390), 'unsold');
     expect(names(shown)).toEqual(['Resumen', 'Ventas', 'Compras', 'Inventario']);
     expect(names(more)).toEqual([
@@ -74,7 +76,7 @@ describe('el menú de la ferretería (00 · R1 y R12)', () => {
   });
 
   it('00 · E61: Vender en 390 px: Vender y Caja juntas, y lo que no entra va a «Más»; Caja nunca', () => {
-    const sell = phoneParts(menuOf(withEverything).parts)[0]?.tabs ?? [];
+    const sell = phoneParts(menuOf(everything).parts)[0]?.tabs ?? [];
     const { shown, more } = fitTabs(sell, measure(sell, 390));
     expect(names(shown).slice(0, 2)).toEqual(['Vender', 'Caja']);
     expect(names(more)).toContain('Pedidos de clientes');
@@ -84,19 +86,13 @@ describe('el menú de la ferretería (00 · R1 y R12)', () => {
   });
 
   it('00 · E133: quien puede abrir Caja y no Vender ve en el celular Caja en el lugar de Vender', () => {
-    const sellNeedsPermission = hardwareStoreParts.map((part) =>
-      part.id === 'sell'
-        ? { ...part, tabs: part.tabs.map((one) => ({ ...one, need: 'sales.sell' })) }
-        : part,
-    );
-    provideMenu(sellNeedsPermission, genericMore);
-    const phone = phoneParts(menuFor(registeredMenu(), withPermissions()).parts);
+    const phone = phoneParts(menuOf(withPermissions('business-overview.closings')).parts);
     expect(names(phone)).toEqual(['Caja', 'Catálogo', 'Depósito', 'Negocio']);
     expect(names(phone[0]?.tabs ?? [])).toEqual(['Caja', 'Cierres']);
   });
 
   it('00 · E63: Negocio en cajones: cada uno con su nombre y su número, en el orden de R1.2', () => {
-    const business = tabsOf(menuOf(withEverything), 'business');
+    const business = tabsOf(menuOf(everything), 'business');
     expect(business.map((one) => [one.name.short, one.count?.field ?? null])).toEqual([
       ['Resumen', null],
       ['Ventas', null],
@@ -110,8 +106,8 @@ describe('el menú de la ferretería (00 · R1 y R12)', () => {
     ]);
   });
 
-  it('00 · E91: sin «Conteos», Depósito sin Conteos y sin «Pronto»', () => {
-    const warehouse = tabsOf(menuOf(withPermissions()), 'warehouse');
+  it('00 · E91: sin «Conteos», Depósito sin Conteos, ni su pestaña ni un «Pronto» en su lugar', () => {
+    const warehouse = tabsOf(menuOf(allBut('stock-counts.use')), 'warehouse');
     expect(names(warehouse)).toEqual([
       'Stock',
       'Fallados',
@@ -119,11 +115,18 @@ describe('el menú de la ferretería (00 · R1 y R12)', () => {
       'Pedidos a proveedores',
       'Recibir',
     ]);
-    expect(warehouse.some(isSoon)).toBe(false);
   });
 
   it('00 · E92: con «Ver la ganancia» y sin «Cómo va el negocio completo», Resumen · Gastos · Clientes · Proveedores', () => {
     const business = tabsOf(menuOf(withPermissions('business-overview.profit')), 'business');
     expect(names(business)).toEqual(['Resumen', 'Gastos', 'Clientes', 'Proveedores']);
+  });
+
+  it('las pestañas de lo que todavía no existe en la 1.5 dicen «Pronto», cada una con su permiso', async () => {
+    const shown = menuOf(everything);
+    const soon = shown.parts.flatMap((one) => one.tabs).filter(isSoon);
+    expect(soon.length).toBe(25);
+    for (const tab of soon) expect(tab.need).toBeTruthy();
+    await expect(soon[0]?.lazy()).rejects.toThrow(/todavía no tiene pantalla/);
   });
 });
