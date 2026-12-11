@@ -224,7 +224,7 @@ entra en el tope de 7 MB). Sin nada del catálogo.
 | `products/lines.ts` | La miniatura de cada renglón (su huella), o el lugar vacío |
 | `products/use-products.ts`, `pages.ts` | El filtro «Sin foto», espejado como `catalog.noPhoto` (`useMirrored`, un `boolean`), aparte de `catalog.show`, porque va con todos; en la clave de la búsqueda; la cuenta de arriba (`texts.ts`: «· 12 sin foto»; con «Dados de baja», «12 dados de baja · 5 sin foto») |
 | `photos/use-enlarged.ts` | Nuevo: la foto a pantalla completa, espejada como `catalog.enlarged` (lo abierto encima se espeja, 03 · R6.2); Esc o «atrás» (`back-step.ts`) la cierra; elegir otro producto, también. El paso de «atrás» recuerda la dirección en que se abrió: si al cerrarse ya se fue a otro producto, no vuelve atrás (si no, volvería al de antes) |
-| `shortcuts/products.ts` | «Foto», en «Otras cosas» de la ficha (Alt + . y su letra sola, Zócalo 00 · R2.14, R2.15), lleva al botón de la foto (R8.11). No tiene letra fija con Alt: la O es del modo en toda la aplicación (Zócalo 00 · R11.2) |
+| `shortcuts/products.ts` | «Foto», en «Otras cosas» de la ficha (Alt + . y su letra sola, 00 · R2.14, R2.15), lleva al botón de la foto (R8.11). No tiene letra fija con Alt: la O es del modo en toda la aplicación (00 · R11.2) |
 
 - **Lo que se espeja:** el filtro, la foto agrandada y el último producto cambiado desde este
   dispositivo (`catalog.changed`, el renglón que devolvió el servidor): el otro lo pone al día en su
@@ -251,7 +251,7 @@ entra en el tope de 7 MB). Sin nada del catálogo.
 
 ## 6. El teclado
 
-«Otras cosas» de la ficha suma «Foto» («Ir a la foto», con su letra sola, Zócalo 00 · R2.15) y «Quitar la foto», si
+«Otras cosas» de la ficha suma «Foto» («Ir a la foto», con su letra sola, 00 · R2.15) y «Quitar la foto», si
 tiene una; `keymap.ts` suma, en Administración, Alt + F (el panel de las fotos).
 Enter sobre el botón lo aprieta, como cualquier botón.
 Ctrl + V no es un atajo: es el `paste` del navegador, que llega igual con el cursor en la búsqueda.

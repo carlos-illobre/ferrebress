@@ -1,8 +1,8 @@
 # Revisión del diseño · 04 · Configuración del dispositivo, etapa b (lo mío)
 
 Revisa [device-settings-b.md](device-settings-b.md) contra la constitución, el
-[capítulo 04 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md) (R1.8, R6 a R10, E10, E40 a E57), lo que
-tocó en Zócalo 01 · R2.5 y 01 · R7.1, Zócalo 02 · R5 y E22, Zócalo 03 · R4.2 y Zócalo 05 · R2.6, la maqueta aprobada
+[capítulo 04](../../chapters/04-device-settings/rules.md) (R1.8, R6 a R10, E10, E40 a E57), lo que
+tocó en 01 · R2.5 y R7.1, 02 · R5 y E22, 03 · R4.2 y 05 · R2.6, la maqueta aprobada
 [`device-settings-b/final/`](../../design/mockups/device-settings-b/final/), la
 [arquitectura](../architecture.md), el diseño de 02 ([users.md](users.md), § 4 y § 9), el de 01
 ([sign-in.md](sign-in.md)) y el código de hoy de `src/server/modules/sign-in`,
@@ -32,7 +32,7 @@ mano, y dos teclas chocan.
   sesión no pasó por Google en los últimos 5 minutos (`linkPasskeyWithinMs`). El diseño de 01 ya lo
   había previsto: «desde Configuración, en el módulo 04, se vuelve a pasar por Google»
   ([sign-in.md](sign-in.md), «Vincular»). En la práctica, quien abre Configuración un rato después de
-  entrar recibe un 403 y E43 no se cumple. Lo que existe para resolverlo es la confirmación de Zócalo 02 · R3.8
+  entrar recibe un 403 y E43 no se cumple. Lo que existe para resolverlo es la confirmación de 02 · R3.8
   (`POST /api/session/confirm/google`, que actualiza `google_at`, y `loadConfirmSheet` en la
   aplicación), pero el diseño no lo nombra. Además, la maqueta aprobada no tiene ese paso: tocar
   «Vincular» pide la huella directamente (`pedirHuella()`).
@@ -72,7 +72,7 @@ mano, y dos teclas chocan.
   - **El vínculo, al borrar el nombre:** si `device.renamed` pisa `phone_label` o `computer_label` con el
     nombre, al borrarlo ya no se sabe a qué etiqueta volver (E55), salvo que el evento lleve la etiqueta
     del navegador. El diseño no lo dice. Ver la alternativa del punto 3.2.
-  - **La pregunta del celular «¿Entrar en Chrome en Windows?»** (Zócalo 01 · R2.5) nombra un dispositivo. El
+  - **La pregunta del celular «¿Entrar en Chrome en Windows?»** (01 · R2.5) nombra un dispositivo. El
     diseño no dice si muestra el nombre. Si lo muestra, sale del identificador que manda la computadora
     sin sesión (ver 5.7). Hay que decidirlo y escribirlo.
 
@@ -83,9 +83,9 @@ mano, y dos teclas chocan.
   - **La memoria del servidor:** sin `ctx.phoneOwners.delete(deviceId)` y `ctx.people.forget([userId])`
     (lo que hace `cut` hoy), `/api/start` sigue devolviendo `offline: true` con la sesión en memoria, y
     E42 («se le apaga Trabajar sin conexión») no se cumple. Además, una entrada sin conexión hecha
-    después no se tiene que confirmar (Zócalo 08 · R3.2).
-  - **El vínculo:** Zócalo 03 · R2.3 dice que el vínculo termina cuando «se le quita la huella al celular»
-    (Zócalo 02 · R5.6), y Zócalo 04 · R6.2 dice que quitar la del celular en la mano «no cierra la sesión ni nada más».
+    después no se tiene que confirmar (15 · R3.2).
+  - **El vínculo:** 03 · R2.3 dice que el vínculo termina cuando «se le quita la huella al celular»
+    (02 · R5.6), y 04 · R6.2 dice que quitar la del celular en la mano «no cierra la sesión ni nada más».
     Las reglas no dicen si este caso termina el vínculo. Según se publique `passkey.removed` o no,
     `device-link` lo termina o no. Hay que preguntárselo a Carlos y escribirlo.
   - **La aplicación:** después de quitarla tiene que apagar la opción guardada (`disableOffline()`) y
@@ -110,11 +110,11 @@ mano, y dos teclas chocan.
 
 ### 1.6 E46 · La tarjeta propia de Usuarios y el celular en la mano — **Frena** (es una decisión)
 
-- **Dónde:** § 3, «En la tarjeta propia ya no se sacan los celulares propios (Zócalo 02 · R5.5, E22): un
+- **Dónde:** § 3, «En la tarjeta propia ya no se sacan los celulares propios (02 · R5.5, E22): un
   parámetro menos».
 - **Qué veo:** al mostrar los celulares propios en la tarjeta de Usuarios, aparece también el que se
   tiene en la mano. Hoy `cut` lo rechaza con `409 self`. En Configuración, en cambio, quitarle la huella
-  se puede (R6.2). La regla dice «hace lo mismo en los dos lugares» (Zócalo 04 · R6). El diseño no dice si en la
+  se puede (R6.2). La regla dice «hace lo mismo en los dos lugares» (04 · R6). El diseño no dice si en la
   tarjeta propia ese celular figura, si lleva «Quitar» y qué hace. Tampoco dice si ahí lleva «Este».
 
 ### 1.7 Las teclas que faltan y las que chocan — **Frena** (es chico)
@@ -319,7 +319,7 @@ Reusar las mismas funciones de cortar y cerrar para Usuarios y para `/api/me`, y
 ### 4.2 «Se llama igual» — **Mejora**
 
 - **Qué veo:** el diseño no dice cómo se compara. La maqueta compara sin distinguir mayúsculas y sin
-  espacios a los costados, y los roles ya comparan sin distinguir mayúsculas (Zócalo 02 · R7.3). Una regla
+  espacios a los costados, y los roles ya comparan sin distinguir mayúsculas (02 · R7.3). Una regla
   compartida (`sameName(a, b)`, en NFC y sin distinguir mayúsculas) en `src/shared/`, que use la
   aplicación mientras se escribe (1.2) y el servidor para `repeated`.
 
@@ -399,7 +399,7 @@ existe. Nada más.
     (`404` o `409`).
   - Hace falta la prueba que lo intente.
 
-### 5.7 El nombre en la pregunta del celular (Zócalo 01 · R2.5) — **Mejora**
+### 5.7 El nombre en la pregunta del celular (01 · R2.5) — **Mejora**
 
 - **Qué veo:** si se decide mostrar el nombre en «¿Entrar en …?» (1.3), sale del identificador que manda
   la computadora **sin sesión**. Una computadora ajena que conozca el identificador de «Compu del

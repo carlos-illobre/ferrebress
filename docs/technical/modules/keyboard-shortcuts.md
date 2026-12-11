@@ -3,7 +3,7 @@
 Cómo se construyen los atajos de teclado de la 1.5: la navegación con las flechas, las letras con Alt,
 los atajos de arranque de cada pantalla, los que elige cada persona y se guardan en el servidor, el
 mapa que se imprime, y las teclas en las ayudas y en el manual. Implementa el
-[capítulo 13 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/13-keyboard-shortcuts/rules.md)
+[capítulo 21](../../chapters/21-keyboard-shortcuts/rules.md)
 con el permiso «Atajos de teclado» que reemplaza a la extensión (02 · R9.2, R9.5; 00 · R12.2), y la
 maqueta `docs/design/mockups/v15/desktop/keyboard-shortcuts/`.
 
@@ -21,7 +21,7 @@ teclas en los textos.
 
 ## 1. Qué resuelve
 
-| Reglas | Escenarios (Zócalo 13) | Dónde |
+| Reglas | Escenarios (21) | Dónde |
 |---|---|---|
 | R1.1 a R1.5; 00 · R12.2; 02 · R9.5 | E01 a E04, E47 a E49 | § 7.1 (la puerta) |
 | R2 (la navegación) | E05 a E16 | § 7.2 (ya construida, salvo Alt + .; se prueba en la 1.5) |
@@ -32,7 +32,7 @@ teclas en los textos.
 | R7.4 (con el espejo) | — (lo prueba el espejo) | § 5 |
 | Seguridad | E50, E51 | § 3, § 8 |
 
-**Zócalo 13 · E47 y E48** («la instala desde la tienda», «la desinstala y la vuelve a instalar») se
+**21 · E47 y E48** («la instala desde la tienda», «la desinstala y la vuelve a instalar») se
 leen con el permiso, como dice 02 · R9.5: darle o sacarle «Atajos de teclado» a un rol de la persona.
 Se prueban así.
 

@@ -85,7 +85,7 @@ al cerrarse la sesión propia), y varios endurecimientos.
 
 1. Ana trabaja con el celular y la computadora del mostrador en «Directo», los dos a la vista.
 2. La sesión del celular se cierra sin que la computadora lo sepa todavía. Pasa en el uso normal: el
-   tope de 8 horas (Zócalo 01 · R3.1) llega antes en el celular porque Ana entró antes ahí; o un
+   tope de 8 horas (01 · R3.1) llega antes en el celular porque Ana entró antes ahí; o un
    Administrador corta el celular (E15, E39b) o cierra su sesión desde Usuarios (E14). La computadora
    solo confirma cuando tiene algo que mandar y la confirmación tiene más de 4 minutos (§ 7.1): si
    nadie toca nada, sigue en `direct` todo lo que dure. Y el celular tampoco suelta el directo al
@@ -105,7 +105,7 @@ celular, que es la que más se pierde. Y del mismo modo, mientras dura esa venta
 cambio de temas del canal (`/api/realtime/subscriptions`) también.
 
 **Qué consigue.** Una persona se queda con la sesión de otra en la computadora compartida, que es lo
-que «Salir» tiene que impedir (Zócalo 01 · R3). Lo pude seguir en el código pero no lo corrí: no hay una
+que «Salir» tiene que impedir (01 · R3). Lo pude seguir en el código pero no lo corrí: no hay una
 prueba de salir con `X-Pairing` (la de `meet.test.ts:143` sale sin la cabecera).
 
 **Qué propongo.**

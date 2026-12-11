@@ -99,7 +99,7 @@ sin sumar variables.
     desplazarse y en la de las fichas que entran desde la derecha (`FB.page`: la ficha de un
     producto, la de stock y las demás). Lo pone el kit; ninguna pantalla lo agrega.
   - **En la entrada,** en un rincón, de 40 o 44 px. Se toca con el mouse o se alcanza con Tab: la
-    entrada no tiene atajos, tampoco Alt O (Zócalo 13 · R1.5, E49), aunque esta maqueta lo responda
+    entrada no tiene atajos, tampoco Alt O (21 · R1.5, E49), aunque esta maqueta lo responda
     (`desktop/sign-in/sign-in.js`); el código sigue a la regla.
   - En los muestrarios del kit (`common/index.html`, `common/phone.html`), al lado del título.
 - **Al tocarlo,** pasa al otro modo y lo recuerda en `localStorage` «v15-theme» (`light` o
@@ -463,7 +463,7 @@ del kit.
 - **El ojo** va en la barra de arriba, a la izquierda de los botones de la pantalla (en el celular, al lado del modo oscuro), como un botón redondo suave. Cerrado, se pinta violeta y los importes sensibles pasan a «$ ••••» en la misma letra, sin mover nada: el marco los busca en el texto de la pantalla (`FB.eye`) y una pantalla marca con `data-sens` lo que el texto no delata. No está para quien no puede ver ningún importe sensible.
 - **El teclado es una extensión.** Sin «Atajos de teclado», la pantalla queda más limpia: sin letras en las esquinas ni teclas en los botones. Con ella, todo sigue como estaba, y Configuración → Atajos de teclado muestra cada acción con su tecla en una pastilla; la cambiada, violeta y con «Volver a como viene» al lado en chico; la que espera la tecla, latiendo suave.
 - **Las ayudas que nombran teclas** las resuelve el kit: lo que habla del teclado va marcado con `.key-only` (en un `<template>` de ayuda o en la pantalla) o, en un `data-help` de texto, entre `{{…}}`; `{{con teclas||con el mouse}}` pone además lo que se dice sin la extensión (`.mouse-only`). Sin «Atajos de teclado», el marco esconde lo marcado y la ayuda explica solo con el mouse; con ella, se ve como antes. Ctrl + V para pegar es del navegador y queda siempre.
-- **«Para vos» es de cada persona** (Zócalo 07 · R11): lo instalado «Para toda la ferretería» vive en `fb-v15-ext`, igual para todos; lo «Para vos» (Configuración completa, Espejo y Atajos de teclado), en `fb-v15-ext-me-<persona>`, y al cambiar «Quién entró» en el panel cada uno ve lo suyo. Los valores del panel «Extensiones instaladas» valen para las dos personas.
+- **«Para vos» es de cada persona** (18 · R11): lo instalado «Para toda la ferretería» vive en `fb-v15-ext`, igual para todos; lo «Para vos» (Configuración completa, Espejo y Atajos de teclado), en `fb-v15-ext-me-<persona>`, y al cambiar «Quién entró» en el panel cada uno ve lo suyo. Los valores del panel «Extensiones instaladas» valen para las dos personas.
 
 ### Movimiento
 
@@ -1663,7 +1663,7 @@ actúa con los permisos, que lo que lea sale hacia la IA y que el costo es de la
 como tres renglones cortos con su «?». Propuesta: que la regla pida que se vean los tres avisos y deje
 el detalle en la ayuda, como quedó.
 
-### Zócalo 13 · Atajos de teclado (`keyboard-shortcuts`, solo en la computadora)
+### 21 · Atajos de teclado (`keyboard-shortcuts`, solo en la computadora)
 
 - **Tarea:** encontrar una acción y cambiarle la tecla.
 - **Lo grande:** la lista de acciones, con la tecla a la derecha en una pastilla que se toca. **Lo chico:** el grupo de cada parte, «Volver a como viene», «Imprimir». **Guardado:** el porqué del rechazo de una tecla, en el aviso que aparece debajo del renglón.

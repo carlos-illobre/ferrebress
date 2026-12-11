@@ -1,6 +1,6 @@
 # Diseño técnico · 19 · Conectar una IA (`mcp`)
 
-Implementa [Zócalo 11](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp/rules.md)
+Implementa [19](../../chapters/19-mcp/rules.md)
 (R1 a R11, E01 a E36) y lo que pone Ferrebress en el [capítulo 19](../../chapters/19-mcp/rules.md)
 (R4.1, R4.2, R6.1, R6.2, R9.1 y sus escenarios). La maqueta final es la 1.5: `ai-authorize` y
 `ai-connections` ([computadora](../../design/mockups/v15/desktop/ai-authorize/),
@@ -191,7 +191,7 @@ type McpFunctionDef<I, O> = {
 
 ### 4.3 Lo que nunca existe
 
-**Una lista permitida, no una prohibida** (19 · R6.2, Zócalo 11 · R6.2, E16, E27): la ferretería arma,
+**Una lista permitida, no una prohibida** (19 · R6.2, E16, E27): la ferretería arma,
 junto al registro, la lista de las funciones con `changes` que existen (hoy, las tres de 19 · R6.1, en la
 segunda etapa). La prueba de armado falla si se registra una función con `changes` fuera de esa lista, o si
 una con `changes` declara en su `need` un permiso de la lista de «mueve plata o personas»: los de la caja,
@@ -215,7 +215,7 @@ todas de leer, y lo que se pide a cada uno en § 12:
 | `purchases.debts` | `purchases` | `purchases.debt` | Lo que se debe a cada proveedor, con su nombre; sin CUIT ni contacto (E33) |
 | `sales.pending-customer-orders` | `sales` | `sales.today`¹ | Pedidos de clientes pendientes, con el nombre del cliente y sus renglones |
 | `purchases.pending-orders` | `purchases` | `purchases.order` | Pedidos a proveedores pendientes |
-| `anomalies.open` | `anomalies` | `anomalies.review` | Las anomalías abiertas, con lo que dicen (Zócalo 11 · R4.1, E13) |
+| `anomalies.open` | `anomalies` | `anomalies.review` | Las anomalías abiertas, con lo que dicen (19 · R4.1, E42) |
 
 ¹ El permiso exacto lo fija el diseño de cada módulo con su pantalla; acá va el que se pide. **Los nombres
 de esta tabla son los que registra cada dueño** (lo controla la prueba de armado: falta una o sobra otra de
@@ -258,7 +258,7 @@ Grupo `src/shared/audit-log/mcp.ts`:
 ## 8. Administración
 
 Registra en `src/shared/contracts/settings/mcp.ts`, grupo «Conectar una IA», con los rangos de
-Zócalo 06 · R23.8:
+06 · R23.8:
 
 | `id` | Qué | Rango | Arranque | Edición |
 |---|---|---|---|---|
@@ -275,7 +275,7 @@ Cambiar los días no mueve el vencimiento de las conexiones que ya existen: vale
 ## 9. La segunda etapa: lo que cambia algo
 
 Llega después de las funciones de leer (R6.1; 19 · R6.1) y necesita la maqueta de «Lo que pide la IA»
-(Zócalo 11, pantalla 3), que todavía no existe (§ 13, pregunta 3). Lo que se diseña ahora, para que
+(19, pantalla 3), que todavía no existe (§ 13, pregunta 3). Lo que se diseña ahora, para que
 el registro ya nazca con su forma:
 
 - **Pedir** (R6.3, E20; 19 · E20): una función con `changes` no hace nada al llamarla: `mcp` llama a
@@ -283,7 +283,7 @@ el registro ya nazca con su forma:
   confirmación de la persona en la aplicación. Con «Solo leer», se rechaza antes (E26).
 - **La pantalla** muestra cada pedido con cada dato antes y después, «Confirmar» y «Rechazar»
   (R6.3, R6.4). En el celular, confirmar pide la huella con el mismo paso que ya usa dar acceso
-  (Zócalo 02 · R7.13); en la computadora, el botón (E21, E22).
+  (02 · R7.13); en la computadora, el botón (E21, E22).
 - **Confirmar** (`POST /api/mcp/requests/:id/confirm`, `mcp.connect` y que el pedido sea propio, E25):
   vuelve a mirar los permisos y llama a `apply` con la `base`; si el dato cambió, no se hace y dice
   qué cambió (R6.4, E24; 19 · E24). Se anota como de la persona, «vía IA» (E21).
@@ -408,8 +408,8 @@ elegida (`shortcuts/ai-connections.ts`).
    conexión y el interruptor, solo quien tiene «Cambiar los ajustes».
 2. **Quien pierde «Conectar una IA»** conserva su conexión, que no anda hasta que se lo devuelvan (02 · R9.6).
 3. **«Lo que pide la IA»** se dibuja cuando le toque a esa etapa del MCP.
-4. **Los escenarios de instalar y desinstalar** (Zócalo 11 · E33, E35) quedan sin prueba hasta que vuelva la
-   tienda (no hay extensiones, 02 · R9.6).
+4. **No hay escenarios de instalar ni desinstalar:** todo viene instalado y lo que ve cada rol lo
+   deciden los permisos (02 · R9.6).
 
 ## 14. Metas de performance
 
@@ -429,7 +429,7 @@ elegida (`shortcuts/ai-connections.ts`).
 
 | Escenarios | Prueba |
 |---|---|
-| Zócalo E01, E01b, E02, E03, E04; 19 · E02 | Ruta de autorizar con la verificación de Google de mentira (con y sin sesión, sin el permiso, «No autorizar»); modelo de `/connect-ai`; captura con el «?» abierto |
+| E01, E01b, E02, E03, E04 | Ruta de autorizar con la verificación de Google de mentira (con y sin sesión, sin el permiso, «No autorizar»); modelo de `/connect-ai`; captura con el «?» abierto |
 | E05, E06, E09, E10, E29 | Rutas de las conexiones y sus modelos; auditoría |
 | E07, E08, E34 | `/mcp` con una clave vencida, con la persona dada de baja (el evento) y una clave en `/api` |
 | E11 a E15; 19 · E11 a E15, E33 | Las pruebas de cada función, en su módulo, con y sin el permiso; la prueba de los campos privados de `mcp` |

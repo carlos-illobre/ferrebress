@@ -1,8 +1,7 @@
 # Diseño técnico · La IA (`ai`)
 
-Implementa Zócalo 10 (la pantalla IA, la clave, los interruptores, el modelo de cada uso, el tope y lo
-gastado) con lo que pone Ferrebress en 06 · R13 (el tope por persona y por día, sus cinco usos y los
-intentos de la IA para corregir un lector). Sigue el [ADR-031](../adr/ADR-031-ai-module.md) y el [ADR-030](../adr/ADR-030-business-secrets.md),
+Implementa 06 · R13: la pantalla IA, la clave, los interruptores, el modelo de cada uso, el tope y lo
+gastado, el tope por persona y por día, los cinco usos y los intentos de la IA para corregir un lector. Sigue el [ADR-031](../adr/ADR-031-ai-module.md) y el [ADR-030](../adr/ADR-030-business-secrets.md),
 con el [ADR-050](../adr/ADR-050-ai-settings-and-uses.md). La pantalla es la 1.5
 ([computadora](../../design/mockups/v15/desktop/ai-settings/), [celular](../../design/mockups/v15/phone/ai-settings/)).
 El módulo es nuevo.
@@ -11,13 +10,13 @@ El módulo es nuevo.
 
 | Reglas | Escenarios |
 |---|---|
-| La pantalla, el interruptor general y el de cada uso, apagar desde el próximo pedido (Zócalo 10 · R1.1, R1.7 a R1.11, R2.12) | Zócalo 10 y 06 · E83, E84, E86, E87, E88, E90 |
-| La clave: cargarla, cambiarla, quitarla y probarla, solo con «Cambiar la clave de la IA»; nunca se vuelve a mostrar (R1.2, R2.2 a R2.4) | Zócalo 10 · E62, E63, E116 a E120, E125 |
-| El modelo de cada uso (R1.3, R2.5; 06 · R13.3) | Zócalo 10 · E126 |
-| El tope, lo gastado y el aviso al 80 % (R1.4, R2.6 a R2.10) | Zócalo 10 · E121 a E124; 06 · E89 |
-| Quién hizo qué y las anomalías de la IA (R3) | Zócalo 10 · E85; 06 · E85 |
+| La pantalla, el interruptor general y el de cada uso, apagar desde el próximo pedido (06 · R13.1, R13.7 a R13.11) | 06 · R13 y E83, E84, E86, E87, E88, E90 |
+| La clave: cargarla, cambiarla, quitarla y probarla, solo con «Cambiar la clave de la IA»; nunca se vuelve a mostrar (06 · R13.2, R13.13, R13.14) | 06 · E62, E63, E116 a E120, E125 |
+| El modelo de cada uso (06 · R13.3) | 06 · E126 |
+| El tope, lo gastado y el aviso al 80 % (06 · R13.12, R13.15 a R13.18) | 06 · E121 a E124, E89 |
+| Quién hizo qué y las anomalías de la IA (06 · R13.6, R13.19) | 06 · E85 |
 | El tope por persona y por día, además del del mes (06 · R13.4) | 06 · E110 |
-| La pantalla con el permiso de la IA, sin «Administración completa» (Zócalo 06 · R23.5; 02 · R9.2) | Zócalo 06 · E104, E105 |
+| La pantalla con el permiso de la IA, sin «Administración completa» (06 · R13.20; 02 · R9.2) | 06 · E104, E105 |
 | Los cinco usos de Ferrebress y los intentos para corregir un lector (06 · R13.5, R13.7) | 06 · E83, E90 (los usos los prueba cada dueño) |
 
 **La idea técnica:** una sola puerta, `ai.run(use, actor, request)`, que todos los usos atraviesan:
@@ -34,18 +33,18 @@ de la clave, de lo gastado y de la puerta.
 |---|---|---|
 | `id` | `smallint`, clave, `check (id = 1)` | Hay una sola clave |
 | `sealed` | `bytea`, `not null` | La clave cifrada con `platform/secrets.ts` (ADR-030) |
-| `last4` | `text`, `not null` | Sus últimos 4 caracteres, lo único que se muestra (R2.3) |
+| `last4` | `text`, `not null` | Sus últimos 4 caracteres, lo único que se muestra (06 · R13.14) |
 | `state` | `text`, `not null` | `untested`, `works`, `rejected` (la clave no vale), `no-credit` o `unreachable`: el último resultado de un pedido o de «Probar» |
 | `loaded_by`, `loaded_at` | `uuid`, `timestamptz` | Quién y cuándo la cargó |
 | `version` | `integer`, `not null` | Para que dos cambios a la vez no se pisen |
 
-Sin fila, no hay clave (R2.9). Quitarla borra la fila (R1.2): nada de ella queda en la base.
+Sin fila, no hay clave (06 · R13.17). Quitarla borra la fila (06 · R13.2): nada de ella queda en la base.
 
 ### `ai.months`
 
 | Columna | Tipo | Para qué |
 |---|---|---|
-| `month` | `date`, clave | El primer día del mes, en la zona del negocio (R2.6) |
+| `month` | `date`, clave | El primer día del mes, en la zona del negocio (06 · R13.12) |
 | `spent_micro_usd` | `bigint`, `not null` | Lo gastado en el mes, en millonésimos de dólar |
 | `reserved_micro_usd` | `bigint`, `not null` | Lo reservado por los pedidos que están en camino |
 
@@ -69,7 +68,7 @@ Sin fila, no hay clave (R2.9). Quitarla borra la fila (R1.2): nada de ella queda
 |---|---|---|
 | `month` | `date` | El mes |
 | `use` | `text` | El uso (`price-lists.readers`) |
-| `micro_usd` | `bigint` | Lo gastado por ese uso en el mes (R1.7, E90) |
+| `micro_usd` | `bigint` | Lo gastado por ese uso en el mes (06 · R13.7, E90) |
 | `calls` | `integer` | Cuántos pedidos salieron |
 
 - **Clave:** `(month, use)`. Lo gastado por uso de un uso que se saca sigue en la tabla y no se muestra.
@@ -82,15 +81,15 @@ Sin fila, no hay clave (R2.9). Quitarla borra la fila (R1.2): nada de ella queda
 
 | Clave | Valor | Arranque | Valida |
 |---|---|---|---|
-| `ai.enabled` | El interruptor general | `true` | Booleano (R1.7) |
-| `ai.cap` | El tope del mes, en dólares | 20 | Entero de 1 a 500 (R1.4, E124) |
+| `ai.enabled` | El interruptor general | `true` | Booleano (06 · R13.7) |
+| `ai.cap` | El tope del mes, en dólares | 20 | Entero de 1 a 500 (06 · R13.12, E124) |
 | `ai.person-day-cap` | El tope por persona y por día, en dólares | 2 | Entero de 1 a 100 (06 · R13.4); lo cambia quien tiene `settings.change`, como los demás (06 · R13.4) |
 | `ai.use.<id>.enabled` | El interruptor de cada uso | `true` | Booleano |
-| `ai.use.<id>.model` | El modelo de cada uso | El `model` de su `AiUseDef` | Uno de la lista del adaptador (R1.3) |
+| `ai.use.<id>.model` | El modelo de cada uso | El `model` de su `AiUseDef` | Uno de la lista del adaptador (06 · R13.3) |
 
 Los declara `src/shared/contracts/settings/ai.ts` a partir del registro de los usos, con `see: 'ai.use'`,
 `change: 'settings.change'` y `edition: 'simple'`: la pantalla IA llega con el permiso de la IA aunque no
-esté «Administración completa» (Zócalo 06 · R23.5). El de los intentos para corregir un lector (06 ·
+esté «Administración completa» (06 · R13.20). El de los intentos para corregir un lector (06 ·
 R13.5, 1 a 10, 3) lo declara `price-lists` en el grupo `ai`, y la pantalla IA lo muestra en «Tope y
 intentos».
 
@@ -106,11 +105,11 @@ Todas piden sesión. Formas y errores en `src/shared/contracts/ai.ts`.
 | `POST /api/ai/key/test` | «Probar»: un pedido mínimo con la clave guardada | `ai.key`; 5 por minuto | 1 más el pedido al proveedor |
 
 - **Cambiar un interruptor, un modelo o el tope** es `POST /api/administration/settings/:key`, la misma
-  ruta de cualquier ajuste (06 · R2), con su versión, su `409 setting-changed` y su «Deshacer» (R1.11,
+  ruta de cualquier ajuste (06 · R2), con su versión, su `409 setting-changed` y su «Deshacer» (06 · R13.11,
   E87). `GET /api/ai` los trae con su versión para que la pantalla no pida dos veces.
 - **La clave que entra:** texto de 20 a 400 caracteres ASCII visibles, sin espacios; se valida el formato,
   no si anda (para eso, «Probar»). Nunca vuelve en una respuesta ni en un error (E117).
-- **«Probar»** (R2.3, E120) contesta `{ result }`, uno de `works` («La clave anda»), `rejected` («La clave
+- **«Probar»** (06 · R13.14, E120) contesta `{ result }`, uno de `works` («La clave anda»), `rejected` («La clave
   no vale»), `no-credit` («La cuenta no tiene crédito») o `unreachable` («No se pudo llegar a Claude»), y
   guarda el resultado en `state`. No gasta del tope: es un pedido de un token al modelo más barato de la
   lista, y lo que cuesta se suma igual a lo gastado del mes, sin uso (`use = 'ai.test'`).
@@ -132,9 +131,9 @@ En este orden (ADR-031):
 
 1. **El permiso del uso:** `can(actor, use.need)`; si no, `no-permission`.
 2. **Los interruptores:** `ai.enabled` y `ai.use.<id>.enabled`, de la memoria de Administración; si uno
-   está apagado, `off` (R1.8 a R1.10). Apagar vale desde el próximo pedido: el que ya pasó este paso
+   está apagado, `off` (06 · R13.8 a R13.10). Apagar vale desde el próximo pedido: el que ya pasó este paso
    termina (E88).
-3. **La clave:** sin fila, `no-key` (R2.9, E89).
+3. **La clave:** sin fila, `no-key` (06 · R13.17, E89).
 4. **Los dos topes, con la reserva:** `estimate` del adaptador da el gasto máximo del pedido (la entrada
    contada de más, por caracteres, por el tamaño de cada imagen y, en un PDF, por página, como texto y como
    imagen, y `maxTokens` del uso como salida, al
@@ -146,7 +145,7 @@ En este orden (ADR-031):
      contesta `person-cap-reached` (06 · R13.4, E110): esa persona sigue sin IA hasta el día siguiente;
      los demás, no. No abre anomalía: el capítulo no la pide;
    - **el mes:** lo mismo sobre `ai.months` con `$cap`. Sin fila devuelta, se deshace la transacción
-     (también la reserva de la persona), contesta `cap-reached` y se abre `ai.cap-reached` (R2.8, E122).
+     (también la reserva de la persona), contesta `cap-reached` y se abre `ai.cap-reached` (06 · R13.16, E122).
 
    Un tope se alcanza cuando el próximo pedido ya no entra. Diez pedidos a la vez no pasan ninguno de los
    dos: cada `update` es una sola sentencia condicionada y las dos van en la misma transacción. Primero la
@@ -156,8 +155,8 @@ En este orden (ADR-031):
 6. **Al volver,** en otra transacción corta: suma lo gastado de verdad (por los tokens que dice la
    respuesta, al precio del modelo) a `spent_micro_usd` del mes y de la persona en el día de la reserva,
    y a `ai.spend`, resta las dos reservas, y si lo gastado
-   cruzó el 80 % del tope abre `ai.cap-80` (R2.7). Si el proveedor rechazó la clave o la cuenta no tiene
-   crédito, guarda el estado y abre `ai.key-failing` (R2.10); si anduvo y estaba abierta, la cierra. Si
+   cruzó el 80 % del tope abre `ai.cap-80` (06 · R13.15). Si el proveedor rechazó la clave o la cuenta no tiene
+   crédito, guarda el estado y abre `ai.key-failing` (06 · R13.18); si anduvo y estaba abierta, la cierra. Si
    no hubo respuesta, las reservas se devuelven enteras y no se suma nada.
 7. **Lo que vuelve** se valida con el esquema del uso; si no lo cumple, `invalid-output` (lo gastado se
    cuenta igual). Nunca decide un permiso ni un importe sin que alguien lo confirme (ADR-031).
@@ -177,7 +176,7 @@ hoy: mañana vuelve a andar» (`person-cap-reached`), «La clave de la IA no and
   Cuando el uso pide datos, usa las salidas estructuradas del SDK (`output_config.format`, con
   `messages.parse`) y `ai` los vuelve a validar con el esquema del uso.
 - **La lista de modelos y su precio** por millón de tokens de entrada y de salida están en su
-  `settings.ts`, con la fuente y la fecha en que se copió; es la lista que se elige en la pantalla (R1.3).
+  `settings.ts`, con la fuente y la fecha en que se copió; es la lista que se elige en la pantalla (06 · R13.3).
   Una versión nueva que saca un modelo pasa en una migración los ajustes que lo usan al que lo reemplaza.
 - **Los errores del proveedor** se reconocen por el tipo de error de la API, no por su texto: 401
   `authentication_error` es `key-rejected`; 402 `billing_error`, `no-credit`; sin conexión, el tiempo
@@ -189,13 +188,13 @@ hoy: mañana vuelve a andar» (`person-cap-reached`), «La clave de la IA no and
 
 - **Escucha** `administration.setting-changed` (ADR-050), después de confirmar: si cambió `ai.cap` y el tope
   nuevo deja lugar, cierra `ai.cap-reached` y, si lo gastado queda por debajo del 80 %, `ai.cap-80`
-  (R3.2, E123).
+  (06 · R13.19, E123).
 - **Al cambiar el día del negocio** (el mismo aviso que usan los números del menú): borra las filas de
   `ai.person_days` de antes de ayer; y si cambió el mes, cierra las anomalías del tope de los meses
   anteriores (`closeKind`) (E123). El tope de la persona no necesita aviso: el día nuevo empieza sin fila
   (E110).
 - **Publica:** ninguno.
-- **Quién hizo qué,** grupo «Administración» (Zócalo 10 · R3.1):
+- **Quién hizo qué,** grupo «Administración» (06 · R13.6):
   - `ai.key-loaded` («Cargó la clave de la IA»), `ai.key-changed`, `ai.key-removed` y `ai.key-tested`
     (con el resultado), siempre sin la clave (E63);
   - los interruptores, los modelos y los dos topes, como `settings.changed` de Administración, con el nombre del
@@ -211,7 +210,7 @@ que usa IA llega en la respuesta de ese lugar (`why`). Ningún campo de la cabec
 
 ## 6. Sin conexión
 
-La pantalla necesita conexión (R2.11): gris con lo último que se vio, con «Reintentar». Que la IA ande sin
+La pantalla necesita conexión (06 · R13.1): gris con lo último que se vio, con «Reintentar». Que la IA ande sin
 conexión no se pide: cada uso va por su camino sin IA (ADR-031). No baja nada al celular.
 
 ## 7. Pantallas
@@ -223,7 +222,7 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
   - `model.ts` y `api.ts`: lo que trae `GET /api/ai` y las rutas de la clave; los cambios de ajustes, por
     la `api.ts` de `administration`.
   - `rules.ts`: qué se puede tocar (los interruptores, los modelos y el tope del mes con
-    `settings.change`, también el tope por persona; la clave con `ai.key`); con el general apagado, los de cada uso se ven como están y no se tocan (R1.8,
+    `settings.change`, también el tope por persona; la clave con `ai.key`); con el general apagado, los de cada uso se ven como están y no se tocan (06 · R13.8,
     E84); el estado de cada renglón («Anda», «Apagada», «Falta la clave», «Tope alcanzado»); el aviso al
     80 % (E121); la forma de US$ con dos decimales.
   - `texts.ts`, `state.ts`, `useAiSettings.ts` y `shortcuts/ai.ts` (Alt + U el general; ↑ ↓ los renglones;
@@ -248,7 +247,7 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
   pedido, lo que manda cada uso, que arma su módulo con lo justo (ADR-031).
 - **Quién puede:** ver la pantalla, `ai.use`; cambiar interruptores, modelos y el tope del mes,
   `settings.change`, también el tope por persona y por día (06 · R13.4);
-  la clave, `ai.key`, que es del Superadministrador y no se suma al Administrador (Zócalo 10 · R2.4,
+  la clave, `ai.key`, que es del Superadministrador y no se suma al Administrador (06 · R13.2,
   E119, que prueba `users`), más la confirmación reciente para cargarla, cambiarla o quitarla (ADR-030).
 - **La clave:** cifrada en la base (ADR-030), abierta solo dentro de `send` y `test`, nunca en la memoria
   más que lo que dura el pedido, nunca en un registro, una respuesta, un error ni la auditoría (E63, E117).
@@ -287,7 +286,7 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
   `ai.cap-reached` («Se alcanzó el tope de la IA», con lo gastado por uso) y `ai.key-failing` («La clave
   de la IA no anda», con si fue la clave o el crédito), en el grupo «La IA», `see: 'anomalies.review'`, que
   cuentan; sin acción: lo que los resuelve es la pantalla IA, a la que lleva su enlace. Un uso apagado
-  nunca las abre (R1.10, E85), porque `off` corta antes del pedido.
+  nunca las abre (06 · R13.10, E85), porque `off` corta antes del pedido.
 - **Los textos** de cada `why`, para que todos los lugares digan lo mismo.
 
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):

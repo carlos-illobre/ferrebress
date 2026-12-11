@@ -42,7 +42,7 @@ Todo lo que frenaba:
 - **E09:** la fila lleva la marca «hora del celular, sin confirmar» al final del texto, en ámbar.
 - **E13:** el marco conoce Quién hizo qué como algo de adentro de Usuarios con su propio permiso:
   abierta por la dirección sin él, muestra «No tenés permiso para Quién hizo qué» y no pide nada; si
-  se lo sacan con la pestaña abierta, Usuarios la cierra como antes (Zócalo 02 · R7.8).
+  se lo sacan con la pestaña abierta, Usuarios la cierra como antes (02 · R7.8).
 - **E41:** «Ver el día» abre el día del resumen; con un período de varios días, hoy.
 - **R4.11:** el cabezal se arrastra sobre la pista y se pega a la más cercana de las que se ven; en
   el celular, deslizar de lado pasa de a una; con alguien aislado, Escape primero lo suelta.
@@ -67,7 +67,7 @@ Lo marcado **Mejora** sigue como está y queda para después.
   `audit-log-E21` mira solo «08:55». **Frena.**
 - **E13** (`app/modules/users/state.ts:154` a `:173`, `users/screens/Users/Users.tsx:83`). Quien no
   tiene el permiso y abre `/users/audit-log` por la dirección debería ver «No tenés permiso para
-  Quién hizo qué: hace falta «Ver quién hizo qué»» (Zócalo 02 · R7.7). El código lo devuelve a `/users`
+  Quién hizo qué: hace falta «Ver quién hizo qué»» (02 · R7.7). El código lo devuelve a `/users`
   sin decir nada. Además `Body` monta `AuditLogTab` antes de que el efecto lo saque, así que sale un
   `GET /api/audit-log` que el servidor rechaza y anota como `permission.denied`: el registro dice que
   quiso usarlo cuando solo abrió una dirección. No hay prueba que nombre E13. **Frena.**
@@ -285,7 +285,7 @@ No las vi funcionando: lo que sigue sale de comparar el código con las capturas
 - **La lista** (variante 1, computadora y celular): la maqueta lleva el círculo con las iniciales de
   quién lo hizo en cada fila; el código pone el ícono del tipo (lo que agregó Carlos) pero no el
   círculo (`Ledger.tsx:27` a `:34`, `Pieces.tsx:264`). La ayuda del pie de la maqueta («↑ ↓ recorrer ·
-  RePág AvPág página») no va: las teclas se ven con Alt y en la ayuda, sin fila al pie (Zócalo 13 · R3.2).
+  RePág AvPág página») no va: las teclas se ven con Alt y en la ayuda, sin fila al pie (21 · R3.2).
   **Mejora** (es la maqueta «tal cual»).
 - **El detalle**: la maqueta tiene la pastilla «grupo · tipo» (p. ej. «Roles · Sacó un rol»), los
   bloques «Quién» y «A quién o a qué» con la persona en tarjeta («Ver todo lo que hizo», «Ver lo que
@@ -298,7 +298,7 @@ No las vi funcionando: lo que sigue sale de comparar el código con las capturas
   el eje de horas abajo con la hora del cabezal, el punto hueco en la fila de
   quien lo recibió y «hizo 8 · recibió 3» (el código pone «8 · 3»). Los días de arriba dicen
   «28/10» y no «mié 28». La ayuda de teclas de la maqueta no va a la vista: las teclas se ven con Alt
-  y en la ayuda (Zócalo 13 · R3.2). El subtítulo es el detalle entero, no la franja de la maqueta (hora grande
+  y en la ayuda (21 · R3.2). El subtítulo es el detalle entero, no la franja de la maqueta (hora grande
   a la izquierda, oración, pastillas y el dispositivo a la derecha). **Mejora.**
 - No pude comprobar el celular de la cinta (vertical) ni los colores y separaciones.
 
@@ -310,7 +310,7 @@ El módulo agregó y cambió bastante de lo no funcional:
   segundo, columnas con índice más `payload` comprimido, corte a 8 KB, lectura de solo lectura en un
   hilo, totales de años cerrados). Serviría a cualquier proyecto que tenga que guardar «quién hizo
   qué» sin cargar la base principal. Lo atan: la tabla `people` con sus estados y el borrado del
-  correo (Zócalo 02 · R3.7, `write.ts:182` a `:186`), y los colores `plain/amber/red` como columna. Grupo:
+  correo (02 · R3.7, `write.ts:182` a `:186`), y los colores `plain/amber/red` como columna. Grupo:
   base del servidor (o uno nuevo, «auditoría»). Cambio chico: que `people` y el cálculo del nombre
   sean un complemento que se registra, y que el color sea una «marca» numérica genérica.
 - **El autor de cada acción** (`platform/guards.ts`: `recorder`, `Proven`, `request.throttled` una
@@ -345,7 +345,7 @@ primero el cambio chico de separar `people` y esperar a un segundo consumidor.
 ## Actualizar solo (T118)
 
 Revisión del código de T118, commits `fbf8b11` a `65e37f3` (`git diff 4dc85b0~1..HEAD -- src tests
-deploy`), contra Zócalo 05 · R4.6, R4.12, E34, E49 a E56; Zócalo 03 · R4.5, E45, E46; Zócalo 01 · R3.3; la maqueta
+deploy`), contra 05 · R4.6, R4.12, E34, E49 a E56; 03 · R4.5, E45, E46; 01 · R3.3; la maqueta
 `mockups/users-who-did-what/final/` con su `changes.md`; y [audit-log.md](audit-log.md) §§ 5, 7, 8,
 8.1 y 9 a 13 con las secciones «Actualizar solo (T118)» de sus dos revisiones. Lo demás del módulo,
 ya revisado arriba, no se repite.
@@ -400,7 +400,7 @@ navegador** que «arriba de todo» mire el contenedor que de verdad se desplaza.
   hay nadie escuchando, así que comprueba que apagado no se suscribe, no que se ignore un aviso. Lo
   segundo sí lo prueba `live-edges.test.tsx:154-170` (apagado con el tema todavía pedido). Está bien
   así; conviene nombrar E34 en esa prueba.
-- E49, E51, E52, E53, E55, E56 y Zócalo 03 · E45, E46 tienen su prueba y comprueban lo que dicen.
+- E49, E51, E52, E53, E55, E56 y 03 · E45, E46 tienen su prueba y comprueban lo que dicen.
 
 ### 2. Comentarios de cabecera y carpetas
 
@@ -454,7 +454,7 @@ navegador** que «arriba de todo» mire el contenedor que de verdad se desplaza.
   lo nuevo espera al próximo aviso. La prueba `live-edges.test.tsx:187` fija ese comportamiento.
 - **Prenderlo sale como pedido solo — Mejora.** `live.ts:128` → `refresh` → `auditApi.page(…, true)`:
   prender el selector va con `X-Auto`, aunque § 7.2 dice que «prenderlo es un toque». Así no cuenta
-  como uso de la sesión (Zócalo 01 · R3.3 solo excluye lo que se pide «sin que nadie la toque») y queda frenado
+  como uso de la sesión (01 · R3.3 solo excluye lo que se pide «sin que nadie la toque») y queda frenado
   por la pausa de un `429` anterior. Además, si la persona está en la página 2, prender pide «n
   nuevas» y no la lista; R4.6 dice «prenderlo pone la lista al día en el momento». Hay que decidir cuál
   vale y escribirlo.
@@ -464,7 +464,7 @@ navegador** que «arriba de todo» mire el contenedor que de verdad se desplaza.
 - **El medidor suma la conexión por bloque, no por trozo** (`sse.ts:166`, `channel.ts` `measure`):
   § 8.1 dice «por cada trozo que lee, con su largo antes de decodificarlo, más unos 80 bytes por
   trozo». El código vuelve a codificar cada bloque SSE (da los mismos bytes) y suma los 80 a cada
-  bloque. Varios eventos en un trozo cuentan la conexión de más. Es un número aproximado (Zócalo 03 · R4.5);
+  bloque. Varios eventos en un trozo cuentan la conexión de más. Es un número aproximado (03 · R4.5);
   alcanza con que el diseño diga lo que se hace. **Mejora.**
 - **Metas sin su prueba — Mejora.** § 10: `/new` en «como mucho 2 consultas» y «menos de 20 ms con
   un año», y `latest` «suma 2 consultas a la lista». `recorded.test.ts` no cambió: no cuenta las de

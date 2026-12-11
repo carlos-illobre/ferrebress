@@ -3,7 +3,7 @@
 Paso 7 de la constitución. Revisé los commits `cb34467`, `6e06452` y `5b6519b` (`git diff 92ece95..HEAD`)
 contra, en orden de autoridad, [07 · reglas](../../chapters/07-catalog/rules.md) (E21, E22, E29 a E38 y lo
 que se ve en la ficha de E02, E04, E09, E17 y E23), [07 · pantallas](../../chapters/07-catalog/screens.md),
-[Zócalo 00 · R2.2 y 00 · R9.4](../../chapters/00-app/rules.md), el diseño [catalog-app.md](catalog-app.md) y sus
+[00 · R2.2 y R9.4](../../chapters/00-app/rules.md), el diseño [catalog-app.md](catalog-app.md) y sus
 revisiones ([diseño](catalog-app-design-review.md) y [seguridad](catalog-app-security-review.md)). No hay
 maqueta elegida: el paso 2 está en pausa y `screens.md` dice qué muestra cada pantalla, no cómo se ve.
 
@@ -72,7 +72,7 @@ no se cambia.
 - **Dónde:** `src/app/views/basic/catalog/Products.tsx:146-158`: la búsqueda lleva `data-slash` y
   `data-clear`, pero no `data-autofocus`.
 - **Qué dicen los documentos:** E35, «cuando se abre Catálogo, entonces se ve Productos, la ficha dice
-  "Elegí un producto" **y ↓ elige el primero**»; Zócalo 00 · R2.2, «Al abrir una pantalla, el cursor está en su
+  "Elegí un producto" **y ↓ elige el primero**»; 00 · R2.2, «Al abrir una pantalla, el cursor está en su
   caja de texto principal».
 - **Qué hace el código:** al abrir, el cursor no está en ninguna caja; ↓ va a la navegación general, que
   mueve la marca al siguiente `data-mark` (la pestaña o un renglón) sin elegir nada: la pantalla no escucha

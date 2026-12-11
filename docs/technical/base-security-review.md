@@ -4,8 +4,8 @@ Revisión (3c chica, T154) de la base sobre la que siete grupos diseñan los mó
 [arquitectura](architecture.md), los ADR [026](adr/ADR-026-view-v15.md) a
 [031](adr/ADR-031-ai-module.md) y el [plan del diseño](design-plan.md). Mirada como alguien que
 quiere entrar sin permiso o subir de permiso, ver o cambiar lo ajeno, meter algo desde afuera
-(documentos, IA, ARCA) o llevarse los secretos. Se leyeron además los capítulos 02 y 05 de Ferrebress
-y de Zócalo (02, 05, 10, 11), y se comprobó en el código de hoy lo que la base dice que «ya existe»
+(documentos, IA, ARCA) o llevarse los secretos. Se leyeron además los capítulos 02, 05, 06 (la IA) y
+19, y se comprobó en el código de hoy lo que la base dice que «ya existe»
 (`src/server/platform/permissions.ts`, `realtime/`, `workers/pool.ts`, `modules/users/roles/`,
 `routes-permissions.test.ts`, `deploy/compose.yml`).
 
@@ -107,7 +107,7 @@ permisos que no existen y ciclos, pero no por una inclusión que lleve a un perm
    nada.
 3. **El arranque además limpia:** saca de todo rol que no sea el Superadministrador cualquier permiso
    `superadmin`, y lo anota en Quién hizo qué. Así un error de una versión se corrige solo en la
-   siguiente. Es la única excepción a «el arranque no saca permisos», y la pide la regla (Zócalo 02 ·
+   siguiente. Es la única excepción a «el arranque no saca permisos», y la pide la regla (02 ·
    R7.4: «es el único que los tiene»).
 4. R7.14 en el servidor mira el conjunto **cerrado** de lo que se guarda (lo tildado más lo incluido),
    también al duplicar el rol Superadministrador y al darle a alguien un rol que, cerrado, tiene uno
@@ -129,9 +129,9 @@ ruta**:
 **El ataque.** Una persona sin «Ver costos» conecta una IA (tiene «Conectar una IA»). El grupo que
 escribe la función «buscar productos» para la IA la arma sobre `catalog.forSale` y `costOf`, porque es
 lo que ofrece la fachada; nada en la base le dice que la función pide un permiso ni que tiene que
-sacar el costo. La IA recibe los costos que la pantalla le esconde (contra Zócalo 11 · R2.2 y E15). Lo
+sacar el costo. La IA recibe los costos que la pantalla le esconde (contra 19 · R2.2 y E15). Lo
 mismo con una función que cambia algo: si no declara que cambia, una conexión «Solo leer» la usa
-(Zócalo 11 · R2.3). Y una tarjeta en `catalog.product-sheet` (la de compras, con costo y deuda) se
+(19 · R2.3). Y una tarjeta en `catalog.product-sheet` (la de compras, con costo y deuda) se
 dibuja para quien abre la ficha si su registro no dice qué permiso pide.
 
 **Propuesta.** En la base, que todo registro que expone datos lleve su permiso, igual que el menú:
@@ -226,7 +226,7 @@ recibe el `.env` (`compose.yml`): un lector o una imagen maliciosa no ven la lla
 - **El `.env` respaldado en otro lugar que la base.** Si la copia del `.env` viaja con la de la base
   (T107), el cifrado no protege nada. Escribirlo en ADR-030 y en T107. Costo: cero.
 - **Volver a identificarse para cargar o cambiar un secreto** (Google en la computadora, huella en el
-  celular, como Zócalo 02 · R7.13 para dar acceso): quien encuentra una sesión de Superadministrador
+  celular, como 02 · R7.13 para dar acceso): quien encuentra una sesión de Superadministrador
   abierta no cambia el certificado de ARCA sin estar ella. Costo: usar el paso que ya existe.
 - **El pase de ARCA.** WSAA devuelve un `token` y un `sign` que valen 12 horas y alcanzan para
   facturar: van solo en memoria, o sellados igual que el certificado; nunca en registros ni en la
@@ -318,7 +318,7 @@ Costo: unas líneas en `documents` y en el `Caddyfile`; la revisión de 3c de `d
 - **Lo que sale.** La foto de un comprobante de compra (11 · R7) lleva el CUIT y el nombre del
   proveedor, que puede ser una persona (monotributista), y a veces quién recibió. El ADR dice
   «nunca datos personales que no hagan falta»; el diseño de 11 tiene que decir cuáles hacen falta y
-  que la persona lo sabe al usarlo (como los avisos de Zócalo 11 · R3.2).
+  que la persona lo sabe al usarlo (como los avisos de 19 · R3.2).
 - **Lo que vuelve.** Lo que contesta la IA es texto de afuera, que puede venir manipulado por lo
   que había en la planilla o la foto. La base ya lo cubre en lo grave (los lectores corren encerrados
   en QuickJS, ADR-021, y la primera lista espera revisión, 08 · R10.6; la aplicación no arma HTML con
@@ -329,9 +329,9 @@ Costo: unas líneas en `documents` y en el `Caddyfile`; la revisión de 3c de `d
 ### 12. Mejora: «Ver quién hizo qué» incluye solo «Ver costos»
 
 **Dónde.** Arquitectura, catálogo: `audit-log.view` incluye `users.view` y `price-lists.costs`;
-capítulo 05 · R3.1; Zócalo 05 · R3.1 y R3.2.
+capítulo 05 · R3.1; 05 · R3.5 y R3.6.
 
-Zócalo 05 · R3.1 dice que «Ver quién hizo qué» incluye «los permisos de ver que la aplicación le sume
+05 · R3.5 dice que «Ver quién hizo qué» incluye «los permisos de ver que la aplicación le sume
 cuando sus acciones muestran lo que esos permisos esconden». Hoy solo se suma «Ver costos». Con los
 módulos nuevos, las acciones mostrarán movimientos y cierres de caja, pagos y deuda con proveedores,
 saldos de clientes y ventas de otros días, que esconden «Ver los cierres de caja», «Ver la deuda con
@@ -409,7 +409,7 @@ aplicación.
 - **Sacar un permiso con la sesión abierta:** las rutas leen los permisos en cada pedido
   (`platform/permissions.ts`, `onSession`), y la aplicación se entera por la huella de la cabecera. El
   único hueco es el canal (hallazgo 4).
-- **El espejo:** une dos dispositivos de la misma persona (Zócalo 03 · R1.1, R1.6), así que lo que
+- **El espejo:** une dos dispositivos de la misma persona (03 · R1.1, R1.6), así que lo que
   copia no cruza permisos entre personas.
 - **El ojo, la paleta y las preferencias en el dispositivo:** son de presentación; lo que esconden de
   verdad lo esconde el servidor («lo que no se puede ver no se arma en la respuesta»).

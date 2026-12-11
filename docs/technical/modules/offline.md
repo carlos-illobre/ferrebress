@@ -1,6 +1,6 @@
 # Diseño técnico · 15 · Sin conexión (`offline`), etapa a: entrar sin conexión
 
-Implementa la etapa a de [Zócalo 08](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/08-offline/rules.md)
+Implementa la etapa a de [15](../../chapters/15-offline/rules.md)
 (Ferrebress la toma tal cual: el [capítulo 15](../../chapters/15-offline/rules.md) guarda solo lo que pone
 la ferretería en la etapa b): entrar con la huella del celular sin conexión, y que el servidor lo
 confirme al volver la conexión. La etapa b (trabajar sin conexión) está en
@@ -18,7 +18,7 @@ mismo resultado.
 
 ## 1. Qué resuelve
 
-Las reglas R1 a R3 de Zócalo 08 y sus escenarios E01 a E21, y la excepción de Zócalo 01 · R2.8.
+Las reglas R1 a R3 de 15 y sus escenarios E01 a E21, y la excepción de 01 · R2.8.
 
 **La idea técnica:** sin conexión, el celular hace con la huella lo mismo que con conexión
 (`navigator.credentials.get()`), pero con un desafío que arma él y que ata la firma a esa entrada.
@@ -60,7 +60,7 @@ fila ya se borró (revisión de seguridad, 9).
 **Índice nuevo** en `sign_in.sessions` sobre `(device_id, last_used_at)`: para el último contacto
 de un celular y su última sesión, sin recorrer la tabla.
 
-**El permiso** es «Trabajar sin conexión» (`offline.work`, Zócalo 08 · R1.2; 02 · R9.2), del catálogo
+**El permiso** es «Trabajar sin conexión» (`offline.work`, 15 · R1.2; 02 · R9.2), del catálogo
 de permisos (arquitectura, «Los permisos de rol»). La regla está una sola vez, en
 `canWorkOffline(person)` de `sign-in/offline/rules.ts`, que pregunta `can(person, 'offline.work')`
 con los permisos que viajan con la persona. Su declaración pasa a
@@ -110,7 +110,7 @@ El servidor, en orden, y se queda en el primero que falla:
 
 1. El contrato y `Origin` (como todo `POST`, diseño de 01, § 4).
 2. Los límites de la huella: 20 por minuto por dirección y por dispositivo, y el de intentos
-   fallidos por cuenta (Zócalo 01 · R2.10), igual que entrar con la huella con conexión.
+   fallidos por cuenta (01 · R2.10), igual que entrar con la huella con conexión.
 3. Si `id` ya existe: `confirmed` o `ended` responde `offline-already-confirmed`, sin cookie (§ 5
    dice qué hace la aplicación); `rejected`, `offline-not-confirmed`. Se anota
    `sign-in.offline-repeated` a nombre de quien la mandó la primera vez (no del que dice el pedido)
@@ -136,7 +136,7 @@ El servidor, en orden, y se queda en el primero que falla:
    confirmación anterior): ni un pedido sin sesión ni la sesión de otra cuenta con el mismo
    identificador de celular lo mueven (revisión de seguridad, 1 y 10). Si esa sesión la cerró otro
    dispositivo, `revoked-session`. Si la confirmación **llega** más tarde que las horas de Administración de ahora
-   desde ese contacto (Zócalo 06 · R11.1; con 5 minutos de margen por la escritura por tandas del último
+   desde ese contacto (06 · R11.1; con 5 minutos de margen por la escritura por tandas del último
    uso), `too-late`: si las horas bajaron mientras el celular estaba sin conexión, valen las de ahora
    (R3.1). Si `signedAt` tiene más de 29 días o está más de un día en el futuro según el reloj
    del servidor, `too-old`.
@@ -179,7 +179,7 @@ puede abrir la sesión con él (§ 4). En la etapa b, cada entrada tendrá la su
 
 ### Prender la opción (R1)
 
-- La opción vive en Configuración, en la sección «Trabajar sin conexión» (Zócalo 04 · R5; maqueta 1.5,
+- La opción vive en Configuración, en la sección «Trabajar sin conexión» (04 · R5; maqueta 1.5,
   `device-settings`), que `offline` registra en el lugar `device-settings.sections` con
   `need: 'offline.work'` (§ 7). En esta etapa aparece solo en el celular, con sesión, si la persona
   trae `offline: true`
@@ -378,13 +378,13 @@ Lo que esta etapa cambia de lo hecho, sin tocar la regla ni el servidor de la co
   [sign-in.md](sign-in.md), § 18.4): la tabla `sign_in.offline_sign_ins` queda en el esquema de
   `sign-in`, y `offline` la usa por la fachada de `sign-in` (la huella del celular, la persona guardada,
   confirmar una entrada); la ruta `POST /api/sign-in/offline` no cambia de dirección. Las pruebas de
-  Zócalo 01 · E50 y E51 se mudan con el código. `sendPending()` (§ 5) manda, en este orden: la salida
+  01 · E50 y E51 se mudan con el código. `sendPending()` (§ 5) manda, en este orden: la salida
   pendiente, las entradas sin conexión, lo hecho sin conexión de la etapa b y los avisos de Mejoras y
   errores guardados (`tickets`): una cosa hecha en una entrada sin conexión necesita que su entrada
   llegue antes.
 - **La llave de prueba de cada entrada** (§ 5, «Lo guardado en el celular») firma también lo que se hace
   en esa entrada: el servidor la guarda en `offline_sign_ins.proof_public_key`, también si la entrada
-  se rechazó, y la etapa b la usa para atar cada cosa a esa entrada (Zócalo 08 · R7.5).
+  se rechazó, y la etapa b la usa para atar cada cosa a esa entrada (15 · R7.5).
 
 ### Tareas de este cambio
 

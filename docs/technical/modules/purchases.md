@@ -486,7 +486,7 @@ Módulo `purchases` de la aplicación y `views/v15/purchases/`. Maquetas `to-buy
   dice el comprobante; el comparado, con el descuento repartido, en el detalle del total (R2.7, E146).
 - **La foto:** en el celular, la cámara o la galería, achicada en el navegador a 2.000 px
   (`platform/images/`) antes de subirla; en la computadora, «Sacar con el celular»
-  (`photoRequest.open({ what: 'voucher', maxSide: 2000 })`, Zócalo 03 · R10, E90) o un archivo, también sin
+  (`photoRequest.open({ what: 'voucher', maxSide: 2000 })`, 03 · R10, E75) o un archivo, también sin
   vínculo (E91, E186). Lo leído va al borrador y se espeja (E90).
 - **«Ver lo que había»:** la versión anterior debajo de la actual, que se levanta mientras se la toca
   (E191); los datos vienen en la compra.

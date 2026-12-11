@@ -156,7 +156,7 @@
     onChange: function (v) { ssSet("fb-v15-ext-seen", v === "seen" ? "yes" : "no"); location.reload(); } };
   function newDot(o) { return o.id === "extension-store" && !extSeen() ? '<span class="new-dot" role="img" aria-label="Hay algo nuevo" style="width:8px;height:8px;border-radius:50%;background:var(--pine);flex:none;margin-right:4px"></span>' : ""; }
 
-  /* ---------------- El ojo (Zócalo 00 · R1.13 a R1.16; 00 · R1.13) ----------------
+  /* ---------------- El ojo (00 · R1.13 a R1.16) ----------------
      Uno solo, arriba, para todas las pantallas. Cerrado, los importes sensibles se ven «$ ••••»: en las
      pantallas que son todas sensibles (la caja y sus cierres, las ventas del día, la deuda con proveedores,
      las compras, las cuentas corrientes y «Cómo va el negocio»), todos los importes; en las demás, solo lo
@@ -213,7 +213,7 @@
     options: [["open", "Abierto: los importes a la vista"], ["closed", "Cerrado: los sensibles como «$ ••••»"], ["none", "Sin importes sensibles para ver (no hay ojo)"]],
     onChange: function (v) { try { sessionStorage.setItem("fb-v15-eye-none", v === "none" ? "1" : "0"); if (v !== "none") localStorage.setItem(EYE_KEY, v); } catch (e) { /* nada */ } location.reload(); } };
 
-  /* ---------------- Atajos de teclado (Zócalo 13), extensión «Para vos» ----------------
+  /* ---------------- Atajos de teclado (21), extensión «Para vos» ----------------
      Sin ella (13 · R1.3): sin letras con Alt, sin marca con las flechas, sin el mapa y sin las teclas en los
      botones; el teclado hace solo lo del navegador: Tab, Enter y Espacio, Enter en la búsqueda y Esc. */
   var KEYS_STATE = { id: "shortcuts", label: "Atajos de teclado (extensión)", value: function () { return installed("shortcuts") ? "on" : "off"; },
@@ -1542,7 +1542,7 @@
     anchor.classList.add("is-open");
     return popover(anchor, html, { width: o.width || 300, onClose: function () { anchor.classList.remove("is-open"); } });
   }
-  // {{con teclas}} o {{con teclas||con el mouse}}: la parte de las teclas va solo con «Atajos de teclado» (18; Zócalo 13 · R1.3)
+  // {{con teclas}} o {{con teclas||con el mouse}}: la parte de las teclas va solo con «Atajos de teclado» (18; 21 · R1.3)
   function keyParts(html) {
     return String(html).replace(/\{\{([\s\S]*?)\}\}/g, function (m, inner) {
       var parts = inner.split("||");

@@ -97,7 +97,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `docs/technical/modules/frame.md` § 3, § 5 y § 7.4 (el contrato del importe).
   3. `docs/technical/architecture.md`, «Un permiso, o una condición» y «Los números del menú».
   4. ADR-027 (`Need`) y ADR-033 (las letras en una lista por lado, la hora aparte).
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `can` y `permissionsHash` de `src/shared/contracts/can.ts`; `fieldLetter` y `ownLetters`
      de `header/header-fields.ts`; `createHeaderFields().contribute` de `src/server/platform/header-fields.ts`, que
      ya rechaza una letra repetida.
@@ -128,13 +128,13 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Leer:**
   1. `docs/chapters/00-app/summary.md`; `rules.md` R8 y sus escenarios «Los formatos».
   2. `docs/technical/modules/frame.md` § 7.8.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Reutiliza: `src/shared/money/money.ts` (las funciones que ya existen se conservan),
      `src/shared/pricing/rounding.ts` (el paso), `src/app/platform/time.ts` para las fechas.
 - **Entrega:** `formatPrice`, `formatCost`, `formatDebt`, `formatExact`, `formatTableTotal` y
   `formatQuantity`, puras, en `src/shared/money/format.ts`.
-- **Terminado cuando:** 00 · E45, E46, E88, E90, E132; Zócalo 00 · E45, E46, y las fechas de
-  `platform/time.ts`: Zócalo 00 · E47, E66 y E87, cada una con lo que dice su escenario; `pnpm check`.
+- **Terminado cuando:** 00 · E45, E46, E88, E90, E132, y las fechas de
+  `platform/time.ts`: 00 · E47, E66 y E87, cada una con lo que dice su escenario; `pnpm check`.
 - **Ojo:** un costo nunca se redondea (`formatCost` en millonésimos, siempre con centavos). La lista de
   unidades y sus abreviaturas es de `catalog` (`src/shared/contracts/units.ts`): si todavía no existe,
   `formatQuantity` recibe la abreviatura, no la inventa.
@@ -158,7 +158,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `docs/technical/architecture.md`, «Escala» (lo de `onBusinessDay` con varias copias) y «Los números del
      menú».
   3. `docs/technical/security-review.md`, hallazgo 18 (`derive`).
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `Clock` y `systemClock` de `clock.ts`; `every` de `src/server/platform/modules.ts`;
      `businessTimeZone()` de `src/shared/time/business.ts`; el `hub.ts` y `topics.ts` de
      `src/server/platform/realtime/`; `src/server/platform/device-names.ts` (el nombre del dispositivo en
@@ -190,7 +190,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Leer:**
   1. `docs/design/mockups/v15/design-notes.md`, «Paleta», «Letra», «Forma», «El modo oscuro», «Las paletas:
      Lavanda, Arcilla, Acero y Bosque» y «Movimiento».
-  2. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  2. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   3. Maqueta: `docs/design/mockups/v15/common/palette.css`, `theme-dark.css`, `palettes/`, `theme.js`,
      `v15.css` y `fonts/`.
   4. `docs/technical/modules/device-settings.md` § 12; `frame.md` § 7.10.
@@ -201,7 +201,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   hojas de Arcilla, Acero y Bosque, los colores de los medios de pago en `styles/payment-methods.css`, lo
   impreso en neutro, y el guion de antes de dibujar que pone la marca del modo (el sol y la luna los
   dibuja E1a.25).
-- **Terminado cuando:** Zócalo 00 · E69, E70, E72 a E74 y E77 (el modo, el fundido y en el acto sin
+- **Terminado cuando:** 00 · E69, E70, E72 a E74 y E77 (el modo, el fundido y en el acto sin
   animaciones); una prueba que mira que cada hoja de paleta solo redefine variables de color con los
   nombres de los tokens; el peso del arranque con las tres hojas bajo los 256 KB de `pnpm boot` (meta
   «El arranque la primera vez»); `pnpm check`.
@@ -219,13 +219,13 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `keyboard-shortcuts.md` § 3 (lo reservado), § 7.5 (la última fila de la tabla) y § 9.
-  2. Zócalo 13 · R3.4, R5.2, R5.5 y R5.9 (en el `main` de Zócalo).
+  2. 21 · R3.4, R5.2, R5.5 y R5.9.
   3. ADR-040.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `combo.ts` y `define.ts` de `packages/keyboard/src/shortcuts/`.
 - **Entrega:** la lista única de teclas reservadas (`reserved.ts`), que usarán el servidor y la
   aplicación, y lo resuelto: las de arranque con lo elegido encima, «Sin tecla» cuando choca.
-- **Terminado cuando:** E26, E34, E35, E41 y E42 de Zócalo 13; `resolveKeymap` con 1.000 acciones en
+- **Terminado cuando:** E26, E34, E35, E41 y E42 de 21; `resolveKeymap` con 1.000 acciones en
   menos de 2 ms (meta de `GET /api/me/shortcuts`); `pnpm check`.
 - **Ojo:** el paquete es genérico: nada de nombres de pantallas de la ferretería.
 
@@ -242,7 +242,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `users.md` § 25.9.
   3. ADR-052 (por qué «Salir» avisa: la clave de la pestaña de los avisos sin mandar) y ADR-029 (`isActive`,
      para no abrir los enlaces de una persona dada de baja).
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `ServerEvents` de `src/server/platform/events.ts` (cada módulo lo amplía en su `index.ts`,
      como ya hace `users`), las rutas de cortar sesiones de Usuarios, que están en
      `src/server/modules/sign-in/access/` (`cutting.ts` y `users-routes.ts`), la memoria con contador de
@@ -271,7 +271,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   1. `docs/technical/modules/sign-in.md` § 6 (la sesión) y § 18.4 («El paso de ruta `reauth`»).
   2. `docs/technical/modules/administration.md` § 13.8 (la reautenticación en una ruta que no es un ajuste).
   3. ADR-015.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `confirmed` de `src/server/modules/users/guards.ts` (la confirmación reciente de la sesión)
      y la forma de los pasos de `src/server/platform/guards.ts`; cómo anota un rechazo Usuarios (`rejected` de
      `src/server/modules/users/routes.ts`: `users.rejected` con el motivo, una vez por ventana).
@@ -300,14 +300,14 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `docs/technical/architecture.md`, «El catálogo» (la tabla entera) y «Cómo se pregunta».
   3. `users.md` § 25.1 y § 25.3; `assembly.md` § 3.1 (la forma de `permissions.ts`).
   4. ADR-027 y ADR-025.
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `src/shared/contracts/permissions.ts` de hoy (los identificadores, nombres y explicaciones
      que se conservan) y su prueba.
   7. Las explicaciones de los permisos nuevos, de la tabla «Qué deja hacer» del capítulo que define cada
      uno: 10 · R1.2 y `rules-invoicing.md` R10.13; 08 · R1.2, R10.14 y R17.2; 07 · R4.3, R16.1 y R17.2;
-     09 · R1.3; 16 · R1.2 y R10.1; 11 · R1.2; 13 · R1.2; 14 · R1.2, R9.2 y R18.3; y de Zócalo, 05 · R3.1,
-     06 · R1.4, R9.3 y R23.4, 09 · R1.3, 12 · R1.2, 10 · R2.4 y R4.1, 11 · R2.1, 04 · R12.3, 03 · R6.1 y
-     R11.2, 13 · R1.1. `keyboard-shortcuts.md` § 10 (el permiso, grupo Configuración, `personal`).
+     09 · R1.3; 16 · R1.2 y R10.1; 11 · R1.2; 13 · R1.2; 14 · R1.2, R9.2 y R18.3; 05 · R3.5;
+     06 · R1.4, R9.3, R13.2, R13.20 y R23.4; 12 · R1.3; 17 · R1.2; 19 · R2.1; 04 · R12.3; 03 · R6.1 y
+     R11.2; 21 · R1.1. `keyboard-shortcuts.md` § 10 (el permiso, grupo Configuración, `personal`).
 - **Entrega:** nada visible: un archivo de permisos por módulo con todos los de la tabla de la
   arquitectura (también los de los módulos que llegan después), `createPermissionCatalog` que cierra
   las inclusiones y falla al arrancar si algo no cierra, y el orden de los grupos de 02 · E66.
@@ -329,10 +329,10 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `stat-pill/`, `search-top/`, `dots/`, `split/`, `sheet/`, `dialog/`, `toast/` e `icon/`.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 00 · R2.14, R2.15, R3.2, R3.4 y R3.7 (en el `main` de Zócalo).
+  1. 00 · R2.14, R2.15, R3.2, R3.4 y R3.7.
   2. `frame.md` § 7.6; arquitectura, «El kit, en piezas» y «Cómo usa una pantalla el kit sin tocar su
      lógica».
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/common/index.html` y `phone.html`; `design-notes.md`, «Piezas» y
      «Movimiento».
   5. ADR-026 y ADR-019 (sin `fetch`, sin temporizadores, sin `document`).
@@ -342,7 +342,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      la vista solo importa `platform/view/` (`.dependency-cruiser.cjs`).
 - **Entrega:** las piezas que usan todas las pantallas, cada una con su CSS al lado, sin lógica: reciben
   datos y avisan lo que se toca.
-- **Terminado cuando:** Zócalo 00 · E12g, E18, E19, E62, E64, E65, E79 y E89, con la prueba de cada pieza
+- **Terminado cuando:** 00 · E12g, E18, E19, E62, E64, E65, E79 y E89, con la prueba de cada pieza
   (las capturas de las piezas, en claro y oscuro, en la computadora y el celular, las saca E1a.34, cuando
   la 1.5 ya se monta); la píldora de `tabs/` se mueve solo con `transform`; `pnpm check`.
 - **Ojo:** «Sin forma larga, no hay «?»» (R3.4). `dots/` recibe las acciones con nombre del modelo con
@@ -361,10 +361,10 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `payment-method/`, `progress-wait/`, `key/` y `key-hint/`.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/00-app/rules.md` R11 (los colores con significado); Zócalo 00 · R1.12, R3.6 y R7.3.
+  1. `docs/chapters/00-app/rules.md` R11 (los colores con significado); 00 · R1.12, R3.6 y R7.3.
   2. `frame.md` § 7.6; arquitectura, «El kit, en piezas»; `keyboard-shortcuts.md` § 7.3 (lo que pinta
      `key-hint/`).
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/common/index.html` y `phone.html`; `design-notes.md`, «Piezas».
   5. ADR-026.
   6. Reutiliza: `src/app/platform/view/shortcut-hints.ts` (las teclas a la vista), `waiting.ts` (la espera
@@ -372,8 +372,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** las filas de ajustes y de ir a otra pantalla, el número grande, el encabezado de grupo, la
   lista vacía, el botón principal, el medio de pago con su color, las marcas de lo hecho sin conexión, la
   muestra de colores, la espera con avance y las teclas.
-- **Terminado cuando:** 00 · E60 y Zócalo 00 · E60 (la acción principal solo en el primer renglón, con
-  la prueba de `row-action/`) y Zócalo 00 · E78 (la lista vacía), cada pieza con su prueba (las capturas,
+- **Terminado cuando:** 00 · E60 (la acción principal solo en el primer renglón, con
+  la prueba de `row-action/`) y 00 · E78 (la lista vacía), cada pieza con su prueba (las capturas,
   en E1a.34); `pnpm check`.
 - **Ojo:** `payment-method/` lee el color de `styles/payment-methods.css` por el nombre del medio que le
   da el modelo; la pieza no conoce los medios. Apagado, muestra el motivo corto y la ayuda larga.
@@ -393,14 +393,14 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      (la lista de los datos personales).
   2. `audit-log.md` § 2.2, § 14.3, § 14.4, § 14.6 y § 14.7.
   3. ADR-033 (`hideFields`) y ADR-004.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `src/server/platform/storage/audit/write.ts` (donde se sacan los campos al anotar),
      `provideTone` como modelo de `providePrivateFields`, `src/server/audit-catalog.test.ts` (la prueba del
      catálogo).
 - **Entrega:** nada visible todavía: `hideFields(value, shownWith, can)` con la marca `{ hidden: true }`,
   `shownWith` y `privateFields` en la forma del catálogo, los datos personales que se guardan como «cambió»
   sin valores, y la pieza `Hidden` («$ •••»).
-- **Terminado cuando:** 05 · E60 y E68, Zócalo 05 · E60 (la prueba anota el cambio de teléfono y
+- **Terminado cuando:** 05 · E60 y E68, 05 · E60 (la prueba anota el cambio de teléfono y
   domicilio de un tipo de prueba y mira el archivo SQLite, no solo la respuesta); la prueba del catálogo
   suma «todo campo con importe declara su `shownWith`»; tapar una página de 20 en menos de 1 ms (§ 14.7);
   `pnpm check`.
@@ -417,11 +417,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/summary.md`; `rules.md` R1, R12 y sus escenarios «El menú» y «Lo que ve cada
-     rol»; Zócalo 00 · R1.1 a R1.8, R1.11 y R12.2.
+     rol»; 00 · R1.1 a R1.8, R1.11 y R12.1.
   2. `frame.md` § 6 (lo que anda sin conexión), § 7.1 y § 9.
   3. Arquitectura, «Los registros» (la fila del menú).
   4. ADR-026 y ADR-028.
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `src/app/modules/frame/menu.ts` y `permission.ts` de hoy (las reglas que se conservan),
      `src/app/platform/lazy.ts`, `useFit` (`src/app/platform/view/space/fit.ts`).
   7. `keyboard-shortcuts.md` § 7.3 (qué es `screens` en cada pestaña) y la revisión de performance, tabla
@@ -429,7 +429,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** nada visible: el marco recibe las partes con `provideMenu(parts, more)` en lugar de
   tenerlas escritas, y decide qué pestañas ve cada persona, la primera opción, «Pronto», la pestaña fija
   del celular (`phoneParts`) y qué pestañas entran en la tira (`fitTabs`).
-- **Terminado cuando:** 00 · E01, E01b, E57, E61, E63, E91, E92; Zócalo 00 · E01, E01b, E02, E02b, E03,
+- **Terminado cuando:** 00 · E01, E01b, E57, E61, E63, E91, E92, E02, E02b, E03,
   E04, E57, E58, E61, E63 y E91; el control del registro falla con un `id` repetido, una dirección en dos
   pestañas, un `pinnedBeside` que no existe o un `need` fuera del catálogo (con un catálogo de prueba);
   armar el menú con 60 pestañas y `fitTabs` en menos de 1 ms (meta «El menú y `fitTabs`»); `pnpm check`.
@@ -446,14 +446,14 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `src/app/modules/frame/settings.ts` (el tope de personas del ojo).
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/00-app/rules.md` R1.13 y los escenarios «El ojo»; Zócalo 00 · R1.13 a R1.16.
+  1. `docs/chapters/00-app/rules.md` R1.13 y los escenarios «El ojo»; 00 · R1.13 a R1.16.
   2. `frame.md` § 2, § 7.4 y § 8 (lo guardado en `eye`).
   3. Arquitectura, «Cuándo se ve el ojo».
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `src/app/platform/device/storage.ts` y `src/app/platform/schema.ts`.
 - **Entrega:** el estado del ojo por persona en el dispositivo y `ui/amount/`, que pone «$ ••••» en la
   misma letra sin mover nada.
-- **Terminado cuando:** Zócalo 00 · E99 a E101 y E103 (E104, la planilla y el PDF, va en E1b.24, que arma
+- **Terminado cuando:** 00 · E99 a E101 y E103 (E104, la planilla y el PDF, va en E1b.24, que arma
   los documentos); 00 · E131; el ojo cambia en un cuadro, sin
   pedidos (frame.md § 9); `pnpm check`.
 - **Ojo:** lo guardado en `eye` se valida (UUID, tope de 20, `Object.hasOwn`) y lo roto vale como «ojo
@@ -477,7 +477,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   1. `users.md` § 25.3 y § 25.4 (primera parte).
   2. Arquitectura, «Cómo se pregunta» y «Controles en `pnpm check`».
   3. ADR-027.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `src/server/routes-permissions.test.ts` (la prueba de cerrado por defecto, que pasa a mirar
      el `need`), `permissions.require` de hoy.
 - **Entrega:** nada visible: todo el código pregunta con `Need` y el catálogo; ya no hay lista a mano.
@@ -502,11 +502,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `administration.md` § 2 («Los ajustes») y § 13.2.
   3. Arquitectura, «Los registros» (la fila de los ajustes).
   4. ADR-028 y ADR-042 (listas escritas a mano).
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `src/shared/contracts/administration.ts` (las formas de hoy),
      `src/server/modules/administration/memory.ts` y su validación al arrancar.
 - **Entrega:** nada visible: cada módulo declara sus ajustes en su archivo, con su grupo, quién lo ve y
-  quién lo cambia; los grupos de la ferretería antes de los de Zócalo.
+  quién lo cambia; los grupos de la ferretería antes de los genéricos.
 - **Terminado cuando:** una clave repetida, un grupo que no existe o un valor guardado inválido no dejan
   arrancar; los valores guardados de hoy siguen; 06 · E67 (un ajuste sin `initial` lee `undefined`);
   `pnpm check`.
@@ -521,13 +521,13 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/00-app/rules.md` R1 (los números) y Zócalo 00 · R1.9 y R4.3.
+  1. `docs/chapters/00-app/rules.md` R1 (los números) y 00 · R1.9 y R4.3.
   2. `frame.md` § 4, § 5 y § 7.3.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Reutiliza: `src/app/modules/frame/counts.ts`, `onField` de `src/app/platform/server/fields.ts`.
 - **Entrega:** cada pestaña muestra su número y la parte suma los de sus pestañas visibles; Más suma solo
   las anomalías.
-- **Terminado cuando:** 00 · E01 (en parte)c y E59; Zócalo 00 · E01 (en parte)c y E59; cero pedidos propios
+- **Terminado cuando:** 00 · E01 (en parte)c y E59; 00 · E01 (en parte)c y E59; cero pedidos propios
   del marco (frame.md § 9); `pnpm check`.
 - **Ojo:** una pestaña que la persona no ve no suma aunque el campo llegue. Ningún temporizador: los
   números llegan con los pedidos de siempre.
@@ -543,7 +543,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   1. `frame.md` § 7.12.
   2. Arquitectura, «Los lugares con nombre» (la lista entera, que va a `slots/names.ts`).
   3. ADR-026.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
 - **Entrega:** nada visible: `registerSlot({ slot, need, card })`, `<Slot>` que dibuja en orden las
   tarjetas que la persona puede ver, y la forma de las pantallas de Administración y de Configuración.
 - **Terminado cuando:** las pruebas del registro: el orden, el `need`, el arranque que falla con un lugar
@@ -561,21 +561,21 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** toma `packages/keyboard/` y `src/app/keyboard/`.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 13 · R1, R3 y R4 (en el `main` de Zócalo); `docs/chapters/02-users/rules.md` R9.2 y R9.5;
+  1. 21 · R1, R3 y R4; `docs/chapters/02-users/rules.md` R9.2 y R9.5;
      `00-app/rules.md` R12.2.
   2. `keyboard-shortcuts.md` § 7.1, § 7.3 y § 10.
   3. ADR-040, ADR-041 y ADR-020.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `src/app/keyboard/shortcuts/keymap.ts` (las teclas de hoy, que se reparten),
      `defineShortcuts` y `startShortcuts` de `packages/keyboard`, los `shortcuts/` que ya tiene cada módulo.
 - **Entrega:** sin «Atajos de teclado», el teclado hace solo lo del navegador; con el permiso, en la
   computadora, las mismas teclas de hoy, ahora declaradas por cada módulo con el nombre de su acción.
-- **Terminado cuando:** Zócalo 13 · E01 a E04, E22 a E25, E27 a E29 y E47 a E49 (darle o sacarle el
+- **Terminado cuando:** 21 · E01 a E04, E22 a E25, E27 a E29 y E47 a E49 (darle o sacarle el
   permiso a un rol de la persona, sin recargar); `keys.test.ts` reemplaza a `keymap.test.ts` (como mucho 8
   letras con Alt por pantalla, y cada tecla de arranque ya escrita como la deja `normalizeCombo`, porque
   `resolveKeymap` compara las teclas tal como llegan); con la puerta cerrada la capa no se baja; `pnpm check`.
 - **Ojo:** toca el `shortcuts/` de cada módulo de la aplicación (unos 10 archivos chicos). Mueve solo las
-  teclas que no cumplen Zócalo 13 · R3.1 y R3.5 (Alt O y Alt E son de toda la aplicación), a las de la
+  teclas que no cumplen 21 · R3.1 y R3.5 (Alt O y Alt E son de toda la aplicación), a las de la
   maqueta elegida (`design-notes.md`); las demás no cambian, solo dónde están. La puerta se vuelve a mirar con la huella `p`. En la entrada no hay
   atajos.
 
@@ -587,16 +587,16 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 13 · R5 y R7.4.
+  1. 21 · R5 y R7.4.
   2. `keyboard-shortcuts.md` § 2, § 3, § 4, § 8 y § 9.
   3. ADR-040.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `reserved.ts` y `combo.ts` de `packages/keyboard`, `permissionsHash` (el FNV-1a de la
      huella), `createHeaderFields().contribute`, el límite de pedidos por sesión de
      `src/server/platform/limits/rate-limit.ts`.
 - **Entrega:** nada visible: `GET` y `PUT /api/me/shortcuts` sobre la persona de la sesión, la tabla
   `keyboard_shortcuts.choices` y la huella en el campo `k`.
-- **Terminado cuando:** Zócalo 13 · E39, E43, E50 y E51; la capa de datos al 100 %; `GET` con 1 consulta,
+- **Terminado cuando:** 21 · E39, E43, E50 y E51; la capa de datos al 100 %; `GET` con 1 consulta,
   menos de 20 ms y 3 KB con 500 filas, y `PUT` con 2 consultas y menos de 50 ms (metas de los atajos);
   `pnpm check`.
 - **Ojo:** las rutas no reciben un identificador de persona: un `userId` en el cuerpo lo rechaza el
@@ -613,23 +613,22 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `src/server/platform/storage/audit/` y `src/shared/contracts/audit-log.ts`.
 - **Esfuerzo:** alto: el autor de cada acción en la plataforma (`guards`), que no se puede falsear.
 - **Leer:**
-  1. `docs/chapters/05-audit-log/rules.md` R2 y sus escenarios; Zócalo 05 · E66 a E68.
+  1. `docs/chapters/05-audit-log/rules.md` R2 y sus escenarios; E66, E67 y E70.
   2. `audit-log.md` § 2.1, § 14.2, § 14.5 y § 14.8.
   3. ADR-033 (`Actor`).
   4. `docs/technical/security-review.md`, hallazgo 3 (la hora en el cuerpo).
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `guards.record` y `proven` (el mismo camino para un parámetro que solo arma un módulo).
      Dónde están: `src/server/platform/guards.ts` (`guards.record`, `proven`).
-  7. Zócalo 05 · R2.2, R7.3, R7.4, E57 y E59; Zócalo 08 · R12.1 y E48 (la marca sin conexión es del
+  7. 05 · R2.2, R7.3, R7.4, E57 y E59; 15 · R12.1 y E48 (la marca sin conexión es del
      capítulo 08); `docs/chapters/05-audit-log/rules.md` R7.4 y E69.
   8. Para las rutas de prueba de `mcp` y `offline`: `testRoutes` de `src/server/testing/sign-in/sign-in-server.ts`.
 - **Entrega:** el autor que reciben las fachadas que escriben; en Quién hizo qué, la marca «vía IA» con
   el nombre de la IA, el filtro «Vía IA» como un botón aparte (Alt I) que aparece solo cuando `mcp` lo
   ofrece con `offerViaAiFilter()`, y «Hecho sin conexión» con las dos horas y, si la hora es la del
   celular, también esa marca.
-- **Terminado cuando:** Zócalo 05 · E66 a E68 y 05 · E66, E67, con una función de prueba registrada como
-  lo hará `mcp`; 05 · R7.4 y E69, con el filtro ofrecido como lo hará `mcp`; Zócalo 05 · E59; Zócalo
-  08 · E48 (la marca sin conexión); el filtro usa el índice parcial (se mira el plan) y `via=ai` está en
+- **Terminado cuando:** 05 · E66, E67 y E70, con una función de prueba registrada como
+  lo hará `mcp`; 05 · R7.4 y E69, con el filtro ofrecido como lo hará `mcp`; 05 · E59; 15 · E48 (la marca sin conexión); el filtro usa el índice parcial (se mira el plan) y `via=ai` está en
   el peor caso de `query-perf.test.ts`, que pasa con `AUDIT_PERF=1`; `pnpm check`.
 - **Ojo:** `via` no lo puede poner un módulo ni el dispositivo: solo el parámetro que arma `mcp`. La hora
   de lo hecho sin conexión llega solo por `Actor.offline`; una ruta con conexión nunca acepta una hora en
@@ -644,16 +643,16 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** toma `src/app/views/v15/ui/amount/` y `src/app/platform/view/private.ts`.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/00-app/rules.md` R9 y los escenarios «Lo privado en la captura de un aviso»; Zócalo 00 ·
+  1. `docs/chapters/00-app/rules.md` R9 y los escenarios «Lo privado en la captura de un aviso»; 00 ·
      R9.4.
   2. `frame.md` § 7.9.
   3. ADR-051.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `privateProps()` de `src/app/platform/view/private.ts`,
      `src/app/modules/frame/notices/crash/crash.ts`.
 - **Entrega:** nada visible: `ui/amount/` marca privado lo que pide un permiso, y la prueba
   `modules/frame/notices/crash/private.test.tsx` con una pantalla de muestra.
-- **Terminado cuando:** Zócalo 00 · E54 con la pantalla de muestra; `pnpm check`.
+- **Terminado cuando:** 00 · E54 con la pantalla de muestra; `pnpm check`.
 - **Ojo:** los escenarios de las pantallas de verdad no se pueden probar acá: 00 · E121 y E128 llegan con
   la ficha del producto (E1b), E122 y E130 con el cliente (E4), E129 con Vender (E5), E123, E124 y E130
   con Resumen y la caja (E6); cada una suma su caso a esta prueba. Se marca privado todo lo que pide un
@@ -675,7 +674,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `users.md` § 25.2, § 25.3 y § 25.10; `assembly.md` § 3.1 y § 4 (lo compartido).
   3. Arquitectura, «El arranque de cada rol».
   4. ADR-027 y ADR-042.
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: la memoria de permisos y el bloqueo de `src/server/modules/users/roles/` (`lock.ts`),
      `src/server/modules/users/first.ts` (el primer Administrador), la línea del sistema en la auditoría.
   7. `frame.md` § 5 (las letras `d`, `s` y `o`, con su dueño y su `need`); `users.md` § 25.4 (los fijos no se
@@ -702,12 +701,12 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Leer:**
   1. `docs/chapters/02-users/rules.md` R9.2.
   2. `users.md` § 25.4 y § 25.8.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Reutiliza: las rutas de `src/server/modules/users/` (`holders`, `access`, la lista) y el modelo de
      `src/app/modules/users/`. La ruta `access` está en `src/server/modules/sign-in/access/users-routes.ts`.
 - **Entrega:** «Quién tiene este permiso» pide «Ver las personas»; las sesiones y los celulares de otra
   persona, «Cortar sesiones y huellas»; el filtro por rol solo con «Administrar roles».
-- **Terminado cuando:** 02 · E86 y E87; Zócalo 02 · E85; la lista no trae la cuenta de sesiones sin
+- **Terminado cuando:** 02 · E86, E87, E85; la lista no trae la cuenta de sesiones sin
   `users.cut`; la explicación de «Ver las personas» (`permissions/users.ts`) deja de nombrar las sesiones y
   los celulares con huella, que pasan a «Cortar sesiones y huellas» (users.md § 25.4); las consultas de cada
   ruta, contadas (users.md § 22); `pnpm check`.
@@ -727,9 +726,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   1. `docs/chapters/05-audit-log/rules.md` R2.1, R3.1 y R3.2.
   2. `audit-log.md` § 14.3, § 14.4 y § 14.9.
   3. Arquitectura, «El catálogo» (el párrafo de «Ver quién hizo qué»).
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `hideFields` de E1a.10, `src/shared/audit-log/products.ts` y `price-lists.ts`.
-  6. Zócalo 05 · R2.1, E61 y E65; `docs/chapters/13-customers/rules.md` R12.3 (la lista de los datos
+  6. 05 · R2.1, E61, E65 y E71; `docs/chapters/13-customers/rules.md` R12.3 (la lista de los datos
      personales); `audit-log.md` § 14.5 (el texto recibe la marca) y § 14.6 (la prueba del catálogo).
   7. Reutiliza: `src/server/modules/audit-log/answers.ts` y `routes.ts` (donde se arma cada acción),
      `permissionsOf` de `src/server/platform/permissions.ts`, y en la aplicación `detail-lines.ts` y la vista
@@ -737,7 +736,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** quien tiene «Ver quién hizo qué» y no «Ver costos» ve el cambio de un costo con «$ •••»; el
   filtro de grupos trae los de la ferretería.
 - **Terminado cuando:** 05 · R3.1 (sin «Ver costos», un cambio de costo sale tapado, y la prueba busca el
-  número en la respuesta, también en `/day`); 05 · E61 y Zócalo 05 · E61; Zócalo 05 · E65 (un tipo de un
+  número en la respuesta, también en `/day`); 05 · E61, E65, E71 (un tipo de un
   grupo de un módulo que no se registró); la prueba del catálogo cerrado pasa a la tabla sin la
   excepción; en `src/server/audit-catalog.test.ts`, `pendingInE1a23` queda vacía (los márgenes, que la
   prueba no encuentra porque van en %, se declaran igual) y la prueba suma que ningún tipo de los grupos
@@ -758,7 +757,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `administration.md` § 3, § 8, § 12, § 13.3, § 13.4, § 13.6 y § 13.7.
   3. Arquitectura, «Los puertos» (el valor de reemplazo «no se puede»).
   4. ADR-028.
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `src/server/modules/administration/` (`memory.ts`, `data.ts`, `rules.ts`, `routes.ts`),
      `src/server/modules/catalog/recalculator.ts` (pasa a llenar `SettingConfirmations`), el volver a
      confirmar de Usuarios para `reauth`.
@@ -767,7 +766,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      achicar), `src/server/platform/images/` y `src/server/platform/storage/` (`files.ts`, `receive.ts`).
 - **Entrega:** cada persona recibe solo los ajustes que puede ver; los de «Administración completa» no
   viajan sin el permiso; cambiar el redondeo sigue pidiendo confirmar cuántos precios cambian.
-- **Terminado cuando:** Zócalo 06 · E100, E101 y E107; 06 · E100, E101 y E107; 06 · E18 a E22 y E41 con el
+- **Terminado cuando:** 06 · E100, E101, E107, E18 a E22, E41 con el
   puerto de mentira; un ajuste `full` pedido por quien no lo ve da `404` anotado (06 · E114); `reauth` sin
   confirmación, y
   `administration.rejected` en el catálogo de Quién hizo qué con el texto de `confirm-first`, como
@@ -796,9 +795,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `TabStrip/`, `More/`, `PersonMenu/`, `ThemeToggle/`, `Eye/` y `brand/`.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/00-app/rules.md` R1 y R13; Zócalo 00 · R1, R4.4, R4.5 y R11.2.
+  1. `docs/chapters/00-app/rules.md` R1 y R13; 00 · R1, R4.4, R4.5 y R11.2.
   2. `frame.md` § 6, § 7.2, § 7.10 y § 7.11.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/common/frame.js`, `phone-frame.js` y `brand/`; `desktop/soon/` y
      `phone/soon/`; `design-notes.md`, «El marco» y «El logo: la F de cintas»; `screens.md`, «00 · La
      aplicación».
@@ -810,7 +809,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** con `?view=v15`, el menú de la computadora (que se minimiza), la barra de abajo del
   celular con la pestaña fija, la cabecera con la tira, el ojo y el «…», Más, el menú de la persona, el
   sol y la luna, el logo y «Pronto».
-- **Terminado cuando:** Zócalo 00 · E01 (en parte)d, E03 (en parte)b, E21, E24 a E26 (lo que necesita
+- **Terminado cuando:** 00 · E01 (en parte)d, E03 (en parte)b, E21, E24 a E26 (lo que necesita
   internet, gris), E67 y E71; 00 · E125 a E127; las capturas en claro y oscuro, en la computadora y el
   celular, y tocando en el navegador de verdad Más y el «…»; cada pantalla nueva por debajo de 40 KB (meta
   «Abrir una pantalla»); `pnpm check`.
@@ -829,10 +828,10 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `NoPermission/`, `NoLongerAllowed/`, `Notices/` y `TestRibbon/`.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 00 · R3.5, R4, R5, R7, R9 y R10; Zócalo 02 · R7.7 y R7.8.
+  1. 00 · R3.5, R4, R5, R7, R9 y R10; 02 · R7.7 y R7.8.
   2. `frame.md` § 6, § 7.5 y § 7.7.
   3. `device-link.md` § 13 (`wantsCard`).
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: `docs/design/mockups/v15/common/frame.js` y `phone-frame.js`; `design-notes.md`, «Lo de
      muestra del marco (capítulo 00)».
   6. Reutiliza: `notices-model.ts`, `permission.ts`, `work.ts` y `screens/Pending` de
@@ -841,10 +840,10 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** la luz y la tarjeta de la conexión, lo del vínculo en el celular, «Sin permiso» (lo que
   falta, «Ir a…» y «Copiar el pedido»), «Ya no tenés permiso» con su cuenta, la versión nueva, «Hay que
   actualizar», «Algo salió mal» y la cinta del ambiente de pruebas.
-- **Terminado cuando:** Zócalo 00 · E20, E23, E68 y E80; 14 · E148; las de hoy de los avisos y la
-  conexión (Zócalo 00 · E28 a E31, E42, E49 a E52, E56 y E76) pasan con los conductores de la 1.5; las
+- **Terminado cuando:** 00 · E20, E23, E68 y E80; 14 · E148; las de hoy de los avisos y la
+  conexión (00 · E28 a E31, E42, E49 a E52, E56 y E76) pasan con los conductores de la 1.5; las
   capturas en claro y oscuro, en la computadora y el celular, y tocando la tarjeta en el navegador de
-  verdad; `pnpm check`. Las demás de esa parte de Zócalo 00 no son de la vista del marco: E27 (se actualiza
+  verdad; `pnpm check`. Las demás de esa parte de 00 no son de la vista del marco: E27 (se actualiza
   sola al abrir) y E40 (sin espera) no dibujan nada y valen para las dos vistas (`notices/update/` y
   `platform/waiting.ts`); E41 es de la pieza `button/` de la 1.5 (E1a.09); E43 y E44, del buscador que
   pide mientras se escribe (`platform/view/typed-search.ts`, E4.14).
@@ -861,15 +860,15 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 13 · R5.7 a R5.9.
+  1. 21 · R5.7 a R5.9.
   2. `keyboard-shortcuts.md` § 2 (lo guardado en el dispositivo), § 3 (el campo `k`) y § 6.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Reutiliza: `resolveKeymap`, `onField` de `src/app/platform/server/fields.ts`,
      `src/app/platform/device/storage.ts`, `lastReply` de `src/app/platform/server/api.ts` y la capa
      `src/app/keyboard/shortcuts/` (`whileOpen` de `src/app/platform/layers/gated.ts`).
 - **Entrega:** lo que la persona eligió en una computadora vale en otra con su próximo pedido, y anda sin
   conexión.
-- **Terminado cuando:** Zócalo 13 · E39 (en parte) y E40; `pnpm check`.
+- **Terminado cuando:** 21 · E39 (en parte) y E40; `pnpm check`.
 - **Ojo:** la copia guardada (como mucho 20 personas) se valida al leer y lo roto se descarta. Se baja
   solo cuando cambia la huella `k`, nunca con un temporizador.
 
@@ -884,7 +883,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Leer:**
   1. `audit-log.md` § 3 y § 14.8.
   2. ADR-061, ADR-073 y ADR-092 (quiénes lo usan y para qué).
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Reutiliza: `query.ts`, `reader.ts`, `source.ts` y la tanda de `write.ts` de
      `src/server/platform/storage/audit/`; `hideFields`.
 - **Entrega:** nada visible: la historia de un dato, paginada, de la más nueva a la más vieja, armada con
@@ -904,7 +903,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Leer:**
   1. `docs/chapters/05-audit-log/summary.md`; `rules.md` R4; `screens.md`.
   2. `audit-log.md` § 8 y § 14.5; arquitectura, «Pasar un módulo hecho a la 1.5».
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/desktop/audit-log/`, `phone/audit-log/`, `desktop/audit-tape/` y
      `phone/audit-tape/`; `screens.md`, «05 · Quién hizo qué».
   5. ADR-026.
@@ -930,18 +929,18 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   (`changes.test.ts`) y `src/server/modules/users/feature-permissions.test.ts`.
 - **Esfuerzo:** alto: el Superadministrador y lo cerrado, controlados en la transacción.
 - **Leer:**
-  1. `docs/chapters/02-users/rules.md` R7.4 y los escenarios «El Superadministrador»; Zócalo 02 · R7.11,
+  1. `docs/chapters/02-users/rules.md` R7.4 y los escenarios «El Superadministrador»; 02 · R7.11,
      R7.14 y R7.15.
-  2. `users.md` § 19, § 25.5 y § 25.8; los escenarios 02 · E95 y E96 y Zócalo 02 · E68, E72 a E75, E92 y
+  2. `users.md` § 19, § 25.5 y § 25.8; los escenarios 02 · E95 y E96 y 02 · E68, E72 a E75, E95 y
      E93.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Reutiliza: `src/server/modules/users/roles/rules.ts`, `lock.ts` y `holding.ts` (el conteo de § 19);
      `users/people.ts` (autorizar y la baja), y en la aplicación `modules/users/logic.ts` (`footOf`),
      `may.ts` y `role-picks.ts`.
 - **Entrega:** un permiso de Superadministrador solo lo da quien lo tiene; el Superadministrador no se
   borra, no pierde lo suyo y siempre lo tiene alguien activo; el único ve en su tarjeta por qué no puede
   sacarse el rol.
-- **Terminado cuando:** 02 · E83 y Zócalo 02 · E83; las pruebas que nombran R7.15 y R7.11 (el único
+- **Terminado cuando:** 02 · E83; las pruebas que nombran R7.15 y R7.11 (el único
   Superadministrador); los errores `last-superadmin` y `superadmin-permissions` con su texto; `pnpm check`.
 - **Ojo:** el control es sobre lo **cerrado** (lo tildado más lo que incluye), en el servidor, en la misma
   transacción que guarda, contra la base. Duplicar el Superadministrador y dar un rol que lo incluye
@@ -958,7 +957,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   1. `assembly.md` § 3.2, § 4 y § 7.
   2. Arquitectura, «El orden y los dueños de los datos» y «Los registros».
   3. ADR-028 y ADR-042.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `createModules` de `src/server/modules.ts` (se muda sin cambiar cómo conecta).
 - **Entrega:** nada visible: `src/server/assembly/modules.ts` crea los módulos en orden y junta lo que
   registran; `boot.ts` corre las migraciones, el arranque de los roles fijos y el control.
@@ -981,7 +980,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Leer:**
   1. `docs/chapters/06-administration/summary.md`; `rules.md` R1, R2.1 y R23; `screens.md`.
   2. `administration.md` § 7 y § 13.5.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/desktop/administration/` y `phone/administration/`; `screens.md`, «06
      · Administración».
   5. ADR-026.
@@ -994,7 +993,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** con `?view=v15`, Administración simplificada y completa: los grupos con sus ajustes, el
   rango corto, Alt + G y la letra del grupo, en el celular una página por grupo con «‹ Atrás», y los
   accesos directos arriba, cada uno solo con su permiso.
-- **Terminado cuando:** Zócalo 06 · E91, E92, E95, E97, E103 a E105; 06 · E91, E96, E97, E103 y E106, con
+- **Terminado cuando:** 06 · E91, E92, E95, E97, E103 a E105, E96, E106, con
   el servidor de mentira; las capturas en la computadora y el celular, claro y oscuro (con el panel de
   cada ajuste, la confirmación y sin permiso); la pantalla, unos 12 KB (administration.md § 9); el `name` y
   el `help` de cada ajuste del registro son los de la maqueta (`administration.js`: «Tiempo sin uso», «Tope
@@ -1019,7 +1018,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   1. `docs/chapters/02-users/rules.md` R9.2.
   2. `frame.md` § 7.7; `users.md` § 25.6.
   3. Arquitectura, «Un permiso, o una condición».
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
 - **Entrega:** quien tiene «Ver las personas» ve en «Sin permiso» para qué sirve el permiso, los roles
   que lo tienen y quién lo da; sin él, lo de antes.
 - **Terminado cuando:** 02 · E86 (en parte); sin `users.view` no se pide `holders`; `pnpm check`.
@@ -1035,19 +1034,19 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `src/app/views/v15/ui/tabs/tabs.css` (el número de la pestaña elegida no llegaba a 4,5:1).
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/00-app/rules.md` R11; Zócalo 00 · R11.8, R11.10 y R11.11.
+  1. `docs/chapters/00-app/rules.md` R11; 00 · R11.8, R11.10 y R11.11.
   2. `frame.md` § 7.10.
   3. `docs/design/mockups/v15/design-notes.md`, «Contraste (WCAG)» y «Lo que no seguía la paleta y cómo se
      arregló».
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `ui/payment-method/`, `ui/button/` y las hojas de E1a.04.
 - **Entrega:** una página de prueba del kit medida en las cuatro paletas y los dos modos, y las capturas
   de las piezas.
-- **Terminado cuando:** 00 · E75 y E85; Zócalo 00 · E75, E83, E85 y E86 (todo texto 4,5:1 o más, cada medio de
+- **Terminado cuando:** 00 · E75, E85, E83, E86 (todo texto 4,5:1 o más, cada medio de
   pago y cada señal lejos de los otros y de la acción, lo impreso neutro), medidos en un navegador de verdad
   sobre la página de prueba del kit; la captura de cada pieza de E1a.08, E1a.09 y E1a.12 en claro y oscuro,
-  en la computadora y el celular (T172), con el importe sensible con el ojo abierto y cerrado (Zócalo 00 ·
-  E99, que la unitaria solo controla leyendo el CSS); `pnpm check`. Zócalo 00 · E84 (elegir la paleta y que
+  en la computadora y el celular (T172), con el importe sensible con el ojo abierto y cerrado (00 ·
+  E99, que la unitaria solo controla leyendo el CSS); `pnpm check`. 00 · E84 (elegir la paleta y que
   se recuerde) va con E1b.04, que arma `platform/appearance/palette.ts`. Las capturas del marco (T176) y de
   Quién hizo qué (T181) y los 40 KB de cada pantalla necesitan la 1.5 montada: van en E1a.44.
 - **Ojo:** un valor que no da se corrige en la hoja de tokens, igual en el celular y la computadora; si
@@ -1068,7 +1067,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `assembly.md` § 3.3; `frame.md` § 7.1 (la pestaña fija); arquitectura, «El marco» (el ejemplo de
      `menu.ts`).
   3. ADR-026 (`?view=v15`, solo en el ambiente de pruebas) y ADR-042.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: `src/app/main.ts` de hoy, `src/app/views/index.ts`, `src/app/platform/lazy.ts`.
   6. El `need` de cada pestaña, en «El menú» del diseño de su dueño (`sales.md`, `business-overview-cash.md`,
      `catalog.md`, `stock.md`, `purchases.md`, `stock-counts.md`, `business-overview.md`, `customers.md`,
@@ -1097,15 +1096,15 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 13 · R3.3, R5 y R6.1.
+  1. 21 · R3.3, R5 y R6.1.
   2. `keyboard-shortcuts.md` § 7.5 (la tabla de reglas) y § 9.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Reutiliza: `resolveKeymap` y `reserved.ts` de `packages/keyboard`; la forma de 06 · R2.1 para lo que
      falla (como `src/app/modules/administration/saving.ts`).
 - **Entrega:** nada visible: la lista en el orden del menú con su buscador, apretar la tecla nueva, lo que
   choca con «Cambiarlas de lugar», «Volver a como viene» con «Deshacer», y el `PUT` que vuelve atrás si
   falla.
-- **Terminado cuando:** Zócalo 13 · E30 a E38 y R5.8 (gris sin conexión); buscar en la lista en menos de
+- **Terminado cuando:** 21 · E30 a E38 y R5.8 (gris sin conexión); buscar en la lista en menos de
   5 ms por tecla; `pnpm check`.
 - **Ojo:** de otra pantalla no choca. Sin «Guardar»: se aplica en el momento.
 
@@ -1117,13 +1116,13 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** toma `src/app/platform/view/keys-in-text.ts` (nuevo).
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 13 · R6.2.
+  1. 21 · R6.2.
   2. `keyboard-shortcuts.md` § 7.4; `manual.md` § 12 (quién la usa).
   3. ADR-041.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
 - **Entrega:** las ayudas escriben la tecla de cada acción con la marca `[[…]]` y eligen el texto con o
   sin teclado; el manual sin haber entrado usa las de arranque (`loadDefaultKeys()`).
-- **Terminado cuando:** Zócalo 13 · E44 a E46; `pnpm check`.
+- **Terminado cuando:** 21 · E44 a E46; `pnpm check`.
 - **Ojo:** `keysInText` no evalúa nada y escapa lo que inserta. Sin la capa (sin el permiso, en el
   celular), siempre la forma «con el mouse».
 
@@ -1143,14 +1142,14 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   capa de los atajos, se avisa a quien coordina antes.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 13 · R2.
+  1. 21 · R2.
   2. `keyboard-shortcuts.md` § 7.2.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Reutiliza: `packages/keyboard/src/navigation/` y `src/app/keyboard/navigation/`, ya construidas;
      `ui/dots/`.
 - **Entrega:** en la 1.5, las flechas recorren las pestañas y el menú del registro del marco, y Alt + .
   abre el «…» del renglón, la ficha o la pantalla.
-- **Terminado cuando:** Zócalo 13 · E05 a E21 con los conductores de la 1.5; `pnpm check`.
+- **Terminado cuando:** 21 · E05 a E21 con los conductores de la 1.5; `pnpm check`.
 - **Ojo:** la capa lee el modelo del marco, no la vista. `src/app/main.ts` es de E1a.35 en esta ola: lo
   que la capa necesita del marco llega por su `index.ts`, no por `main.ts`.
 
@@ -1169,7 +1168,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Leer:**
   1. `docs/chapters/02-users/summary.md`; `rules.md` R9.2 y R9.3; `screens.md`.
   2. `users.md` § 20 (el teclado de hoy) y § 25.7.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/desktop/users/`, `phone/users/`, `desktop/roles/` y `phone/roles/`;
      `screens.md`, «02 · Personas».
   5. ADR-026.
@@ -1179,9 +1178,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   con su permiso; la tarjeta muestra sesiones y celulares solo con «Cortar sesiones y huellas».
   Y lo que la maqueta de Quién hizo qué muestra y el modelo no daba, con el cambio del diseño de 05
   (audit-log.md § 14.5): en el celular, la cinta con las seis personas con más acciones y «Otras N», que
-  se abre y se vuelve a juntar (Zócalo 05 · R4.11, E63); y las fechas como botones juntos (Hoy, Ayer, Esta
+  se abre y se vuelve a juntar (05 · R4.11, E63); y las fechas como botones juntos (Hoy, Ayer, Esta
   semana, Este mes y Elegir), en la computadora y en la hoja del celular, en las dos vistas.
-- **Terminado cuando:** Zócalo 02 · E81, E86 y E87 (leídos con 02 · R9.3); las pruebas de los escenarios
+- **Terminado cuando:** 02 · E81, E86 y E87 (leídos con 02 · R9.3); las pruebas de los escenarios
   de hoy de Usuarios y Roles con los conductores de la 1.5; las capturas en claro y oscuro, en el celular
   y la computadora; la pestaña Roles se baja al abrirse (users.md § 22); cada permiso y cada grupo lleva el
   ícono de la maqueta (`people.js`; los de `frame/permission-icons.ts`, que compara
@@ -1189,7 +1188,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `permission-icons.ts`, también los que hoy llegan solo con otras pantallas (`calculator`, `calendar`,
   `history` y los demás de los juegos que se bajan a pedido), con una prueba que lo mira; Quién hizo qué,
   su cinta y sus íconos se bajan al abrir su pestaña (audit-log.md § 10; T181), por debajo de 40 KB;
-  Zócalo 05 · E63, con su prueba en las dos vistas, y los escenarios de los filtros de fecha con los
+  05 · E63, con su prueba en las dos vistas, y los escenarios de los filtros de fecha con los
   botones
   (meta «Abrir una pantalla»); `pnpm check`.
 - **Ojo:** los textos que nombran permisos usan el nombre del catálogo. Lo que se ve según el permiso lo
@@ -1205,16 +1204,16 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   no da.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 13 · R5.1 y R6.1.
+  1. 21 · R5.1 y R6.1.
   2. `keyboard-shortcuts.md` § 7.5 (la vista y la sección).
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/desktop/keyboard-shortcuts/` (no tiene celular); `screens.md`,
-     «Zócalo 13 · Atajos de teclado».
+     «21 · Atajos de teclado».
   5. Reutiliza: el modelo de E1a.36, las piezas `search-top/`, `group-head/`, `key/` y `help/`;
      `registerSlot` con `device-settings.sections`.
 - **Entrega:** la sección «Atajos de teclado» de Configuración, solo en la computadora y con el permiso,
   según la maqueta.
-- **Terminado cuando:** Zócalo 13 · E46 (en parte); las capturas en claro y oscuro; `pnpm check`.
+- **Terminado cuando:** 21 · E46 (en parte); las capturas en claro y oscuro; `pnpm check`.
 - **Ojo:** la pantalla de Configuración que muestra las secciones es de `device-settings` (E1b, su tarea 9):
   hasta entonces la sección queda registrada y se prueba sola. **Imprimir el mapa (R6.1) necesita
   `documents`:** el botón lo suma E1b.24, que hace `documents.sheet` para el mapa de teclas.
@@ -1232,7 +1231,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   1. `assembly.md` § 6.
   2. Arquitectura, «Lo genérico y lo de la ferretería» y «Controles en `pnpm check`».
   3. ADR-025.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: el control de importaciones de hoy en `tools/checks/`.
 - **Entrega:** el catálogo de permisos y el registro de los ajustes les llegan a los módulos de los dos
   lados y a los contratos compartidos desde el `main.ts` de cada lado (unos 35 archivos), y `pnpm imports`
@@ -1324,7 +1323,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   1. Constitución, «Las etapas del proyecto» (4b y 4c).
   2. `frame.md` § 12 (tarea 12); `keyboard-shortcuts.md` § 12 (tarea 10).
   3. ADR-026 (las de punta a punta, una vez, en claro).
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
 - **Entrega:** la entrega revisada y probada por Carlos en el ambiente de pruebas.
 - **Terminado cuando:**
   1. **Las revisiones 4b:** `code-reviewer` (contra las reglas, la maqueta 1.5 y el diseño, y que las vistas

@@ -35,7 +35,7 @@ hecho sin conexión del ADR-015).
 | 1.4 | La computadora no muestra «Leído · Esperando la huella», que está en la maqueta | Frena |
 | 1.5 | «Mostrar el código de nuevo» a los 10 minutos: pantalla y regla nuevas | Frena |
 | 1.6 | La aplicación no sabe en qué ambiente está antes de entrar (R10, E37, E02b) | Frena |
-| 1.7 | `update-required` sin saber la versión de la aplicación (Zócalo 00 · R5.5, E31) | Frena |
+| 1.7 | `update-required` sin saber la versión de la aplicación (00 · R5.5, E31) | Frena |
 | 1.8 | E25 y E26 no se pueden probar sin un módulo con algo a medio hacer | Mejora |
 | 1.9 | El servidor decide «nunca se le ofreció», pero el dato está en el dispositivo (E08) | Mejora |
 | 1.10 | E09 sin código de error; E02 sin decir que el error lleva el correo | Mejora |
@@ -138,7 +138,7 @@ muestra a Carlos (paso 2), o se lo saca. Una opción sin pantalla nueva: al venc
 máximo, la entrada sigue igual y pide una semilla nueva recién cuando la pestaña vuelve a estar
 a la vista o la persona toca algo.
 
-**1.6 · El ambiente, antes de entrar (§ 9 y § 10; Zócalo 00 · R1.3, R10.1; E37, E02b, E51, E52) — Frena.**
+**1.6 · El ambiente, antes de entrar (§ 9 y § 10; 00 · R1.3, R10.1; E37, E02b, E51, E52) — Frena.**
 `ENVIRONMENT` está en el `.env` del servidor, y la aplicación es una sola imagen para los dos
 ambientes. El marco magenta tiene que estar en «toda pantalla», también en la entrada, antes de
 tener sesión, y el menú tiene que saber si muestra «Pronto». El diseño no dice cómo se entera la
@@ -147,7 +147,7 @@ una ruta sin sesión que la entrada pide al abrir. Si es la cabecera, la entrada
 un pedido al abrir: decir cuál (hoy, `GET /api/me` sin sesión, que contesta `401` con la
 cabecera).
 
-**1.7 · `update-required` (§ 4, errores; Zócalo 00 · R5.5, E31) — Frena.**
+**1.7 · `update-required` (§ 4, errores; 00 · R5.5, E31) — Frena.**
 El servidor manda su versión en `X-Ferrebress`, pero ningún pedido le dice al servidor qué versión
 tiene la aplicación. Sin eso, el servidor no puede contestar «ya no te entiendo». Falta: la
 cabecera de la versión de la aplicación en cada pedido y la regla de cuándo es incompatible (por

@@ -1,7 +1,7 @@
 # Revisión del código · E1a, ola 1 (E1a.01 a E1a.06)
 
 Lo que se revisó: cada paquete contra su «Leer», «Entrega», «Terminado cuando» y «Ojo» de
-[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra (de Ferrebress y de Zócalo), el diseño y
+[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra, el diseño y
 «Lo que revisa cada paquete» del [plan](../../project/work-plan/README.md).
 
 Lo que se corrió: la suite unitaria entera con cobertura (411 archivos y 2.407 pruebas pasan; 100 % de
@@ -61,8 +61,8 @@ Bien hecho: las seis funciones son puras, están en un solo archivo, usan lo que
 recibe la abreviatura (`Unit` de `catalog`) y no la inventa.
 
 1. **Bloquea · La prueba de las fechas nombra escenarios que no prueba, y uno lo contradice.**
-   `src/app/platform/time-dates.test.ts:9-24`. Comparada con el texto real de Zócalo 00
-   (`/home/user/zocalo/docs/chapters/00-app/rules.md`, líneas 558-568, y R8.5):
+   `src/app/platform/time-dates.test.ts:9-24`. Comparada con el texto real de 00
+   (`docs/chapters/00-app/rules.md`, E47, E48 y R8.5):
    - **E47** es que dos personas, una con 24 horas y otra con a. m./p. m., vean la misma hora, cada una en
      su formato. La prueba no cambia el formato ni una vez. Lo cubre ya `device-settings-E19` en
      `time.test.ts`.
@@ -174,9 +174,9 @@ de las hojas.
    bloque claro de una paleta redefine lo redefine también su bloque oscuro, o lo cubre algo con más
    peso.
    **Corregido en `49d4c60`.**
-2. **Corregir · Falta Zócalo 00 · E73, y E75 se usa para otra cosa.** E73 está en el «Terminado cuando»
+2. **Corregir · Falta 00 · E73, y E75 se usa para otra cosa.** E73 está en el «Terminado cuando»
    («computadora y celular en espejo: pasar una a oscuro deja la otra en claro»), pero ninguna prueba lo
-   nombra (`src/app/platform/appearance/theme.test.ts`). `styles.test.ts:32` dice «Zócalo 00 · E75: hay
+   nombra (`src/app/platform/appearance/theme.test.ts`). `styles.test.ts:32` dice «00 · E75: hay
    una hoja por cada paleta», cuando E75 es que los colores con significado se reconozcan en el modo
    oscuro (el contraste, que es de E1a.34). Así el estado diría que E75 está cubierto sin estarlo.
    **Qué hacer:** una prueba de E73 (el modo no pasa por el espejo: `mode` no es un valor del espejo y
@@ -215,7 +215,7 @@ la elegida y la otra queda «Sin tecla»), lo de § 3 (con dos elegidas iguales 
 bien las de toda la aplicación. Las pruebas de E41 y E42 dicen lo que dicen los escenarios.
 
 1. **Corregir · Faltan teclas reservadas.** `packages/keyboard/src/shortcuts/reserved.ts:10-34`.
-   Zócalo 13 · R5.5 nombra una lista (la de la prueba, completa) y agrega «y las demás que una página no
+   21 · R5.5 nombra una lista (la de la prueba, completa) y agrega «y las demás que una página no
    puede usar». Faltan las que Chrome tampoco deja tomar: Ctrl+Mayús+W, Ctrl+Mayús+Tab, Ctrl+RePág y
    Ctrl+AvPág (y Ctrl+Mayús+Q en Linux). No lo comprobé en un navegador, así que habría que mirarlo
    antes de cerrar la lista. **Qué hacer:** comprobar en Chrome qué combinaciones dentro de R5.3 (Alt,
@@ -236,9 +236,8 @@ bien las de toda la aplicación. Las pruebas de E41 y E42 dicen lo que dicen los
    § 9 que la primera llamada es más lenta.
    **Corregido en `49d4c60`.**
 4. **Mejora · Los nombres de las pruebas.** `reserved.test.ts:6`, `:12` y `:16`, y
-   `keymap.test.ts:56` y `:63`, dicen «E34:» sin el capítulo. Al leer el estado no se sabe que es Zócalo
-   13. **Qué hacer:** «Zócalo 13 · E34», como las de E1a.04, o la forma que fije el plan para los
-   escenarios de Zócalo.
+   `keymap.test.ts:56` y `:63`, dicen «E34:» sin el capítulo. Al leer el estado no se sabe de qué
+   capítulo es. **Qué hacer:** «21 · E34», como las de E1a.04.
    **Corregido en `49d4c60`.**
 
 ## E1a.06 · Las sesiones cortadas, `isActive` y «Salir» que avisa (Opus)
@@ -262,7 +261,7 @@ fachada se partió para no pasar el tope de líneas. Lo que el código precisó 
 2. **Mejora · Lo propio de Configuración no publica el evento, y eso lo decidió el código.**
    `src/server/modules/sign-in/access/cutting.ts:23-24`. «Cerrar todas» y «Se me perdió» en
    Configuración no cortan las IA conectadas. Se puede defender: 02 · R5.4 nombra las acciones de la
-   tarjeta de Usuarios (Zócalo 02 · R5.4 y R5.7), y quedó escrito en `users.md` § 25.9. Pero cuando a
+   tarjeta de Usuarios (02 · R5.4 y R5.7), y quedó escrito en `users.md` § 25.9. Pero cuando a
    alguien le roban el celular, la IA conectada a su nombre sigue andando si corta desde su propia
    Configuración. Es una decisión de alcance. **Qué hacer:** preguntarle a Carlos, con la alternativa
    (que también lo publique lo propio), y escribir la respuesta en 02 · R5.4.

@@ -4,7 +4,7 @@ Revisión del diseño técnico entero buscando cómo bajar al mínimo los datos 
 respuesta (constitución, «Las etapas del proyecto», fila 3b): la [arquitectura](architecture.md), los
 [ADR](adr/README.md), el [plan del diseño](design-plan.md), [los datos del celular](mobile-data.md) y
 los diseños de [`modules/`](modules/README.md), con más detalle los nuevos de los grupos G1 a G7. Las
-reglas se leyeron en `docs/chapters/` y en los capítulos de Zócalo donde un diseño las nombra.
+reglas se leyeron en `docs/chapters/`, donde un diseño las nombra.
 
 **Gravedad:** «Frena» = con el diseño como está, una meta de un camino caliente no se cumple, o el
 celular baja varias veces más de lo necesario; se corrige en la 3d antes de programar. «Mejora» =

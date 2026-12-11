@@ -1,8 +1,7 @@
 # Revisión del código · E1a, ola 2 (E1a.07 a E1a.12, y E1a.42)
 
 Lo que se revisó: cada paquete contra su «Leer», «Entrega», «Terminado cuando», «Código común» y «Ojo» de
-[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra (de Ferrebress y de Zócalo, en
-`/home/user/zocalo`), el diseño, la maqueta donde hacía falta y «Lo que revisa cada paquete» del
+[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra, el diseño, la maqueta donde hacía falta y «Lo que revisa cada paquete» del
 [plan](../../project/work-plan/README.md). Cada paquete se miró con `git show` de su commit.
 
 Lo que se corrió: la suite unitaria entera con cobertura (431 archivos y 2.545 pruebas pasan, pero **la
@@ -140,7 +139,7 @@ Lo que informó el desarrollador y **no es un hallazgo**:
   `.dependency-cruiser.cjs`. El código hace lo correcto; el que está mal es el «Ojo» (ver punto 2).
 - **Los textos fijos por props** («Entendido», los de la lista vacía): lo que dice una pieza lo da el
   modelo, como pide «La vista es intercambiable»; está escrito en `frame.md`.
-- **Esc y las flechas, a la capa del teclado:** es Zócalo 00 · R2.16 (sin «Atajos de teclado», solo lo del
+- **Esc y las flechas, a la capa del teclado:** es 00 · R2.16 (sin «Atajos de teclado», solo lo del
   navegador).
 - **El «…» agrupa con más de un grupo y más de tres opciones:** no lo decidió el código; lo dice la maqueta
   (`docs/design/mockups/v15/design-notes.md:404-407`). Sí está en la vista (punto 3).
@@ -158,7 +157,7 @@ Lo que informó el desarrollador y **no es un hallazgo**:
 2. **Mejora · El «Ojo» de E1a.08 dice lo contrario del «Leer».** `E1a.md:347-348`. **Qué hacer:** «Ninguna
    pieza importa de `platform/` más que `platform/view/`, ni reglas».
    **Corregido** en `d5ab822`.
-3. **Mejora · Reglas de Zócalo dentro del kit.** `stat-pill/StatPills.tsx:24` decide qué pastilla se ve
+3. **Mejora · Reglas del negocio dentro del kit.** `stat-pill/StatPills.tsx:24` decide qué pastilla se ve
    (R3.7, «la que vale 0 no, salvo la elegida») y `dots/action.ts:24-33` cuándo el «…» lleva títulos. Son
    decisiones, no dibujo: otra vista las tendría que repetir (constitución, «La vista es
    intercambiable»). El plan las puso en las piezas («con la prueba de cada pieza»), por eso no es más que
@@ -182,21 +181,21 @@ el color por el nombre (`--<medio>`) sin conocer los medios y, apagado, dice el 
 larga, como pide el «Ojo»; la lista vacía pone la explicación en su «?» (E78). **La muestra de colores con
 radios nativos no es un hallazgo:** la maqueta pide un grupo de opciones que se recorre con las flechas
 (`design-notes.md:446-448`), y los radios del navegador lo hacen también sin la capa del teclado, como pide
-Zócalo 00 · R2.16. Las capturas, en E1a.08, punto 1.
+00 · R2.16. Las capturas, en E1a.08, punto 1.
 
 1. **Mejora · 00 · E60 se prueba con una lista inventada, y la regla queda en la pieza.**
    `row-action/RowAction.tsx:6` decide `primary={index === 0}`, y `row-action.test.tsx:23-26` nombra
    00 · E60 («Para comprar en el celular») con tres renglones de prueba. Para la pieza está bien (lo pide el
    «Terminado cuando»), pero E60 es de una pantalla que todavía no existe. **Qué hacer:** que el paquete de
    Para comprar (en E9) nombre otra vez 00 · E60 con la pantalla de verdad.
-   **Corregido** en `d5ab822`: E9.21 nombra 00 · E60 y Zócalo 00 · E60 con la pantalla de verdad.
+   **Corregido** en `d5ab822`: E9.21 nombra 00 · E60 y E60 con la pantalla de verdad.
 
 ## E1a.10 · El tapado por permiso y lo personal en Quién hizo qué (alto)
 
 Bien hecho: `hideFields` es puro, copia solo el camino que tapa, devuelve el mismo valor si no tapa nada,
 acepta `Need` entero y una función del valor (la venta de hoy contra la de otro día), y la meta de § 14.7
 tiene su prueba. Lo personal se saca **al anotar**, como pide el «Ojo», con `providePrivateFields` igual
-que `provideTone` (la plataforma no importa el catálogo), y E60, E68 y Zócalo E60 miran el archivo SQLite,
+que `provideTone` (la plataforma no importa el catálogo), y E60 y E68 miran el archivo SQLite,
 también el `payload` descomprimido. La pieza `Hidden` está. `audit-log.md` § 14.3 anota lo que precisó, y
 la prueba del catálogo deja escrito lo que falta para E1a.23.
 
@@ -227,7 +226,7 @@ común» no chocó con nadie en la ola, pero el plan no lo dice (punto 2).
 
 ## E1a.11 · El registro del menú y qué ve cada persona (medio)
 
-Bien hecho: el marco no nombra ninguna parte de la ferretería (solo el orden de Más de Zócalo); las reglas
+Bien hecho: el marco no nombra ninguna parte de la ferretería (solo el orden de Más de los genéricos); las reglas
 son puras y están separadas por responsabilidad (`visible.ts`, `phone.ts`, `fit-tabs.ts`, `check.ts`);
 `provideMenu` no guarda un menú roto; una dirección que no está abre la primera opción; la fija nunca va a
 «Más»; la meta de 60 pestañas se mide con la mediana después de calentar. Los escenarios de 00 corren con
@@ -242,8 +241,8 @@ hallazgo. `frame.md` § 7.1 anota lo que precisó.
    **Corregido** en `d639dce`: una prueba abre la pantalla de una pestaña; la cobertura vuelve al 100 %.
 2. **Corregir · La fija sin su parte, decidido sin regla, y con una prueba que nombra un escenario que no
    lo dice.** `src/app/modules/frame/registry/phone.ts:4-5` y `:13`: si la persona no ve la parte que
-   nombra `pinnedBeside`, la fijada vuelve a ser una parte del celular. `zocalo.test.ts:154` lo prueba como
-   «Zócalo 00 · E61», que no habla de ese caso. Ni Zócalo 00 · R1.1 ni 00 · R1.1 lo dicen, y en Ferrebress
+   nombra `pinnedBeside`, la fijada vuelve a ser una parte del celular. `registry.test.ts:154` lo prueba como
+   «00 · E61», que no habla de ese caso. 00 · R1.1 no lo dice, y en Ferrebress
    pasa: quien tiene Caja y no Vender. **Qué hacer:** preguntarle a Carlos («Lo que decide Carlos», punto
    1), escribir la respuesta en 00 · R1.1 con su escenario, y que la prueba nombre ese escenario.
    **Corregido** en `6cc90d5`: lo decidió Carlos; 00 · R1.1 con el escenario E133, y la prueba lo nombra (no E61).
@@ -257,7 +256,7 @@ el CSS con `data-eye`. El importe y su «$ ••••» van en la misma celda:
 importa `sign-in` (`watchEye` lo engancha E1a.25, y así quedó en su paquete y en `frame.md` § 7.4).
 
 1. **Corregir · La prueba de E104 no prueba E104.** `src/app/views/v15/ui/amount/amount.test.tsx:58-61`.
-   Zócalo 00 · E104 es que **una planilla bajada o un PDF mandado** salen completos; la prueba mira que lo
+   00 · E104 es que **una planilla bajada o un PDF mandado** salen completos; la prueba mira que lo
    impreso con el navegador (`@media print`) no tape. Es el «Ojo» del paquete («lo que se manda o se
    imprime no lee el ojo»), no el escenario. Así el estado daría E104 por cubierto. **Qué hacer:** que la
    prueba diga lo que prueba («lo impreso sale completo»), y que E104 lo nombre el paquete que arme la
@@ -320,7 +319,7 @@ importa `sign-in` (`watchEye` lo engancha E1a.25, y así quedó en su paquete y 
 | E1a.42 | `administration.rejected` sin texto | Sí, Corregir (E1a.42, 1) |
 | E1a.42 | Las rutas de Usuarios comprueban adentro | Mejora (E1a.42, 2) |
 | E1a.08/09 | Usan `platform/view/` y el plan dice «ninguna pieza importa `platform/`» | No en el código: el «Ojo» contradice al «Leer» (E1a.08, 2) |
-| E1a.08/09 | Textos por props, Esc y flechas al teclado, radios nativos, el «…» que agrupa | No: lo dicen el modelo de la vista, Zócalo 00 · R2.16 y la maqueta; la agrupación, en la vista (E1a.08, 3) |
+| E1a.08/09 | Textos por props, Esc y flechas al teclado, radios nativos, el «…» que agrupa | No: lo dicen el modelo de la vista, 00 · R2.16 y la maqueta; la agrupación, en la vista (E1a.08, 3) |
 | E1a.08/09 | `.jscpd.json` ignora `icon/` | Mejora (E1a.08, 5) |
 | E1a.12 | E99 y E104 por el DOM y el CSS | E104, Corregir (E1a.12, 1); E99, Mejora (E1a.12, 2) |
 

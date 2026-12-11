@@ -1,7 +1,7 @@
 # Revisión del diseño · 04 · Configuración del dispositivo (`device-settings`), etapa a
 
 Revisión del paso 4 sobre [device-settings.md](device-settings.md), contra la constitución, el
-[capítulo 04 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md) (y Zócalo 00 · R8.5, 03 · R6.2, Zócalo 08 · R1), las dos
+[capítulo 04](../../chapters/04-device-settings/rules.md) (y 00 · R8.5, 03 · R6.2, 15 · R1), las dos
 maquetas finales aprobadas, la arquitectura y el código actual de `src/app` que el diseño dice
 reutilizar o cambiar. No cambia el diseño: lo corrige el arquitecto en el paso 5.
 
@@ -49,7 +49,7 @@ reutilizar o cambiar. No cambia el diseño: lo corrige el arquitecto en el paso 
   - Eso choca con [what-needs-internet.md](../../chapters/what-needs-internet.md), donde la fila
     «04 · Configuración · Ver y cambiar las preferencias del dispositivo» dice **Sí**.
   - Hoy «Trabajar sin conexión» está en Más, que es parte del esqueleto, y se puede **apagar sin
-    conexión** (`sign-in/offline/setting.ts`: «apagarla, no» necesita conexión; Zócalo 08 · R1.5). Si se la
+    conexión** (`sign-in/offline/setting.ts`: «apagarla, no» necesita conexión; 15 · R1.5). Si se la
     muda a una pantalla diferida, en el celular que más la usa (el que trabaja sin conexión)
     pasaría a no poder apagarse sin conexión. Eso empeora lo que ya funciona.
 - **Opciones:**
@@ -152,7 +152,7 @@ reutilizar o cambiar. No cambia el diseño: lo corrige el arquitecto en el paso 
     `stripScale`; las marcas de `device-link/screens/Detail/Today.tsx`) no dicen qué hacen con
     «a. m./p. m.». Hay que decidirlo y anotarlo: o siguen como números de reloj (y se dice por qué),
     o pasan por `formatTime`.
-  - `when.ts` hoy dice «en la hora del celular» (Zócalo 08 · R2.3). Al pasar a `formatTime` cambia a la
+  - `when.ts` hoy dice «en la hora del celular» (15 · R2.3). Al pasar a `formatTime` cambia a la
     zona del negocio. Casi siempre da igual, pero el diseño tiene que decirlo.
   - El control vive en `tools/checks/` (como `raw-html.ts`), no en Biome. Conviene decirlo para
     saber dónde va.
@@ -165,7 +165,7 @@ reutilizar o cambiar. No cambia el diseño: lo corrige el arquitecto en el paso 
 - **Qué veo:**
   - La marca `passkey` (`sign-in/session.ts`, `hasPasskey`) es **del dispositivo**, no de la
     persona. Además, nunca se borra cuando se quita la huella.
-  - Si la persona tiene el permiso y el celular tiene la huella de otra persona (Zócalo 01 · R2.3: una
+  - Si la persona tiene el permiso y el celular tiene la huella de otra persona (01 · R2.3: una
     cuenta por celular), `hasPasskey()` da verdadero y `offline` no está. Entonces no corresponde
     ningún estado y `useOfflineSetting` devuelve `undefined`: **el renglón desaparece**. Eso va
     contra R5.2, que dice que solo sin el permiso no aparece, y contra E30.
@@ -178,7 +178,7 @@ reutilizar o cambiar. No cambia el diseño: lo corrige el arquitecto en el paso 
 
 - **Dónde:** § 6, «El aviso para instalar».
 - **Qué veo:**
-  - La primera vez que alguien entra con Google en un celular, `OfferSheet` (Zócalo 01 · R2.2) ya ofrece
+  - La primera vez que alguien entra con Google en un celular, `OfferSheet` (01 · R2.2) ya ofrece
     la huella «al llegar al marco». El aviso para instalar aparece en el mismo momento (R4.5, E25).
     El diseño no dice cuál va primero ni si una espera a la otra, y las dos se montan en `App.tsx`.
   - **Opciones:**
@@ -248,7 +248,7 @@ reutilizar o cambiar. No cambia el diseño: lo corrige el arquitecto en el paso 
 - **Dónde:** § 4, «Lo usan… `manual/screens/Stage/Clip.tsx`».
 - **Qué veo:** el clip lo pide la persona con «Ver el clip»: es contenido, no adorno (R2.2 habla
   de «nada se mueve por adorno»). Con el sistema pidiendo no animar ya muestra solo el último
-  cuadro (Zócalo 00 · R6.5), pero sumarle la preferencia de la aplicación es ampliar una regla del manual.
+  cuadro (00 · R6.5), pero sumarle la preferencia de la aplicación es ampliar una regla del manual.
   Hay que preguntárselo a Carlos o dejar el clip fuera de `still()`.
 
 ### Lo demás, cubierto

@@ -5,7 +5,7 @@ tarjeta de la conexión, «Sin permiso» y «Ya no tenés permiso», los avisos 
 la cinta del ambiente de pruebas, los formatos y lo privado de la captura; y los lugares con nombre
 (`slots/`) donde un módulo pone algo en la pantalla de otro. Implementa el
 [capítulo 00 de Ferrebress](../../chapters/00-app/rules.md) sobre el
-[capítulo 00 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/00-app/rules.md),
+[capítulo 00](../../chapters/00-app/rules.md),
 con la maqueta 1.5 (el kit, `docs/design/mockups/v15/common/`, y `desktop/soon/` y `phone/soon/`).
 Además tiene las tareas del código común de la base que no son de ningún módulo (§ 12, tareas 14 a 16): las
 piezas comunes del servidor del [ADR-033](../adr/ADR-033-shared-platform-pieces.md), los estilos de la 1.5 y
@@ -26,25 +26,23 @@ de la 1.5 y se dibuja en `views/v15/frame/` ([ADR-026](../adr/ADR-026-view-v15.m
 
 | Reglas | Escenarios | Dónde |
 |---|---|---|
-| 00 · R1.1, R1.2; Zócalo 00 · R1.1 a R1.8, R1.11, R12.2 | 00 · E01, E01b, E57, E61, E63, E91, E92, E133; Zócalo 00 · E01, E01b, E01d, E02, E02b, E03, E03b, E04, E57, E58, E61, E63, E91 | § 7.1, § 7.2 |
-| 00 · R1.9; Zócalo 00 · R1.9, R4.3 | 00 · E01c, E59; Zócalo 00 · E01c, E59 | § 5, § 7.3 |
-| 00 · R1.12; Zócalo 00 · R1.12 | 00 · E60; Zócalo 00 · E60 | § 7.6 (la pieza); la pantalla la prueba su dueño (§ 11) |
-| 00 · R1.13; Zócalo 00 · R1.13 a R1.16 | 00 · E128 a E131; Zócalo 00 · E99 a E101, E103, E104 | § 7.4 |
-| Zócalo 00 · R1.10 | Zócalo 00 · E01d | § 7.2 (el menú de la persona) |
-| Zócalo 00 · R2.14, R2.15 | Zócalo 00 · E12g, E64, E65, E89 | § 7.6 (`dots/`) |
-| Zócalo 00 · R3 | Zócalo 00 · E18, E19, E62, E67, E78, E79 | § 7.6 (`help/`, `stat-pill/`) |
-| Zócalo 00 · R4.1 a R4.6 | Zócalo 00 · E20 a E26, E68, E80 | § 7.5 |
-| Zócalo 00 · R5, R7, R9, R10 | Zócalo 00 · E27 a E31, E40 a E44, E49 a E52, E54, E56, E76 | Ya construidos; § 7.7 dice qué cambia con la 1.5 |
-| 00 · R8; Zócalo 00 · R8 | 00 · E45, E46, E88, E90, E132; Zócalo 00 · E45 a E48, E66, E87 | § 7.8 |
-| 00 · R9.4; Zócalo 00 · R9.4 | 00 · E121 a E124; Zócalo 00 · E54 | § 7.9 |
-| 00 · R11.10; Zócalo 00 · R11 | 00 · E75, E85; Zócalo 00 · E69 a E75, E77, E83 a E86 | § 7.10 (el sol y la luna y el contraste del kit); la paleta, en device-settings.md |
-| 00 · R12; Zócalo 00 · R12.2, R12.7 | 00 · E91, E92 | § 7.1 |
+| 00 · R1.1 a R1.8, R1.11, R12.1 | 00 · E01, E01b, E57, E61, E63, E91, E92, E133, E01d, E02, E02b, E03, E03b, E04, E58 | § 7.1, § 7.2 |
+| 00 · R1.9, R4.3 | 00 · E01c, E59 | § 5, § 7.3 |
+| 00 · R1.12 | 00 · E60 | § 7.6 (la pieza); la pantalla la prueba su dueño (§ 11) |
+| 00 · R1.13 a R1.16 | 00 · E128 a E131, E99 a E101, E103, E104 | § 7.4 |
+| 00 · R1.10 | 00 · E01d | § 7.2 (el menú de la persona) |
+| 00 · R2.14, R2.15 | 00 · E12g, E64, E65, E89 | § 7.6 (`dots/`) |
+| 00 · R3 | 00 · E18, E19, E62, E67, E78, E79 | § 7.6 (`help/`, `stat-pill/`) |
+| 00 · R4.1 a R4.6 | 00 · E20 a E26, E68, E80 | § 7.5 |
+| 00 · R5, R7, R9, R10 | 00 · E27 a E31, E40 a E44, E49 a E52, E54, E56, E76 | Ya construidos; § 7.7 dice qué cambia con la 1.5 |
+| 00 · R8 | 00 · E88, E90, E132, E45 a E48, E66, E87 | § 7.8 |
+| 00 · R9.4 | 00 · E121 a E124, E54 | § 7.9 |
+| 00 · R11.10, R11 | 00 · E69 a E75, E77, E83 a E86 | § 7.10 (el sol y la luna y el contraste del kit); la paleta, en device-settings.md |
+| 00 · R12, R12.1, R12.2 | 00 · E91, E92 | § 7.1 |
 | 00 · R13 | 00 · E125 a E127 | § 7.11 |
 
-**No aplican en Ferrebress,** por el reemplazo de las extensiones (02 · R9; ADR-024): Zócalo 00 ·
-E59b, E93 a E97 (instalar y desinstalar) y R12.3 (Más → Extensiones). **Zócalo 00 · E102** (sin ojo para
-quien no puede ver ningún importe) no se da: en Ferrebress todos ven algún importe sensible
-(13 · R1.3), y el ojo está siempre para quien entró (arquitectura, «Cuándo se ve el ojo»; 00 · E131).
+**El ojo está siempre para quien entró** (00 · R1.15, E102, E131; arquitectura, «Cuándo se ve el
+ojo»): todos ven algún importe sensible (13 · R1.3).
 
 ## 2. Entidades
 
@@ -56,9 +54,9 @@ secreto; arquitectura, «Los datos»), validado al leer con `platform/schema.ts`
 
 | Clave | Qué guarda | De quién |
 |---|---|---|
-| `eye` | `{ order: userId[], hidden: userId[] }`: las personas que dejaron el ojo cerrado en este dispositivo, la última primero; como mucho 20 (las demás salen) | De cada persona en ese dispositivo (Zócalo 00 · R1.14) |
+| `eye` | `{ order: userId[], hidden: userId[] }`: las personas que dejaron el ojo cerrado en este dispositivo, la última primero; como mucho 20 (las demás salen) | De cada persona en ese dispositivo (00 · R1.14) |
 
-- **El menú minimizado no se guarda** (Zócalo 00 · R1.6): vive en memoria y arranca agrandado.
+- **El menú minimizado no se guarda** (00 · R1.6): vive en memoria y arranca agrandado.
 - **El modo y la paleta** son del dispositivo y los guarda `platform/appearance/theme.ts` y `platform/appearance/palette.ts`
   (device-settings.md); el marco solo pone el sol y la luna.
 - **Nada de esto va al servidor, a la auditoría ni al espejo.**
@@ -79,13 +77,13 @@ No publica ni escucha eventos del servidor. En la aplicación reacciona a:
 
 | Qué | De dónde | Qué hace |
 |---|---|---|
-| La huella `p=` cambió | `platform/server/fields.ts` | Vuelve a pedir `/api/start` (como hoy, diseño de 02, § 20), arma el menú de nuevo y, si la pantalla abierta ya no se puede usar, «Ya no tenés permiso» (Zócalo 02 · R7.8) |
+| La huella `p=` cambió | `platform/server/fields.ts` | Vuelve a pedir `/api/start` (como hoy, diseño de 02, § 20), arma el menú de nuevo y, si la pantalla abierta ya no se puede usar, «Ya no tenés permiso» (02 · R7.8) |
 | Un campo de un número cambió | `onField(letra)` | Pone el número en su pestaña y en su parte (§ 5) |
 | La conexión cambió | `platform/offline`, `platform/server/api` | La luz y la tarjeta (§ 7.5) |
 
 ## 5. Conexiones
 
-Todo por `piggyback`: **ningún pedido propio** (Zócalo 00 · R1.9, R4.3). Cada número del menú es un
+Todo por `piggyback`: **ningún pedido propio** (00 · R1.9, R4.3). Cada número del menú es un
 campo de la cabecera que suma el dueño del dato en su `realtime.ts`, con su `need`: el servidor no
 calcula el campo para quien no lo tiene (arquitectura, «Los números del menú»). Las letras están en un
 solo lugar por lado (`src/shared/contracts/header/header-fields.ts` las genéricas, `src/shared/assembly/
@@ -102,8 +100,8 @@ nada, sumen los módulos en el orden que sea:
 
 | Letra | Número | Dueño | `need` | Dónde se ve | Suma a la parte |
 |---|---|---|---|---|---|
-| `a` | Anomalías abiertas (ya existe) | `anomalies` | `anomalies.review` | Más y Administración | Sí: es el único de Más (Zócalo 00 · R1.9) |
-| `n` | Lo nuevo en Mejoras y errores | `tickets` | `tickets.handle` (lo propio, con sesión) | Más → Mejoras y errores | No (Zócalo 00 · R1.9) |
+| `a` | Anomalías abiertas (ya existe) | `anomalies` | `anomalies.review` | Más y Administración | Sí: es el único de Más (00 · R1.9) |
+| `n` | Lo nuevo en Mejoras y errores | `tickets` | `tickets.handle` (lo propio, con sesión) | Más → Mejoras y errores | No (00 · R1.9) |
 | `d` | Sugerencias de duplicados pendientes | `catalog` | `catalog.merge` ([catalog-c.md](catalog-c.md), § 6) | Catálogo → Duplicados | Sí |
 | `s` | Productos con stock bajo | `stock` | `'session'` ([stock.md](stock.md), § 5) | Depósito → Stock | Sí |
 | `o` | Facturas vencidas de proveedores | `purchases` | `purchases.debt` | Negocio → Proveedores | Sí |
@@ -121,7 +119,7 @@ de su dueño.
 
 - **El marco va entero en el arranque:** abre sin red (como hoy).
 - **No encola nada:** no tiene comandos.
-- **Lo que anda sin conexión lo dice el registro** (Zócalo 00 · R4.4, R4.5): cada pestaña y cada opción
+- **Lo que anda sin conexión lo dice el registro** (00 · R4.4, R4.5): cada pestaña y cada opción
   de Más declara si anda sin conexión (`offline: 'works' | 'needs-internet'`); sin conexión, las que
   la necesitan se ven grises con «Sin conexión», se leen y no se tocan. Dentro de una pantalla, lo que
   anda sin conexión lo dice su modelo (cada acción con nombre lleva `offline`), y la pieza lo deja
@@ -141,8 +139,8 @@ da al marco con `frame.provideMenu(parts, more)`. La forma, en `src/app/modules/
 ```ts
 type MenuTab = {
   id: string;                 // único en toda la aplicación: la usan el menú, la dirección y los atajos
-  name: Text;                 // la forma corta y la larga (Zócalo 00 · R3.1)
-  path?: string;              // sin dirección, «Pronto» (Zócalo 00 · R1.3)
+  name: Text;                 // la forma corta y la larga (00 · R3.1)
+  path?: string;              // sin dirección, «Pronto» (00 · R1.3)
   need?: Need;                // sin need, alcanza la sesión
   count?: { field: string; toPart?: boolean };   // el número (§ 5); toPart: false no suma a la parte
   offline: 'works' | 'needs-internet';
@@ -154,13 +152,13 @@ type MoreOption = MenuPart & { detail: Text; tone: 'urgent' | 'neutral'; over?: 
 
 - **El orden es el del registro**, en el celular y en la computadora (00 · R1.2): la ferretería lo
   escribe una vez. **Más** lo arma el marco con las opciones que le registran los módulos genéricos, en
-  el orden fijo de Zócalo 00 · R1.2 sin Extensiones (Procesos · Mejoras y errores · Usuarios ·
+  el orden fijo de 00 · R1.2 sin Extensiones (Procesos · Mejoras y errores · Usuarios ·
   Configuración · Administración · Manual): el marco tiene esa lista de identificadores y cada módulo
   genérico exporta su `moreOption` desde su `index.ts`. Una opción de Más puede tener pestañas
   (Usuarios: Usuarios · Roles · Quién hizo qué).
 - **Qué ve cada persona** (`menu.ts`, reglas puras, con `can(person, need)` de
   `src/shared/contracts/can.ts`):
-  1. Una pestaña sin el permiso no está, sin hueco ni «Pronto» (Zócalo 00 · R1.8, R12.2; 00 · R12.1,
+  1. Una pestaña sin el permiso no está, sin hueco ni «Pronto» (00 · R1.8, R12.1,
      E91, E92).
   2. Una pestaña sin dirección, con el permiso, dice «Pronto» y no se abre (R1.3, E02, E02b).
   3. Una parte se ve si tiene alguna pestaña visible; una opción de Más, igual.
@@ -172,7 +170,7 @@ type MoreOption = MenuPart & { detail: Text; tone: 'urgent' | 'neutral'; over?: 
   permiso que no está en el catálogo. La prueba del catálogo (arquitectura, «Cómo se pregunta») recorre
   también el menú: toda pestaña con dirección declara su `need` o dice que alcanza la sesión.
 
-**La pestaña fija** (00 · R1.1; Zócalo 00 · R1.1): una parte con `pinnedBeside: 'sell'` (Caja) es una
+**La pestaña fija** (00 · R1.1): una parte con `pinnedBeside: 'sell'` (Caja) es una
 parte en la computadora; en el celular no es una parte: su primera pestaña va en la tira de la parte
 que nombra, justo después de la primera, y nunca va a «Más». Sus otras pestañas (Cierres) no van a la
 tira del celular: se abren desde su pantalla, que es de su dueño (G6). La regla es una función pura,
@@ -187,8 +185,8 @@ tira del celular: se abren desde su pantalla, que es de su dueño (G6). La regla
   para la vista `basic` hasta que se borre con ella (ADR-026).
 - **`need` es obligatorio** en cada pestaña: un permiso, una condición o `'session'`.
 - **El control** es `checkMenu(menu, catalog?)`: `provideMenu` lo corre sin el catálogo (los `id` de las
-  partes y de las pestañas, las direcciones, `pinnedBeside` y que cada opción de Más sea una de las de
-  Zócalo) y no guarda un menú roto; con el catálogo (un `Set` de identificadores) mira además cada
+  partes y de las pestañas, las direcciones, `pinnedBeside` y que cada opción de Más sea una de las
+  genéricas) y no guarda un menú roto; con el catálogo (un `Set` de identificadores) mira además cada
   permiso de los `need`, también dentro de `all` y `any`. Lo llama con el catálogo el armado (E1a.35).
 - **La primera opción y Configuración:** Configuración (`deviceSettings`) es solo el último recurso, si
   ni ella tiene dirección; si la tiene, ya la encuentra la búsqueda en Más.
@@ -210,7 +208,7 @@ componentes; ADR-026). Cada pieza dibuja lo que le da el modelo del marco (`useF
 | `Side/` | La computadora: el menú de 232 px, con la marca, el sol y la luna, las partes con su número y, abajo, la persona y la luz | `parts`, `open`, `minimized` y `minimize()`; minimizado, de 72 px como la maqueta, cada ícono dice su nombre al pasar el mouse o con Tab (R1.6, E03b). Minimizar no se anima: la maqueta anima el ancho de la grilla, y solo se anima transformar y la transparencia (constitución, XII) |
 | `BottomBar/` | El celular: las cinco partes, con Más al final | `phoneParts` |
 | `Header/` | Arriba de cada pantalla: el título, la tira, los botones de la pantalla, el ojo y el «…»; en el celular, el sol y la luna y, debajo, el indicador del vínculo y la luz | Lo de la pantalla abierta (`Screen`) y `eye` |
-| `TabStrip/` | La tira de pestañas segmentadas con la píldora | `tabs` (con su número y su nombre con la marca, `label`); mide cuántas entran con `useFit(changes)` (`platform/view/space/fit.ts`: el lugar `room` del elemento y el ancho `widths` de cada hijo, al día con el ancho y con `changes`) y le pide al modelo `strip(tabs, medida)` (`layout/strip.ts`, con `fitTabs`), que devuelve las que se ven, las de «Más», la pestaña «Más» con la suma de sus números y, si la abierta es de las suyas, su nombre («Más · Cierres»), cuál va marcada, y nada con una sola pestaña (Zócalo 00 · R1.11, E57, E58, E61); la pestaña fija nunca va a «Más» |
+| `TabStrip/` | La tira de pestañas segmentadas con la píldora | `tabs` (con su número y su nombre con la marca, `label`); mide cuántas entran con `useFit(changes)` (`platform/view/space/fit.ts`: el lugar `room` del elemento y el ancho `widths` de cada hijo, al día con el ancho y con `changes`) y le pide al modelo `strip(tabs, medida)` (`layout/strip.ts`, con `fitTabs`), que devuelve las que se ven, las de «Más», la pestaña «Más» con la suma de sus números y, si la abierta es de las suyas, su nombre («Más · Cierres»), cuál va marcada, y nada con una sola pestaña (00 · R1.11, E57, E58, E61); la pestaña fija nunca va a «Más» |
 | `More/` | Más: menú flotante en la computadora; hoja en el celular, con el menú de la persona («Avisar» y «Salir», R1.10) | `more` con sus números; la persona y sus roles |
 | `PersonMenu/` | La computadora: el menú de la persona, al tocar su nombre | La persona, sus roles, «Avisar» (sin permiso, E01d) y «Salir» |
 | `ConnectionCard/`, `PhoneStatus/` | § 7.5 | `connection` y el vínculo |
@@ -219,7 +217,7 @@ componentes; ADR-026). Cada pieza dibuja lo que le da el modelo del marco (`useF
 | `TestRibbon/` | La cinta y el cartel del ambiente de pruebas | `environment` (R10) |
 | `ThemeToggle/`, `Eye/` | El sol y la luna; el ojo | § 7.10; § 7.4 |
 
-- **Las vistas de una parte** (Zócalo 00 · R1.2, E63) son pestañas en la 1.5. Si otro diseño las pone
+- **Las vistas de una parte** (00 · R1.2, E63) son pestañas en la 1.5. Si otro diseño las pone
   como cajones, cambia solo `TabStrip/`: el modelo da lo mismo (nombre, número, orden, la elegida y
   `pick(id)`).
 - **«Pronto»** (`desktop/soon/`, `phone/soon/`): una pestaña sin dirección muestra su nombre con la
@@ -274,7 +272,7 @@ R1.14) y la medida de la tira (sale del ancho de cada dispositivo, 03 · R6.2).
   todas sus pestañas visibles; Más suma solo las pestañas con `toPart` (Mejoras y errores lleva
   `toPart: false`: su número está en su opción y no en Más, E59).
 
-### 7.4. El ojo (Zócalo 00 · R1.13 a R1.16; 00 · R1.13)
+### 7.4. El ojo (00 · R1.13 a R1.16)
 
 - **El estado** vive en `modules/frame/eye.ts`: `hidden` de la persona que entró, leído de `eye` (§ 2) al
   entrar y al cambiar de persona; tocarlo lo da vuelta y lo guarda (R1.14, E100, E101). Sin sesión no
@@ -296,7 +294,7 @@ R1.14) y la medida de la tira (sale del ancho de cada dispositivo, 03 · R6.2).
 - **Su nombre** dice qué hace: «Ocultar los importes» o «Mostrar los importes».
 - **Con «Atajos de teclado»,** Alt + Mayús + O (keyboard-shortcuts.md).
 
-### 7.5. La luz y la tarjeta de la conexión (Zócalo 00 · R4)
+### 7.5. La luz y la tarjeta de la conexión (00 · R4)
 
 Como hoy (`frame/screens/Side`, `Phone`, `Pending`), en la 1.5:
 
@@ -317,14 +315,14 @@ Como hoy (`frame/screens/Side`, `Phone`, `Pending`), en la 1.5:
 - **Lo pendiente** (qué es, de cuándo, quién; la luz en rojo pasadas las horas de Administración, E22,
   E22b) lo da `offline` (§ 6). Cada persona ve solo lo suyo (R4.2).
 - **Sin conexión,** lo que no anda se pone gris (§ 6; E21, E24 a E26). Sin «Trabajar sin conexión»,
-  nada se guarda (Zócalo 00 · R12.5; offline.md).
+  nada se guarda (00 · R12.5; offline.md).
 
 ### 7.6. Las piezas del kit que reglan el marco
 
 Las piezas son de `views/v15/ui/` (arquitectura, «El kit, en piezas»); este diseño fija las reglas que
 llevan adentro, para que todas las pantallas las cumplan igual:
 
-- **`help/`** (Zócalo 00 · R3.2, E18, E19): recibe la forma larga del texto ya resuelta por el modelo
+- **`help/`** (00 · R3.2, E18, E19): recibe la forma larga del texto ya resuelta por el modelo
   (con o sin teclas, keyboard-shortcuts.md § 7.4); globo en la computadora, hoja con «Entendido» en el
   celular. Sin forma larga, no hay «?» (R3.4, E62).
 - **`stat-pill/`** (R3.7, E79): el modelo da los filtros que se ven, con su número: los elige con
@@ -342,7 +340,7 @@ llevan adentro, para que todas las pantallas las cumplan igual:
 
 ### 7.7. «Sin permiso», «Ya no tenés permiso» y los avisos
 
-- **«Sin permiso»** (Zócalo 02 · R7.7; 02 · R9.2, E86) sigue siendo del marco
+- **«Sin permiso»** (02 · R7.7, R9.2, E86) sigue siendo del marco
   (`modules/frame/permission.ts`), sobre el registro: si la dirección es de una pestaña que la persona
   no ve, en su lugar va `NoPermission/`. Nombra el primero de `all` que falta o, si están todos, el
   primero de `any` (arquitectura, «Un permiso, o una condición»). **El desplegable con quién lo tiene y
@@ -362,12 +360,12 @@ llevan adentro, para que todas las pantallas las cumplan igual:
 - **En la 1.5** «Sin permiso» y «Ya no tenés permiso» son de `modules/frame/layout/access.ts`, sobre el
   registro (`useNoPermissionHere`, `useNoLongerAllowed`): la dirección de una pestaña que la persona no
   ve da «Sin permiso» con el título de esa pantalla, y quitarle la pestaña abierta da el diálogo con la
-  cuenta, que se detiene mientras el mouse o el dedo están sobre el aviso (Zócalo 02 · E77). `Notices/`
+  cuenta, que se detiene mientras el mouse o el dedo están sobre el aviso (02 · E77). `Notices/`
   dibuja la espera, la versión nueva (con la cruz «Ahora no»), el bloqueo, «Algo salió mal» (lo que se
   manda, en su «?») y las tostadas, y exporta `OfflineStep`, el aviso de «Sin conexión» que pone cada
   paso de lo que se abre encima (14 · E148). El marco pone `TestRibbon/` con `testing`.
 
-### 7.8. Los formatos (00 · R8; Zócalo 00 · R8)
+### 7.8. Los formatos (00 · R8)
 
 Una sola vez, en `src/shared/money/format.ts` (lo de la ferretería, porque depende del paso de
 redondeo; las funciones que ya existen se conservan), puras y con su prueba:
@@ -388,12 +386,12 @@ igual que `formatTableTotal` y que `centsOf`: $ 45.500,70 con pesos enteros se v
 
 Las fechas y la hora son de `platform/time.ts` (diseño de 04, § 4), en la zona del negocio: en las
 listas, `listDateOf` («hoy», «ayer», dd/mm y dd/mm/aa de otro año, con `dateOf`); en fichas, planillas e
-impresos, `fullDateOf` (dd/mm/aaaa) (Zócalo 00 · E47, E66, E87).
+impresos, `fullDateOf` (dd/mm/aaaa) (00 · E47, E66, E87).
 
-### 7.9. Lo privado en la captura (00 · R9.4; Zócalo 00 · R9.4)
+### 7.9. Lo privado en la captura (00 · R9.4)
 
 - La captura de «Algo salió mal» y la de «Avisar» tapan lo que lleva `privateProps()` (ya existe,
-  `platform/view/private.ts`), antes de guardarla (Zócalo 00 · E54).
+  `platform/view/private.ts`), antes de guardarla (00 · E54).
 - **Qué se marca privado,** con una sola regla para todos los modelos: los datos personales de 13 ·
   R12.3 (también la razón social) y **todo lo que pide un permiso para verse**, tenga o no el permiso
   quien manda (00 · R9.4). Para los importes, `ui/amount/` recibe además `private` y lo marca solo;
@@ -407,10 +405,10 @@ impresos, `fullDateOf` (dd/mm/aaaa) (Zócalo 00 · E47, E66, E87).
 
 ### 7.10. El sol y la luna, y el contraste del kit
 
-- **El sol y la luna** (Zócalo 00 · R11.2, E71): en el menú (también minimizado), en la cabecera del
+- **El sol y la luna** (00 · R11.2, E71): en el menú (también minimizado), en la cabecera del
   celular y en un rincón de la entrada. Llama a `platform/appearance/theme.ts` (tarea 15), genérico y sin negocio, con el
   fundido y en el acto sin animaciones (R11.5, E70, E74). Su nombre dice a qué modo lleva.
-- **El contraste** (00 · R11.10, E75, E85; Zócalo 00 · R11.10, R11.11): una prueba de captura del kit
+- **El contraste** (00 · R11.10, E75, E85, R11.11): una prueba de captura del kit
   arma una página con los cuatro medios de pago (`ui/payment-method/`), las señales (bien, aviso,
   mal), la acción principal y textos sobre cada fondo, y la mide en las cuatro paletas y los dos modos:
   todo texto 4,5:1 o más, cada medio de pago a una distancia de color mínima de los otros y de la
@@ -477,7 +475,7 @@ Lo que un módulo pone en la pantalla de otro (ADR-026; arquitectura, «Los luga
 - **Qué datos toca:** ninguno del negocio. Lee la persona (nombre, roles y permisos) y números de la
   cabecera que el servidor ya filtró por permiso.
 - **Quién puede hacer cada cosa:** el marco solo esconde: lo que no aparece igual lo rechaza el servidor
-  (Zócalo 02 · R7.6). Un campo de un número no llega a quien no tiene su `need`; si llegara, el marco no
+  (02 · R7.6). Un campo de un número no llega a quien no tiene su `need`; si llegara, el marco no
   lo suma a una pestaña que no se ve.
 - **Lo que entra de afuera:** lo guardado en `eye` se valida (UUID, tope de 20, `Object.hasOwn`); lo
   roto vale como «ojo abierto». Un campo de la cabecera se acepta solo con la forma de
@@ -519,9 +517,9 @@ Lo que un módulo pone en la pantalla de otro (ADR-026; arquitectura, «Los luga
   (§ 5 y [ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
 - **`src/shared/contracts/amount.ts`** (`{ cents, sensitive, private? }`), en la lista de contratos
   compartidos de la arquitectura.
-- **El aviso de «Sin conexión» en cada paso** de un recorrido abierto encima (Zócalo 00 · R3.5, E148): lo
+- **El aviso de «Sin conexión» en cada paso** de un recorrido abierto encima (00 · R3.5, 14 · E148): lo
   usa el cierre de caja.
-- **La pieza de espera con avance** (`ui/progress-wait/`, Zócalo 00 · R7.3), para lo que tarda.
+- **La pieza de espera con avance** (`ui/progress-wait/`, 00 · R7.3), para lo que tarda.
 - **El lugar `frame.pinned-dialogs`** para los diálogos que no se cierran solos (el aviso de `offline`,
   R10.4).
 - **La tarjeta de la luz** con `useOfflineStatus` de `offline`, que también cuenta los avisos de
@@ -556,23 +554,23 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
    pide la base, E1a); `amount.ts`; las letras de la cabecera en un lugar con el control de repetidas;
    `platform/view/space/fit.ts`. Sin dependencias.
 2. **El registro y qué ve cada persona** (`registry.ts`, `menu.ts`, `phoneParts`, `fitTabs`, la primera
-   opción, «Pronto», el control del registro). Pruebas: 00 · E01, E01b, E57, E61, E91, E92; Zócalo 00 ·
+   opción, «Pronto», el control del registro). Pruebas: 00 · E01, E01b, E57, E61, E91, E92; 00 ·
    E01, E01b, E02, E02b, E03, E04, E57, E58, E61, E63, E91. Depende de 1.
 3. **Los números** (`counts.ts` desde el registro, `toPart`). Pruebas: 00 · E01c, E59. Depende de 2.
-4. **El ojo** (`eye.ts`, lo guardado, `ui/amount/`). Pruebas: Zócalo 00 · E99 a E101, E103, E104;
+4. **El ojo** (`eye.ts`, lo guardado, `ui/amount/`). Pruebas: 00 · E99 a E101, E103, E104;
    00 · E131. Depende de 1.
-5. **Los formatos** (`format.ts`). Pruebas: 00 · E45, E46, E88, E90, E132; Zócalo 00 · E45, E46. Sin
+5. **Los formatos** (`format.ts`). Pruebas: 00 · E45, E46, E88, E90, E132, E46. Sin
    dependencias.
 6. **Los lugares con nombre** (`slots.ts`, `Slot.tsx`, `names.ts`, el control). Depende de 2.
 7. **La vista del marco 1.5** (`views/v15/frame/`: `Side`, `BottomBar`, `Header`, `TabStrip`, `More`,
    `PersonMenu`, `ConnectionCard`, `PhoneStatus`, `NoPermission`, `NoLongerAllowed`, `Notices`,
    `TestRibbon`, `ThemeToggle`, `Eye`, el logo), con sus pruebas de captura en claro y oscuro, en el
    celular y la computadora, y tocando en el navegador de verdad lo que se muestra encima (Más, la
-   tarjeta, el «…»). Pruebas: Zócalo 00 · E01d, E03b, E12g, E18, E19, E20, E62, E64, E65, E67, E68,
+   tarjeta, el «…»). Pruebas: 00 · E01d, E03b, E12g, E18, E19, E20, E62, E64, E65, E67, E68,
    E71, E78, E79, E80, E89; 00 · E127. Depende de 2, 3, 4, 15 y 16.
 8. **«Sin permiso» completo solo con «Ver las personas»** (con users.md § 25). Prueba: 02 · E86.
    Depende de 7.
-9. **El contraste del kit** en las cuatro paletas y los dos modos. Pruebas: 00 · E75, E85; Zócalo 00 ·
+9. **El contraste del kit** en las cuatro paletas y los dos modos. Pruebas: 00 · E75, E85; 00 ·
    E75, E85, E86. Depende de 7 y de las hojas de las paletas (tarea 15; [device-settings.md](device-settings.md),
    § 12).
 10. **El armado de la aplicación** con el menú de la ferretería (assembly.md, tarea 3) y `main.ts`
@@ -584,7 +582,7 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
     personas (una con todo y una con solo Vendedor): las partes, la pestaña fija, «Más» de la tira y
     «Sin permiso» por la dirección. Se le justifica a Carlos antes de escribirla (CLAUDE.md).
 
-**Tarea 13, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `MenuTab` con sus campos, `need: 'session'`, las letras `k` y `w`, `amount.ts`, el aviso de «Sin conexión» en cada paso, `ui/progress-wait/`, `frame.pinned-dialogs`, la luz con `useOfflineStatus` y los avisos de `tickets`, «Avisar» y «Algo salió mal» (§ 10). Pruebas: E148 de Zócalo 00; el arranque falla con una letra repetida.
+**Tarea 13, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `MenuTab` con sus campos, `need: 'session'`, las letras `k` y `w`, `amount.ts`, el aviso de «Sin conexión» en cada paso, `ui/progress-wait/`, `frame.pinned-dialogs`, la luz con `useOfflineStatus` y los avisos de `tickets`, «Avisar» y «Algo salió mal» (§ 10). Pruebas: E148 de 00; el arranque falla con una letra repetida.
 
 **Tareas 14 a 16, el código común de la base** (entrega: E1a; cada una es una tarea propia de código común,
 constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
@@ -629,7 +627,7 @@ constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
     modo oscuro y los «Para vos»»; ADR-026): `views/v15/styles/` con la letra local, el modo oscuro, las hojas
     de Arcilla, Acero y Bosque ([device-settings.md](device-settings.md), § 12, solo las hojas), los colores
     de los medios de pago y lo impreso en neutro; y `platform/appearance/theme.ts`, nuevo y genérico, con el guion de
-    antes de dibujar. Elegir la paleta (`platform/appearance/palette.ts`) es de `device-settings`. Pruebas: Zócalo 00 ·
+    antes de dibujar. Elegir la paleta (`platform/appearance/palette.ts`) es de `device-settings`. Pruebas: 00 ·
     E69, E70, E72 a E74 y E77; cada hoja de paleta solo redefine variables de color; el arranque bajo el
     tope de `pnpm boot`. En el código: `styles/index.css` junta, en este orden, `tokens.css` (Lavanda
     clara, la letra y las formas), `dark.css`, `payment-methods.css`, las tres paletas y `print.css`;

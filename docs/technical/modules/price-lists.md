@@ -23,7 +23,7 @@ puede tener varios artículos y guarda lo cambiado a mano), y sus pruebas se esc
   - `catalog`: los productos. Nace con lo que una lista crea y cambia (R7), y con el costo con que se
     vende; 07 le suma el margen, el precio, la búsqueda y la ficha. La dependencia va en un solo
     sentido: `price-lists` escribe en `catalog` por su fachada, y `catalog` no conoce a `price-lists`.
-  - `anomalies`: las anomalías de cualquier capítulo (Zócalo 06 · R9). Cada capítulo abre y cierra las suyas
+  - `anomalies`: las anomalías de cualquier capítulo (06 · R9). Cada capítulo abre y cierra las suyas
     por su fachada. Su pantalla está en Administración, que es el capítulo que la describe.
 - **Un producto y el artículo de un proveedor son dos cosas.** El artículo (`supplierItem`, en
   `price_lists.items`) es lo que un proveedor trae con su código (R7.1): su descripción, su precio de
@@ -232,7 +232,7 @@ ni rutas en esta etapa: solo su fachada, que usa `price-lists` dentro de su tran
 | `id` | `uuid`, clave | UUID v7 |
 | `kind` | `text`, `not null` | `price-list-unreadable` o `price-list-skipped-rows` (08 · R9.2) |
 | `subject` | `text`, `not null` | A qué se refiere, con el módulo adelante (`price-lists:list:<id>`): para cerrarla sola y para el enlace |
-| `status` | `text`, `not null` | `open`, `reviewed` o `closed` (Zócalo 06 · R9.4) |
+| `status` | `text`, `not null` | `open`, `reviewed` o `closed` (06 · R9.4) |
 | `summary` | `jsonb`, `not null` | Lo que se muestra: el proveedor, el archivo, el motivo, cuántas filas y por qué motivos. Nunca precios: las filas se piden a `price-lists`, con «Ver costos» (08 · R9.2) |
 | `opened_at`, `reviewed_by`, `reviewed_at`, `note`, `closed_at` | | Cuándo, quién, la nota (hasta 500 letras) |
 
@@ -252,7 +252,7 @@ Seis filas en la lista de ajustes del contrato de `administration` (06 · R8): `
 Formas y errores en `src/shared/contracts/price-lists.ts` y `anomalies.ts`. Todas piden sesión (E06).
 Permisos nuevos, en el grupo «Catálogo»: `price-lists.costs` («Ver costos»), `price-lists.suppliers`
 («Administrar proveedores», incluye «Ver costos») y `price-lists.load` («Cargar listas», incluye «Ver
-costos») (R1.2, E03); en «Administración», `anomalies.review` (Zócalo 06 · R9.3).
+costos») (R1.2, E03); en «Administración», `anomalies.review` (06 · R9.3).
 
 ### Los proveedores
 
@@ -333,11 +333,11 @@ costos») (R1.2, E03); en «Administración», `anomalies.review` (Zócalo 06 ·
 
 | Ruta | Qué hace | Permiso | Consultas |
 |---|---|---|---|
-| `GET /api/anomalies` | `?status=&kind=&after=`: de a 30 (Zócalo 06 · R9.2) | «Revisar las anomalías» | 1 |
-| `POST /api/anomalies/:id/review` | `{ note? }` (Zócalo 06 · R9.4) | «Revisar las anomalías» | 1 |
-| `POST /api/anomalies/:id/reopen` | (Zócalo 06 · R9.4) | «Revisar las anomalías» | 1 |
+| `GET /api/anomalies` | `?status=&kind=&after=`: de a 30 (06 · R9.2) | «Revisar las anomalías» | 1 |
+| `POST /api/anomalies/:id/review` | `{ note? }` (06 · R9.4) | «Revisar las anomalías» | 1 |
+| `POST /api/anomalies/:id/reopen` | (06 · R9.4) | «Revisar las anomalías» | 1 |
 
-Cuántas hay abiertas (Zócalo 06 · R9.5) va en la cabecera (§ 6).
+Cuántas hay abiertas (06 · R9.5) va en la cabecera (§ 6).
 
 ## 4. El lector
 
@@ -390,7 +390,7 @@ programador, el automático y los de la etapa b:
 | `readers.activated`, `readers.deactivated`, `readers.assigned` | «Desactivó el lector…» | El proveedor y de dónde salió (E50) |
 
 Las de `anomalies` van en el grupo «Administración», que es el capítulo que las describe:
-`anomalies.reviewed` («Marcó revisada…», con la nota) y `anomalies.reopened` (Zócalo 06 · R9.7).
+`anomalies.reviewed` («Marcó revisada…», con la nota) y `anomalies.reopened` (06 · R9.7).
 
 - **Los costos de cada artículo** (R9.1, E71) van en eventos `lists.costs` de a 80 productos (una acción
   pesa como mucho 8 KB, diseño de 05, § 2.2; con 5.000 productos en uno solo, se cortarían): con el costo anterior y el nuevo de cada uno, y cada producto como dato afectado
@@ -424,7 +424,7 @@ Las de `anomalies` van en el grupo «Administración», que es el capítulo que 
   archivo lo elige y lo sube solo el dispositivo que lo tiene, y solo él corta la subida o elige su
   alcance mientras sube; el otro ve «Subiendo en la computadora» hasta que la lista existe en el
   servidor, y desde ahí la sigue como suya: su estado, el tema y lo que pregunta.
-- **Cuántas anomalías hay abiertas** (Zócalo 06 · R9.5): un campo de la cabecera `X-Ferrebress`, en la forma
+- **Cuántas anomalías hay abiertas** (06 · R9.5): un campo de la cabecera `X-Ferrebress`, en la forma
   `piggyback`, de la memoria del servidor (se cuentan al arrancar y se suman o restan al confirmar),
   solo para quien tiene el permiso.
 
@@ -504,7 +504,7 @@ datos de vendedores queda en el dispositivo), con «Reintentar» (E07).
 | `admin/` | Administración → Lectores y Archivos de listas |
 | `shortcuts/`, `settings.ts`, `texts-status.ts` | Los atajos de cada pantalla, lo fijo y cómo se dicen los estados y los motivos |
 | `model.ts` | Lo que usan las vistas (ADR-019) |
-| `anomalies/` | Administración → Anomalías (Zócalo 06 · R9), y el número del menú (`watch.ts`) |
+| `anomalies/` | Administración → Anomalías (06 · R9), y el número del menú (`watch.ts`) |
 
 Las vistas, en `src/app/views/basic/price-lists/` y `anomalies/` (ADR-019); el aviso de sin conexión, el
 buscador y los botones que comparten, en `views/basic/ui/`.

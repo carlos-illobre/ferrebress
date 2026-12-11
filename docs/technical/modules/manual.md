@@ -260,7 +260,7 @@ de un capítulo es un renglón en `icons.ts`.
 - **En el ambiente de pruebas** el manual lleva el marco y el cartel, como toda pantalla (R10.1).
 - «Ver el manual» de la entrada deja de llevar «Pronto», y Más → Manual tiene su dirección.
   «Ver el manual» está en la entrada de los dos dispositivos: en la computadora, debajo de las
-  funcionalidades; en el celular, al deslizar (R6.1, Zócalo 01 · R7.2).
+  funcionalidades; en el celular, al deslizar (R6.1, 01 · R7.2).
 
 ### Cómo se vuelve (R6.7, E37)
 
@@ -329,12 +329,12 @@ buscador y las capturas. Cambiarlo cierra «Todos los pasos» y vuelve al princi
   celular es una hoja que se cierra como las otras.
 - Las animaciones son las de la maqueta (`../design/mockups/manual/final/changes.md`).
 
-### El teclado (Zócalo 00 · R2)
+### El teclado (00 · R2)
 
 Como la maqueta, salvo «Volver», que lleva la R porque la O es del modo en toda la aplicación
-(Zócalo 00 · R11.2), y los segmentos del avance, que no llevan Alt 1 a 9: Alt C Computadora, Alt L Celular, Alt R Volver, Alt V Ver el clip (y «Ver cómo se
+(00 · R11.2), y los segmentos del avance, que no llevan Alt 1 a 9: Alt C Computadora, Alt L Celular, Alt R Volver, Alt V Ver el clip (y «Ver cómo se
 hace», que vuelve a pasarlo), Alt T Todos los pasos, Alt A anterior, Alt S siguiente y `/` para el buscador: ocho, el tope
-de Zócalo 13 · R3.1. Los segmentos del avance no llevan letra: se tocan, y ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
+de 21 · R3.1. Los segmentos del avance no llevan letra: se tocan, y ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
 los resultados; Esc cierra «Todos los pasos» o borra lo buscado. En la
 computadora el cursor arranca en el buscador (R2.2); en el celular, en ningún lado (R2.12).
 
@@ -437,7 +437,7 @@ con su prueba, y R7.2 de 01 pierde la frase de «mientras el manual no exista».
 ## 12. La 1.5 y los permisos de rol
 
 Lo que suma el diseño técnico de toda la aplicación: los capítulos de todos los módulos en el orden del
-menú de la 1.5, la pantalla en la vista 1.5 (ADR-026), las teclas de la persona en el texto (Zócalo 13 ·
+menú de la 1.5, la pantalla en la vista 1.5 (ADR-026), las teclas de la persona en el texto (21 ·
 R6.2; keyboard-shortcuts.md § 7.4) y lo que cambia con los permisos de rol. Lo de las secciones 1 a 11
 sigue; donde esta sección dice otra cosa, manda esta.
 
@@ -445,14 +445,14 @@ sigue; donde esta sección dice otra cosa, manda esta.
 
 | Reglas | Escenarios | Dónde |
 |---|---|---|
-| Zócalo 00 · R6.4 (el orden del menú) | Zócalo 00 · E35 | § 12.2 |
-| Zócalo 00 · R6.9, R6.10 | Zócalo 00 · los de la parte 6 que los nombran | Ya construidos; § 12.4 |
-| Zócalo 13 · R6.2 | Zócalo 13 · E44 a E46 | § 12.3 |
-| Zócalo 00 · R6.2 (sin datos del negocio) | 00 · E53 | § 12.3 (el manual sigue sin leer la sesión) |
+| 00 · R6.4 (el orden del menú) | 00 · E35 | § 12.2 |
+| 00 · R6.9, R6.10 | 00 · los de la parte 6 que los nombran | Ya construidos; § 12.4 |
+| 21 · R6.2 | 21 · E44 a E46 | § 12.3 |
+| 00 · R6.2 (sin datos del negocio) | 00 · E53 | § 12.3 (el manual sigue sin leer la sesión) |
 
 ### 12.2. Los capítulos, en el orden del menú de la 1.5
 
-**La lista de `docs/manual/README.md` cambia de orden y suma los capítulos que faltan** (Zócalo 00 ·
+**La lista de `docs/manual/README.md` cambia de orden y suma los capítulos que faltan** (00 ·
 R6.4: de arranque, el del menú; después, lo que no está en el menú). El orden propuesto, que escribe el
 redactor cuando Carlos pida el manual (CLAUDE.md: el manual no se arma hasta que lo pida):
 
@@ -484,7 +484,7 @@ lector (`tools/manual/`) no cambia: la lista es de datos.
     `keyboard-shortcuts` (E45);
   - **con la capa cerrada** (sin el permiso) **o con el manual en «Celular»:** ninguna tecla; se usa la
     forma «con el mouse» (E46; R6.2). **En el capítulo de Atajos de teclado** se ven siempre las de
-    arranque (Zócalo 13 · R6.2).
+    arranque (21 · R6.2).
 - **El buscador** busca en el texto ya resuelto del dispositivo elegido, sin las marcas: se resuelve una
   vez al cargar el capítulo y al cambiar la persona o el dispositivo.
 - **Las capturas** salen sin la persona (Ana Gómez de mentira, § 3) y **sin la capa de atajos**: así
@@ -527,7 +527,7 @@ ya dieron su capítulo con su ícono.
 9. **Las marcas de teclas en el lector** (`tools/manual/`: aceptarlas y frenar las rotas). Sin
    dependencias.
 10. **Resolver las teclas en la pantalla** (`keysInText`, `loadDefaultKeys()`, el buscador sobre lo
-    resuelto). Pruebas: Zócalo 13 · E44 a E46; 00 · E53. Depende de 9 y de keyboard-shortcuts.md, tarea 9.
+    resuelto). Pruebas: 21 · E44 a E46; 00 · E53. Depende de 9 y de keyboard-shortcuts.md, tarea 9.
 11. **La pantalla en la 1.5** (`views/v15/manual/`, la opción `over` de Más, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md)),
     con sus capturas de referencia con el manual de prueba. Depende del marco (frame.md, tarea 7).
 12. **La lista nueva de capítulos** en `docs/manual/README.md`, cuando Carlos pida el manual.

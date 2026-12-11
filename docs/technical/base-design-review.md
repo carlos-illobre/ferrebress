@@ -5,15 +5,14 @@ diseñen los módulos: [architecture.md](architecture.md) («La vista 1.5», «L
 cruza entre módulos», «Pasar un módulo hecho a la 1.5», «Lo genérico y lo de la ferretería» y los
 controles), los ADR [026](adr/ADR-026-view-v15.md) a [031](adr/ADR-031-ai-module.md) y el
 [plan del diseño técnico](design-plan.md). Se compara con la
-[constitución](../project/constitution.md), los capítulos de Ferrebress, los de Zócalo (congelados) y
+[constitución](../project/constitution.md), los capítulos y
 la maqueta 1.5.
 
 **Gravedad:** «Frena» = hay que corregirlo en la base antes de lanzar los grupos, porque se copiaría
 en varios diseños o los haría chocar. «Mejora» = conviene, pero no impide empezar.
 
 **Lo que no se pudo comprobar:** si Carlos ya contestó T153 (en el plan figura sin tildar; T154
-depende de ella); la arquitectura de Zócalo en GitHub (no se leyó: la base dice que esta página
-describe el monolito entero); la revisión de seguridad, que hace `security-reviewer` aparte (acá solo
+depende de ella);  la revisión de seguridad, que hace `security-reviewer` aparte (acá solo
 lo que se ve desde el diseño).
 
 ## Resumen
@@ -29,7 +28,7 @@ lo que se ve desde el diseño).
 | 7 | La forma de los registros (ajustes, anomalías, documentos) no está fijada; `documents.register` con un solo permiso no alcanza | Frena |
 | 8 | Todos los genéricos tienen el orden «1»: el control de quién llama a quién no puede decidir entre ellos | Frena |
 | 9 | La base da por contestadas preguntas abiertas de T153 | Frena hasta T153 |
-| 10 | El plan no manda a leer los capítulos de Zócalo, y la sección de pedidos tiene dos nombres | Frena (arreglo de minutos) |
+| 10 | El plan no manda a leer todos los capítulos que se tocan, y la sección de pedidos tiene dos nombres | Frena (arreglo de minutos) |
 | 11 | Grupos que se pisan o tareas sin grupo | Frena |
 | 12 | Contratos incompletos: actividad del cliente, anulaciones después del cierre, cambio de unidad | Mejora alta |
 | 13 | Los números del menú en memoria: solo están contadas las anomalías | Mejora |
@@ -44,7 +43,7 @@ lo que se ve desde el diseño).
 ### 1.1 Faltan dos inclusiones — Frena
 
 - **Dónde:** architecture.md, «Los permisos de rol → El catálogo», tabla y el párrafo de debajo («Las
-  inclusiones son las de 02 · R7.1, 02 · R9.2, 10 · R1.3 y 16 · R1.2»).
+  inclusiones son las de 02 · R7.1, R9.2, 10 · R1.3 y 16 · R1.2»).
 - **Qué propone:** `customers.manage` sin inclusiones; `catalog.merge` incluye solo `catalog.duplicates`.
 - **Qué veo:**
   - 13 · R1.2: «Administrar clientes» incluye «Ver clientes». Falta `customers.view`.
@@ -52,7 +51,7 @@ lo que se ve desde el diseño).
     `catalog.duplicates`, de 02 · R7.1).
   - Las fuentes que cita el párrafo dejan afuera 07 · R2.7, R4.3, R16.1; 08 · R1.2, R10.14, R17.2;
     11 · R1.2; 13 · R1.2; 14 · R1.2, R9.2. El resto de la tabla coincide con los capítulos (lo revisé
-    renglón por renglón, también contra Zócalo 02 · R7.1, R7.4 y 10 · R2.4).
+    renglón por renglón, también contra 02 · R7.1, R7.4 y 10 · R2.4).
 - **Por qué frena:** G1 arma el catálogo y los roles desde esta tabla; G3 y G5 la copian. Sin la
   inclusión, el servidor dejaría unir productos a quien no ve costos, y la historia de la unión
   muestra costos (07 · R16.3).
@@ -77,7 +76,7 @@ lo que se ve desde el diseño).
 
 - **Dónde:** architecture.md, «El marco», el ojo («se ve solo si la persona tiene algún permiso
   marcado `sensitive`»); ADR-027, la marca `sensitive`.
-- **Qué veo:** Zócalo 00 · R1.15 dice que lo ve toda persona que pueda ver algún importe sensible.
+- **Qué veo:** 00 · R1.15 dice que lo ve toda persona que pueda ver algún importe sensible.
   En Ferrebress son sensibles los saldos de los clientes (00 · R1.13), y la lista de clientes con su
   saldo la ve **cualquiera con sesión**, sin permiso (13 · R1.3). Entonces cualquiera con sesión ve
   importes sensibles y el ojo tiene que estar, aunque no tenga ningún permiso marcado. Pasa algo
@@ -234,8 +233,8 @@ lo que se ve desde el diseño).
 
 ### 5.2 Lo que falta para diseñar — Frena (arreglo de minutos)
 
-- **Los capítulos de Zócalo:** la columna «Lee además» nombra solo capítulos de Ferrebress. G1 necesita
-  Zócalo 00, 01, 02, 03, 04 y 13; G2, Zócalo 05, 06, 08, 09 y 10; G7, Zócalo 08, 11 y 12; G3, Zócalo 10.
+- **Los capítulos que faltan leer:** la columna «Lee además» no nombra todos los que se tocan. G1 necesita
+  00, 01, 02, 03, 04 y 21; G2, 05, 06 y 12; G7, 15, 17 y 19; G3, 06 · R13.
   Ahí está casi toda la regla de los genéricos. Decir dónde se leen (el `main` congelado).
 - **La sección de pedidos:** el plan la llama «Lo que pido a otros módulos»; ADR-028, «Lo que cambia en
   otros módulos». Y la plantilla de `modules/README.md` (diez secciones) no la tiene, ni la de «Lo que
@@ -306,7 +305,7 @@ lo que se ve desde el diseño).
   centavos (`bigint`)». Una sola frase igual en los dos.
 - E1b dice «01 a 08 a»; ADR-026, «01 a 06, 07a y b, 08a y 15a».
 - La arquitectura nombra los «de Ferrebress 12», y el índice de capítulos dice que no hay capítulo 12
-  (Mejoras y errores es Zócalo 09); el plan pone `tickets.md` con «12».
+  (Mejoras y errores es 12); el plan pone `tickets.md` con «12».
 
 ### 10.2 Vendedor sin Caja en E1 a E8 — Pregunta para Carlos
 

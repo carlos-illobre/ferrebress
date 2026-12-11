@@ -1,4 +1,4 @@
-/* Configuración → Atajos de teclado (Zócalo 13 · pantallas 1 y 2), solo en la computadora y con la extensión
+/* Configuración → Atajos de teclado (21 · pantallas 1 y 2), solo en la computadora y con la extensión
    «Atajos de teclado». La lista es el mapa de atajos (R6.1): primero las teclas de toda la aplicación y después
    las de cada pantalla, por parte del menú. Se toca una acción, se aprieta la tecla nueva y queda, sin «Guardar»
    (R5.1); si ya la usa otra, «Cambiarlas de lugar» o «Cancelar» (R5.4); las del navegador y las de moverse no

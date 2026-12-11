@@ -488,7 +488,7 @@ de subida y los `404` por identificador están bien. La revisión de seguridad v
 - **Dónde:** § 1, «Tres módulos del servidor».
 - **Qué veo:**
   - **`anomalies`:** la constitución, XII, dice que un módulo tiene el mismo nombre en el capítulo, en el
-    servidor y en la aplicación. Las anomalías son Zócalo 06 · R9, y el plan las pone como la etapa b de
+    servidor y en la aplicación. Las anomalías son 06 · R9, y el plan las pone como la etapa b de
     `administration`. Un módulo `anomalies` sin capítulo rompe esa regla.
   - **`catalog`:** el capítulo 07 está «en pausa en el paso 1», sin reglas aprobadas. La constitución, I,
     dice que no se escribe código de un módulo sin sus reglas, pantallas y diseño aprobados, y el plan

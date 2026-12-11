@@ -1,8 +1,7 @@
 # Revisión del código · E1a, ola 3 (E1a.13 a E1a.20)
 
 Lo que se revisó: cada paquete contra su «Leer», «Entrega», «Terminado cuando», «Código común» y «Ojo» de
-[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra (de Ferrebress y de Zócalo, en
-`/home/user/zocalo`), el diseño, la maqueta donde hacía falta y «Lo que revisa cada paquete» del
+[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra, el diseño, la maqueta donde hacía falta y «Lo que revisa cada paquete» del
 [plan](../../project/work-plan/README.md). Cada paquete se miró con `git show` de su commit.
 
 Lo que se corrió: la suite unitaria entera con cobertura (447 archivos y 2.649 pruebas pasan, pero **la
@@ -118,7 +117,7 @@ en el plan del proyecto con `[carlos]`; la pregunta va en «Lo que decide Carlos
 Bien hecho: cada pestaña declara su campo y `provideMenu` lo escucha (y deja de escuchar el del menú
 anterior); los números se arman sobre el menú que ve la persona, así una pestaña sin permiso no suma aunque
 el campo llegue; Más suma solo lo que va a la parte (las anomalías). Las pruebas nombran y comprueban
-00 · E01c, E59, sus pares de Zócalo y las dos metas de frame.md § 9 (cero pedidos propios, menos de 1 ms
+00 · E01c, E59 y las dos metas de frame.md § 9 (cero pedidos propios, menos de 1 ms
 con 60 pestañas). Ningún temporizador.
 
 1. **Corregido en `9de6178`.** **Corregir · frame.md § 7.3 se contradice.** El primer punto (`frame.md:240`) sigue diciendo «Sin el
@@ -158,13 +157,13 @@ pruebas cubren el «Terminado cuando».
 
 Bien hecho: una sola puerta (`keyboardOn`) con la persona, el permiso y la computadora; cada capa la mira
 y recién con la puerta abierta baja su código (una prueba mira que no se baja); se prende y se apaga al
-cambiar la persona sin recargar; la entrada ya no declara atajos (Zócalo 13 · R1.5, E49). Cada módulo
+cambiar la persona sin recargar; la entrada ya no declara atajos (21 · R1.5, E49). Cada módulo
 tiene su `keys.ts`, las teclas de toda la aplicación son las de R3.5, y `keys.test.ts` controla el tope de 8,
 los choques, las reservadas y la forma de `normalizeCombo`.
 
 Lo que informó el desarrollador y **no es un hallazgo**: **mover cinco teclas, y que la entrada de
 Administración pierda la suya, aunque el «Ojo» decía «no cambia ninguna tecla».** Las teclas de hoy no
-cumplían Zócalo 13 · R3.1 (Alt O, que vale en toda la aplicación, no la usa ninguna pantalla) y R3.5
+cumplían 21 · R3.1 (Alt O, que vale en toda la aplicación, no la usa ninguna pantalla) y R3.5
 (Alt E es escanear en toda la aplicación); ningún capítulo fijaba las teclas movidas, así que no es un
 cambio de regla. La maqueta elegida ya había movido las mismas (`design-notes.md:94-96`, `:605-607`) y
 coincide en «Nuevo rol» (N) y «Volver a como viene» (V). Lo que sí falta está en los puntos 2 y 3.
@@ -174,7 +173,7 @@ coincide en «Nuevo rol» (N) y «Volver a como viene» (V). Lo que sí falta es
    `views/basic/sign-in/Entrance/google/GoogleButton.tsx:40` y `…/Entrance/scene/Scene.tsx:85` siguen
    leyendo `useShortcutHints('sign-in')` y dibujando la tecla en un `<kbd>`: es código muerto, y su rama no
    la cubre nadie. **Qué hacer:** sacar `useShortcutHints` y la tecla de las dos piezas (en la entrada no
-   hay atajos, Zócalo 13 · R1.5).
+   hay atajos, 21 · R1.5).
 2. **Corregido en `a7e502a`.** **Corregir · La foto quedó en Alt F; la maqueta elegida la puso en Alt H.** `catalog/shortcuts/keys.ts:17`;
    la maqueta resolvió el mismo choque con H (`products/products.js:233`, `design-notes.md:94-96`), y la
    maqueta manda sobre el código. **Qué hacer:** Alt H.
@@ -195,7 +194,7 @@ coincide en «Nuevo rol» (N) y «Volver a como viene» (V). Lo que sí falta es
    personas siguen sin él» prueba otra persona en la misma computadora, no lo que dice E47. **Qué hacer:**
    una prueba que llegue por una respuesta con la `p` nueva.
 6. **Corregido en `a7e502a`.** **Mejora · La maqueta de la entrada contradice a la regla.** `docs/design/mockups/v15/desktop/sign-in/sign-in.js:301`
-   y `design-notes.md:101` dan Alt O en la entrada; Zócalo 13 · R1.5 y E49 dicen que ahí no hay atajos. El
+   y `design-notes.md:101` dan Alt O en la entrada; 21 · R1.5 y E49 dicen que ahí no hay atajos. El
    código sigue a la regla, que manda. **Qué hacer:** anotarlo en las notas de la maqueta, para que E1b no lo
    copie.
 
@@ -237,7 +236,7 @@ Lo que informó el desarrollador y **no es un hallazgo**: **tocó `modules/audit
 `testRoutes` lo nombra el «Leer» (punto 8). Que E1a.18 tocara el mismo archivo de prueba en la misma ola va
 en «Para toda la ola».
 
-1. **Corregido en `94ce4d5`.** **Corregir · El filtro «vía IA» lo ve todo el mundo, y no donde lo pone la maqueta.** Zócalo 05 · R7.4
+1. **Corregido en `94ce4d5`.** **Corregir · El filtro «vía IA» lo ve todo el mundo, y no donde lo pone la maqueta.** 05 · R7.4
    lo da «con la extensión “Conectar una IA” instalada», y 02 · R9.2 dice que esa extensión es el permiso
    «Conectar una IA», «con el filtro “vía IA” de Quién hizo qué». El código lo pone siempre, como una opción
    más de «Tipo» (`audit-log/filter-options.ts:87`), y `audit-log.md:824` lo escribió así; la maqueta
@@ -250,13 +249,12 @@ en «Para toda la ola».
    `query-perf.test.ts` y `AUDIT_PERF=1`; esa prueba no tiene `via`. Mirar el plan prueba que usa el índice,
    no el tiempo. **Qué hacer:** sumar `via=ai` al peor caso de `query-perf.test.ts` y correrla antes del
    cierre (E1a.43), o en E1a.29.
-3. **Corregido en `41904c0`.** **Corregir · Lo hecho sin conexión con la hora no confirmada pierde «Hecho sin conexión».** Zócalo
-   05 · R2.2: lo hecho sin conexión lleva la marca «Hecho sin conexión» y, si la hora no se sabe, además
+3. **Corregido en `41904c0`.** **Corregir · Lo hecho sin conexión con la hora no confirmada pierde «Hecho sin conexión».** 05 · R2.2: lo hecho sin conexión lleva la marca «Hecho sin conexión» y, si la hora no se sabe, además
    «hora no confirmada». `audit-log/row-lines.ts:36` muestra una o la otra (con `deviceTime`, solo la de
    la hora), y `detail-lines.ts:24-25`, igual. **Qué hacer:** las dos marcas cuando están las dos, con su
-   prueba (Zócalo 05 · E59).
-4. **Corregido en `94ce4d5`.** **Mejora · Pruebas que nombran otro escenario.** `audit-log/author.test.tsx`: «Zócalo 05 · E66, E67:
-   «Vía IA» en «Tipo»…» prueba el filtro, que es R7.4; ninguna prueba nombra Zócalo 08 · E48, que el
+   prueba (05 · E59).
+4. **Corregido en `94ce4d5`.** **Mejora · Pruebas que nombran otro escenario.** `audit-log/author.test.tsx`: «05 · E66, E67:
+   «Vía IA» en «Tipo»…» prueba el filtro, que es R7.4; ninguna prueba nombra 15 · E48, que el
    «Terminado cuando» pide (como «05 · E48», el error que informó el desarrollador y que el «Leer» ya
    aclara): la parte de Quién hizo qué la cubre la de E57 de `author.test.ts`. **Qué hacer:** nombrar E48
    en esa prueba y corregir el «Terminado cuando» de E1a.19.
@@ -271,7 +269,7 @@ en «Para toda la ola».
 Bien hecho: `ui/amount/` recibe `private` y marca la pieza entera, también su «$ ••••»; la prueba arma una
 pantalla de muestra con un costo, un proveedor y un cliente, la saca con el mismo filtro que usa la
 captura, y mira que no quedan, que los pasos no nombran lo privado y que el aviso no lleva la sesión
-(Zócalo 00 · E54). Se marca privado aunque quien mira tenga el permiso, como pide el «Ojo».
+(00 · E54). Se marca privado aunque quien mira tenga el permiso, como pide el «Ojo».
 
 Lo que informó el desarrollador y **no es un hallazgo**: **la captura sigue sacando lo privado con el
 `filter` de `crash.ts`, y el bloque gris de ADR-051 queda para E3.** La captura única con el bloque gris
@@ -336,7 +334,7 @@ es de E3.01 (`capture.ts`), que ya la tiene en su paquete.
 | E1a.17 | Cinco teclas movidas y la entrada de Administración sin letra | No: lo piden R3.1 y R3.5; sí la foto (E1a.17, 2) y los textos viejos (E1a.17, 3) |
 | E1a.18 | El servidor depende de `packages/keyboard` | No: lo pedía el «Reutiliza»; la imagen no se pudo comprobar |
 | E1a.19 | El filtro «vía IA» visible para todos | Sí, Corregir (E1a.19, 1) y Carlos 3 |
-| E1a.19 | «05 · E48» es Zócalo 08 · E48 | Mejora (E1a.19, 4): falta nombrarlo en la prueba y en el «Terminado cuando» |
+| E1a.19 | «05 · E48» es 15 · E48 | Mejora (E1a.19, 4): falta nombrarlo en la prueba y en el «Terminado cuando» |
 | E1a.19 | La meta de 150 ms con 730.000 acciones no se midió | Sí, Corregir (E1a.19, 2) |
 | E1a.19 | Tocó `audit-log` y `sign-in-server.ts` | No: lo pedían la «Entrega» y el «Leer» |
 | E1a.20 | La captura sigue con el `filter` de `crash.ts`; el bloque gris, en E3 | No: es de E3.01; Mejora (E1a.20, 2) |

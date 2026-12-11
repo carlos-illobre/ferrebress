@@ -184,7 +184,7 @@
     onChange: function (v) { ssSet("fb-v15-ext-seen", v === "seen" ? "yes" : "no"); location.reload(); } };
   function newDot(o) { return o.id === "extension-store" && !extSeen() ? '<span class="new-dot" role="img" aria-label="Hay algo nuevo" style="width:8px;height:8px;border-radius:50%;background:var(--pine);flex:none;margin-right:4px"></span>' : ""; }
 
-  /* ---------------- El ojo (Zócalo 00 · R1.13 a R1.16; 00 · R1.13) ----------------
+  /* ---------------- El ojo (00 · R1.13 a R1.16) ----------------
      Uno solo, arriba, para todas las pantallas. Cerrado, los importes sensibles se ven «$ ••••»: en las
      pantallas que son todas sensibles (la caja y sus cierres, las ventas del día, la deuda con proveedores,
      las compras, las cuentas corrientes y «Cómo va el negocio»), todos los importes; en las demás, solo lo

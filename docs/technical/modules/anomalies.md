@@ -1,6 +1,6 @@
 # Diseño técnico · Anomalías (`anomalies`)
 
-Implementa las anomalías de Administración: Zócalo 06 · R9 y R23.3, R23.4 y R23.7 en lo que toca a las
+Implementa las anomalías de Administración: 06 · R9 y R23.3, R23.4 y R23.7 en lo que toca a las
 anomalías, y lo que pone Ferrebress en 06 · R9.8 y R9.10. La pantalla es la 1.5
 ([computadora](../../design/mockups/v15/desktop/anomalies/), [celular](../../design/mockups/v15/phone/anomalies/)).
 El módulo ya existe (la tabla, la fachada `open` y `close`, las tres rutas y el número del menú, en el
@@ -11,10 +11,10 @@ ahora, el del módulo.
 
 | Reglas | Escenarios |
 |---|---|
-| La lista, el detalle, los estados, «Marcar revisada» con la hoja y la nota, volver a abrir, el número del menú (Zócalo 06 · R9.1 a R9.7, R9.11) | Zócalo 06 · E45 a E52, E93, E94, E98, E82, E97 |
-| Los tipos, que pone cada capítulo, y lo que resuelve una anomalía (Zócalo 06 · R9.8, R9.10; 06 · R9.8, R9.10) | Zócalo 06 · E85; 06 · E77, E97 |
-| «Hecho sin conexión», que se decide en lugar de revisarse (Zócalo 06 · R9.9) | Zócalo 06 · E74 a E76, E81 (los prueba `offline`, § 12) |
-| La versión simplificada sin «Administración completa» (Zócalo 06 · R23.3, R23.4) | Zócalo 06 · E100, E102 |
+| La lista, el detalle, los estados, «Marcar revisada» con la hoja y la nota, volver a abrir, el número del menú (06 · R9.1 a R9.7, R9.11) | 06 · E45 a E52, E93, E94, E98, E82, E97 |
+| Los tipos, que pone cada capítulo, y lo que resuelve una anomalía (06 · R9.8, R9.10) | 06 · E85, E77, E97 |
+| «Hecho sin conexión», que se decide en lugar de revisarse (06 · R9.9) | 06 · E74 a E76, E81 (los prueba `offline`, § 12) |
+| La versión simplificada sin «Administración completa» (06 · R23.3, R23.4) | 06 · E100, E102 |
 | Los importes de una anomalía, tapados para quien no tiene el permiso que los muestra (06 · 08 R9.2: las filas con «Ver costos») | 08 · E del detalle de filas salteadas (los prueba `price-lists`) |
 
 **La idea técnica:** `anomalies` no sabe de ningún capítulo. Cada módulo declara sus tipos en un registro
@@ -48,7 +48,7 @@ deja revisar; quién ve cada tipo y qué parte de lo que muestra lo dice el regi
 
 ## 3. API
 
-Todas piden sesión y `anomalies.review` (Zócalo 06 · R9.3), con el `403` anotado como `permission.denied`
+Todas piden sesión y `anomalies.review` (06 · R9.3), con el `403` anotado como `permission.denied`
 (E46). Además, cada anomalía se ve solo si la persona puede ver su tipo (`see`, § 8); una que no puede ver
 contesta igual que una que no existe.
 
@@ -63,7 +63,7 @@ contesta igual que una que no existe.
   reviewedAt, note, closedAt, version }`, con `summary` ya tapado (§ 8). La aplicación arma el texto, el
   enlace a lo que la causó y el capítulo con el registro compartido, como Quién hizo qué (el servidor no
   arma textos).
-- **La versión simplificada** (Zócalo 06 · R23.3): sin `administration.full`, la lista es solo de las
+- **La versión simplificada** (06 · R23.3): sin `administration.full`, la lista es solo de las
   abiertas, sin filtros; un pedido con `status`, `group` o `kind` da `403` con `administration.full`, como
   «Volver a abrir». Revisar una y lo que la resuelve, igual que con el permiso.
 - **Errores:**
@@ -74,13 +74,13 @@ contesta igual que una que no existe.
     abrir antes (la versión no coincide), o ya no está en el estado del que se parte (revisar una que no
     está abierta; volver a abrir una que no está revisada).
   - `409 anomaly-decided`: «Marcar revisada» de un tipo que se decide (`decided`, «Hecho sin conexión»):
-    no tiene «Revisada» (Zócalo 06 · R9.9).
+    no tiene «Revisada» (06 · R9.9).
 
 ## 4. Eventos
 
 - **Publica:** ninguno entre módulos. Quien abre o cierra una anomalía ya sabe que lo hizo.
 - **Escucha:** ninguno. Los demás llaman a su fachada.
-- **Quién hizo qué** (grupo «Administración», como hoy, Zócalo 06 · R9.7):
+- **Quién hizo qué** (grupo «Administración», como hoy, 06 · R9.7):
   - `anomalies.reviewed`: «Marcó revisada <tipo>», con la nota (E48);
   - `anomalies.reopened`: «Volvió a abrir <tipo>» (E49);
   - abrir y cerrar una anomalía no se anota acá: lo anota, si su capítulo lo pide, el módulo que la
@@ -90,7 +90,7 @@ contesta igual que una que no existe.
 
 ## 5. Conexiones
 
-- **El número del menú** (Zócalo 06 · R9.5, E47, E82): un campo de la cabecera `X-Ferrebress`, `a`, en la
+- **El número del menú** (06 · R9.5, E47, E82): un campo de la cabecera `X-Ferrebress`, `a`, en la
   forma `piggyback`, con `need: 'anomalies.review'`. El servidor tiene en memoria cuántas abiertas hay
   **por tipo** (se cuentan al arrancar con una consulta y de nuevo después de confirmar una transacción
   que abrió, cerró, revisó o volvió a abrir una); para cada respuesta suma las de los tipos que esa persona
@@ -101,7 +101,7 @@ contesta igual que una que no existe.
 
 ## 6. Sin conexión
 
-Necesita conexión (Zócalo 06 · R9.6): sin conexión, la pantalla se ve gris con lo último que se vio en
+Necesita conexión (06 · R9.6): sin conexión, la pantalla se ve gris con lo último que se vio en
 esta sesión de la aplicación, con «Reintentar», sin poder marcar nada (E52). No baja nada al celular ni
 acepta comandos encolados. **Abrir una anomalía** sí pasa cuando llega algo hecho sin conexión: lo hace el
 módulo que aplica ese comando, en su transacción, como con conexión.
@@ -191,7 +191,7 @@ de 06); no es una opción de Más (E82).
     `schema`. Devuelve el `AfterCommit` que cuenta de nuevo.
   - `close(trx, subject, kind?)`: cierra las de esa cosa (E50).
   - `closeKind(trx, kind)`: **nueva**, cierra todas las de un tipo (las del tope de la IA al empezar el
-    mes o al subir el tope, Zócalo 10 · R3.2).
+    mes o al subir el tope, 06 · R13.19).
 - **El registro de los tipos:** `AnomalyTypeDef` en `src/shared/contracts/anomalies/<module>.ts`, juntos en
   `src/shared/assembly/anomalies.ts`; `anomalies` valida al arrancar que los `id` no se repiten, que cada
   uno empieza con el nombre de su módulo y que su `action`, si tiene, está puesta en el lugar.
@@ -206,7 +206,7 @@ de 06); no es una opción de Más (E82).
   (lo usa `stock` para sumar y restar).
 - **`open(trx, { kind, subject, summary }, { overReviewed?, reviewed? })`:** `overReviewed: 'reopen'` (el
   de siempre) vuelve a abrir la revisada; `'new'` abre otra (`stock`, E74). `reviewed: true` la abre ya
-  revisada (`offline.impossible-time`, Zócalo 08 · R7.6, E49).
+  revisada (`offline.impossible-time`, 15 · R7.6, E49).
 - **`AnomalyTypeDef`** con `group`, `schema`, `shownWith`, `privateFields` (los campos de `summary` con
   datos personales: teléfono, CUIT, DNI; la función para una IA arma el texto sin ellos con `hideFields`, y
   una prueba arma cada tipo con un teléfono y un CUIT de prueba y mira que no salgan), `decided` y
@@ -253,14 +253,14 @@ de 06); no es una opción de Más (E82).
    kit 1.5 (G1).
 5. **Los tipos de cada capítulo:** los registra cada módulo con su trabajo (§ 11); los de hoy de
    `price-lists` (`price-lists.unreadable` y `price-lists.skipped-rows`, con la tarjeta de las filas
-   salteadas), en esta entrega, y la tarea 12 de [price-lists-c.md](price-lists-c.md) ya no los hace. Zócalo 06 · E74 a E76 y E81 los prueba `offline`; Zócalo 06 · E85, `ai`.
+   salteadas), en esta entrega, y la tarea 12 de [price-lists-c.md](price-lists-c.md) ya no los hace. 06 · E74 a E76 y E81 los prueba `offline`; 06 · E85, `ai`.
    Depende de 1.
 6. **La documentación:** el diseño de 08 deja de describir el módulo y remite a este; `mobile-data.md` no
    cambia (nada baja al celular). Depende de 2.
 
 **Tarea 7, lo que piden los demás diseños** (entrega: E1b, con las tareas 1, 2 y 4, porque las usan la base y
 Clientes; va después de las tareas de arriba que toca): `current`, `open` con `overReviewed` y `reviewed` y
-`action.need` (§ 10). Pruebas: E74 de 09 (una nueva sobre la revisada) y Zócalo 08 · E49 (abierta ya revisada,
+`action.need` (§ 10). Pruebas: E74 de 09 (una nueva sobre la revisada) y 15 · E49 (abierta ya revisada,
 R7.6). La función `anomalies.open` para una IA conectada se programa con `mcp` ([mcp.md](mcp.md), § 16,
 tarea 5).
 

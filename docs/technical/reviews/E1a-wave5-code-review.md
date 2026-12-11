@@ -1,8 +1,7 @@
 # Revisión del código · E1a, ola 5 (E1a.30 a E1a.36 y E1a.38)
 
 Lo que se revisó: cada paquete contra su «Leer», «Entrega», «Terminado cuando», «Código común» y «Ojo» de
-[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra (de Ferrebress y de Zócalo, en
-`/home/user/zocalo`), el diseño de su módulo y «Lo que revisa cada paquete» del
+[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra, el diseño de su módulo y «Lo que revisa cada paquete» del
 [plan](../../project/work-plan/README.md). Cada paquete se miró con `git show` de su commit, y lo que anotaron
 los agentes de la ola se comprobó en el código (no se dio por cierto). E1a.37 se soltó sin código y pasó a la
 ola 6: no entra.
@@ -37,12 +36,12 @@ Bien hecho: el control de lo cerrado (`roles/closed.ts`) corre dentro del bloque
 permisos que quien lo pide tiene en la base en ese momento; crear, duplicar, cambiar un rol, `give`, la
 tarjeta y autorizar pasan por ahí. El rol Superadministrador no se borra (`system-role`) ni pierde lo suyo
 (`superadmin-permissions`), y el conteo de § 19 suma el rol (`last-superadmin`, `self`). Las pruebas
-(`closed.test.ts`) van por la API y nombran 02 · E83, Zócalo 02 · E83, E68, E72 a E75 y R7.11 (E95, la parte
+(`closed.test.ts`) van por la API y nombran 02 · E83, E83, E68, E72 a E75 y R7.11 (E95, la parte
 del servidor); los textos de los dos errores nuevos están en `src/shared/audit-log/users.ts`.
 
 **Las pruebas que cambió** (`changes.test.ts`, `holding.test.ts`, `holding-fresh.test.ts`, `queries.test.ts`,
 `users.test.ts` y el ayudante de `testing/sign-in/sign-in-server.ts`): las cambió porque la regla lo pide,
-no para que pase el código. Las tres de roles le sacaban al Superadministrador permisos que Zócalo 02 ·
+no para que pase el código. Las tres de roles le sacaban al Superadministrador permisos que 02 ·
 R7.15 ya no deja sacar, y ahora le dejan los suyos sin cambiar lo que prueban; `users.test.ts` autorizaba
 desde un id inventado, y R7.14 pide que quien da el rol lo tenga; el ayudante que da de baja carga a la otra
 persona directo en la base por lo mismo (es un ayudante, no una prueba de escenario). `queries.test.ts`
@@ -59,12 +58,12 @@ sube autorizar de 1 a 7 consultas y dar roles de 12 a 13: es lo que cuesta corre
    consulta («Pocos datos») y, si se quiere, bloquear solo la fila de `superadmin` al autorizar.
    **Corregido en `6ded98d`** en lo de leer solo los permisos de los roles que da (`permissionsOfRoles`). Bloquear solo la fila de `superadmin` no se hizo: autorizar también cuenta a quién da lo cerrado bajo el mismo bloqueo que los cambios de roles, y partirlo abre una carrera con quien saca el permiso al mismo tiempo.
 3. **Corregir (ya en el plan) · El único Superadministrador se puede cortar sus propias sesiones por la
-   API** (Zócalo 02 · R7.11, «tampoco él mismo»): la aplicación no lo ofrece, pero
+   API** (02 · R7.11, «tampoco él mismo»): la aplicación no lo ofrece, pero
    `sign-in/access/users-routes.ts` solo rechaza `outranked`. Está como T185; queda dicho para que no se
    pierda: es un control del servidor que falta.
    **No se corrigió: espera a Carlos (`54fd446`).** «Tampoco él mismo» chocaría con 02 · R5.6 y sus pruebas, en las que el único Superadministrador corta su propio celular perdido; T185 tiene la pregunta.
 4. **Para Carlos · T186:** el arranque de los roles (`users.md` § 25.3, paso 4) le saca lo cerrado a todo
-   rol que no sea el Superadministrador, y Zócalo 02 · R7.14 deja sumárselo a otro rol a quien lo tiene
+   rol que no sea el Superadministrador, y 02 · R7.14 deja sumárselo a otro rol a quien lo tiene
    (E1a.30 lo controla así): lo que alguien da hoy, lo saca el próximo arranque. Comprobado en el texto de
    las dos; va a «Lo que decide Carlos».
    **Decidido por Carlos y aplicado en `d52e754`** (02 · R7.16, `superadmin-only`) y `1f5cda2` (T186 hecha).
@@ -113,7 +112,7 @@ la ruta nueva del armado). Todo por el cambio de nombre a `create`; nada de regl
 
 Bien hecho: el modelo por grupos (`groups.ts`, puro, y `useGroups.ts`) sale del registro de ajustes, con el
 rango corto, la letra del grupo y el grupo elegido espejado; el nombre y la ayuda de cada ajuste son los de la
-maqueta, con una prueba que lee `administration.js` (`mockup-names.test.ts`); las pruebas nombran Zócalo 06 ·
+maqueta, con una prueba que lee `administration.js` (`mockup-names.test.ts`); las pruebas nombran 06 ·
 E91, E92, E95, E97, E103, E104, E105 y 06 · E91, E96, E97, E103, E106 y E67. El nombre de fantasía que sumó
 al panel del negocio **no es una regla inventada**: lo pide 06 · R16.2 (la maqueta no lo dibuja).
 
@@ -157,7 +156,7 @@ T189 y T190 están bien anotados; T189 es de Carlos.
 
 Bien hecho: el modelo de la 1.5 (`frame/layout/access.ts`) pide `holders` solo con `users.view`, no muestra lo
 de un permiso anterior mientras llega el nuevo, y las pruebas (`access.test.tsx`) nombran 02 · E86 y
-Zócalo 02 · E45 mirando que no salga el pedido.
+02 · E45 mirando que no salga el pedido.
 
 1. **Corregir · La vista de hoy sigue pidiendo `holders` sin el permiso, y es la de producción.**
    `modules/frame/permission.ts:107-117` (`useNoPermission` de la vista básica) pide
@@ -169,7 +168,7 @@ Zócalo 02 · E45 mirando que no salga el pedido.
    **Corregido en `03f8815`** (y `125aabd`, que devuelve la prueba de users-E48, que la corrección había reemplazado).
 2. **Mejora · «Te lo da quien tiene «Administrar roles»» no vale para lo cerrado.** `access.ts:60` usa
    `roles.manage` como quien lo da para cualquier permiso; un permiso del Superadministrador lo da solo quien
-   lo tiene (Zócalo 02 · R7.14). El texto para cuando nadie lo puede dar va a Carlos.
+   lo tiene (02 · R7.14). El texto para cuando nadie lo puede dar va a Carlos.
    **Corregido en `03f8815`:** quien lo da es quien tiene «Administrar roles» y, para uno cerrado, además ese permiso; el texto nombra el permiso cerrado. Carlos aprobó el texto, escrito como 02 · R7.17 en `d52e754`.
 
 ## E1a.34 · El contraste del kit en las cuatro paletas (medio)
@@ -189,7 +188,7 @@ navegador.
    es un cambio de interfaz que decide Carlos. **Qué hacer:** mostrarle a Carlos el antes y el después; si lo
    aprueba, pasar los valores a la maqueta; volver a poner el «Ojo» o dejar escrito que se cumplió.
    **Decidido por Carlos y aplicado en `4fa0373`:** aprobó los colores; son regla (00 · R11.12 y R11.13) y la maqueta de la 1.5 tiene los mismos valores. El «Ojo» volvió al plan en `2222737`, con lo que pasó.
-2. **Corregir · Zócalo 00 · E84 quedó sin dueño.** El paquete lo pasa a E1b.04, pero el «Terminado cuando» de
+2. **Corregir · 00 · E84 quedó sin dueño.** El paquete lo pasa a E1b.04, pero el «Terminado cuando» de
    E1b.04 (`E1b.md:191-194`) no lo nombra. **Qué hacer:** sumarlo ahí.
    **Corregido en `2222737`.**
 3. **Mejora · El umbral de ΔE 20** lo puso el agente («las reglas no dan un número», `frame.md` § 7.10): está
@@ -232,7 +231,7 @@ Lo que dejó escrito y **no es un hallazgo**: T184 (los botones de la cabecera s
 Bien hecho: `rules.ts` es puro (agrupar en el orden del menú, `clash`, `choose`, `swap`); el modelo aplica en
 el momento y manda la lista entera, vuelve atrás y avisa si el `PUT` falla, vale la respuesta del último cambio
 y descarta la que llega con otra persona adentro; la capa apaga los atajos mientras se espera la tecla. Las
-pruebas usan el modelo desde afuera y nombran Zócalo 13 · E30 a E38, R5.8 y la meta de 5 ms.
+pruebas usan el modelo desde afuera y nombran 21 · E30 a E38, R5.8 y la meta de 5 ms.
 
 1. **Bloquea · `pnpm check` en rojo, por dos cosas.**
    - `pnpm sizes`: `model.test.ts` tiene 479 líneas (tope 250). **Qué hacer:** partirla (la lista y el
@@ -243,7 +242,7 @@ pruebas usan el modelo desde afuera y nombran Zócalo 13 · E30 a E38, R5.8 y la
      al modelo ya como combinación (por ejemplo un `captured(combo)` del modelo o un almacén en `catalog.ts`);
      el modelo queda con la regla (reservada, la misma, choca) sin tocar el navegador.
    **Corregido en `199b4b4`** (las pruebas, partidas en cinco archivos; la tecla la escucha `keyboard/shortcuts/capture.ts`).
-2. **Corregir · Zócalo 13 · R5.3 no se controla.** «Qué tecla se puede elegir: con Alt, con Ctrl, con Alt y
+2. **Corregir · 21 · R5.3 no se controla.** «Qué tecla se puede elegir: con Alt, con Ctrl, con Alt y
    Mayús o con Ctrl y Mayús; F1 a F12; o una tecla sola». `pressed` (`model.ts:56-66`) acepta cualquier cosa
    que no sea reservada: Mayús + A o Meta + X quedan elegidas, y el servidor tampoco lo mira. No está en
    «Terminado cuando», pero es una regla del capítulo. **Qué hacer:** una regla en `rules.ts` y en el
@@ -271,7 +270,7 @@ E1a.38 (mismo agente) y que ningún paquete tenía tomada.
 Bien hecho: `platform/view/keys-in-text.ts` es genérico, no evalúa nada y resuelve cada marca en una pasada,
 así lo insertado no se vuelve a leer (lo prueba); la capa deja `keyResolver` y lo saca al apagarse;
 `defaultKeys()` de la fachada baja las de arranque recién cuando se piden, sin leer la sesión. Las pruebas
-nombran Zócalo 13 · E44 a E46.
+nombran 21 · E44 a E46.
 
 1. **Corregir · Ninguna ayuda usa todavía la marca, y la ayuda no tiene paquete que la conecte.** La
    «Entrega» dice «las ayudas escriben la tecla de cada acción con la marca», y E44 se prueba con un texto
@@ -312,7 +311,7 @@ nombran Zócalo 13 · E44 a E46.
 - **Cómo se dice una tecla** (`keyboard-shortcuts/key-words.ts`): sirve a cualquier aplicación en castellano
   con atajos; lo ata el idioma. Grupo: el paquete del teclado (`packages/keyboard`). Cambio chico: recibir las
   palabras como parámetro.
-- **Cambiar los atajos** (`keyboard-shortcuts/rules.ts`, `list/`): es un módulo de Zócalo; lo atan
+- **Cambiar los atajos** (`keyboard-shortcuts/rules.ts`, `list/`): es un módulo genérico; lo atan
   `registeredMenu()` del marco y los textos. Grupo: marco. Cambio chico: que la lista reciba los lugares
   (`MenuPlace[]`) en lugar de leer el menú.
 - **La traba de escrituras** (`guardWrites` en `platform/server/api.ts`): genérica, pero hoy la saltean dos
@@ -336,7 +335,7 @@ módulo que entra; conviene esperar a que el armado y el teclado de la 1.5 quede
    umbral de **ΔE 20** entre colores con significado, que puso el agente.
    **Aplicado en `4fa0373`.**
 2. **T186: lo cerrado en otro rol.** El arranque se lo saca a todo rol que no sea el Superadministrador y
-   Zócalo 02 · R7.14 deja dárselo. Opciones: que solo lo tenga el rol Superadministrador (la pantalla del rol
+   02 · R7.14 deja dárselo. Opciones: que solo lo tenga el rol Superadministrador (la pantalla del rol
    no lo ofrece en otro y el servidor lo rechaza), o que el arranque deje de sacarlo. La primera es más simple
    y más segura.
    **Aplicado en `d52e754` y `1f5cda2`.**

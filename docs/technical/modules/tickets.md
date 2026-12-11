@@ -1,8 +1,8 @@
 # Diseño técnico · Mejoras y errores (`tickets`)
 
-Implementa Zócalo 09 entero (avisar, la captura y las fotos, sin conexión y sin sesión, los errores sin
+Implementa 12 entero (avisar, la captura y las fotos, sin conexión y sin sesión, los errores sin
 aviso, atender, los números del menú, el archivo para quien programa y cuánto se guarda) y lo que le toca
-de «Algo salió mal» (Zócalo 00 · R9). En Ferrebress, la extensión «Mejoras y errores» es el permiso
+de «Algo salió mal» (00 · R9). En Ferrebress, la extensión «Mejoras y errores» es el permiso
 `tickets.handle` (02 · R9.2; ADR-027): avisar y ver los propios lo hace cualquiera con sesión. Las pantallas
 son las de la 1.5: Mis avisos ([computadora](../../design/mockups/v15/desktop/tickets/),
 [celular](../../design/mockups/v15/phone/tickets/)), un aviso ([computadora](../../design/mockups/v15/desktop/ticket/),
@@ -18,7 +18,7 @@ y errores» (`src/app/modules/frame/notices/crash/`).
 
 ## 1. Qué resuelve
 
-| Reglas de Zócalo 09 | Escenarios |
+| Reglas de 12 | Escenarios |
 |---|---|
 | R1, la pantalla y los permisos; R11 en lo que queda (sin «Mejoras y errores» no hay nada: acá, sin el permiso no hay «Todos» ni «Errores sin aviso») | E01 a E08, E72, E74, E75 |
 | R2, mandar un aviso | E09 a E18 |
@@ -119,7 +119,7 @@ para un aviso. Un archivo subido que a las 24 horas no está en ningún aviso se
 
 ### Los ajustes (`src/shared/contracts/settings/tickets.ts`)
 
-En el grupo «Mejoras y errores y procesos» de Administración (Zócalo 06 · R22), `edition: 'full'`, `see` y
+En el grupo «Mejoras y errores y procesos» de Administración (06 · R22), `edition: 'full'`, `see` y
 `change` como los demás de ese grupo:
 
 | Clave | Arranque | Rango |
@@ -223,7 +223,7 @@ Todas piden sesión (E05); sin sesión no se manda nada (R4.4, E33). Formas en
 
 - **Mandar un aviso** anda sin conexión en cualquier dispositivo (R4.1, E28):
   - con «Trabajar sin conexión» prendido, va en la cola de `offline` como un comando más (ADR-007), con
-    las imágenes adentro, cifrado como todo lo de esa cola (Zócalo 08 · R6.7);
+    las imágenes adentro, cifrado como todo lo de esa cola (15 · R6.7);
   - sin la opción, en `tickets-outbox` de IndexedDB, cifrado con la clave de la persona (ADR-052; E65, E67);
   - en los dos casos se ve en «Mis avisos» con «Sin mandar», con «Cambiar» y «Descartar» (R4.2, E30), y
     cuenta en la luz de conexión;

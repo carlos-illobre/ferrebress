@@ -1,6 +1,6 @@
 # Diseño técnico · 17 · Procesos (`processes`)
 
-Implementa [Zócalo 12](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/12-processes/rules.md)
+Implementa [17](../../chapters/17-processes/rules.md)
 (R1 a R8, E01 a E55) y lo que pone Ferrebress en el [capítulo 17](../../chapters/17-processes/rules.md)
 (R6.1, E39, E41, E54). La maqueta final es la 1.5: `processes`, `process` y `process-editor`, en
 [computadora](../../design/mockups/v15/desktop/processes/) y
@@ -11,7 +11,7 @@ la ferretería por un registro. El editor es aparte, para llevarlo a otros proye
 
 ## 1. Qué resuelve
 
-- **Ver los procesos** publicados, buscarlos y bajarlos como PNG o PDF (Zócalo 12 · R1, R5.8).
+- **Ver los procesos** publicados, buscarlos y bajarlos como PNG o PDF (17 · R1, R5.8).
 - **Dibujarlos** en un editor de pasos, decisiones y flechas que se acomoda solo, con un borrador por
   proceso, «Deshacer» y «Rehacer», y la versión vigente que ven todos (R2 a R5).
 - **Los procesos del sistema**, que trae la aplicación: se cargan solos, se actualizan si nadie los
@@ -110,7 +110,7 @@ identificadores de la dirección se validan con `uuidParams`.
 
 - Sin `processes.draw`, solo los que tienen vigente (R5.2, E01).
 - **Un proceso del sistema cuyo registro pide un permiso** (`need`) no aparece a quien no lo tiene,
-  tampoco el adaptado (Zócalo 12 · R6.5; 17 · R6.1, E54). Lo mismo vale para abrirlo, su borrador y
+  tampoco el adaptado (17 · R6.5, R6.1, E54). Lo mismo vale para abrirlo, su borrador y
   bajarlo: todas las rutas de un proceso pasan por la misma función (`404` si no se ve).
 - Orden alfabético con `localeCompare('es', { sensitivity: 'base' })` (R1.1).
 
@@ -170,12 +170,12 @@ celular y la computadora vinculados, el espejo copia la pantalla y el editor (§
 
 ## 7. Sin conexión
 
-Procesos necesita conexión (R1.5; Zócalo 08 · R4.2). No registra comandos ni partes de la copia.
+Procesos necesita conexión (R1.5; 15 · R4.2). No registra comandos ni partes de la copia.
 
 - **Lo último que se vio** es lo que trajo `useMirroredQuery` en la memoria de la pestaña: sin conexión,
   la pantalla lo muestra gris, con la hora en que llegó y «Reintentar» (E06, E48). **No se guarda en el
   dispositivo:** un dispositivo sin «Trabajar sin conexión» no guarda nada del negocio
-  (Zócalo 08 · R4.5). Ver la pregunta 2 de § 13.
+  (15 · R4.5). Ver la pregunta 2 de § 13.
 - **Bajar el PNG anda sin conexión** (E47): se arma en el dispositivo con lo que está en memoria (§ 8.3). La
   vista lo deja encendido porque el modelo lo marca (`download.worksOffline`). El PDF lo arma el servidor:
   sin conexión se ve apagado con «Sin conexión».
@@ -201,7 +201,7 @@ marco.
 - **Lo espejado:** la dirección, lo escrito en el buscador (`processes.query`) y la lista
   (`useMirroredQuery`). **Local:** ninguna.
 - **Teclado:** `shortcuts/processes.ts`: crear, ir al buscador, ↑ ↓ sin salir del buscador, Enter abre
-  (Zócalo 12, pantalla 1). Las letras, en `shortcuts/keys.ts` del módulo.
+  (17, pantalla 1). Las letras, en `shortcuts/keys.ts` del módulo.
 
 ### 8.2 El proceso (`useProcess`, pantalla 2)
 
@@ -290,7 +290,7 @@ de cada error.
 ## 9. Administración
 
 Registra en `src/shared/contracts/settings/processes.ts`, en el grupo «Mejoras y errores y procesos»,
-`edition: 'full'`, `see` y `change` como cualquier ajuste (Zócalo 06 · R22.3, R22.4):
+`edition: 'full'`, `see` y `change` como cualquier ajuste (06 · R22.3, R22.4):
 
 | `id` | Qué | Rango | Arranque |
 |---|---|---|---|
@@ -359,9 +359,9 @@ La revisión de performance (3b) puede cambiar estas metas.
 
 **Lo que decidió Carlos:**
 
-1. **«Adaptar» un proceso del sistema** (Zócalo 12 · R6.2, E40) es cualquier cambio: publicar un dibujo,
+1. **«Adaptar» un proceso del sistema** (17 · R6.2, E40) es cualquier cambio: publicar un dibujo,
    cambiar el nombre o para qué es. Desde ahí es del negocio y no recibe el dibujo nuevo de la aplicación.
-2. **Lo último que se vio de un proceso, sin conexión** (Zócalo 12 · R1.5, E48) vive solo en la memoria de la
+2. **Lo último que se vio de un proceso, sin conexión** (17 · R1.5, E48) vive solo en la memoria de la
    pestaña: anda mientras la aplicación siga abierta; al recargar sin conexión, la pantalla común de sin
    conexión.
 
@@ -380,7 +380,7 @@ La revisión de performance (3b) puede cambiar estas metas.
 | E24, E50 | Unitarias de `shortcuts/process-editor.ts` y una de punta a punta en la computadora |
 | E28 | La pieza `ui/flow/`, `exportFlow` (el PNG), el `render` de `processes.flow` (el PDF) y la ruta, con `<script>` |
 | E29, E31 a E34, E36 a E38 | Rutas (borrador, publicar, descartar, auditoría) y `exportFlow` |
-| E39, E40, E41 (Zócalo y 17); 17 · E56 | `syncSystemProcesses` con dos versiones del registro; un proceso del sistema al que solo se le cambió el nombre deja de decir «Viene con la aplicación» y la versión nueva no lo pisa |
+| E39, E40, E41, E56 | `syncSystemProcesses` con dos versiones del registro; un proceso del sistema al que solo se le cambió el nombre deja de decir «Viene con la aplicación» y la versión nueva no lo pisa |
 | E55 | Modelo del zoom y captura; pellizcar, en la prueba de punta a punta del celular |
 | E51 | No aplica en esta etapa: no hay extensiones que desinstalar (02 · R9.6) |
 | Seguridad | Un dibujo con flechas a cajas que no existen, ids raros, campos de más o 70 KB se rechaza; un borrador viejo no pisa uno nuevo |
@@ -401,7 +401,7 @@ La revisión de performance (3b) puede cambiar estas metas.
 6. La pieza `ui/flow/` y las tres pantallas de la 1.5, con sus capturas en claro y oscuro. Depende de
    2 y 5, y de la base de la 1.5 (E1a).
 7. La prueba de punta a punta (el editor con el teclado y pellizcar en el celular) y la fila de
-   `what-needs-internet.md` de Zócalo, si cambia. Depende de 6.
+   `what-needs-internet.md`, si cambia. Depende de 6.
 8. Los dibujos de los cinco procesos del sistema, en la etapa 5. Depende de 4.
 9. Las revisiones del código y de seguridad.
 

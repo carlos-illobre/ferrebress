@@ -7,7 +7,7 @@ vínculo), `5828256` (el servicio, achicar en el celular y la hoja del marco), `
 `a2fe84c` (capturas) y `e99c33b` (documentos), es decir `git diff f441b3f..e99c33b`, contra el diseño
 ([catalog-photo-request.md](catalog-photo-request.md), § 9), la revisión de seguridad del diseño
 ([catalog-photo-request-security-review.md](catalog-photo-request-security-review.md)) y las reglas de
-[Zócalo 03 · R10](../../chapters/03-device-link/rules.md) y [07 · R8.12](../../chapters/07-catalog/rules.md).
+[03 · R10](../../chapters/03-device-link/rules.md) y [07 · R8.12](../../chapters/07-catalog/rules.md).
 
 Se leyó: en `src/app/platform/`, `photo-request/` (`shape.ts`, `create.ts`, `computer.ts`, `phone.ts`,
 `local.ts`, `photo-request.ts`, `view.ts`), `images/` (`shrink.ts`, `dimensions.ts`, `canvas.ts`),
@@ -80,7 +80,7 @@ suma solo si el estado es `direct` o `relayed` **en el momento de armar el pedid
 `src/server/modules/device-link/guard.ts`, líneas 51 a 54 (sin la cabecera, el servidor no mira el
 vínculo). Diseño, § 1 y § 9 («si el vínculo ya terminó en el servidor, la subida da 409 por `X-Pairing`»).
 
-El ataque, paso a paso (el de Zócalo 03 · E39b):
+El ataque, paso a paso (el de 03 · E39b):
 
 1. A una persona le roban el celular desbloqueado, con Ferrebress abierto y el vínculo «Directo».
 2. La persona, en la computadora, abre «Sacar con el celular» para un producto (o ya estaba abierto).

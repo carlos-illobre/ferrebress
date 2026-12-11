@@ -343,13 +343,13 @@ Lo que encontró una revisión independiente contra las reglas. Capturas nuevas 
 oscuras (`-light.png` y `-dark.png`).
 
 **Faltas**
-- **El lector y la foto con el vínculo desconectado (Zócalo 03 · pantallas 2 y 3, R9.6, R10.6, E56).**
+- **El lector y la foto con el vínculo desconectado (03 · pantallas 2 y 3, R9.6, R10.6, E56).**
   No hay un estado «en pausa»: es el vínculo «Desconectado» del panel «El celular», el de «Desconectar»
   (R5.1). Con él, «Escanear», «Buscar con una foto» y «Sacar con el celular» de la ficha dicen «Están
   desconectados: reconectá para usar el celular», con «Reconectar» (R5.2), y siguen la caja para tipear
   o «Archivo». «Reconectar» vuelve a «Directo»: el lector pasa a «Leyendo con el celular…» y la foto, a
   esperarla. Con el celular cerrado («Esperando al celular») sigue «Abrí Ferrebress en el celular»: la
-  regla de Zócalo dice «la aplicación» y cada aplicación pone su nombre. «Desconectar» y «Reconectar» del
+  regla dice «la aplicación», que es Ferrebress. «Desconectar» y «Reconectar» del
   indicador ahora cambian el vínculo de verdad. Ya no están «Reanudar», «El espejo está en pausa» ni el
   estado «El espejo está en pausa» de la ficha. Capturas: `desktop-sale-scanner-disconnected`,
   `desktop-products-photo-disconnected`.
@@ -358,14 +358,14 @@ oscuras (`-light.png` y `-dark.png`).
   teléfono, sin acentos, mayúsculas ni espacios, con «Usar este» y «Es otro», como la computadora. En la
   computadora ya se llamaba «Cliente nuevo»; el teléfono deja de ser obligatorio (R3.1: solo el nombre lo
   es) y, si se escribe, tiene que parecer un teléfono. Captura: `phone-sale-new-customer-repeated`.
-- **«vía IA» en Quién hizo qué (Zócalo 05 · R7.3, R7.4), en los dos.** Tres acciones de hoy las hizo
+- **«vía IA» en Quién hizo qué (05 · R7.3, R7.4), en los dos.** Tres acciones de hoy las hizo
   Claude conectada por una persona (una consulta de ventas, un presupuesto y un pedido rechazado sin
   permiso): llevan la marca «vía IA · Claude» en el renglón y en el detalle. El filtro «Vía IA» (un
   interruptor al lado de «Tipo»; en el celular, un chip) está solo con «Conectar una IA» instalada; la
   marca se ve igual sin ella (R7.2). Capturas: `desktop-audit-log-via-ai`, `phone-audit-log-via-ai`.
 - **Los errores de la foto.** En la foto que pide la computadora (`phone-frame.js`, panel «La computadora
   pide»), además de la HEIC: «Una foto JPEG, PNG o WebP», «La foto es demasiado grande», «No se pudo leer
-  la foto» y «No se pudo achicar la foto» (Zócalo 03 · R10.4), con el pedido abierto para elegir otra. En
+  la foto» y «No se pudo achicar la foto» (03 · R10.4), con el pedido abierto para elegir otra. En
   la ficha del producto, «No se pudo leer la foto», «No hay lugar para más fotos: avisale al
   administrador» y «Muchos pedidos seguidos: esperá un momento.» (07 · R8.4): en la computadora, estado
   «Al subir una foto» (vale para el archivo y para la foto del celular); en el celular, en «La foto».
@@ -382,32 +382,32 @@ oscuras (`-light.png` y `-dark.png`).
   `phone-purchase-void`.
 - Ficha del producto, celular: «Sacar otra foto» y «Elegir de la galería» (07 · R8.3; antes, «Otra foto»
   y «Galería»).
-- Publicar un proceso, celular: «Publicar: lo van a ver todos» (Zócalo 12 · R5.4).
+- Publicar un proceso, celular: «Publicar: lo van a ver todos» (17 · R5.4).
 - Dar de baja un proveedor, celular: «Dar de baja: 1.231 pierden el costo, 1.230 quedan dados de baja»
   (08 · R2.4). Captura: `phone-supplier-drop`.
 - Vender, celular: «Dado de baja: último precio» (10 · R2.6).
 - Recibir mercadería, computadora: el renglón sin elegir dice «Elegí el producto o dejalo sin producto»
   (11 · R7.4), y el motivo de no confirmar, lo mismo.
 - Configuración, celular: «Instalar en este dispositivo», «Tocá Compartir y después Agregar a inicio» y,
-  a la vista, «Ya está instalada: abrila desde su ícono» (Zócalo 04 · R4.1 a R4.3). Captura:
+  a la vista, «Ya está instalada: abrila desde su ícono» (04 · R4.1 a R4.3). Captura:
   `phone-device-settings-install-iphone`.
-- El aviso del único Superadministrador (Zócalo 02 · R7.11; 02 · R7.4), igual en los dos: nombra solo los
+- El aviso del único Superadministrador (02 · R7.11, R7.4), igual en los dos: nombra solo los
   permisos propios que hay según lo instalado: «la clave de la IA», con la extensión «IA», y «el
   certificado de ARCA», siempre (es del núcleo de Ferrebress: no depende de ninguna extensión). Con «IA»,
   «Es el único que puede cargar la clave de la IA y el certificado de ARCA»; sin ella, «Es el único que
   puede cargar el certificado de ARCA». Sin ninguno, el aviso no aparecería (en Ferrebress no pasa, porque
   ARCA siempre está).
-- Revisado: no queda «Sin conexión no se puede entrar» (Zócalo 01) ni «Lo mío» (Zócalo 04; quedaba en
+- Revisado: no queda «Sin conexión no se puede entrar» (01) ni «Lo mío» (04; quedaba en
   `screens.md`, ahora «Lo tuyo»).
 
 **Teclas y etiquetas**
 - La ayuda «Diferencias» de `count-review`: «Enter en una vuelve a contarla» solo con «Atajos de
   teclado»; sin la extensión, «Tocá una para volver a contarla».
 - `screens.md`: `Alt L`, `Alt R/G/I` y `Alt T`, marcadas «con la extensión «Atajos de teclado»»; «Mejoras y
-  errores» es Zócalo 09 y Configuración, Zócalo 04; Archivos de listas, 06 · 3; IA, Zócalo 10 · 1; las
-  teclas a la vista y la marca, Zócalo 13 · pantallas 3 y 4.
-- `../index.json`: «Mejoras y errores» pasa a «Zócalo 09» y «Configuración del dispositivo» a «Zócalo
-  04». Suma `v15-soon` («Próximamente: el marco vacío…», en «00 · La aplicación»): el visor lo muestra
+  errores» es 12 y Configuración, 04; Archivos de listas, 06 · 3; IA, 06 · R13 · 1; las
+  teclas a la vista y la marca, 21 · pantallas 3 y 4.
+- `../index.json`: «Mejoras y errores» pasa a «12» y «Configuración del dispositivo» a
+  «04». Suma `v15-soon` («Próximamente: el marco vacío…», en «00 · La aplicación»): el visor lo muestra
   como cualquier pantalla.
 - `phone/audit-tape`: con panel «Estados» (modo, paleta y «La cinta»), aunque no tiene marco. Captura:
   `phone-audit-tape-states`.
@@ -431,13 +431,13 @@ oscuras (`-light.png` y `-dark.png`).
 
 ### Atajos de teclado (extensión), el ojo y la captura tapada
 
-- **El núcleo no tiene teclado (00 · R12, Zócalo 13).** «Atajos de teclado» es una extensión más (`shortcuts`, «Para vos», en la tienda). Sin ella no aparecen la letra de Alt en las esquinas, las teclas dentro de los botones (Enter, Esc, /) ni el mapa de atajos, y las teclas de las pantallas no hacen nada: el marco deja pasar solo Tab, Espacio, Enter y Esc, y los campos se siguen escribiendo. Estado del panel: «Atajos de teclado» (instalada o no); de arranque, instalada. Las ayudas «?» que nombran una tecla, sin la extensión, explican solo con el mouse (ver «El cierre»).
+- **El núcleo no tiene teclado (00 · R12, 21).** «Atajos de teclado» es una extensión más (`shortcuts`, «Para vos», en la tienda). Sin ella no aparecen la letra de Alt en las esquinas, las teclas dentro de los botones (Enter, Esc, /) ni el mapa de atajos, y las teclas de las pantallas no hacen nada: el marco deja pasar solo Tab, Espacio, Enter y Esc, y los campos se siguen escribiendo. Estado del panel: «Atajos de teclado» (instalada o no); de arranque, instalada. Las ayudas «?» que nombran una tecla, sin la extensión, explican solo con el mouse (ver «El cierre»).
 - **`keyboard-shortcuts`, nueva (solo en la computadora):** Configuración → Atajos de teclado (el renglón aparece en Configuración solo con la extensión). Las acciones por parte, cada una con su tecla: se toca, se aprieta la tecla nueva y queda. Si la usa otra acción de la misma pantalla o de toda la aplicación, el aviso «Alt + S ya es «En espera»» con «Cambiarlas de lugar» y «Cancelar»; las teclas del navegador (Ctrl + W, Ctrl + T, F5…) y las de moverse (flechas, Tab) se rechazan con su porqué. «Volver a como viene» en cada atajo cambiado y para todos (con «Deshacer»), «Sin tecla», el buscador e «Imprimir» (el mapa). Estados: con atajos cambiados o ninguno, sin tecla, esperando la tecla, el choque, una del navegador y una de moverse. Las teclas que elige la persona no se reflejan en las demás pantallas de la maqueta.
-- **El ojo, en la barra de arriba de todas las pantallas (Zócalo 00 · R1.13 a R1.16; 00 · R1.13).** Al tocarlo, los importes sensibles pasan a «$ ••••»: costos, márgenes (y los precios de los márgenes rápidos), la ganancia, la caja y los cierres, las ventas del día, la deuda con proveedores, las cuentas corrientes y «Cómo va el negocio». Los precios de venta y el total de la venta en curso siguen a la vista. Queda cerrado o abierto en el dispositivo (`FB.eye`). No se ve para quien no puede ver ningún importe sensible; el panel tiene «El ojo» (abierto, cerrado o sin ojo). En la computadora, con la extensión, Alt + Mayús + O.
+- **El ojo, en la barra de arriba de todas las pantallas (00 · R1.13 a R1.16).** Al tocarlo, los importes sensibles pasan a «$ ••••»: costos, márgenes (y los precios de los márgenes rápidos), la ganancia, la caja y los cierres, las ventas del día, la deuda con proveedores, las cuentas corrientes y «Cómo va el negocio». Los precios de venta y el total de la venta en curso siguen a la vista. Queda cerrado o abierto en el dispositivo (`FB.eye`). No se ve para quien no puede ver ningún importe sensible; el panel tiene «El ojo» (abierto, cerrado o sin ojo). En la computadora, con la extensión, Alt + Mayús + O.
 - **Vender ya no tiene ojo propio** (10 · R2.3): ni el botón de la computadora ni «Ver costos» en el menú del celular; los costos se tapan con el ojo de arriba.
 - **Cerrar la caja (14 · R4.1):** cada paso tiene «Siguiente» y el último, «Guardar», en los dos dispositivos (antes, «Ver la diferencia», «Seguir con el fondo»… y «Guardar el cierre»).
 - **El chat con la IA (08 · R10.18):** un campo de un solo renglón que se manda con «Mandar» o con Enter, con o sin la extensión (antes, un texto de varios renglones con Mayús + Enter).
-- **El dibujo de un proceso (Zócalo 12 · R4.6):** los botones dicen «−» y «+» (antes, lupas), siempre a la vista, y la rueda del mouse achica y agranda, en el editor y al mirarlo; con la extensión, también + y −. En el celular, también pellizcando (ver «El cierre»).
+- **El dibujo de un proceso (17 · R4.6):** los botones dicen «−» y «+» (antes, lupas), siempre a la vista, y la rueda del mouse achica y agranda, en el editor y al mirarlo; con la extensión, también + y −. En el celular, también pellizcando (ver «El cierre»).
 - **Listas:** el orden de los descuentos ya no se cambia con Alt y las flechas (quedaba una variable sin uso en el proveedor; se sacó).
 - **La captura de «Algo salió mal» y de un aviso (00 · R9.4):** al agrandarla en el aviso (`ticket`, los dos dispositivos) se ve una ficha con el producto y su precio a la vista, y tapados el costo, el margen, el proveedor, el cliente, el CUIT y el saldo, con «Se tapan los datos personales y todo lo que pide un permiso, aunque quien avisa lo vea». El «?» de «Algo salió mal» y el de «Avisar» dicen lo mismo (antes, «sin datos de clientes ni costos»).
 
@@ -460,14 +460,14 @@ las de `products` (computadora), `sale` y `accountant` (los dos), rehechas en su
   `desktop-sale-photo-search-no-phone`.
 - **Sin «Duplicados e historia» o sin «IA», no hay cámara (07 · R17.2, R17.3)**, en los dos dispositivos
   (antes, el celular la mostraba igual).
-- **«Para vos» es de cada persona (Zócalo 07 · R11.1, R11.2).** Antes lo instalado era uno solo para
+- **«Para vos» es de cada persona (18 · R11.1).** Antes lo instalado era uno solo para
   todos. Ahora lo «Para toda la ferretería» se guarda una vez (`fb-v15-ext`) y lo «Para vos»
   (Configuración completa, Espejo, Atajos de teclado), por persona (`fb-v15-ext-me-<persona>`): si el
   Administrador desinstala Espejo, el Vendedor la sigue teniendo. Los valores del panel «Extensiones
   instaladas» valen para las dos personas. El Vendedor ve una «Para toda la ferretería» instalada como
   «Instalada», sin botón (antes, «Instalada para toda la ferretería»). Captura:
   `desktop-extension-store-seller-installed` y `phone-…`.
-- **Las ayudas «?» que nombran teclas (18; Zócalo 13 · R1.3).** Lo que habla del teclado va marcado una
+- **Las ayudas «?» que nombran teclas (18; 21 · R1.3).** Lo que habla del teclado va marcado una
   vez y el marco lo muestra solo con «Atajos de teclado»: `.key-only` en las ayudas de `<template>` y
   `{{…}}` en las de texto, con `{{con teclas||con el mouse}}` cuando hace falta decirlo de otro modo
   (`.mouse-only`). Sin la extensión, la ayuda explica solo con el mouse. Se marcaron las 17 de la
@@ -527,11 +527,11 @@ las de `products` (computadora), `sale` y `accountant` (los dos), rehechas en su
   anda igual que en la computadora.
 
 **17 · Procesos**
-- **`process-editor`, los dos: «¿Después de qué respuesta?» (Zócalo 12 · pantalla 3, R4.1).** Al agregar un
+- **`process-editor`, los dos: «¿Después de qué respuesta?» (17 · pantalla 3, R4.1).** Al agregar un
   paso o una decisión después de una decisión con más de una respuesta, se elige de cuál cuelga, con lo que
   hoy sigue a cada una; antes colgaba de la primera libre. Capturas:
   `desktop-process-editor-which-answer`, `phone-process-editor-which-answer`.
-- **`process` y `process-editor`, celular: pellizcar achica y agranda (Zócalo 12 · R4.6)**, además de «−» y
+- **`process` y `process-editor`, celular: pellizcar achica y agranda (17 · R4.6)**, además de «−» y
   «+»; cada 12 % de cambio entre los dedos es un paso.
 
 **El inventario (`screens.md`)**

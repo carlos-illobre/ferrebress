@@ -100,7 +100,7 @@ problema son los procesos que quedaron en pantallas.
    - líneas 59–103 `useSave`: valida el borrador, guarda, interpreta cada respuesta del servidor
      (confirmar quién es y repetir, «otro lo cambió» que vuelve a pedir roles y personas con
      `usersApi` y reaplica el borrador, rechazos), muestra tostadas y navega;
-   - líneas 108–122 `useHalfDone`: registra el trabajo a medio hacer (Zócalo 01 · E25, Zócalo 00 · R5.6);
+   - líneas 108–122 `useHalfDone`: registra el trabajo a medio hacer (01 · E25, 00 · R5.6);
    - líneas 127–139 `useDraft`: el borrador espejado (`useMirrored`, clave
      `users.role.draft:<id>`, validación con zod, `JSON.parse`).
 
@@ -136,7 +136,7 @@ problema son los procesos que quedaron en pantallas.
      «Enter abre el primero» buscando `.roles-rows [data-mark], .roles-nothing [data-mark]`.
      Tiene que ser una acción `openFirst()` del hook.
    - `RoleInfo.tsx` líneas 18–21 y `RoleScreen.tsx` línea 180 (`focus={!isPhone()}`): la regla
-     «en la computadora el cursor arranca en…» (Zócalo 00 · R2.12) está repetida en cada pantalla.
+     «en la computadora el cursor arranca en…» (00 · R2.12) está repetida en cada pantalla.
 7. **Reglas de habilitado en pantallas.** `screens/Card/Phone.tsx` líneas 57 y 65
    (`off: sessions.length === 0 || !users.online`), `screens/PersonRoles/PersonRoles.tsx` líneas
    27–31, 107 y 182–183 (qué permisos da cada rol, a quién más, qué gana y qué pierde: «Eso es»).
@@ -156,7 +156,7 @@ usar y el trabajo a medio hacer son puros.
 
 1. **Los permisos se deciden en el `.tsx` del marco.** `screens/Frame/Frame.tsx`:
    - líneas 141–148 `useGuarded`: qué se mira cuando lo de adentro pide su propio permiso
-     (Zócalo 05 · E13, Zócalo 02 · R7.8);
+     (05 · E13, 02 · R7.8);
    - líneas 151–168 `useLostPermission`: detectar que se perdió el permiso de la pantalla abierta
      y adónde ir (R7.8);
    - líneas 119–120: decidir si se muestra «Sin permiso».
@@ -329,17 +329,17 @@ bien. El problema principal es la cinta.
    `users/texts.ts`, `frame/texts.ts`, `device-link/texts.ts` y dos `texts.ts` dentro de
    `screens/`. **Separar:** a `platform/text.ts`.
 4. **El botón maneja la espera y el teclado.** `ui/button/Button.tsx` líneas 26–52: usa
-   `useWaiting` (que no se toque dos veces, Zócalo 00 · R7) y escribe las marcas del teclado. La espera ya
+   `useWaiting` (que no se toque dos veces, 00 · R7) y escribe las marcas del teclado. La espera ya
    está en `platform/waiting.ts`: bien; las marcas del teclado deberían salir de `keyProps` (punto
    1). Así un botón nuevo cumple el contrato sin copiar el viejo.
 5. **El diálogo bloquea la aplicación por id y elige el foco por marcas.** `ui/dialog/Dialog.tsx`
-   líneas 30–38: `document.getElementById('app').inert = true` (Zócalo 00 · R5.5) y el foco en
-   `[data-autofocus]` o `[data-primary]` solo en la computadora (Zócalo 00 · R2.12). Son reglas.
+   líneas 30–38: `document.getElementById('app').inert = true` (00 · R5.5) y el foco en
+   `[data-autofocus]` o `[data-primary]` solo en la computadora (00 · R2.12). Son reglas.
    **Separar:** `platform/modal.ts` con `useModal(boxRef)`; la pieza nueva lo usa.
 6. **La cámara** (`ui/camera/Camera.tsx` líneas 25–36): prende y apaga el lector
    (`platform/camera/scanner.ts`) y cierra al primer código que sirve. **Separar:**
    `platform/camera/useScanner(videoRef, read, onCode)`.
-7. **El foco «solo en la computadora»** (Zócalo 00 · R2.12) se repite a mano en
+7. **El foco «solo en la computadora»** (00 · R2.12) se repite a mano en
    `users/roles/screens/list/RoleList.tsx:26`, `users/roles/screens/role/RoleInfo.tsx:20`,
    `manual/screens/Tasks/Tasks.tsx:146`, `device-settings/.../Name.tsx:38`, `ui/dialog/Dialog.tsx:35`.
    **Separar:** una sola marca (`data-autofocus`, que ya existe) que el motor de teclado respete al

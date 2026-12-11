@@ -4,8 +4,8 @@
 
 Revisión independiente del [diseño de la etapa b](device-settings-b.md) desde el punto de vista de un
 atacante (constitución, paso 4). Todavía no hay código del módulo. Leí la constitución, el
-[capítulo 04 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md) (R1.8, R6 a R10, E10 y E40 a E57), lo que
-tocó en Zócalo 01 · R2.5, Zócalo 02 · R5, Zócalo 03 · R2.3 y R4.2 y Zócalo 05 · R2.6, la
+[capítulo 04](../../chapters/04-device-settings/rules.md) (R1.8, R6 a R10, E10 y E40 a E57), lo que
+tocó en 01 · R2.5, 02 · R5, 03 · R2.3 y R4.2 y 05 · R2.6, la
 [arquitectura](../architecture.md), la revisión de seguridad de 01 (punto 4, la etiqueta de lista
 cerrada) y la de 05 (puntos 2 y 14, el identificador del dispositivo en la auditoría), y el código que
 el diseño reutiliza o cambia: `sign-in/sessions/` (`require.ts`, `open.ts`, `cookie.ts`),
@@ -42,11 +42,11 @@ para esa pregunta.
 | # | Punto | Gravedad |
 |---|---|---|
 | 1 | El `device_id` no es secreto: sale por la auditoría y la sesión toma el que dice el navegador; con él se renombra un dispositivo ajeno y se lo suplanta | **Frena** |
-| 2 | El nombre en «¿Entrar en …?» del celular (Zócalo 01 · R2.5): el diseño no lo define, y un nombre libre y repetible ayuda a que alguien apruebe la notebook de otro | Mejora importante |
+| 2 | El nombre en «¿Entrar en …?» del celular (01 · R2.5): el diseño no lo define, y un nombre libre y repetible ayuda a que alguien apruebe la notebook de otro | Mejora importante |
 | 3 | «Quitar» la huella del celular en la mano «y nada más»: queda la memoria de la dueña de la huella, y «Trabajar sin conexión» puede seguir prendida | Mejora importante |
 | 4 | «Vincular este celular con mi huella» desde Configuración tiene que seguir pidiendo Google de hace menos de 5 minutos | Mejora importante |
 | 5 | El nombre: caracteres invisibles y de dirección, cómo se cuentan las 30 letras y cómo se compara «se repite» | Mejora |
-| 6 | El nombre en «desde dónde» (Zócalo 05 · R2.6): de qué identificador sale, con sesión y sin ella | Mejora |
+| 6 | El nombre en «desde dónde» (05 · R2.6): de qué identificador sale, con sesión y sin ella | Mejora |
 | 7 | Las rutas de `/api/me` sobre la lógica de Usuarios: de quién, identificadores con forma, `from` y los rechazos en la auditoría | Mejora |
 | 8 | Los límites: «el de siempre por dispositivo» no existe y se esquiva cambiando la cabecera | Mejora |
 | 9 | La limpieza de los nombres a los 365 días no se puede calcular con lo que se guarda | Mejora |
@@ -100,7 +100,7 @@ regla, lo decide Carlos.
 
 `/api/me/passkey/remove` no puede borrar solo la huella: tiene que borrar también lo que
 `ctx.phoneOwners` sabe de ese dispositivo. Si no, `/api/start` sigue diciendo `offline: true` y
-«Trabajar sin conexión» queda prendida. Además, choca con Zócalo 03 · R2.3: quitar la huella termina el
+«Trabajar sin conexión» queda prendida. Además, choca con 03 · R2.3: quitar la huella termina el
 vínculo, y el diseño no lo dice.
 
 ## 4. Vincular la huella desde Configuración (mejora importante)

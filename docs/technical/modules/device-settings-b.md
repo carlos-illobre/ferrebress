@@ -1,7 +1,7 @@
 # Diseño técnico · 04 · Configuración del dispositivo (`device-settings`), etapa b: lo mío
 
-Implementa la etapa b del [capítulo 04 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md): R1.8 y R6 a R10,
-con sus escenarios E10 y E40 a E57, y los cambios que trajo en Zócalo 01 · R2.5, Zócalo 02 · R5, Zócalo 03 · R4.2 y 05 ·
+Implementa la etapa b del [capítulo 04](../../chapters/04-device-settings/rules.md): R1.8 y R6 a R10,
+con sus escenarios E10 y E40 a E57, y los cambios que trajo en 01 · R2.5, 02 · R5, 03 · R4.2 y 05 ·
 R2.6. La pantalla aprobada es
 [`mockups/device-settings-b/final/`](../../design/mockups/device-settings-b/final/). La etapa a está
 en [device-settings.md](device-settings.md). Corregido con sus dos revisiones
@@ -57,7 +57,7 @@ una vez por ventana, como en Usuarios. Las formas y los errores, en
 | `GET /api/me/devices` | Este dispositivo (su nombre, su etiqueta, si es celular y qué huella tiene: `mine`, `other` o `none`), los otros dispositivos propios (cada uno con su sesión abierta, su huella y las computadoras que hizo entrar con su código) y los nombres de los otros dispositivos de la ferretería, para avisar mientras se escribe si se repite (E54) | 2: sesiones y huellas; los nombres salen de la memoria |
 | `POST /api/me/sessions/:sessionId/close` | «Cerrar» (R7.2). La del pedido no | 2 |
 | `POST /api/me/sessions/close` | «Cerrar todas» (R7.2), salvo la del pedido; corta también las IA conectadas, con `user.sessions-cut` como Usuarios (02 · R5.4, E103) | 1 |
-| `POST /api/me/devices/:deviceKey/cut` | `{ how: 'remove' \| 'lost' }`: «Quitar» la huella de otro celular o «Se me perdió» (R6.2, R8.1). La misma operación que Usuarios (Zócalo 02 · R5.6, R5.7), y en la auditoría `passkey.removed` o `phone.cut`, como allá; «Se me perdió» publica también `user.sessions-cut` y corta las IA conectadas (02 · R5.4, E103). El dispositivo del pedido no | 3 a 4 |
+| `POST /api/me/devices/:deviceKey/cut` | `{ how: 'remove' \| 'lost' }`: «Quitar» la huella de otro celular o «Se me perdió» (R6.2, R8.1). La misma operación que Usuarios (02 · R5.6, R5.7), y en la auditoría `passkey.removed` o `phone.cut`, como allá; «Se me perdió» publica también `user.sessions-cut` y corta las IA conectadas (02 · R5.4, E103). El dispositivo del pedido no | 3 a 4 |
 | `POST /api/me/passkey/remove` | Quitar la huella del celular del pedido (R6.2, E42): borra la huella y lo que el servidor recuerda de ella (`phoneOwners`, que apaga `offline` en `/api/start`) y no cierra ninguna sesión. El vínculo: § 12, 5 | 2 |
 | `POST /api/me/device-name` | `{ name }`: poner, cambiar o borrar (vacío) el nombre del dispositivo **de la sesión** (R9.2, R9.3). Devuelve `{ name, repeated }` | 1 |
 
@@ -67,7 +67,7 @@ una vez por ventana, como en Usuarios. Las formas y los errores, en
 - **La lógica de `sign-in/access/` recibe la persona por parámetro** (hoy lee `c.req.param('id')`): las
   rutas de Usuarios le pasan la elegida, con su permiso, y las de `/api/me`, la de la sesión.
   `from: 'settings'` lo pone la ruta, no viene del cuerpo.
-- **En la tarjeta propia de Usuarios** ya no se sacan los celulares propios (Zócalo 02 · R5.5, E22). El celular
+- **En la tarjeta propia de Usuarios** ya no se sacan los celulares propios (02 · R5.5, E22). El celular
   en la mano: § 12, 6.
 - **«Vincular este celular con mi huella»** (R6.3) usa las rutas de vincular que ya existen, que piden
   haber pasado por Google hace menos de 5 minutos: § 12, 1. Una prueba comprueba que con una sesión
@@ -85,18 +85,18 @@ una vez por ventana, como en Usuarios. Las formas y los errores, en
 ### `/api/start` y la entrada
 
 `/api/start` suma `deviceName` si el dispositivo del pedido tiene nombre, también sin sesión, para que
-la entrada de la computadora lo muestre (Zócalo 01 · R2.5). Sale de la memoria: ninguna consulta más.
+la entrada de la computadora lo muestre (01 · R2.5). Sale de la memoria: ninguna consulta más.
 
 ## 4. Eventos y auditoría
 
 | Evento | Cuándo | Texto |
 |---|---|---|
 | `device.renamed` | Se puso, cambió o borró el nombre | «Le puso nombre a este dispositivo: Compu del mostrador», «Le cambió el nombre: Chrome en Windows → Compu del mostrador» o «Le sacó el nombre» |
-| `passkey.removed`, `phone.cut`, `session.closed` | Los mismos que desde Usuarios (Zócalo 02 · R6) | Los mismos textos |
+| `passkey.removed`, `phone.cut`, `session.closed` | Los mismos que desde Usuarios (02 · R6) | Los mismos textos |
 
 - **`device.renamed` no lleva el identificador del dispositivo:** su objetivo es el dispositivo por su
   etiqueta y su nombre, nunca por su `device_id` (§ 8).
-- **El nombre en desde dónde** (Zócalo 05 · R2.6): `guards.ts` anota hoy `device: deviceCodes(…)`; suma `name`,
+- **El nombre en desde dónde** (05 · R2.6): `guards.ts` anota hoy `device: deviceCodes(…)`; suma `name`,
   el de ese momento, que la plataforma le pide a `sign-in` (`devices.provide`, como `sessions.provide`)
   con **el dispositivo de la sesión**, no el de la cabecera. Sin sesión (entrar, un rechazo), no se anota
   nombre.
@@ -156,14 +156,14 @@ cambiar su lógica ni sus piezas (`AnimationsRow`, `TimeRow`, `InstallRow`, `Off
   pone rojo; en el celular, mientras el dedo está apoyado, y se corta al soltarlo **si no se movió**
   (un desplazamiento no corta nada).
 - **Desde la computadora, «Se me perdió» del celular que la hizo entrar con su código** cierra también la
-  sesión de esta computadora (Zócalo 02 · R5.6): el aviso rojo la incluye, y después aparece la entrada.
+  sesión de esta computadora (02 · R5.6): el aviso rojo la incluye, y después aparece la entrada.
 - **El recibo:** después de cortar, en el lugar de la tarjeta, «Cortaste …», un tilde por cosa y «Listo».
 - **Sin conexión** (R10): lo mío gris con «Sin conexión», con `ui/offline`; las preferencias andan.
 - **Teclado:** el nombre con Alt K (la maqueta usaba D, que es «Animaciones»; la E es minimizar el
   menú) y «Cerrar todas» con Alt X (la maqueta usaba T, que es «Administración»); el resto, como la
   maqueta. «Se me perdió», las × y
-  «Listo» se recorren con ↑ ↓ y Enter, como en Usuarios (Zócalo 02 · R5.8).
-- **El espejo:** lo mío no se espeja: es de la persona en ese dispositivo (Zócalo 04 · R1.6). Ir a
+  «Listo» se recorren con ↑ ↓ y Enter, como en Usuarios (02 · R5.8).
+- **El espejo:** lo mío no se espeja: es de la persona en ese dispositivo (04 · R1.6). Ir a
   Configuración sí.
 
 ## 8. Seguridad
@@ -240,26 +240,26 @@ cambiar su lógica ni sus piezas (`AnimationsRow`, `TimeRow`, `InstallRow`, `Off
 ## 12. Lo que decidió Carlos
 
 1. **Vincular la huella desde Configuración (E43):** «Vincular este celular con mi huella» abre primero
-   «volver a confirmar quién es» (Zócalo 02 · R3.8) y, al volver de Google, sigue solo (R6.3).
+   «volver a confirmar quién es» (02 · R3.8) y, al volver de Google, sigue solo (R6.3).
 2. **Sin pedido automático al volver la conexión:** lo mío queda gris con «Reintentar» (R10.1, E57).
 3. **El nombre de un dispositivo que nadie usa en un año se borra solo** (R9.6, E58).
-4. **«¿Entrar en …?» muestra el nombre y el navegador** (Zócalo 01 · R2.5, 01 · R9.7, E59).
-5. **Quitar la huella del celular en la mano no termina el vínculo** (Zócalo 03 · R2.3, 03 · R6.2, Zócalo 03 · E60):
+4. **«¿Entrar en …?» muestra el nombre y el navegador** (01 · R2.5, R9.7, E59).
+5. **Quitar la huella del celular en la mano no termina el vínculo** (03 · R2.3, R6.2, 03 · E60):
    `/api/me/passkey/remove` no avisa a `device-link`.
 6. **En la tarjeta propia de Usuarios, el celular en la mano** se puede quitar como en Configuración, con
    la misma lógica (R6.2).
 
 ## 13. La 1.5 y los permisos de rol
 
-Lo que cambia en lo mío con «Configuración completa» hecho permiso (Zócalo 04 · R12; 02 · R9.2). La
+Lo que cambia en lo mío con «Configuración completa» hecho permiso (04 · R12; 02 · R9.2). La
 regla de qué vale y la pantalla en la 1.5 están en [device-settings.md](device-settings.md) § 13.
 
 ### 13.1. Qué resuelve
 
 | Reglas | Escenarios | Dónde |
 |---|---|---|
-| Zócalo 04 · R12.1 (el corte con una línea) | Zócalo 04 · E77 | § 13.2 |
-| Zócalo 04 · R12.2, R12.3 (el nombre del dispositivo) | Zócalo 04 · E79 | § 13.3 |
+| 04 · R12.1 (el corte con una línea) | 04 · E77 | § 13.2 |
+| 04 · R12.2, R12.3 (el nombre del dispositivo) | 02 · E99 | § 13.3 |
 
 ### 13.2. El recibo, solo con «Configuración completa»
 
@@ -274,7 +274,7 @@ regla de qué vale y la pantalla en la 1.5 están en [device-settings.md](device
 - **Ponerlo, cambiarlo o borrarlo pide `device-settings.full`:** `POST /api/me/device-name` suma
   `permissions.require('device-settings.full')` (403 «Sin permiso» sin él). Sin el permiso, el renglón
   no está.
-- **Qué nombre se muestra sin el permiso** (Zócalo 04 · R12.2, E79: «el que arma el sistema con su
+- **Qué nombre se muestra sin el permiso** (04 · R12.2, 02 · E99: «el que arma el sistema con su
   navegador») choca con que el nombre es del dispositivo y el permiso es de la persona: un dispositivo
   que nombró alguien con el permiso, ¿cómo se ve en las sesiones de quien no lo tiene? Lo decidió
   Carlos (§ 13.5): el nombre se ve siempre.
@@ -284,12 +284,12 @@ regla de qué vale y la pantalla en la 1.5 están en [device-settings.md](device
 
 ### 13.4. Tareas
 
-7. **El recibo de una línea** sin el permiso. Prueba: Zócalo 04 · E77. Depende de device-settings.md
+7. **El recibo de una línea** sin el permiso. Prueba: 04 · E77. Depende de device-settings.md
    § 13.8, tarea 8.
-8. **La ruta del nombre con el permiso** y el renglón solo con él. Prueba: Zócalo 04 · E79 (el nombre se ve siempre, § 13.5). Depende de 7.
+8. **La ruta del nombre con el permiso** y el renglón solo con él. Prueba: 02 · E99 (el nombre se ve siempre, § 13.5). Depende de 7.
 
 ### 13.5. Lo que decidió Carlos
 
 - **El nombre de un dispositivo** se ve siempre (en la entrada, en Quién hizo qué, en Usuarios y en el
-  vínculo); ponerlo o cambiarlo pide «Configuración completa». Zócalo 04 · R12.2 y E79 se escriben en
+  vínculo); ponerlo o cambiarlo pide «Configuración completa». 04 · R12.2 y 02 · E99 se escriben en
   Ferrebress con ese número.

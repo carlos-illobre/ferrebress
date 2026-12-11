@@ -85,7 +85,7 @@
   function preds(id) { var out = []; G.forEach(function (n) { F.outs(n).forEach(function (o) { if (o.to === id) out.push({ n: n, i: o.i }); }); }); return out; }
   function point(p, to) { if (p.n.kind === "decision") p.n.answers[p.i].to = to; else p.n.next = to; }
   function canAdd() { if (G.length >= CAP) { FB.toast("Llegó al tope de " + CAP + " pasos y decisiones: no se puede agregar más", { icon: "ban" }); return false; } return true; }
-  /* Después de una decisión, «¿Después de qué respuesta?» (Zócalo 12 · pantalla 3, R4.1): una hoja con sus
+  /* Después de una decisión, «¿Después de qué respuesta?» (17 · pantalla 3, R4.1): una hoja con sus
      respuestas; lo nuevo cuelga de la elegida. Con una sola respuesta, no se pregunta. */
   function whichAnswer(then) {
     var s = byId(sel);

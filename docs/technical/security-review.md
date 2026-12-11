@@ -4,8 +4,8 @@ Revisión de seguridad (3c, T163) del diseño técnico entero: la [arquitectura]
 de [adr/](adr/README.md) (sobre todo el 033 y del 040 al 105), los diseños de
 [modules/](modules/README.md) y [mobile-data.md](mobile-data.md). La base ya tuvo la suya
 ([base-security-review.md](base-security-review.md)); acá se mira cómo quedó lo que pidió y lo que
-sumaron los siete grupos, también lo que cruza entre ellos. Las reglas son las de `docs/chapters/`, las
-de Zócalo y las respuestas de Carlos a las preguntas de los grupos, que todavía se están pasando a los
+sumaron los siete grupos, también lo que cruza entre ellos. Las reglas son las de `docs/chapters/` y las
+respuestas de Carlos a las preguntas de los grupos, que todavía se están pasando a los
 capítulos y que esta revisión toma como reglas («respuesta N»).
 
 Mirada como alguien que quiere entrar sin permiso, ver o cambiar lo ajeno, mover plata, llevarse datos
@@ -50,7 +50,7 @@ corte»); [ADR-104](adr/ADR-104-offline-commands.md); [sign-in.md](modules/sign-
 (`proofOf` devuelve también sesiones cerradas, «mientras se guarda», 30 días).
 
 El paso 5 manda a revisión solo tres casos: persona dada de baja, celular denunciado y entrada sin
-conexión no confirmada (Zócalo 08 · R8.2). Una sesión **cortada** con «Cortar sesiones y huellas» no
+conexión no confirmada (15 · R8.2). Una sesión **cortada** con «Cortar sesiones y huellas» no
 está: `proofOf` la encuentra, la firma vale, la persona sigue activa y el comando se aplica.
 
 **El ataque.**
@@ -74,8 +74,8 @@ y la llegada (§ 7.4).
 
 **Propuesta.** Un motivo más en el paso 5, `session-cut`: lo firmado con una sesión que el servidor
 cerró **por un corte** (no por «Salir» ni por vencer, que no cambian quién la usa) va entero a revisión,
-como la baja (Zócalo 08 · R9.1: «el servidor no lo puede saber con certeza»). Es una regla nueva: se le
-pregunta a Carlos y se escribe en 15 (y, el día que se retome, en Zócalo 08 · R8.2). Prueba: un comando
+como la baja (15 · R9.1: «el servidor no lo puede saber con certeza»). Es una regla nueva: se le
+pregunta a Carlos y se escribe en 15 (y, el día que se retome, en 15 · R8.2). Prueba: un comando
 firmado con una sesión cortada va a revisión con ese motivo. Costo: una columna que `sign-in` ya tiene
 (por qué se cerró la sesión) en `proofOf` y un caso en el paso 5.
 
@@ -306,7 +306,7 @@ tipos.
 
 ### 12. Mejora: «Cortar sesiones y huellas» no corta la IA ni lo de sin conexión
 
-**Dónde.** [mcp.md](modules/mcp.md), § 5 (las conexiones se borran solo con `user.deactivated`); Zócalo 11 ·
+**Dónde.** [mcp.md](modules/mcp.md), § 5 (las conexiones se borran solo con `user.deactivated`); 19 ·
 R3.7; [users.md](modules/users.md).
 
 Cuando se sospecha que alguien entró como una persona (un celular perdido, una computadora que se quedó

@@ -11,8 +11,8 @@ revisiones independientes están en [users-design-review.md](users-design-review
 
 - **El capítulo 02, etapa a:** R1 a R6 y E01 a E32.
 - **Lo que cambia en el 01:**
-  - el primer Administrador deja de salir de la configuración (Zócalo 01 · R1.2);
-  - el nombre que da Google deja de pisar el escrito (Zócalo 02 · R3.4);
+  - el primer Administrador deja de salir de la configuración (01 · R1.2);
+  - el nombre que da Google deja de pisar el escrito (02 · R3.4);
   - entrar anota cómo se entró, si es un celular y la última vez que la persona entró (R3.2, R5.2);
   - tres arreglos del 01 que esta etapa destapa (§ 6): la memoria de sesiones que puede volver a
     guardar una sesión ya cerrada, la memoria de «de quién es la huella de cada celular» que nadie
@@ -173,7 +173,7 @@ una sola vez para el servidor y la aplicación.
   «Cerrar todas» y «Se me perdió» (02 · R5.4, E103). «Cerrar» una sola sesión y «Quitar» no lo publican.
 - **Cerrar, Cerrar todas y Cortar** cierran con el motivo `revoked`, el que ya hace que el
   dispositivo vuelva a la entrada con «Tu sesión se cerró desde otro dispositivo» en su próximo
-  pedido (Zócalo 01 · R3.5). Nada en tiempo real: se entera con su próximo pedido, sin consultas propias.
+  pedido (01 · R3.5). Nada en tiempo real: se entera con su próximo pedido, sin consultas propias.
 - **La memoria de `sign-in` se pone al día en un solo lugar.** Cada camino que cierra sesiones o borra
   huellas (cerrar, cerrar todas, cortar, la baja) pasa por una función que, después de confirmar la
   transacción, saca las sesiones de la memoria, olvida a la persona y borra la entrada de su celular en
@@ -207,7 +207,7 @@ una sola vez para el servidor y la aplicación.
 ## 8. La aplicación (`src/app/modules/users/`)
 
 - **Dónde:** Más → Usuarios, con las pestañas Usuarios · Auditoría (Auditoría con «Pronto» hasta el
-  05), como dicen 00 · R1.2 y Zócalo 02 · R2.1. Como pidió Carlos, en el paso 6 se le muestra el menú antes de
+  05), como dicen 00 · R1.2 y 02 · R2.1. Como pidió Carlos, en el paso 6 se le muestra el menú antes de
   tocarlo, y él decide el final. La opción lleva `needsInternet` (R2.2), como el manual.
 - **Una sola pantalla para los dos tamaños** (ADR-002), con piezas: lista, tarjeta, autorizar, «Se
   perdió un celular» y las confirmaciones (dar de baja y Cerrar todas). En la computadora la lista y la
@@ -228,14 +228,14 @@ una sola vez para el servidor y la aplicación.
   sesiones en una sola tarjeta con «Ver historial» («Pronto»); abajo, tres renglones que llevan a cada
   parte (Huella digital, Dispositivos e Historial de acceso, este con «Pronto» hasta el 05) y «Dar de
   baja» con borde rojo. En la computadora no cambia nada.
-- **«Autorizar a alguien», en la computadora,** abre con el cursor en la caja del nombre (Zócalo 00 · R2.2,
+- **«Autorizar a alguien», en la computadora,** abre con el cursor en la caja del nombre (00 · R2.2,
   pedido de Carlos); en el celular no, para que no se abra el teclado (R2.12).
 - **El estado:** la lista entera se pide al abrir la opción; el buscador, los filtros (Todas, Activas,
   Sin entrar, De baja) y el orden de R3.1 los hace la aplicación sobre esa lista. La tarjeta se pide al
   elegir a alguien. No se guarda nada en el dispositivo.
 - **Sin conexión:** gris. Al volver la conexión se prende sola, con la lista que tenía, sin pedirla de
   nuevo: no es un pedido automático (`mobile-data.md` no cambia). Un cambio sobre un dato viejo lo
-  frena la `version` (§ 5). Con una entrada sin conexión que el servidor todavía no confirmó (Zócalo 08 · R3),
+  frena la `version` (§ 5). Con una entrada sin conexión que el servidor todavía no confirmó (15 · R3),
   la lista espera a esa confirmación: antes, su sesión no existe en el servidor y el pedido la daría
   por cerrada.
 - **«Entró hace 3 días»** se calcula con la hora del servidor que la aplicación ya tiene
@@ -245,7 +245,7 @@ una sola vez para el servidor y la aplicación.
 - **El menú:** Usuarios es una opción de Más, entre «Mejoras y errores» y «Configuración», con Alt S
   y sus pestañas Usuarios · Auditoría (Auditoría, «Pronto» hasta la etapa b). En el celular, Más es
   una sola lista, sin grupos, en el mismo orden que la computadora.
-- **El teclado** (Zócalo 00 · R2): el menú está siempre a la vista, así que las teclas de la pantalla no
+- **El teclado** (00 · R2): el menú está siempre a la vista, así que las teclas de la pantalla no
   usan las suyas: Alt Z autorizar, Alt I «Se perdió un celular», Alt D cerrar todas, Alt B dar de
   baja o borrar, Alt L dar de alta, `/` buscar; en la tarjeta, «Cerrar» y «Quitar» con las flechas y
   Enter (R5.8).
@@ -374,7 +374,7 @@ dispositivo» con su próximo pedido. Cruza dos navegadores, la cookie y la memo
   [seguridad](users-security-review.md), sección «Etapa b»): este diseño ya las incorpora, con las
   decisiones de Carlos sobre los puntos que cambiaban reglas (R1.3, R4.3, R7.1 y R7.11).
 - **Lo que cambia en otros capítulos:** el menú esconde lo que no se puede usar y abre la primera
-  opción permitida (Zócalo 00 · R1.4, R1.8); «Trabajar sin conexión» pasa a pedir su permiso (Zócalo 08 · R1.2).
+  opción permitida (00 · R1.4, R1.8); «Trabajar sin conexión» pasa a pedir su permiso (15 · R1.2).
 - **No resuelve:** la pantalla de la auditoría (05), las sesiones propias en
   Configuración (04) ni pedir un permiso desde la aplicación (Carlos lo descartó).
 
@@ -402,7 +402,7 @@ Migración `003-roles` del esquema `users`, con claves foráneas:
 
 - **El catálogo que declara cada módulo** (ADR-027), compartido por el servidor y la aplicación:
   `src/shared/contracts/permissions/<module>.ts`, armado en `src/shared/assembly/permissions.ts` (§ 25). Cada permiso tiene su id en inglés, la parte a la que
-  pertenece, su nombre y su explicación en castellano (los de R7.1 y Zócalo 08 · R1.2) y los que incluye:
+  pertenece, su nombre y su explicación en castellano (los de R7.1 y 15 · R1.2) y los que incluye:
 
   | Id | Nombre | Parte | Incluye |
   |---|---|---|---|
@@ -449,7 +449,7 @@ Migración `003-roles` del esquema `users`, con claves foráneas:
 - **`sign-in`** deja de inventar `role: 'Administrador'`: la persona de `/api/start` y de entrar
   lleva sus roles (id y nombre), sus permisos y quién le cambió los roles y cuándo, de la fachada de
   `users`. Todo lo de «Trabajar sin conexión» (`canWorkOffline`, los cinco lugares que hoy miran si
-  la persona está activa, también confirmar una entrada sin conexión, Zócalo 08 · R3.1) pide `offline.work`.
+  la persona está activa, también confirmar una entrada sin conexión, 15 · R3.1) pide `offline.work`.
 
 ## 18. API
 
@@ -561,9 +561,9 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   `rolesChangedBy` / `rolesChangedAt`. `can()` (de `shared/`) la usan el marco y las pantallas. La
   persona guardada en el dispositivo para entrar sin conexión (`offline/option.ts`) guarda también
   roles y permisos (R7.9, E52).
-- **El menú** (Zócalo 00 · R1.8): cada opción y pestaña puede decir el permiso que pide (`need` en el registro del menú,
+- **El menú** (00 · R1.8): cada opción y pestaña puede decir el permiso que pide (`need` en el registro del menú,
   frame.md § 7.1); sin él, no aparece. Usuarios aparece con `users.view`, que tienen los cuatro permisos de
-  R7.1. Al abrir se elige la primera permitida (Zócalo 00 · R1.4).
+  R7.1. Al abrir se elige la primera permitida (00 · R1.4).
 - **Saber que cambió** (R7.8) sin pedidos extra: la cabecera `X-Ferrebress` de cada respuesta suma
   `p=<huella de los permisos de la sesión>` (8 caracteres). Si cambia, la aplicación vuelve a pedir
   `/api/start` (anotado en `mobile-data.md`: un pedido chico, solo cuando cambian los permisos de esa
@@ -635,8 +635,8 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   - **Sin conexión** (R2.2): la pestaña se ve gris como el resto de Usuarios; un borrador abierto se
     conserva y «Guardar rol» espera la conexión, diciéndolo al lado. Si no se pudieron traer los
     roles, lo dice con «Reintentar».
-  - **Teclado** (constitución II, maqueta, Zócalo 13 · R3.1): el menú no usa letras con Alt (Zócalo 13 · R2.7,
-    ADR-019) y la O es del modo en toda la aplicación (Zócalo 00 · R11.2). Alt N nuevo rol, Alt G guardar, Alt U duplicar, Alt B borrar, Alt R «Darle este
+  - **Teclado** (constitución II, maqueta, 21 · R3.1): el menú no usa letras con Alt (21 · R2.7,
+    ADR-019) y la O es del modo en toda la aplicación (00 · R11.2). Alt N nuevo rol, Alt G guardar, Alt U duplicar, Alt B borrar, Alt R «Darle este
     rol a…», Alt L el camino «Roles» y, en «¿Descartar…?», Alt T descartar (Esc es «Seguir
     editando»). En la lista, el cursor arranca en el buscador, / lleva a él, Esc lo vacía y Enter abre
     el primer rol (o crea uno con lo escrito). En el rol, el cursor arranca en el nombre y Enter ahí
@@ -790,16 +790,13 @@ sigue; donde esta sección dice otra cosa, manda esta.
 
 | Reglas | Escenarios | Dónde |
 |---|---|---|
-| 02 · R7.1, R9.2 a R9.4; Zócalo 02 · R7.1 | 02 · E66, E70, E71, E94 | § 25.3 |
-| 02 · R7.4, R8.2, R8.3; Zócalo 02 · R7.4 | 02 · E82, E84, E88, E101 | § 25.2, § 25.4 |
-| Zócalo 02 · R7.14 | 02 · E83 | § 25.5 |
-| Zócalo 02 · R7.15, R7.11 (el único Superadministrador) | Ninguno escrito: las pruebas nombran la regla (§ 25.10) | § 25.5 |
-| 02 · R9.2 («Administrar roles», «Cortar sesiones y huellas», el «Sin permiso» completo) | 02 · E86, E87; Zócalo 02 · E81, E85, E86, E87, leídos con 02 · R9.3 | § 25.6, § 25.7 |
+| 02 · R7.1, R9.2 a R9.4 | 02 · E66, E70, E71, E94 | § 25.3 |
+| 02 · R7.4, R8.2, R8.3 | 02 · E82, E84, E88, E101 | § 25.2, § 25.4 |
+| 02 · R7.14 | 02 · E83 | § 25.5 |
+| 02 · R7.15, R7.11 (el único Superadministrador) | Ninguno escrito: las pruebas nombran la regla (§ 25.10) | § 25.5 |
+| 02 · R9.2 («Administrar roles», «Cortar sesiones y huellas», el «Sin permiso» completo) | 02 · E81, E85 a E87 | § 25.6, § 25.7 |
 | 02 · R9.5 a R9.7 | — (los prueba cada «Para vos» en su diseño) | § 25.3 |
 
-- **Zócalo 02 · E88** («se instala Procesos») se lee como «llega un permiso nuevo»: es 02 · E88.
-- **Zócalo 02 · E89 a E91 y 02 · E91** son de instalar y desinstalar «Usuarios completo»: quedan fuera
-  de esta etapa, con la tienda (02 · R8.9, R9.6).
 
 ### 25.2. Entidades
 
@@ -807,7 +804,7 @@ sigue; donde esta sección dice otra cosa, manda esta.
 
 - `users.roles` suma `key` (`text` nulo, índice único): la clave de un rol fijo. Los roles que arma
   el negocio la tienen nula. **El arranque busca los fijos por la clave, nunca por el nombre**, que el
-  negocio puede cambiar (Zócalo 02 · R7.4, R7.15).
+  negocio puede cambiar (02 · R7.4, R7.15).
 - El rol que tenía `system = true` pasa a `key = 'admin'`, y la columna `system` y su índice se
   borran.
 - Se crea el rol Superadministrador (`key = 'superadmin'`). **A quién se le da al pasar de la
@@ -816,7 +813,7 @@ sigue; donde esta sección dice otra cosa, manda esta.
 - `users.known_permissions` sigue.
 
 En una instalación nueva, el comando del primer Administrador (R1.2) le da los roles `superadmin` y
-`admin` (Zócalo 02 · R7.4).
+`admin` (02 · R7.4).
 
 ### 25.3. El catálogo de permisos y los roles fijos
 
@@ -854,12 +851,12 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
   1. **Crea los fijos que faltan,** por la clave: `superadmin` con todos los permisos, `admin` con
      todos menos los `superadmin`, y cada uno de la ferretería con los suyos.
   2. **Los permisos nuevos** (los que no están en `known_permissions`): al Superadministrador y, salvo
-     los `superadmin`, al Administrador; a ningún otro rol, tampoco a Vendedor (Zócalo 02 · R7.4;
+     los `superadmin`, al Administrador; a ningún otro rol, tampoco a Vendedor (02 · R7.4;
      02 · E88). Se anotan en `known_permissions`.
   3. **Lo incluido:** cada rol recibe lo que incluyen los suyos (una versión nueva puede sumar una
      inclusión).
   4. **Lo cerrado:** se sacan los permisos `superadmin` de todo rol que no sea el Superadministrador, y
-     el Superadministrador recibe todo lo del catálogo que le falte, sea nuevo o no (Zócalo 02 · R7.15).
+     el Superadministrador recibe todo lo del catálogo que le falte, sea nuevo o no (02 · R7.15).
   Lo que cambian los pasos 3 y 4 queda como un `role.changed` por rol, con los permisos de antes y de
   después. Correrlo dos veces no cambia nada. Su prueba nombra 02 · E82, E84 y E88, y otra arma una base
   como la dejó el arranque de antes (todo el catálogo en `known_permissions`) y mira los permisos de
@@ -897,9 +894,9 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
 |---|---|---|---|
 | `GET /api/permissions/:id/holders` | sesión | `users.view` | El «Sin permiso» completo lo ve quien tiene «Ver las personas» (02 · R9.2, E86) |
 | `GET /api/permissions/settings.change/roles` | — | sesión | La excepción a 02 · R9.2: los nombres de los roles que cambian los ajustes los ve cualquiera en Administración (06 · R1.2, E113); sin personas |
-| `GET /api/users/:id/access` (sesiones y celulares) | `users.view` | `users.cut` | Las sesiones y los celulares en la tarjeta son de «Cortar sesiones y huellas» (02 · R9.2; Zócalo 02 · E85) |
+| `GET /api/users/:id/access` (sesiones y celulares) | `users.view` | `users.cut` | Las sesiones y los celulares en la tarjeta son de «Cortar sesiones y huellas» (02 · R9.2, E85) |
 | La cuenta de sesiones de cada persona en `GET /api/users` | con la lista | solo con `users.cut` | Lo mismo: sin el permiso, la lista no la trae |
-| `POST /api/roles/:id/delete` | `409 system-role` con el Administrador | también con el Superadministrador | Zócalo 02 · R7.4, R7.15 |
+| `POST /api/roles/:id/delete` | `409 system-role` con el Administrador | también con el Superadministrador | 02 · R7.4, R7.15 |
 
 - **El filtro por rol** de Usuarios (R3.1) se ve con `roles.manage` (02 · R9.2). Los datos ya llegan con
   `GET /api/users`: el filtro lo arma el modelo solo si `can(person, 'roles.manage')`.
@@ -907,7 +904,7 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
   roles fijos (E87): `admin` y `seller` se pueden renombrar y cambiar, no borrar; `superadmin`, renombrar
   y sumar permisos, sin sacarle los `superadmin` (§ 25.5).
 
-### 25.5. Lo cerrado y el Superadministrador (Zócalo 02 · R7.14, R7.15, R7.11)
+### 25.5. Lo cerrado y el Superadministrador (02 · R7.14, R7.15, R7.11)
 
 Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en `roles/rules.ts`, puro:
 
@@ -915,7 +912,7 @@ Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en
   `superadmin`, duplicar uno que los tiene, darle a una persona un rol que los tiene (en la tarjeta, al
   autorizar y con `give`) pide tener ese permiso, además de `roles.manage`: si no, `403 { error:
   'forbidden', permission }` y no se guarda nada. En la aplicación, esas casillas y esos roles se ven
-  sin poder tocarse, con el porqué en «?» (Zócalo 02 · R7.14); al autorizar, el selector ofrece los que
+  sin poder tocarse, con el porqué en «?» (02 · R7.14); al autorizar, el selector ofrece los que
   se pueden dar (E83).
 - **El Superadministrador no se borra y no pierde lo suyo** (R7.15): borrarlo, `409 system-role`;
   destildarle un permiso `superadmin`, `409 superadmin-permissions`.
@@ -953,7 +950,7 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
 
 - **Más → Usuarios** es una opción de Más que exporta `users` (`moreOption`, frame.md § 7.1), con tres
   pestañas: Usuarios (`users.view`), Roles (`roles.manage`) y Quién hizo qué (`audit-log.view`, que
-  pone `audit-log`). Sin `roles.manage`, Usuarios y Quién hizo qué (Zócalo 02 · E81).
+  pone `audit-log`). Sin `roles.manage`, Usuarios y Quién hizo qué (02 · E81).
 - **Los modelos no cambian:** `modules/users/` (la lista, la tarjeta, autorizar, `roles/draft.ts`,
   `roles/search.ts`) y lo que muestran. **La vista** pasa a `views/v15/users/`, con las maquetas
   `docs/design/mockups/v15/desktop|phone/users/` y `…/roles/`, desde las piezas del kit (`ui/`). Lo que
@@ -1017,10 +1014,10 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
 
 ### 25.10. Lo que decidió Carlos
 
-- **El Superadministrador al pasar de la instalación de hoy** (Zócalo 02 · R7.4): se le da a quien quedó como
+- **El Superadministrador al pasar de la instalación de hoy** (02 · R7.4): se le da a quien quedó como
   primer Administrador en el comando de la instalación y sigue activo; si no queda, a los Administradores
   activos que ya entraron.
-- **R7.15 y el aviso del único Superadministrador** (Zócalo 02 · R7.11) tienen escenarios en el capítulo 02;
+- **R7.15 y el aviso del único Superadministrador** (02 · R7.11) tienen escenarios en el capítulo 02;
   las pruebas los nombran.
 
 ### 25.11. Tareas
@@ -1037,9 +1034,9 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 25.
     `registerFixedRole`, Vendedor desde el armado). Pruebas: 02 · E82, E84, E88, E101. Depende de 12 y de
     la respuesta de § 25.10.
 14. **Lo cerrado y el Superadministrador** en las rutas de roles y de personas (§ 25.5). Pruebas: 02 ·
-    E83; Zócalo 02 · E83; y las que nombran R7.15 y R7.11 (el único Superadministrador). Depende de 13.
+    E83; 02 · E83; y las que nombran R7.15 y R7.11 (el único Superadministrador). Depende de 13.
 15. **Los permisos nuevos en las rutas** (`holders`, `access`, la cuenta de sesiones) y el filtro por
-    rol. Pruebas: 02 · E86, E87; Zócalo 02 · E85. Depende de 12.
+    rol. Pruebas: 02 · E86, E87; 02 · E85. Depende de 12.
 16. **Las pantallas de Usuarios en la 1.5** (`views/v15/users/`, la opción de Más, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md)), con sus pruebas de captura en claro y oscuro, en el celular y la computadora. Depende de
     14, 15 y del marco (frame.md, tarea 7).
 

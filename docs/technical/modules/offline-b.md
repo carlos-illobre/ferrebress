@@ -1,6 +1,6 @@
 # Diseño técnico · 15b · Trabajar sin conexión (`offline`)
 
-Implementa la etapa b de [Zócalo 08](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/08-offline/rules.md)
+Implementa la etapa b de [15](../../chapters/15-offline/rules.md)
 (R4 a R14, E22 a E95) y lo que pone Ferrebress en el [capítulo 15](../../chapters/15-offline/rules.md)
 (R4, R6 a R11, E22 a E89). La etapa a (entrar sin conexión con la huella) está en
 [offline.md](offline.md), y esta la usa tal cual. Las pantallas son las de la 1.5 (`screens.md`, «15 ·
@@ -17,15 +17,15 @@ Decisiones nuevas: [ADR-103](../adr/ADR-103-offline-storage-encryption.md) (lo g
 
 | Qué | Reglas | Escenarios |
 |---|---|---|
-| Qué se puede hacer sin conexión, el tope de horas y lo gris | Zócalo 08 · R4; 15 · R4 | Zócalo 08 · E22 a E28; 15 · E22 a E26 |
-| La opción en el celular y en la computadora, bajar la copia | Zócalo 08 · R5 | Zócalo 08 · E29 a E34, E90, E91 |
-| Lo que se guarda: la copia, sus límites, el cifrado, ponerla al día, borrarla | Zócalo 08 · R6; 15 · R6 | Zócalo 08 · E35 a E43, E95; 15 · E35, E36, E43, E89 |
-| Mandar lo hecho: solo, en orden, una vez, con su hora y su prueba | Zócalo 08 · R7; 15 · R7 | Zócalo 08 · E44 a E54, E79, E86 a E89; 15 · E48, E50, E88 |
-| Lo que revisa el servidor y lo que no pasa | Zócalo 08 · R8, R9; 15 · R8, R9 | Zócalo 08 · E57 a E66, E81; 15 · E55, E56, E59, E61, E64, E65, E81 a E85 |
-| Lo que ve la persona: la luz, las marcas, el aviso, Configuración | Zócalo 08 · R10; 15 · R10 | Zócalo 08 · E67 a E71; 15 · E23, E70 |
-| La anomalía «Hecho sin conexión» y quién la decide | Zócalo 08 · R11; Zócalo 06 · R9.9; 15 · R11 | Zócalo 08 · E72 a E77; Zócalo 06 · E74 a E76, E81; 15 · E64, E65 |
-| Quién hizo qué y los números de Administración | Zócalo 08 · R12, R13 | Zócalo 08 · E77, E78 |
-| El núcleo y las extensiones | Zócalo 08 · R14 | E90 y E91 valen con el permiso; E92 a E94 no aplican (§ 13) |
+| Qué se puede hacer sin conexión, el tope de horas y lo gris | 15 · R4 | 15 · E22 a E28 |
+| La opción en el celular y en la computadora, bajar la copia | 15 · R5 | 15 · E29 a E34 |
+| Lo que se guarda: la copia, sus límites, el cifrado, ponerla al día, borrarla | 15 · R6 | 15 · E35 a E43, E96, E89 |
+| Mandar lo hecho: solo, en orden, una vez, con su hora y su prueba | 15 · R7 | 15 · E44 a E54, E79, E86 a E89 |
+| Lo que revisa el servidor y lo que no pasa | 15 · R8, R9 | 15 · E55 a E66, E81 a E85 |
+| Lo que ve la persona: la luz, las marcas, el aviso, Configuración | 15 · R10 | 15 · E67 a E71, E23 |
+| La anomalía «Hecho sin conexión» y quién la decide | 15 · R11; 06 · R9.9 | 15 · E72 a E77, E64, E65; 06 · E74 a E76, E81 |
+| Quién hizo qué y los números de Administración | 15 · R12, R13 | 15 · E77, E78 |
+| El núcleo y las extensiones | 15 · R14 | E90 y E91 valen con el permiso; E92 a E94 no aplican (§ 13) |
 
 **La idea técnica** (ADR-007, que esta etapa completa):
 
@@ -158,7 +158,7 @@ Todas en `src/server/modules/offline/routes.ts`. Zod estricto en todos los cuerp
 4. **La hora** (R7.6, § 7.4).
 5. **Quién, ahora** (R8.2, R9.1): persona dada de baja (`users`), celular denunciado (`sign-in`,
    `wasCut`), entrada sin conexión no confirmada (`sign-in`, `proofOf().confirmed`) o **sesión cortada**
-   (`proofOf().closedReason` es `revoked`: «Cerrar», «Cerrar todas» o «Se perdió un celular», Zócalo 02 ·
+   (`proofOf().closedReason` es `revoked`: «Cerrar», «Cerrar todas» o «Se perdió un celular», 02 ·
    R5.3, R5.4, R5.7; «Salir» o vencer no cuentan, 15 · R8.2, E103): **todo el envío** va a revisión con ese motivo (E62, E63,
    E66). **Pasado el tope de horas** (15 · R4.3, E104): si la hora resuelta pasa `offlineHours` desde
    `proofOf().lastUsedAt`, ese comando y los que siguen van a revisión con `past-hours`, aunque el
@@ -200,7 +200,7 @@ Todas en `src/server/modules/offline/routes.ts`. Zod estricto en todos los cuerp
   (§ 7.5). Unos 15 bytes por respuesta.
 - **Los ajustes** que usa el dispositivo sin conexión (los días de la copia vieja y las horas de la luz
   en rojo) viajan en la misma `w` solo cuando cambian: la aplicación los pide con `GET /api/offline/mine`
-  al ver un número distinto. Las horas para trabajar son las de entrar (Zócalo 06 · R21.1): el campo
+  al ver un número distinto. Las horas para trabajar son las de entrar (06 · R21.1): el campo
   `h` de `sign-in`, que pasa a ir también a la computadora con la opción prendida (§ 12).
 - **Ningún tema.** Lo hecho sale con `request` cuando vuelve la conexión; la copia, con `request`
   cuando la cabecera dice que cambió y hay Wi-Fi.
@@ -380,7 +380,7 @@ type OfflineCopyPartDef<Row> = {
 | `payments` | Ninguno: la cuenta del cobro viaja con la aplicación (`src/shared/payments/`) | Nada | [payments.md](payments.md), § 6 |
 
 - **El permiso al llegar lo controla `offline`** (§ 4, paso 6) para todos: lo de quien nunca lo tuvo se
-  rechaza y lo de quien lo perdió va a revisión (10 · R1.6; Zócalo 08 · R8.4). Los diseños de `sales` y
+  rechaza y lo de quien lo perdió va a revisión (10 · R1.6; 15 · R8.4). Los diseños de `sales` y
   `customers` lo nombran en su columna de revisión; la regla de su módulo no lo repite.
 - **Lo que es de cada persona** (las ventas propias de hoy) es una parte con `scope: 'person'` (§ 7.5);
   **lo que se vio** (las ventas abiertas en «Ventas del día», el conteo abierto) lo guarda la pantalla al
@@ -390,7 +390,7 @@ type OfflineCopyPartDef<Row> = {
 
 | Módulo | Comandos o parte | Lo que su regla al llegar hace | Diseño |
 |---|---|---|---|
-| `sales` | `sales.void`, `sales.correct`, `sales.exchange` (anular, corregir, cambiar) | Corregir o anular lo que otro tocó va a revisión con los dos lados (Zócalo 08 · R8.3, E57, E58); de dos correcciones de la misma venta, la que llega primero y la otra a revisión; el rechazo, lo que diga 10 | [sales-after-sale.md](sales-after-sale.md), § 6 |
+| `sales` | `sales.void`, `sales.correct`, `sales.exchange` (anular, corregir, cambiar) | Corregir o anular lo que otro tocó va a revisión con los dos lados (15 · R8.3, E57, E58); de dos correcciones de la misma venta, la que llega primero y la otra a revisión; el rechazo, lo que diga 10 | [sales-after-sale.md](sales-after-sale.md), § 6 |
 | `sales` | `sales.lost-sale` («No llevó», 15 · E85) | La de la ruta | [sales-quotes-orders.md](sales-quotes-orders.md), § 6 |
 | `catalog` | La parte `catalog.products`: lo que lista 15 · R6.2, sin costos, márgenes ni proveedor, con `offerEndsOn` y `regularSaleCents` (E143 de 08), sin combos, propios ni servicios, que van en la parte `catalog.own-products` con `need: 'price-lists.own'` (la regla de lectura del catálogo) | — | [catalog-c.md](catalog-c.md), § 10 |
 | `administration` | Los ajustes de Administración que usan esas pantallas (15 · R6.1): los medios de pago y los de Vender los baja `sales` | — | [sales.md](sales.md), § 6 |
@@ -442,14 +442,14 @@ textos, en `offline/texts.ts`, largos en la computadora y cortos en el celular.
 ## 9. Administración
 
 Dos ajustes en el registro (`src/shared/contracts/settings/offline.ts`, grupo «Sin conexión», `see` y
-`change`: `settings.change`), con su rango de Zócalo 06 · R21:
+`change`: `settings.change`), con su rango de 06 · R21:
 
 | `id` | Qué | De arranque | Rango |
 |---|---|---|---|
 | `offline.stale-days` | A los cuántos días una copia avisa que está vieja (R6.6) | 3 | 1 a 30 |
 | `offline.red-hours` | A las cuántas horas de algo sin mandar la luz se pone en rojo (R10.3) | 4 | 1 a 24 (E78) |
 
-Las horas para trabajar son `offlineHours` de hoy (Zócalo 06 · R21.1). `offline` no pone una pantalla
+Las horas para trabajar son `offlineHours` de hoy (06 · R21.1). `offline` no pone una pantalla
 en `administration.screens`: lo suyo se decide en Anomalías (§ 12).
 
 ## 10. Seguridad
@@ -516,7 +516,7 @@ Lo que baja y sube solo va en [mobile-data.md](../mobile-data.md).
   la cola con sus imágenes (el registro acepta `maxBytes` por comando: 3 MB para el suyo); sin la opción,
   su propia bandeja, que `sendPending()` manda después de la cola (offline.md, § 13).
 - **A `sign-in`** ([sign-in.md](sign-in.md), § 18.4): `offline` se lleva `sign-in/offline/` y el permiso
-  (offline.md, § 13), con las pruebas de Zócalo 01 · E50 y E51.
+  (offline.md, § 13), con las pruebas de 01 · E50 y E51.
 - **Al manual:** el capítulo «Sin conexión» (`offline`), con el ícono `cloud-off`.
 - **A la caja** ([business-overview-cash.md](business-overview-cash.md), § 11): los dos comandos entran
   por el registro tal cual; el aviso de «tu cierre llegó» con `notify`; el cierre que chocó con otro,
@@ -555,23 +555,23 @@ Lo que baja y sube solo va en [mobile-data.md](../mobile-data.md).
 
 ## 13. Escenarios y pruebas
 
-Cada prueba nombra su escenario: `offline-E44` los de Zócalo 08 y `offline-15-E55` los de Ferrebress.
+Cada prueba nombra su escenario: `offline-E44` los de 15 y `offline-15-E55` los de Ferrebress.
 
 | Escenarios | Prueba |
 |---|---|
-| Zócalo 08 · E22 a E28; 15 · E22 a E26 | Unitarias de `useOfflineWindow` con el reloj falso y del registro del marco con la red cortada |
-| Zócalo 08 · E29 a E34, E90, E91 | De la sección de Configuración, con `dryRun` y el estado de la red simulado; E90 y E91 con el permiso `offline.work` quitado y puesto |
-| Zócalo 08 · E35, E36, E95; 15 · E35, E36, E89 | La prueba de privacidad de cada parte (§ 7.5), con una persona con «Ver costos» |
-| Zócalo 08 · E37 a E40, E43; 15 · E43 | Unitarias de la puesta al día por cubetas con Wi-Fi, datos y sin lugar; la ruta con `dryRun` |
-| Zócalo 08 · E41, E80 | De `sealed-store` (ADR-103): sin la llave no se lee nada; en la computadora, con la clave del servidor |
-| Zócalo 08 · E42 | Apagar con cosas sin mandar |
-| Zócalo 08 · E44 a E47, E51 a E54 | Unitarias de `sendPending` con la cola; la ruta, con el mismo comando dos veces y con otra huella |
-| Zócalo 08 · E48, E49, E79, E86, E87; 15 · E48 | Unitarias de `resolveMadeAt` y de la ruta con la hora de llegada falsa |
-| Zócalo 08 · E57, E58, E60 a E62; 15 · E61 | La ruta, con un módulo de prueba que choca, firmas de verdad y una sin firma |
-| Zócalo 08 · E63 a E66, E81; 15 · E64, E65, E81 | La ruta y las de revisión, con la persona dada de baja, el celular denunciado y el permiso quitado |
-| Zócalo 08 · E67 a E71; 15 · E23, E70 | De `useOfflineStatus`, `useOfflineMarks` y `useOfflineNotices` |
-| Zócalo 08 · E72 a E78; Zócalo 06 · E74 a E76, E81 | Las rutas de revisión y la tarjeta; E78, del registro de ajustes |
-| Zócalo 08 · E88, E89; 15 · E88 | Del vínculo con un `peer` de prueba |
+| 15 · E22 a E28 | Unitarias de `useOfflineWindow` con el reloj falso y del registro del marco con la red cortada |
+| 15 · E29 a E34 | De la sección de Configuración, con `dryRun` y el estado de la red simulado; E90 y E91 con el permiso `offline.work` quitado y puesto |
+| 15 · E35, E36, E96, E89 | La prueba de privacidad de cada parte (§ 7.5), con una persona con «Ver costos» |
+| 15 · E37 a E40, E43 | Unitarias de la puesta al día por cubetas con Wi-Fi, datos y sin lugar; la ruta con `dryRun` |
+| 15 · E41, E80 | De `sealed-store` (ADR-103): sin la llave no se lee nada; en la computadora, con la clave del servidor |
+| 15 · E42 | Apagar con cosas sin mandar |
+| 15 · E44 a E47, E51 a E54 | Unitarias de `sendPending` con la cola; la ruta, con el mismo comando dos veces y con otra huella |
+| 15 · E48, E49, E79, E86, E87 | Unitarias de `resolveMadeAt` y de la ruta con la hora de llegada falsa |
+| 15 · E57, E58, E60 a E62 | La ruta, con un módulo de prueba que choca, firmas de verdad y una sin firma |
+| 15 · E63 a E66, E81 | La ruta y las de revisión, con la persona dada de baja, el celular denunciado y el permiso quitado |
+| 15 · E67 a E71, E23 | De `useOfflineStatus`, `useOfflineMarks` y `useOfflineNotices` |
+| 15 · E72 a E78; 06 · E74 a E76, E81 | Las rutas de revisión y la tarjeta; E78, del registro de ajustes |
+| 15 · E88, E89 | Del vínculo con un `peer` de prueba |
 | 15 · E50, E55, E56, E59, E82 a E84 | Las escriben `sales` (S14), `customers` (CL13) y `stock-counts` (tarea 10) con su comando, sobre el módulo de prueba de esta |
 | 15 · E85 | La escribe `sales` con «No llevó» ([sales-quotes-orders.md](sales-quotes-orders.md)) |
 | 15 · E103, E104 | La ruta con una sesión cortada (y una cerrada con «Salir», que pasa) y con un comando hecho después del tope de horas |
@@ -579,9 +579,8 @@ Cada prueba nombra su escenario: `offline-E44` los de Zócalo 08 y `offline-15-E
 | De punta a punta (se le justifica a Carlos antes) | Vender sin conexión en el celular, volver la red y ver que llega una vez; rechazar desde Anomalías y ver el aviso |
 | Pantallas | Capturas de la sección, la luz en rojo, el aviso, la tarjeta del envío y «Sin mandar» en una lista, en claro y oscuro |
 
-**No aplican:** Zócalo 08 · E92 a E94 (desinstalar «Sin conexión»): en Ferrebress no hay extensiones,
-la etapa b es parte del monolito y «Sin conexión» es el permiso `offline.work` (arquitectura). E90 y
-E91 se prueban como quitar y dar ese permiso.
+**El permiso:** la etapa b es parte de la aplicación y «Sin conexión» es el permiso `offline.work`
+(arquitectura); se prueba quitándolo y dándolo.
 
 ## 14. Tareas
 
@@ -624,7 +623,7 @@ E91 se prueban como quitar y dar ese permiso.
 3. **El cierre de caja que chocó con otro** tiene solo «Rechazar» o «Visto» (el dinero queda como diferencia,
    R11.5), con el porqué a la vista, y se le avisa a quien cerró: su comando no tiene `accept` (§ 7.2).
 4. **Dos correcciones de lo mismo:** se aplica la que llega primero y la otra va a revisión con los dos lados.
-   Zócalo 08 · R8.3 y E58 se reescriben en Ferrebress con ese número.
+   15 · R8.3 y E58 se reescriben en Ferrebress con ese número.
 5. **La computadora que se recarga sin conexión** sigue andando mientras no se cierre la pestaña: la clave
    va en `sessionStorage`.
 6. **Lo que llega más de 30 días después** de cerrada su sesión se rechaza y se avisa a quien lo mandó

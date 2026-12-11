@@ -144,7 +144,7 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 | `pages.ts` | `openProduct` no navega con un identificador que no es un UUID: se pega a la dirección |
 | `products/use-products.ts` | La marca de lo leído, la página recién llegada de lo pedido ahora y `useReconnect` |
 | `products/assign.ts` | Nuevo, sin tecnología: qué pasa con un código según `byCode` (abrir la ficha, la lista o el aviso), el texto del aviso y el esquema del modo de cargarlo |
-| `texts.ts` | Los textos nuevos: el corto a la vista y el largo en su «?» (Zócalo 00 · R3.2) |
+| `texts.ts` | Los textos nuevos: el corto a la vista y el largo en su «?» (00 · R3.2) |
 | `shortcuts/` | Alt + E y Alt + K |
 | `scanner/` | Nuevo, la parte del catálogo del lector: sus lugares (la búsqueda y la caja del código de un producto). Se piden con `scanner.open` de la plataforma |
 
@@ -194,7 +194,7 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 - **Sin el permiso,** el código y los repetidos se ven, y la caja, «Escanear el código» y «Sacar el
   código» no están (R4.2); «Cargarlo a un producto» tampoco.
 
-## 5. La aplicación: el lector (Zócalo 03 · R9)
+## 5. La aplicación: el lector (03 · R9)
 
 ### La cámara, `platform/camera/scan.ts`
 
@@ -251,7 +251,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
   onCode }`. Un `answer` del otro se usa solo si trae ese `nonce`; se usa una vez y cierra el pedido.
   Un `answer` viejo, de otro pedido o de otra pantalla, no hace nada, y uno que llega con el vínculo
   sin conectar (`scannerPeer` distinto de `connected`) tampoco: un celular cortado como perdido que
-  todavía espeja (Zócalo 03 · E39b) no elige el código. Los pedidos del otro que este lado ya contestó o
+  todavía espeja (03 · E39b) no elige el código. Los pedidos del otro que este lado ya contestó o
   cerró no se vuelven a mostrar.
 - **Cerrar** (la ×, Esc o «Cancelar»): quien pidió pone `ask` en nada; el otro, `cancel` con ese
   `nonce`, y quien pidió cierra al verlo. **Cambiar de pantalla** cierra el pedido propio y el del
@@ -354,7 +354,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
     espejo (§ 5): el otro dispositivo no puede hacer que se guarde un código que nadie pidió, ni en
     otro producto que el del pedido. Lo que contesta el otro, y el modo de cargarlo que deja, se usan
     solo con el vínculo conectado: en los minutos que un celular cortado por perdido sigue espejando
-    (Zócalo 03 · E39b), no deja cargar nada;
+    (03 · E39b), no deja cargar nada;
   - los identificadores que abren una ficha (`byCodeId`, `byCodeGone.id`) tienen que ser UUID, y
     `openProduct` no navega con otra cosa: un `../` no lleva a otra pantalla;
   - «Deshacer» hacia la lista (`fromList`) pone el código que el servidor tiene guardado de la lista:
@@ -400,7 +400,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 | E48 | El modelo sin conexión: lo leído queda escrito y, al volver (`useReconnect`), se pide solo y abre la ficha |
 | E49 | La ruta sin el permiso: `403`, nada cambia, queda rechazado |
 | E50 | La auditoría del cambio y su texto en Quién hizo qué |
-| Zócalo 03 · E47 a E58 | `scannerView` en cada estado; el lector con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, cerrar justo cuando el otro contesta (no se usa), un `answer` que llega en la pantalla siguiente (no se usa), el pedido que espera y llega al conectar, sin el vínculo; `camera/scan.ts` con los formatos, el respaldo de ZXing, la doble lectura de Code 39, la pestaña oculta y el tope de tiempo |
+| 03 · E47 a E58 | `scannerView` en cada estado; el lector con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, cerrar justo cuando el otro contesta (no se usa), un `answer` que llega en la pantalla siguiente (no se usa), el pedido que espera y llega al conectar, sin el vínculo; `camera/scan.ts` con los formatos, el respaldo de ZXing, la doble lectura de Code 39, la pestaña oculta y el tope de tiempo |
 | Otros | `codeForms` y la búsqueda exacta con sus formas («07» no trae los UPC-A); «Dados de baja» encuentra por código de barras; la vista previa de una lista con un código a mano; el modo de cargarlo con `409` y sin conexión; `newer()` con otro código |
 | Seguridad | Un código fuera de R7.1 no llega a la base; un `before` de más de 64 da `400`; un `scanner` sin su forma no entra; un `code` para un pedido que este lado no hizo, o con otro `nonce`, no se usa; elegir otro producto con el lector abierto lo cierra; un pedido de la computadora no prende la cámara sin el toque; después de cerrar, ZXing no avisa nada y no queda leyendo; lo leído con caracteres de control, U+202E o de otro formato no entra; `catalog.assign` con un código fuera de R7.1 no entra; `codeForms` con dígitos que no son 0 a 9; `fromList` pone el de la lista y no el que manda el cliente |
 | Capturas | La ficha con su código y un repetido; el lector en la computadora sin el celular; «Ningún producto tiene el código»; el modo de cargarlo; en el celular, el lector sin permiso para la cámara (`blocked`, con cómo darlo) y la pregunta de volver a abrirla (`asked`), con `getUserMedia` reemplazado. La cámara con video y los estados de la computadora con el celular vinculado (`remote`, `waiting`, `paused`) necesitan una cámara o un vínculo de verdad: se prueban con sus pruebas de la vista |
@@ -426,17 +426,17 @@ Carlos antes de escribirlas.
 1. **UPC-A y EAN-13 son el mismo código** al buscar uno entero (§ 2; R3.2, E51).
 2. **El código de un dado de baja** dice «Lo tiene <descripción>, dado de baja», con un acceso a su
    ficha, y no ofrece cargarlo (§ 3; R7.5, E52).
-3. **Con el espejo en pausa,** el lector dice «El espejo está en pausa» con «Reanudar» (§ 5; Zócalo 03 · R9.6,
+3. **Con el espejo en pausa,** el lector dice «El espejo está en pausa» con «Reanudar» (§ 5; 03 · R9.6,
    E56).
 4. **El límite de R7.1 es para los códigos cargados a mano;** los de las listas quedan como vienen.
 5. **Al cargar un código a mano se le sacan los signos** (`barcodeOf`, § 2; R7.1, E53).
 6. **Los topes del lector:** la cámara se apaga a los 2 minutos sin leer y un pedido que espera se
-   cierra a los 10 (§ 5; 03 · R9.2, Zócalo 03 · R9.6, E57, E58).
+   cierra a los 10 (§ 5; 03 · R9.2, R9.6, E57, E58).
 7. **Cargar a mano el mismo código que trae la lista lo deja a mano** (§ 3; R7.3).
 8. **Una lista sin la columna del código no toca los códigos;** una celda vacía, sí (§ 3; 08 · R7.3,
    E54).
 9. **Lo que contesta el otro dispositivo, y el modo de cargarlo que deja, se usan solo con el vínculo
-   conectado** (§ 5 y § 8; Zócalo 03 · R9.5).
+   conectado** (§ 5 y § 8; 03 · R9.5).
 10. **Si la pestaña se oculta, la cámara se apaga y el pedido sigue,** con «Abrir la cámara» para
     volver a prenderla (§ 5; 03 · R9.2).
 11. **La sección del código va debajo de la descripción,** antes del precio (§ 4).

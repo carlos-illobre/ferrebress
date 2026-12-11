@@ -216,7 +216,7 @@ Frena.**
   paso 8, una entrada firmada dentro del plazo se confirma aunque llegue tarde. Hay que decir qué ve
   la persona.
 
-**1.9 · La versión nueva (§ 5, § 7; Zócalo 00 · R5; R2.6) — Mejora importante.**
+**1.9 · La versión nueva (§ 5, § 7; 00 · R5; R2.6) — Mejora importante.**
 - Si la confirmación recibe `update-required` (426), no es un rechazo: lo pendiente se guarda, se
   actualiza la aplicación y se manda con la versión nueva (1.4).
 - Lo guardado (el permiso y la entrada pendiente) tiene que poder leerlo la versión siguiente: decir
@@ -229,7 +229,7 @@ Frena.**
   no está. Si va en el arranque, suma al tope de 60 KB.
 
 **1.10 · El mensaje de no autorizada (§ 4, «Si algo falla»; R3.2, E16) — Mejora.**
-R3.2 dice que, dada de baja, «dice lo mismo que una no autorizada (Zócalo 01 · R1.3)», que lleva el correo
+R3.2 dice que, dada de baja, «dice lo mismo que una no autorizada (01 · R1.3)», que lleva el correo
 («Esta cuenta (nombre@gmail.com)…»). El celular guarda nombre y rol, no el correo. La respuesta
 `not-authorized` de la confirmación tiene que traerlo, como dice el § 4 del 01; como va después de
 verificar la firma (paso 5), solo lo recibe quien tiene la huella.
@@ -240,7 +240,7 @@ otra persona (una sesión vencida), R3.4 pide descartar lo de la otra. Eso lo ha
 Decir que la entrada sin conexión pasa por el mismo camino (sin la parte de la versión nueva, que
 sin red no aplica), así no se escribe dos veces.
 
-**1.12 · «Hasta el martes 9:40» (R2.1; 00 · R8.4 y Zócalo 00 · R8.5) — Mejora.**
+**1.12 · «Hasta el martes 9:40» (R2.1; 00 · R8.4 y R8.5) — Mejora.**
 R8.4 dice que las horas se muestran en la zona del negocio, que fija un Administrador; R8.5, que la
 persona elige el formato. El diseño no dice en qué zona ni con qué formato se arma el aviso, ni qué
 dice si el plazo vence hoy («hoy 9:40» o «el martes 9:40»). Como mucho son 24 horas, vale decidirlo.

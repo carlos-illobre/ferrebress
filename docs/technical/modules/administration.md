@@ -1,7 +1,7 @@
 # Diseño técnico · 06 · Administración (`administration`), etapa a: ajustes para todos
 
 Implementa la etapa a del [capítulo 06](../../chapters/06-administration/rules.md): R1 a R7, con sus
-escenarios E01 a E40, y lo que trae en 00 · R8.4, Zócalo 01 · R3.2 y Zócalo 03 · R2.2. La pantalla aprobada es
+escenarios E01 a E40, y lo que trae en 00 · R8.4, 01 · R3.2 y 03 · R2.2. La pantalla aprobada es
 [`mockups/administration-settings/final/`](../../design/mockups/administration-settings/final/).
 Corregido con sus dos revisiones ([diseño](administration-design-review.md),
 [seguridad](administration-security-review.md)); lo que decidió Carlos está en § 12.
@@ -86,8 +86,8 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
   contrato (`constructor` o `__proto__` no son claves). El cuerpo se valida estricto: sin campos de más,
   `version` entera de 0 a 2.147.483.647 y `value` con la forma de esa clave.
 - **Si puede cambiarlos** la pantalla lo sabe por los permisos de la sesión (`can`), que ya tiene y que se
-  ponen al día solos cuando cambian (Zócalo 02 · R7.8). El `GET` no lo dice.
-- **Quién lo tiene** (Zócalo 06 · R1.2, E02; 06 · R1.2, E113): la pantalla pide `GET
+  ponen al día solos cuando cambian (02 · R7.8). El `GET` no lo dice.
+- **Quién lo tiene** (06 · R1.2, E02, E113): la pantalla pide `GET
   /api/permissions/settings.change/roles` (diseño de 02, § 25.4), con sesión y sin permiso, que da solo los
   nombres de los roles (`{ roles: string[] }`). Sin «Ver las personas» no se rechaza ni se anota nada; los
   nombres de las personas siguen en `holders`, que pide «Ver las personas».
@@ -137,7 +137,7 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
 
 - **`sign-in`:**
   - `closedReasonOf`, `isOpen`, la limpieza diaria y las listas de sesiones abiertas leen los dos tiempos
-    de la fachada de `administration` en lugar de su `settings.ts` (Zócalo 01 · R3.2).
+    de la fachada de `administration` en lugar de su `settings.ts` (01 · R3.2).
   - La cookie de la sesión dura lo que la opción más larga de `sessionMax` en el contrato (hoy, 24 horas):
     el servidor es quien cierra la sesión. Si la cookie durara el tope de ese momento, subir el tope no
     alargaría las sesiones abiertas (E36).
@@ -145,21 +145,21 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
   - **La entrada (R11):** `sign-in` recibe los ajustes de ahora (`settings()`, que reemplaza a los dos
     tiempos de la sesión) y arma sus límites en cada intento (`ctx.entry`), así un cambio vale desde el
     próximo (R11.4); la ventana sigue fija (un minuto, una hora). Cada intento cuenta primero por
-    dirección, con un tope fijo de 60 por minuto (Zócalo 01 · R2.9), y después por dispositivo, con el número de
+    dirección, con un tope fijo de 60 por minuto (01 · R2.9), y después por dispositivo, con el número de
     Administración. La ventana de entrar sin conexión del servidor (`offline.windowMs`)
-    también sale de ahí, con `offlineHours`, al confirmar una entrada (Zócalo 08 · R3): si bajó mientras el
+    también sale de ahí, con `offlineHours`, al confirmar una entrada (15 · R3): si bajó mientras el
     celular estaba sin conexión, la confirmación usa la de ahora y una entrada pasada de ese plazo se
     cierra, como cualquier entrada que no se puede confirmar (E57).
   - **Las horas sin conexión viajan en la cabecera `X-Ferrebress`** (campo `h`), en cada respuesta a un
     celular con sesión: así llegan con su próximo pedido, también con la aplicación abierta todo el día
     (R11.4). El celular las guarda junto a su último contacto, en el mismo momento, y decide con ellas
-    si deja entrar sin conexión (Zócalo 08 · R2.2). Un contacto guardado sin horas usa 4, las más cortas de
+    si deja entrar sin conexión (15 · R2.2). Un contacto guardado sin horas usa 4, las más cortas de
     la lista: es lo más seguro.
 - **`device-link`:**
   - `viewOf`, la limpieza diaria y la comprobación de cada contacto (`pairingOf`, `stillPaired`) leen
     `pairingDays` de la fachada.
   - **En cada contacto,** si `mirroredAt + días` ya pasó, el vínculo se termina como vencido, por el mismo
-    camino que la limpieza (Zócalo 03 · R2.3, 03 · R7.3, Zócalo 03 · E39). Así un vínculo no vive más que su plazo, también con
+    camino que la limpieza (03 · R2.3, R7.3, 03 · E39). Así un vínculo no vive más que su plazo, también con
     1 día.
   - Antes de limpiar, la limpieza escribe lo espejado que quedó en memoria, como hace `sign-in`.
 - **`users`:** nada; el permiso nuevo se le suma solo al rol Administrador al arrancar (02 · R7.4).
@@ -196,7 +196,7 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
 |---|---|
 | `index.ts` | La opción de Más (ya está en el menú, sin dirección: se le suma) |
 | `api.ts` | Las tres llamadas |
-| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (Zócalo 00 · R3.2) |
+| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (00 · R3.2) |
 | `useAdministration.ts` | Los ajustes, el ajuste elegido, guardar, deshacer, el choque con otro, la confirmación |
 | `preview.ts` | Lo que muestra cada opción antes de tocarla (el día de mostrador, el calendario del vínculo): cuentas puras, sin pedidos |
 | `screens/Administration/` | La lista, el panel del ajuste elegido y la confirmación, con su CSS |
@@ -342,13 +342,13 @@ donde esta lo cambia.
 
 | Reglas | Escenarios |
 |---|---|
-| Los grupos de Ferrebress antes de los de Zócalo, unos 60 ajustes en 12 grupos (06 · R1.3) | 06 · E96, E103 |
-| La versión simplificada y «Administración completa» (Zócalo 06 · R23.1 a R23.4, R23.9; 06 · R23.1, R23.4, R23.6) | Zócalo 06 · E100, E101, E103, E107; 06 · E100, E101, E106, E107 |
+| Los grupos de la ferretería antes de los genéricos, unos 60 ajustes en 12 grupos (06 · R1.3) | 06 · E96, E103 |
+| La versión simplificada y «Administración completa» (06 · R23.1 a R23.4, R23.9, R23.6) | 06 · E100, E101, E103, E107, E106 |
 | Lo que solo cambia el Superadministrador (06 · R1.4) | 06 · E68 (lo prueba `sales`, dueño del certificado) |
 | Los que piden confirmación: el redondeo y la cotización del dólar (06 · R2.1) | 06 · E18 a E22, E41, E64 a E66 |
 | Los ajustes sin valor hasta que se cargan (06 · E67) | 06 · E67 |
-| Las pantallas que suman otros, con su acceso directo (06 · R1.10; Zócalo 06 · R23.5, R23.7) | Zócalo 06 · E97, E104, E105; 06 · E97 |
-| El celular, las letras y los rangos cortos (Zócalo 06 · R1) | Zócalo 06 · E91, E92, E95; 06 · E91 |
+| Las pantallas que suman otros, con su acceso directo (06 · R1.10, R13.20, R23.7) | 06 · E97, E104, E105 |
+| El celular, las letras y los rangos cortos (06 · R1) | 06 · E91, E92, E95 |
 
 Los escenarios de cada ajuste (sus rangos, como 06 · E42 a E44, E60, E61, E69 a E72, E78 a E80, y lo que
 hace al cambiar) los prueba el módulo dueño del ajuste.
@@ -369,7 +369,7 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   `settings/catalog.ts`; `sessionIdle`, `sessionMax`, `offlineHours` y los intentos a `settings/sign-in.ts`;
   `pairingDays` a `settings/device-link.ts`; los de las listas a `settings/price-lists.ts`; `photoMaxMb` a
   `settings/catalog.ts`. `settings/administration.ts` queda con lo genérico propio (la hora de actualizar
-  el servidor, Zócalo 06 · E108, si la diseña G7 con los procesos).
+  el servidor, 06 · E108, si la diseña G7 con los procesos).
 - **El registro es genérico** (`createSettingRegistry`, en `src/shared/contracts/settings/setting-registry/`):
   junta los `SettingDef` de cada módulo y falla al arrancar con una clave o un grupo repetidos, un grupo
   que no existe, un `initial` que no cumple su `schema` o un `schema` de objeto que no es estricto. El
@@ -381,7 +381,7 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 - **Los grupos** (`SettingGroupDef { id, name, letter, listed? }`; `letter` es la tecla del grupo en la
   maqueta y el orden es el de la lista) están en `src/shared/assembly/settings.ts`:
   los ocho de Ferrebress (los precios, las listas de precios, vender, la factura, el depósito, las
-  compras, los clientes, y la caja y el negocio) antes de los cuatro de Zócalo (el negocio, el acceso, sin
+  compras, los clientes, y la caja y el negocio) antes de los cuatro genéricos (el negocio, el acceso, sin
   conexión, y mejoras y errores y procesos) (06 · R1.3). El grupo `ai` no se lista: lo muestra la pantalla
   IA ([diseño de `ai`](ai.md), ADR-050): su grupo lleva `listed: false`. Al arrancar se valida que cada clave es única, que cada grupo
   existe y que cada valor guardado cumple su `schema` (§ 2).
@@ -390,7 +390,7 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 
 | Ruta | Cambia |
 |---|---|
-| `GET /api/administration` | Devuelve solo los ajustes que la persona ve: `can(person, def.see)` y, si `edition` es `full`, también `administration.full` (06 · R23.4). Sigue sin pedir un permiso para entrar (Zócalo 06 · R1.2): sin ningún ajuste visible, devuelve la zona horaria y los grupos vacíos no van |
+| `GET /api/administration` | Devuelve solo los ajustes que la persona ve: `can(person, def.see)` y, si `edition` es `full`, también `administration.full` (06 · R23.4). Sigue sin pedir un permiso para entrar (06 · R1.2): sin ningún ajuste visible, devuelve la zona horaria y los grupos vacíos no van |
 | `POST /api/administration/settings/:key` | Pide `def.change` y, si `edition` es `full`, `administration.full`; si `reauth`, además la confirmación reciente (`confirmed`, como Usuarios); `403` con el permiso que falta, anotado. Un ajuste que la persona no ve da `404`, igual que uno que no existe, y el intento queda como `administration.rejected` (`reason: 'not-visible'`), una vez por ventana y por persona; una clave inventada no se anota (06 · R23.4, E114) |
 | Confirmar | Un ajuste con `confirm` sin `confirmed` da `409 confirm-prices` con cuántos precios cambian (los dos que confirman, el redondeo y la cotización, cambian precios); con el número visto, el dueño aplica dentro de la misma transacción; si ya no es el de ahora, vuelve a preguntar (E41). Sin su dueño, `503 setting-unavailable` |
 | `POST /api/administration/business/logo` | Sube el logo de los datos del negocio (abajo, § 13.10); pide lo que pide cambiar `business` |
@@ -422,13 +422,13 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 
 - **La vista 1.5** (`views/v15/administration/`), con el modelo de hoy, que no cambia de reglas:
   - en la computadora, la lista de los grupos a la izquierda y los ajustes del elegido a la derecha, cada
-    uno con su rango corto («1 a 365», Zócalo 06 · E95); Alt + G y la letra del grupo, sola, lleva a ese
+    uno con su rango corto («1 a 365», 06 · E95); Alt + G y la letra del grupo, sola, lleva a ese
     grupo y ↑ ↓ recorren sus ajustes (E92);
   - en el celular, la lista de los grupos; tocar uno abre una página con solo sus ajustes y «‹ Atrás»
-    (Zócalo y 06 · E91);
+    (06 · E91);
   - arriba, **los accesos directos** (`admin-jump`, la pieza de la maqueta): Anomalías con su número (solo
     con `anomalies.review`), IA, IA conectadas, Archivos de listas y Lectores, cada uno solo con su `need`
-    (06 · E97, E100, E106; Zócalo 06 · E104, E105). Desde cualquiera de esas pantallas se vuelve igual a
+    (06 · E97, E100, E106, E104, E105). Desde cualquiera de esas pantallas se vuelve igual a
     los ajustes y a las demás (E97).
 - **Las pantallas de otros** se registran en el lugar `administration.screens` (`{ id, need, title,
   screen, jump?, count? }`: `jump` la pone entre los accesos directos y `count` dice qué campo de la
@@ -525,7 +525,7 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
    existe o un valor guardado inválido no dejan arrancar; los valores guardados de hoy siguen. Depende de
    nada.
 2. **El servidor:** `GET` filtrado por `see` y la edición, `POST` con `change`, `full` y `reauth`,
-   `SettingConfirmations` en lugar de `PriceRecalculator`, el evento. Pruebas: Zócalo 06 · E100, E101, E107
+   `SettingConfirmations` en lugar de `PriceRecalculator`, el evento. Pruebas: 06 · E100, E101, E107
    y 06 · E100, E101, E107 (lo que no se ve vale igual y vuelve a verse con el permiso); un ajuste `full`
    no viaja sin el permiso y su `POST` da `404` anotado (E114); `reauth` sin confirmación; el evento sale solo
    después de confirmar; E18 a E22 y E41 con el puerto de mentira. Depende de 1 y del paso `reauth`

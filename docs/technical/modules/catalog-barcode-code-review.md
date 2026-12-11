@@ -21,7 +21,7 @@ ni nada en un navegador con cámara: lo que depende de eso está dicho como no c
 |---|---|---|
 | 1 | La hoja del lector, montada en el marco, importa el modelo del vínculo: sin la capa del vínculo la aplicación no compila, y el diseño dice que sin el vínculo el lector sigue | Frena |
 | 2 | `price_lists.list_rows.barcode_read` y la migración `005-barcode-read` no están en ningún documento | Frena (solo documentación) |
-| 3 | Zócalo 03 · E48, E51 y E57 sin una prueba que los nombre; de E57, «el lector se cierra» no se prueba; de E56, la segunda mitad tampoco | Frena (barato) |
+| 3 | 03 · E48, E51 y E57 sin una prueba que los nombre; de E57, «el lector se cierra» no se prueba; de E56, la segunda mitad tampoco | Frena (barato) |
 | 4 | El diseño aprobado se cambió en el paso 6 (el modelo de la hoja, la caja vacía, las capturas, la dirección): falta que Carlos lo vea | Frena (solo avisar) |
 | 5 | Con el modo de cargarlo abierto, «Escanear» abre el lector y lo leído se tira sin decir nada | Mejora (regla inventada) |
 | 6 | Ocultar la pestaña en el celular cierra el pedido de la computadora (manda `cancel`) | Mejora (regla inventada) |
@@ -49,10 +49,10 @@ servidor de mentira (`products/read.test.tsx`, `product/barcode.test.tsx`). E40 
 servidor, que es donde viven. E55 se prueba en el índice y en la ruta; en la aplicación no hay una
 prueba con un filtro puesto, pero `outcomeOf` no mira los filtros, así que sale igual.
 
-**Zócalo 03 · E47, E49, E50, E52 a E56, E58:** con su prueba (`platform/scanner/scanner.test.ts`,
+**03 · E47, E49, E50, E52 a E56, E58:** con su prueba (`platform/scanner/scanner.test.ts`,
 `view.test.ts`, `views/basic/ui/scanner/Scanner.test.tsx`).
 
-### 3. Zócalo 03 · E48, E51 y E57 sin una prueba que los nombre · Frena (barato)
+### 3. 03 · E48, E51 y E57 sin una prueba que los nombre · Frena (barato)
 
 - **E48** (un QR no se toma): lo comprueban `platform/camera/accept.test.ts:5` y
   `camera/scanner.test.ts:64`, que se llaman `device-link-R9.1`. Falta nombrarlo.

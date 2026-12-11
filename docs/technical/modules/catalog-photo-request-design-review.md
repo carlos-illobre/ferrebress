@@ -55,15 +55,15 @@ del navegador del teléfono está marcado así.
 
 | Escenario | Cómo lo cubre el diseño | Estado |
 |---|---|---|
-| Zócalo 03 · E59 | `ask` en el valor de la computadora; vista `asked` en el celular, `remote` en la computadora | Cubierto, salvo el punto 7 (una descripción larga) |
-| Zócalo 03 · E60 | El celular achica, escribe `sending`, manda con `peerFiles.send`; `got` da el avance; `onPhoto` y `ask` en nada | **No cubierto como está:** puntos 1, 2, 3 y 4 |
+| 03 · E59 | `ask` en el valor de la computadora; vista `asked` en el celular, `remote` en la computadora | Cubierto, salvo el punto 7 (una descripción larga) |
+| 03 · E60 | El celular achica, escribe `sending`, manda con `peerFiles.send`; `got` da el avance; `onPhoto` y `ask` en nada | **No cubierto como está:** puntos 1, 2, 3 y 4 |
 | 03 · E61 | Partes por `POST /api/device-link/relay`, en orden | **No cubierto como está:** puntos 1 y 4 |
-| Zócalo 03 · E62 | `shrink.ts` mira las firmas; estado `refused` | Cubierto (punto 18 para no repetir) |
-| Zócalo 03 · E63 | `failed` del que pide tras el corte o 20 s | **A medias:** el celular no se entera (punto 5) |
-| Zócalo 03 · E64 | `ask` en nada o `cancel` con el `nonce` | Cubierto; el `cancel` escrito sin conexión se pierde (punto 3) |
-| Zócalo 03 · E65 | `otherDevice` en `away`, vista `waiting`, vencimiento a los 10 minutos | Cubierto |
-| Zócalo 03 · E66 | `otherDevice` en `unlinked`, vista `unlinked` | A medias: «deja elegir un archivo» depende de si la hoja tapa la ficha (punto 10) |
-| Zócalo 03 · E67 | El `ask` vuelve con la foto del espejo | Cubierto (el pedido se vuelve a mostrar); lo que pasa después, punto 2 |
+| 03 · E62 | `shrink.ts` mira las firmas; estado `refused` | Cubierto (punto 18 para no repetir) |
+| 03 · E63 | `failed` del que pide tras el corte o 20 s | **A medias:** el celular no se entera (punto 5) |
+| 03 · E64 | `ask` en nada o `cancel` con el `nonce` | Cubierto; el `cancel` escrito sin conexión se pierde (punto 3) |
+| 03 · E65 | `otherDevice` en `away`, vista `waiting`, vencimiento a los 10 minutos | Cubierto |
+| 03 · E66 | `otherDevice` en `unlinked`, vista `unlinked` | A medias: «deja elegir un archivo» depende de si la hoja tapa la ficha (punto 10) |
+| 03 · E67 | El `ask` vuelve con la foto del espejo | Cubierto (el pedido se vuelve a mostrar); lo que pasa después, punto 2 |
 | 07 · E71 | `fromPhone` en `photoActions`, `startUpload(target, file)` | Cubierto si se resuelven 1 a 4 |
 | 07 · E72 | La dirección cambia y cierra el pedido | Cubierto en la computadora |
 | 07 · E73 | La foto en camino sigue y `startUpload` nombra el producto | **No cubierto como está:** punto 6; además punto 10 |

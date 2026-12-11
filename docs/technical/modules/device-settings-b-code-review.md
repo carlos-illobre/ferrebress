@@ -1,10 +1,10 @@
 # Revisión del código · 04 · Configuración del dispositivo (`device-settings`), etapa b: lo mío
 
 Paso 7. Revisa los commits `da1c361` a `43ebd73` contra las reglas aprobadas
-([rules.md](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md): R1.8, R6 a R10, E40 a E60), la maqueta aprobada
+([rules.md](../../chapters/04-device-settings/rules.md): R1.8, R6 a R10, E40 a E60), la maqueta aprobada
 ([`device-settings-b/final/`](../../design/mockups/device-settings-b/final/)), el diseño
 ([device-settings-b.md](device-settings-b.md), § 12) y sus dos revisiones, la constitución y el glosario.
-También las reglas tocadas de otros capítulos: Zócalo 01 · R2.5, Zócalo 02 · R5.1/R5.5/R5.6, Zócalo 03 · R2.3 y Zócalo 05 · R2.6.
+También las reglas tocadas de otros capítulos: 01 · R2.5, 02 · R5.1/R5.5/R5.6, 03 · R2.3 y 05 · R2.6.
 
 Las unitarias de lo tocado (servidor `sign-in/access`, `sign-in/devices`, `device-link/names`,
 `platform/guards`; aplicación `device-settings`, `sign-in/access`, `users-own`; `shared`) pasan: 25
@@ -28,7 +28,7 @@ etiqueta) está escrita dos veces en la aplicación con dos formas de contrato d
 
 1. **El orden de los otros dispositivos sale de la usada hace más a la más reciente.** **Importante.**
    - Dónde: `src/server/modules/sign-in/access/listing.ts:135` (`for (const s of loose.toReversed())`).
-   - Qué dicen los documentos: R7.1 dice «como en Usuarios (Zócalo 02 · R5.2)», que ordena «de la usada más
+   - Qué dicen los documentos: R7.1 dice «como en Usuarios (02 · R5.2)», que ordena «de la usada más
      recientemente a la más vieja». La maqueta muestra primero «Celu de Rubén» (hace 3 min) y después
      «Motorola viejo» (4 nov.).
    - Qué hace el código: `openSessionsOf` las trae ordenadas de la más reciente a la más vieja.
@@ -60,7 +60,7 @@ etiqueta) está escrita dos veces en la aplicación con dos formas de contrato d
    - Dónde: `src/app/modules/users/actions.ts:128-133` (`removePhone`) y
      `src/app/modules/sign-in/access/actions.ts:47-57`.
    - Qué dicen los documentos: R6.2 dice que al celular en la mano «se le apaga "Trabajar sin conexión"
-     (Zócalo 08 · R1.5). En la tarjeta propia de Usuarios pasa lo mismo»; § 12, 6 pide «la misma lógica».
+     (15 · R1.5). En la tarjeta propia de Usuarios pasa lo mismo»; § 12, 6 pide «la misma lógica».
    - Qué hace el código: el servidor deriva bien a `removeHere` (`cutting.ts:74`). La aplicación, en
      cambio, solo llama `passkeyRemovedHere()` y `disableOffline()` en `removeHere` de lo mío. Desde
      Usuarios va por `cutPhone`, que no hace ninguna de las dos. El celular sigue creyendo que tiene
@@ -358,7 +358,7 @@ visuales y un gesto táctil). Para cada una:
 - **El nombre del dispositivo como servicio de la plataforma** (`src/server/platform/device-names.ts`,
   el `name` en `guards.ts` y `DeviceCodes.name` en la auditoría).
   - Serviría a otro proyecto con sesiones atadas a un dispositivo y una auditoría de «desde dónde».
-  - Qué lo ata: solo los comentarios (Zócalo 04 · R9).
+  - Qué lo ata: solo los comentarios (04 · R9).
   - Grupo: identidad (con la auditoría de la base del servidor).
   - Cambio chico: ninguno; ya sigue el mismo patrón que `sessions.provide`.
 - **La memoria de nombres con último uso por tandas y limpieza por antigüedad**

@@ -36,8 +36,8 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `manual` | El manual: el marco de referencia, sin contenido (dispositivo, índice, buscador, paso a paso, todos los pasos, sus estados) | Tabla, «El manual» | `desktop/manual/` y `phone/manual/`, sin marco; Más → Manual y «Ver el manual» de la entrada siguen con «Pronto» hasta conectarlos | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `waiting` | La espera | Tabla, «La espera» | Kit (`FB.busy`) | Hecha (kit) | Sí · hecha (kit) |
 | `something-wrong` | Algo salió mal | Tabla, «Algo salió mal» | Kit | Hecha (kit) | Sí · hecha (kit) |
-| `shortcuts` | Las teclas a la vista | Zócalo 13 · pantalla 3 | Kit | Hecha (kit) | No: en el celular no hay teclas (00 · R2) |
-| `keyboard-mark` | La marca del teclado | Zócalo 13 · pantalla 4 | Kit | Hecha (kit) | No: en el celular no hay marca (00 · R2) |
+| `shortcuts` | Las teclas a la vista | 21 · pantalla 3 | Kit | Hecha (kit) | No: en el celular no hay teclas (00 · R2) |
+| `keyboard-mark` | La marca del teclado | 21 · pantalla 4 | Kit | Hecha (kit) | No: en el celular no hay marca (00 · R2) |
 
 ## 02 · Personas
 
@@ -56,7 +56,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `barcode-reader` | El lector de códigos | 2 | Kit (`FB.scanner`) | Hecha (kit) | Sí · hecha (kit) |
 | `photo-request` | La foto para la computadora (lo que se ve en la computadora) | 3 | Diálogo en la ficha del producto (`products`) | Hecha (vive en una pantalla hecha) | Sí · hecha (vive en una pantalla hecha) |
 
-## Zócalo 04 · Configuración del dispositivo
+## 04 · Configuración del dispositivo
 
 | Id | Pantalla | Sección | Dónde vive | Estado | Celular |
 |---|---|---|---|---|---|
@@ -78,7 +78,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `administration` | Más → Administración | Fila 1 | `desktop/administration/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `anomalies` | Administración → Anomalías (con «Hecho sin conexión», 15 · 10) | Fila 2 | `desktop/anomalies/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `list-files` | Administración → Archivos de listas | 06 · 3 | `desktop/list-files/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
-| `ai-settings` | Administración → IA | Zócalo 10 · 1 | `desktop/ai-settings/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
+| `ai-settings` | Administración → IA | 06 · R13 · 1 | `desktop/ai-settings/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `readers` | Administración → Lectores (08 · 5) | 08 · 5 | `desktop/readers/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 
 ## 07 · Catálogo
@@ -141,7 +141,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `suppliers-debt` | Negocio → Proveedores | 7 | `desktop/suppliers-debt/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `supplier-account` | El proveedor: deuda, facturas y pagos | 8 | `desktop/supplier-account/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 
-## Zócalo 09 · Mejoras y errores
+## 12 · Mejoras y errores
 
 | Id | Pantalla | Sección | Dónde vive | Estado | Celular |
 |---|---|---|---|---|---|
@@ -233,12 +233,12 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `ai-requests` | Lo que pide la IA | 3 | — | Afuera: llega con las funciones que cambian algo | Afuera |
 | `ai-connections` | Más → Administración → IA conectadas | 4 | `desktop/ai-connections/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 
-## Zócalo 13 · Atajos de teclado (extensión)
+## 21 · Atajos de teclado (extensión)
 
 | Id | Pantalla | Sección | Dónde vive | Estado | Celular |
 |---|---|---|---|---|---|
 | `keyboard-shortcuts` | Configuración → Atajos de teclado: cambiar la tecla de cada acción, el aviso «la usa…», «Volver a como viene» y el mapa para imprimir | 1 | `desktop/keyboard-shortcuts/` | Hecha (carpeta propia) | No va: el celular no tiene teclado |
-| `eye` | El ojo de la barra de arriba: tapa los importes sensibles | Zócalo 00 · R1.13 a R1.16 | Kit (`FB.eye`, en el marco) | Hecha (kit) | Sí · hecha (kit) |
+| `eye` | El ojo de la barra de arriba: tapa los importes sensibles | 00 · R1.13 a R1.16 | Kit (`FB.eye`, en el marco) | Hecha (kit) | Sí · hecha (kit) |
 
 ## Lo que otros capítulos suman a pantallas existentes
 

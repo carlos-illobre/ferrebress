@@ -104,7 +104,7 @@ viaja con la aplicación y sirve sin red.
 
 | Pantalla | Modelo | Piezas de `ui/` | Espejado (valores con nombre) | Local |
 |---|---|---|---|---|
-| Cobrar (10 · pantalla 2; 13 · pantalla 4) | `useCharge` (máquina de `state.ts`) | `sheet/` en el celular, `dialog/` en la computadora; `payment-method/` (cada medio con su color, el mismo en toda la aplicación, 00 · R11.10), `amount/` (el total y lo que se paga, no sensibles: es lo que paga el cliente, 00 · R1.13), `help/` (la cuenta del total y el motivo de cada medio), `toast/` | `payments.charge.open` (el pedido de quien lo abrió, sin funciones), `payments.charge.parts`, `payments.charge.tendered`, `payments.charge.amount` (el importe, en la forma cuenta) | Dónde está el cursor; en el celular no arranca en un campo (Zócalo 00 · R2.12) |
+| Cobrar (10 · pantalla 2; 13 · pantalla 4) | `useCharge` (máquina de `state.ts`) | `sheet/` en el celular, `dialog/` en la computadora; `payment-method/` (cada medio con su color, el mismo en toda la aplicación, 00 · R11.10), `amount/` (el total y lo que se paga, no sensibles: es lo que paga el cliente, 00 · R1.13), `help/` (la cuenta del total y el motivo de cada medio), `toast/` | `payments.charge.open` (el pedido de quien lo abrió, sin funciones), `payments.charge.parts`, `payments.charge.tendered`, `payments.charge.amount` (el importe, en la forma cuenta) | Dónde está el cursor; en el celular no arranca en un campo (00 · R2.12) |
 
 - **Cómo se abre:** `charge.open(request, onConfirm)` desde el modelo del dueño. `request` es `ChargeRequest
   { mode, bill, rates, methods: MethodState[], customer?, editableAmount?, extra? }`, con `mode` `sale`,
@@ -123,12 +123,12 @@ viaja con la aplicación y sirve sin red.
 - **La forma cuenta** (13 · pantalla 4): `bill = { roundable: 0, exact: amount, step: null }`, sin `rates`;
   el importe arranca en toda la deuda y se cambia (R7.2); sin `creditAccount` ni `storeCredit`. Si el importe
   pasa la deuda, dice cuánto queda a favor (R7.6), con el número que manda `customers` en el pedido.
-- **Textos** (`texts.ts`): los de la maqueta, cortos, con la larga en la ayuda «?» (pantalla 2; Zócalo 00 ·
+- **Textos** (`texts.ts`): los de la maqueta, cortos, con la larga en la ayuda «?» (pantalla 2; 00 ·
   R3.2): «Faltan $ …», «Te pasaste $ …: bajá algún importe», «Está todo cubierto», y los motivos de cada
   medio que manda el dueño.
 - **Atajos** (`shortcuts/charge.ts`), con «Atajos de teclado»: Enter cobra y Esc vuelve; una letra fija por
   medio, otra para «Paga con» y otra que el dueño le da a su `extra` (en la venta, «Factura A»): ocho en
-  total, las letras con la maqueta (pantalla 2; Zócalo 13 · R3.1). Sin el permiso, todo con el mouse y
+  total, las letras con la maqueta (pantalla 2; 21 · R3.1). Sin el permiso, todo con el mouse y
   «Cobrar» se toca (10 · R20.5, E350).
 - **Cobrar no pide confirmación** (10 · R1.9): el botón cobra.
 

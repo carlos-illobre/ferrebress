@@ -29,13 +29,13 @@ color secundario, detrás de una ayuda «?», en un desplegable cerrado o en el 
 - Las señales (bien, atención, mal) son chicas y siempre con texto o ícono, nunca un fondo.
 - Una pantalla, un panel o un fondo nunca llevan color propio.
 
-**A la vista, lo justo** (Zócalo 00 · R3). Los textos son mínimos en los dos dispositivos. Lo que explica un
+**A la vista, lo justo** (00 · R3). Los textos son mínimos en los dos dispositivos. Lo que explica un
 campo o por qué algo está ahí va en la ayuda «?», al lado de lo que explica, nunca como un párrafo
 fijo debajo. Lo que una regla obliga a mostrar siempre (un aviso, un error, un estado, un bloqueo y
 su motivo) se ve sin tocar nada, en una línea, y su porqué va en su «?». Una lista vacía muestra su
 título y la acción; el pie de una lista dice solo cuántas hay, chico y apagado. «opcional» no se
 escribe: el error de lo obligatorio lo dice. Con «Atajos de teclado», las teclas se ven con Alt y en la
-ayuda, nunca en una fila fija al pie (Zócalo 13 · R3.1, R3.2).
+ayuda, nunca en una fila fija al pie (21 · R3.1, R3.2).
 
 ## Nombres
 
@@ -81,7 +81,7 @@ Reglas:
   va en su `-text`.
 - La letra sobre la acción es oscura (`--on-action`), nunca blanca: blanco sobre turquesa no se lee.
 - Todo texto, salvo el de un botón apagado, pasa 4,5:1 contra lo que tiene detrás, en las cuatro
-  paletas y en los dos modos (Zócalo 00 · R11.11). Los valores medidos, en las notas («Contraste»).
+  paletas y en los dos modos (00 · R11.11). Los valores medidos, en las notas («Contraste»).
 
 ## Las cuatro paletas y los dos modos
 
@@ -94,28 +94,28 @@ Reglas:
   las piezas y el movimiento son los mismos en las cuatro.
 - **Cada paleta tiene una sola acción fuerte,** y lo elegido va lejos de ella en el círculo de color
   o mucho más hondo, para que no compita con «Cobrar».
-- **Lo que no cambia de sentido** (Zócalo 00 · R11.10): `--pine` sigue diciendo «dónde estoy», `--action`
+- **Lo que no cambia de sentido** (00 · R11.10): `--pine` sigue diciendo «dónde estoy», `--action`
   la acción principal, y las señales lo que dicen. Una señal que chocaría con la acción se corre de
   tono (en Acero la atención es naranja, porque la acción es amarilla; en Bosque lo bueno es verde
   agua). Cada medio de pago conserva su color (efectivo verde, transferencia azul, tarjeta violeta,
   cuenta corriente ocre o marrón): el tono se mueve, pero nunca se confunde con otro medio ni con la
   acción.
-- **La paleta y el modo se eligen por separado** (Zócalo 00 · R11.9): el sol y la luna cambian el modo y
-  dejan la paleta; «Colores», en Configuración, cambia la paleta y deja el modo (Zócalo 04 · R11), con su
+- **La paleta y el modo se eligen por separado** (00 · R11.9): el sol y la luna cambian el modo y
+  dejan la paleta; «Colores», en Configuración, cambia la paleta y deja el modo (04 · R11), con su
   muestra de colores: una tarjetita por paleta, en el modo puesto, que se reconoce sin leer. Los dos
   son del dispositivo. De entrada, el modo es el del dispositivo (`prefers-color-scheme`) y la
   paleta, Lavanda.
 - **El modo oscuro** sale del tema oscuro de PancakeSwap: fondo casi negro, tarjetas gris violáceo,
   campos violeta hondo, el violeta más claro para que se lea. Sobre lo oscuro la sombra casi no se
   ve: separan el borde y la tarjeta más clara que el fondo.
-- **El botón del sol y la luna** está siempre a la vista (Zócalo 00 · R11.2): en la computadora, de 40 px,
+- **El botón del sol y la luna** está siempre a la vista (00 · R11.2): en la computadora, de 40 px,
   arriba del menú lateral, entre el logo y el botón de minimizar (minimizado, debajo del logo) y,
   con «Atajos de teclado», también con Alt O desde cualquier lugar; en el celular, en la cabecera de todas las pantallas (44 px en la
   grande, 36 en la chica); en la entrada, en un rincón. Muestra el modo al que se pasa.
 - **Cambiar de modo o de paleta** es un fundido de 260 ms de la vista vieja a la nueva, sin mover
-  nada de lugar; el sol y la luna se cruzan girando. Sin animaciones, en el acto (Zócalo 00 · R11.5).
+  nada de lugar; el sol y la luna se cruzan girando. Sin animaciones, en el acto (00 · R11.5).
 - **Lo impreso sale siempre en claro y con colores neutros** (facturas, listas, resúmenes), sea cual
-  sea el modo y la paleta (Zócalo 00 · R11.8).
+  sea el modo y la paleta (00 · R11.8).
 
 ## Letra
 
@@ -192,9 +192,9 @@ mínimo, 36 y 56. En la computadora, con «Atajos de teclado», la tecla de cada
   que son botones.
 - **Chips** (filtros de una lista): redondos, el elegido lleno de `--selected`. **Las pastillas con
   número que filtran** (`.stat-pill`) reemplazan a las tarjetas grandes de resumen: el color va solo
-  en el número, la elegida lleva el anillo violeta y la que vale cero no se muestra (Zócalo 00 · R3.7).
+  en el número, la elegida lleva el anillo violeta y la que vale cero no se muestra (00 · R3.7).
 - **Pastillas** (`.pill`): el estado de algo, en el `-soft` de su señal con su `-text`; con un punto
-  delante para un estado vivo («En línea»). **Contadores** (`.count`): el número chico de Zócalo 00 · R1.9.
+  delante para un estado vivo («En línea»). **Contadores** (`.count`): el número chico de 00 · R1.9.
 - **Tarjetas:** blancas, radio 24, borde fino, `--shadow-1`. **Tablas:** dentro de una tarjeta,
   encabezado chico en mayúsculas, rayas `--rule`, el renglón abierto en `--pine-soft`.
 - **Renglón:** foto o ícono sobre su azulejo hundido (radio 14) · nombre (`.t-row`) y lo de al lado
@@ -205,7 +205,7 @@ mínimo, 36 y 56. En la computadora, con «Atajos de teclado», la tecla de cada
   globo (se cierra con otro clic o Esc); en el celular, una hoja con «Entendido», con 44 px de toque.
 - **El desplegable** (`details.disclosure`): cerrado de entrada, con un resumen de una línea en
   violeta y el valor que se ve cerrado; adentro, lo que se consulta pero no es la tarea.
-- **El «…» de la pantalla:** lo que se usa poco, «Otras cosas» (Zócalo 00 · R2.14).
+- **El «…» de la pantalla:** lo que se usa poco, «Otras cosas» (00 · R2.14).
 - **El número grande** (`.hero`), **la fila de un ajuste con su «?»** (`.setting`), **la fila que
   lleva a otra pantalla** (`.go-row`), **el ícono en un cuadro** (`.tile`) y **el avatar**: en el kit.
 - **Avisos en el lugar:** el hecho en una línea, en el `-soft` de su señal; el porqué, en su «?».
@@ -214,7 +214,7 @@ mínimo, 36 y 56. En la computadora, con «Atajos de teclado», la tecla de cada
 ## Movimiento
 
 Solo `transform` y `opacity`, entre 120 y 320 ms. Con «reducir movimiento» o con las animaciones
-apagadas en Configuración (Zócalo 04 · R2), nada se mueve.
+apagadas en Configuración (04 · R2), nada se mueve.
 
 - Curvas: `--ease` (entra), `--ease-out` (sale), `--spring` (lo que se suma). Tiempos: `--time-micro`
   120 ms (apretar), `--time` 200 ms (aparecer), `--time-nav` 320 ms (pantallas y hojas).
@@ -239,9 +239,9 @@ Los dos marcos del kit (`frame.js`, `phone-frame.js`) lo arman con los permisos 
 - El menú lateral de 232 px, en `--surface`: arriba el logo, el sol y la luna y el botón de
   minimizar; las partes de 44 px (ícono y nombre en Kanit, en `--text-2`); la elegida, con fondo
   `--pine-soft` y el nombre y el ícono en `--pine`. Minimizado, 72 px de íconos, con el isotipo.
-- Al pie, la persona y la luz de la conexión, sola, con el color de su estado (Zócalo 00 · R4.1). Su
+- Al pie, la persona y la luz de la conexión, sola, con el color de su estado (00 · R4.1). Su
   tarjeta (la conexión en palabras, el vínculo con el celular y lo que gasta) aparece encima al
-  tocarla, y sola mientras hay algo pendiente o el vínculo se cayó después de usarlo (Zócalo 03 · R4.6).
+  tocarla, y sola mientras hay algo pendiente o el vínculo se cayó después de usarlo (03 · R4.6).
 - El área de trabajo, sobre `--wash`: la cabecera (título y las acciones a la derecha, la principal
   en `--action`) y debajo las pestañas segmentadas.
 - Teclado, con «Atajos de teclado»: ← va al menú, ↑ ↓ lo recorren, → entra a las pestañas; Alt muestra las letras.
@@ -261,7 +261,7 @@ Los dos marcos del kit (`frame.js`, `phone-frame.js`) lo arman con los permisos 
 
 ## La entrada, la excepción
 
-La entrada es la puerta que vende la aplicación y no es minimalista (Zócalo 01 · R7.1). Su maqueta es la de
+La entrada es la puerta que vende la aplicación y no es minimalista (01 · R7.1). Su maqueta es la de
 la 1.5 (`mockups/v15/desktop/sign-in/` y `phone/sign-in/`), y su porqué, en las notas («La entrada
 sobre la actual»):
 
@@ -290,9 +290,9 @@ logo»).
 
 ## Lo que no sigue la paleta ni el modo
 
-A propósito: la cinta y el cartel del ambiente de pruebas (Zócalo 00 · R10.2); el código QR de la entrada,
+A propósito: la cinta y el cartel del ambiente de pruebas (00 · R10.2); el código QR de la entrada,
 siempre sobre blanco; la cámara, el visor de fotos y el lector, que son oscuros; el botón de Google
-(su tema claro en claro y el oscuro en oscuro, Zócalo 01 · R2.1); el WhatsApp; el logo; los colores de los
+(su tema claro en claro y el oscuro en oscuro, 01 · R2.1); el WhatsApp; el logo; los colores de los
 roles en Procesos, las franjas de la cinta de Quién hizo qué y las series «ventas» y «ganancia» de
 Negocio.
 

@@ -57,7 +57,7 @@ Y dos de lo que queda en la pantalla y en el dispositivo, que tiene que mirar Ca
 reglas aprobadas:
 
 3. **Cuando la sesión vence por inactividad, la ficha con el costo sigue en la pantalla, debajo de la
-   entrada** (Zócalo 01 · R3.4: «encima de lo que había, sin borrarlo»): quien se sienta después lo lee con
+   entrada** (01 · R3.4: «encima de lo que había, sin borrarlo»): quien se sienta después lo lee con
    las herramientas del navegador (punto 3).
 4. **La captura de «Algo salió mal» todavía deja ver el margen** por tres lados que no están marcados,
    y el proveedor; y el aviso guardado no se borra si la sesión venció con la aplicación cerrada
@@ -170,14 +170,14 @@ que falla: cuenta que sale un solo pedido.
 
 **Dónde:** `src/app/views/basic/index.tsx` (el marco queda montado con `who` y la entrada se dibuja
 encima); `src/app/modules/catalog/products/use-products.ts:31` (`usePermissions` mira solo los
-permisos de la persona, no si la sesión está cerrada). Es lo que pide Zócalo 01 · R3.4: «la entrada encima de
+permisos de la persona, no si la sesión está cerrada). Es lo que pide 01 · R3.4: «la entrada encima de
 lo que había, sin borrarlo».
 
 **El ataque:**
 
 1. Un encargado con «Ver costos» deja la computadora del mostrador con la ficha de un producto abierta:
    el costo, el margen, el proveedor y «Así se calcula», y la lista con el margen de cada renglón.
-2. Pasa el tiempo sin uso y la sesión vence (Zócalo 01 · R3.1). Aparece la entrada encima.
+2. Pasa el tiempo sin uso y la sesión vence (01 · R3.1). Aparece la entrada encima.
 3. Un cajero se sienta, aprieta F12 y lee el costo en el HTML de la ficha, o borra el elemento de la
    entrada y la ve entera. No necesita entrar ni tener ningún permiso.
 
@@ -252,7 +252,7 @@ persona, el aviso ya no está.
 **Dónde:** `src/app/modules/catalog/schemas.ts:14` (`page`: solo mira que `products` sea un arreglo).
 La revisión del diseño (punto 5) pedía la respuesta con `ProductsPage` y `ProductRow` estrictos.
 
-**Lo que pasa:** el espejo une solo dispositivos de la misma persona (Zócalo 03 · R1.1), así que para mandar
+**Lo que pasa:** el espejo une solo dispositivos de la misma persona (03 · R1.1), así que para mandar
 algo armado hay que tener el otro dispositivo de esa persona, que ya tiene su sesión. Con eso, un
 renglón con `sale: "x"` hace que `priceText(BigInt(row.sale))` (`products/lines.ts`) tire un error al
 dibujar, y la pantalla cae en «Algo salió mal» cada vez que se abre Catálogo mientras ese valor siga en

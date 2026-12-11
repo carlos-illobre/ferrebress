@@ -32,7 +32,7 @@ Las revisiones: [diseño](catalog-photo-request-design-review.md) y
 - **Es la única excepción a «lo que llega del otro nunca escribe»** (diseño de 03, § 5.3), y está
   acotada (§ 9): solo una foto que esta computadora pidió, con un toque de la persona, por la conexión que
   espeja, con la confirmación al día y antes de que venza el pedido; y la subida lleva `X-Pairing`, así un
-  vínculo que terminó (un celular cortado como perdido, Zócalo 03 · E39b) da 409 `pairing-ended` en el servidor.
+  vínculo que terminó (un celular cortado como perdido, 03 · E39b) da 409 `pairing-ended` en el servidor.
 - **Sacar la foto oculta la página del celular** (la cámara y, en Android, la galería son otra
   aplicación), y ocultarse corta el vínculo (R6.4). El pedido lo da por hecho: el celular avisa antes de
   abrir la cámara, la computadora sigue esperando, y la foto sale cuando vuelven a estar conectados.
@@ -66,7 +66,7 @@ Ninguna. Nada se guarda: ni el pedido ni la imagen que viaja.
 - **Con varias copias del servidor** el respaldo pasaría a `LISTEN/NOTIFY`, que acepta unos 8 KB por
   aviso: ni la foto del espejo ni estas partes entrarían. No pasa hoy; queda anotado en el diseño de 03.
 
-## 4. La aplicación: el pedido de foto (Zócalo 03 · R10)
+## 4. La aplicación: el pedido de foto (03 · R10)
 
 ### Los números, en `platformSettings.photoRequest`
 
@@ -199,7 +199,7 @@ El `nonce` es el del espejo (`platform/mirror/nonce.ts`), el mismo del lector.
   foto termina y llega a `onPhoto`, que la pantalla dejó registrado al pedirla (E73). Si esa foto falla,
   el pedido se cierra: ya no hay pantalla para la que reintentar. **Vence** a los 10 minutos sin envío;
   uno en camino no lo corta el vencimiento, solo los 2 minutos.
-- **Cambiar la persona** (salir y entrar otra en la misma pestaña, Zócalo 01 · E11) cierra el pedido, como
+- **Cambiar la persona** (salir y entrar otra en la misma pestaña, 01 · E11) cierra el pedido, como
   cambiar de pantalla, y no entrega nada.
 - **Cambiar el lado** (el vínculo dice que este dispositivo es el otro) cierra el pedido propio y suelta
   el del otro, y el servicio vuelve a espejar del lado nuevo. El lado lo da `peerFiles.side`, que el
@@ -261,7 +261,7 @@ El `nonce` es el del espejo (`platform/mirror/nonce.ts`), el mismo del lector.
 
 - **La hoja es del marco,** como la del lector: su modelo (`frame/photo-request/use-photo-request.ts`)
   y sus textos (`frame/photo-request/texts.ts`), cortos a la vista y con lo que explica en su «?», iguales
-  en los dos (Zócalo 00 · R3.2). Se
+  en los dos (00 · R3.2). Se
   monta una vez, en el marco.
 - **En la computadora no es modal:** una franja sobre la pantalla, que deja usar la ficha y el teclado.
   Es una región del teclado (`data-region`, paquete `keyboard`): Esc con el foco adentro aprieta su
@@ -336,7 +336,7 @@ La vista no decide nada: lo que se ofrece, los textos y el avance salen del mode
 - **La excepción a § 5.3, acotada:** lo que llega del otro escribe solo si es la foto de un pedido que
   abrió esta computadora con un toque, de ese `nonce`, por la conexión que espeja, con la confirmación al
   día, con el otro conectado y antes de que venza. **Lo que queda abierto:** un celular perdido que todavía
-  espeja (Zócalo 03 · E39b, hasta 4 minutos) puede contestar un pedido abierto con cualquier JPEG; la persona la
+  espeja (03 · E39b, hasta 4 minutos) puede contestar un pedido abierto con cualquier JPEG; la persona la
   ve subir con «Deshacer», y si el vínculo ya terminó en el servidor, la subida da 409 por `X-Pairing`.
 - **Lo que entra de afuera,** del otro dispositivo:
   - por el directo, un texto de más de 64 KB se tira antes de leerlo; lo retenido mientras se confirma
@@ -376,13 +376,13 @@ Las pruebas corren en happy-dom (ADR-005), con dos espejos y dos transportes de 
 
 | Escenarios | Prueba |
 |---|---|
-| Zócalo 03 · E59, E60, E64 | Lo que ve cada lado, la foto que llega, el avance en los dos, cancelar en cada uno, la foto lista que se tira si el pedido se canceló |
+| 03 · E59, E60, E64 | Lo que ve cada lado, la foto que llega, el avance en los dos, cancelar en cada uno, la foto lista que se tira si el pedido se canceló |
 | 03 · E61 | Por el respaldo de mentira, la foto llega entera en partes en orden; la ruta `relay` real reenvía los lotes sin guardar nada (el canal «por lento», sin medir: § 3) |
-| Zócalo 03 · E62 | Una HEIC, un PDF, una de 60 MP: el mensaje, nada sale y el pedido sigue |
-| Zócalo 03 · E63 | Cortar el transporte a la mitad, un silencio de 20 s, un envío de más de 2 minutos, uno que cambia de envío cada 15 s: el celular lo dice solo, la computadora escribe `failed`, el pedido sigue y la segunda vez llega |
-| Zócalo 03 · E65 | Sin el celular abierto, la computadora espera; un celular nuevo, sobre un espejo nuevo, muestra el pedido al conectarse; a los 10 minutos vence, y uno en camino no |
-| Zócalo 03 · E66 | `otherDevice` en `unlinked` y `paused` |
-| Zócalo 03 · E67 | Al volver de la cámara, un celular nuevo, sobre un espejo nuevo, vuelve a mostrar el pedido y su foto llega |
+| 03 · E62 | Una HEIC, un PDF, una de 60 MP: el mensaje, nada sale y el pedido sigue |
+| 03 · E63 | Cortar el transporte a la mitad, un silencio de 20 s, un envío de más de 2 minutos, uno que cambia de envío cada 15 s: el celular lo dice solo, la computadora escribe `failed`, el pedido sigue y la segunda vez llega |
+| 03 · E65 | Sin el celular abierto, la computadora espera; un celular nuevo, sobre un espejo nuevo, muestra el pedido al conectarse; a los 10 minutos vence, y uno en camino no |
+| 03 · E66 | `otherDevice` en `unlinked` y `paused` |
+| 03 · E67 | Al volver de la cámara, un celular nuevo, sobre un espejo nuevo, vuelve a mostrar el pedido y su foto llega |
 | La cámara | Con el vínculo de verdad (`two-devices.ts`): `tabAway('hidden')` entre elegir y mandar, por el directo dormido y por el servidor: la computadora sigue en `remote`, el celular espera la conexión y manda |
 | El dueño gana | La foto del espejo de la computadora con un valor viejo del celular: el celular lo vuelve a escribir (`by-owner.ts`) |
 | Los topes | El `file` más grande entra en un lote y en el cuerpo; un 429 demora el lote sin cerrar; al cerrar, las partes no salen |

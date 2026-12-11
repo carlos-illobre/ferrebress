@@ -85,7 +85,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   3. `docs/technical/modules/catalog.md` § 13, «Los permisos y los registros»; `price-lists.md` § 14, «Los
      registros»; `device-link.md` § 23.2; `device-settings.md` § 13.2.
   4. ADR-027 (los permisos de rol), ADR-028 (el contrato de un módulo).
-  5. `docs/project/glossary.md`, «Catálogo» y «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «Catálogo» y «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `PermissionDef` y el armado de E1a; `permissions.require(need)`
      (`src/server/platform/permissions.ts`); la prueba que recorre las rutas y falla si alguna no declara su
      `need` (hoy `routes-permissions.test.ts`).
@@ -116,7 +116,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   1. `docs/chapters/01-sign-in/summary.md`; `rules.md` R7.1 y E38; `screens.md`, pantalla 1.
   2. `docs/technical/modules/sign-in.md` § 18.2 y § 18.4 («Ofrezco»); `assembly.md` § 3.3.
   3. ADR-026, ADR-028 (lo genérico no nombra a la ferretería).
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: `docs/design/mockups/v15/desktop/sign-in/` y `phone/sign-in/` (la promesa, las
      funcionalidades, las características con su «?», la muestra vendiendo); las notas de `design-notes.md`,
      «La entrada sobre la actual (la elegida)».
@@ -151,7 +151,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   3. `docs/technical/modules/catalog-barcode.md` § 5 («La cámara», «El pedido», «Las vistas») y § 13;
      `catalog-photo-request.md` § 4 («Qué ve cada lado»), § 6 y § 15; `device-link.md` § 23.5.
   4. ADR-026.
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Maqueta: el lector del kit (`common/frame.js`, `FB.scanner`) y la foto para la computadora en
      `desktop/products/` y `phone/products/`.
   7. Reutiliza: `platform/scanner/`, `platform/camera/`, `platform/photo-request/` (su `view.ts`) y
@@ -175,20 +175,20 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   impresión neutra y el guion que pone las marcas antes de dibujar.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 04 · R11 y Zócalo 00 · R11.5, R11.8, R11.9 (repositorio de Zócalo, `docs/chapters/`); 00 ·
+  1. 04 · R11 y 00 · R11.5, R11.8, R11.9; 00 ·
      R11.10.
   2. `docs/technical/architecture.md`, «Un módulo de la aplicación», el párrafo de las paletas, y «Las
      paletas, el modo oscuro y los «Para vos»».
   3. `docs/technical/modules/device-settings.md` § 12.
   4. ADR-026.
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Maqueta: `docs/design/mockups/v15/common/palettes/`, `common/palette.css`, `theme-dark.css`;
      `design-notes.md`, «Las paletas en prueba»; el renglón «Colores» en `desktop/device-settings/` y
      `phone/device-settings/`.
   7. Reutiliza: la pieza `palette-pick/`; el fundido del modo (`platform/motion.ts`); `platform/store.ts`.
 - **Entrega:** se puede elegir entre Lavanda, Arcilla, Acero y Bosque, en claro y en oscuro; la entrada
   abre con la paleta elegida sin parpadear y sin red; lo impreso sale siempre neutro.
-- **Terminado cuando:** Zócalo 00 · E84 (elegir la paleta y que se recuerde; salió de E1a.34); las pruebas de
+- **Terminado cuando:** 00 · E84 (elegir la paleta y que se recuerde; salió de E1a.34); las pruebas de
   `platform/appearance/palette.ts` (un valor que no es de la lista vale como Lavanda; la marca solo con otra
   paleta); la prueba de captura del renglón «Colores» y de la entrada con
   cada paleta en claro y en oscuro; la impresión igual con las cuatro; cero pedidos, el cambio dentro de
@@ -205,16 +205,16 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** ninguno (toca `tools/manual/` y `src/app/modules/manual/`).
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/00-app/rules.md` E53; Zócalo 13 · R6.2, E44 a E46.
+  1. `docs/chapters/00-app/rules.md` E53; 21 · R6.2, E44 a E46.
   2. `docs/technical/modules/manual.md` § 2 («Un capítulo», «Cómo se arma»), § 5 («El buscador») y § 12.3.
   3. `docs/technical/modules/keyboard-shortcuts.md` § 7.4.
   4. ADR-041 (las teclas en los textos).
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `keysInText` y `loadDefaultKeys()` de `keyboard-shortcuts`; el buscador de hoy
      (`modules/manual/search.ts`).
 - **Entrega:** el manual nombra las teclas que tiene cada persona, y sin «Atajos de teclado» no nombra
   ninguna; el buscador encuentra por lo que se lee.
-- **Terminado cuando:** Zócalo 13 · E44 a E46 (en parte) y 00 · E53; el lector de `tools/manual/` frena una
+- **Terminado cuando:** 21 · E44 a E46 (en parte) y 00 · E53; el lector de `tools/manual/` frena una
   marca rota; buscar sigue en menos de 5 ms (`manual.md` § 9); `pnpm check`.
 - **Ojo:** `keysInText` no evalúa nada y escapa lo que inserta; solo acepta comandos que existen
   (`manual.md` § 12.5).
@@ -228,11 +228,11 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. `docs/chapters/01-sign-in/summary.md`; `screens.md`, pantallas 1, 1b y 1c. Zócalo 01 · R8.2, E50 y E51.
+  1. `docs/chapters/01-sign-in/summary.md`; `screens.md`, pantallas 1, 1b y 1c. 01 · R8.2, E50 y E51.
      `docs/chapters/15-offline/summary.md`; `screens.md`, fila 1.
   2. `docs/technical/modules/sign-in.md` § 10 y § 18.2 y 18.3; `offline.md` § 7 y § 13.
   3. ADR-026, ADR-019 (la vista solo dibuja).
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: `docs/design/mockups/v15/desktop/sign-in/` y `phone/sign-in/`, con sus estados (los avisos,
      «Entrando», Google cargando, «Sin conexión, con la huella», «No se pudo confirmar»).
   6. Reutiliza: los modelos de hoy (`useSignIn`, `entrance.ts`, `useOfflineEntry`), las piezas `help/`,
@@ -241,12 +241,12 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   en el celular (Google, la huella, escanear), con sus hojas y «Entrando»; sin internet, el celular
   entra con la huella solo si la persona tiene «Trabajar sin conexión», y si no, dice que hace falta
   internet y entra solo al volver.
-- **Terminado cuando:** 01 · E38 (en parte) en la captura de la computadora; Zócalo 01 · E50 y E51 con y sin
+- **Terminado cuando:** 01 · E38 (en parte) en la captura de la computadora; 01 · E50 y E51 con y sin
   `offline.work`; las capturas de la entrada en la computadora y el celular, en claro y en oscuro, con sus
   estados; las de punta a punta de entrar (`google`, `passkey`, `qr`) corren una vez con `?view=v15`, en
   claro; la entrada dentro de los 256 KB de `pnpm boot`; `pnpm check`.
 - **Ojo:**
-  - Sin atajos en la entrada (Zócalo 13 · R1.5): Alt O tampoco; el sol y la luna sí.
+  - Sin atajos en la entrada (21 · R1.5): Alt O tampoco; el sol y la luna sí.
   - La maqueta elegida es `sign-in/`; `sign-in-landing/` no se eligió (01, `screens.md`).
   - Lo de entrar sin conexión se prueba donde vive hoy (`sign-in/offline/`): mudarlo al módulo `offline`
     es de la etapa b (`offline-b.md`, tarea 2), después de E9.
@@ -259,18 +259,18 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** toma `src/app/platform/mirror/`.
 - **Esfuerzo:** alto: la puerta del espejo: sacar un permiso corta lo que llega.
 - **Leer:**
-  1. `docs/chapters/03-device-link/summary.md`; `rules.md` E72 a E74. Zócalo 03 · R11.1 a R11.3, E72 a E75.
+  1. `docs/chapters/03-device-link/summary.md`; `rules.md` R11.1 a R11.3, E72 a E74 y E77.
   2. `docs/technical/architecture.md`, «Un módulo de la aplicación», el párrafo de los valores con nombre
      (`mirrorByOwner`), y «Cómo se pregunta», la fila «Una capa entera».
   3. `docs/technical/modules/device-link.md` § 5.1, § 5.2, § 14.1 y § 23.2.
   4. ADR-020 (capas enchufables), ADR-017 (el canal y el espejo), ADR-027.
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `use-mirrored.ts`, `query.ts` y `by-owner.ts` de `platform/mirror/`; `runtime.ts` de
      `device-link`; `can()` de `src/shared/contracts/can.ts`; la huella `p` que ya vigila
      `sign-in/permissions-watch.ts`.
 - **Entrega:** sin «Espejo», el celular y la computadora siguen vinculados (el indicador, el lector y la
   foto andan) pero cada uno queda en su pantalla; con el permiso, se espejan como hoy.
-- **Terminado cuando:** 03 · E72 a E74 y Zócalo 03 · E72 a E75; una unitaria con la puerta cerrada:
+- **Terminado cuando:** 03 · E72 a E74 y E77; una unitaria con la puerta cerrada:
   `useMirrored` se porta como `useState`, `mirrorByOwner` sigue y `runtime.ts` descarta lo que llega;
   las metas de `device-link.md` § 18 no cambian (`pnpm check` con su prueba de bytes); `pnpm check`.
 - **Ojo:** el protocolo no cambia: quien tiene la puerta cerrada descarta lo que llega, así sacar el
@@ -287,19 +287,19 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   ese guion, sin tocar `platform/appearance/palette.ts`).
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 04 · R12.1 a R12.5, E77 a E80; `docs/chapters/02-users/rules.md` R9.2 y R9.5.
+  1. `docs/chapters/04-device-settings/rules.md` R12.1 a R12.5, E77, E78 y E80; 02 · E99; `docs/chapters/02-users/rules.md` R9.2 y R9.5.
   2. `docs/technical/architecture.md`, «Las paletas, el modo oscuro y los «Para vos»».
   3. `docs/technical/modules/device-settings.md` § 5, § 13.2 y § 13.3; `device-settings-b.md` § 3, § 7, §
      13.2, § 13.3 y § 13.5.
   4. ADR-027 (`effective`).
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `watchPreferences` y `preferences.ts` de `modules/device-settings/`; `permissions.require`
      en la ruta del nombre; `can()`.
 - **Entrega:** sin «Configuración completa» la aplicación se ve en Lavanda, con las animaciones del
   sistema y la hora en 24 horas, sin perder lo elegido; con el permiso vuelve lo elegido sin recargar.
   «Se me perdió» corta igual con o sin el permiso: sin él, muestra una línea; con él, el recibo. Poner o
   cambiar el nombre del dispositivo pide el permiso; el nombre se ve siempre.
-- **Terminado cuando:** Zócalo 04 · E77, E78, E79 y E80; `effective` con su unitaria; `POST
+- **Terminado cuando:** 04 · E77, E78, 02 · E99 y 04 · E80; `effective` con su unitaria; `POST
   /api/me/device-name` sin el permiso da `403`; `palette-on` lo escribe la última persona que entró y el
   guion pone Lavanda sin él; cero pedidos nuevos; `pnpm check`.
 - **Ojo:** lo elegido no se borra nunca al perder el permiso (02 · R9.5). El nombre del dispositivo se ve
@@ -400,7 +400,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   1. `docs/chapters/00-app/rules.md` R6 y R12.2.
   2. `docs/technical/modules/manual.md` § 5 y § 12.4.
   3. ADR-026.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: `docs/design/mockups/v15/desktop/manual/` y `phone/manual/`, con sus estados.
   6. Reutiliza: `useManual`, `useManualScreen` y `state.ts` de hoy; `ui/search-top/`, `ui/sheet/`.
 - **Entrega:** Más → Manual abre el manual con la cara nueva, encima del marco, en la computadora y en el
@@ -424,7 +424,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   1. `docs/chapters/03-device-link/summary.md`; `screens.md`, fila 1.
   2. `docs/technical/modules/device-link.md` § 8.1, § 13 y § 23.3.
   3. ADR-026.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: el indicador y su detalle en el kit (`common/frame.js`, menú flotante), en `desktop/` y
      `phone/` de cualquier pantalla con marco.
   6. Reutiliza: `Indicator`, `Detail`, `Code`, `Read` y `Confirm` de la máquina de estados; `wantsCard`.
@@ -446,16 +446,16 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** ninguno (registra en un lugar que ya existe).
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 04 · R12.4, E81. `docs/chapters/15-offline/screens.md`, filas 2 y 3.
+  1. 04 · R12.4, E81. `docs/chapters/15-offline/screens.md`, filas 2 y 3.
   2. `docs/technical/architecture.md`, «Los registros», la fila «Secciones de Configuración».
   3. `docs/technical/modules/device-settings.md` § 13.4; `offline.md` § 7 y § 13; `frame.md` § 7.12.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: «Trabajar sin conexión» dentro de `desktop/device-settings/` y `phone/device-settings/`.
   6. Reutiliza: el renglón de hoy (`OfflineRow`, por la fachada de `sign-in`) y su modelo
      (`sign-in/offline/option.ts`); `registerSlot`.
 - **Entrega:** «Trabajar sin conexión» aparece en Configuración solo para quien tiene el permiso, con
   sus tres estados, y la pantalla deja de nombrarlo.
-- **Terminado cuando:** Zócalo 04 · E81; el arranque falla si una sección se registra en un lugar que
+- **Terminado cuando:** 04 · E81; el arranque falla si una sección se registra en un lugar que
   nadie ofrece; `pnpm check`.
 - **Ojo:** el módulo `offline` todavía no existe (nace con la etapa b, después de E9): la sección la
   registra el código que hoy está en `sign-in/offline/`, y se muda con él (`offline-b.md`, tarea 2).
@@ -531,7 +531,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   2. `docs/technical/modules/catalog-app.md` § 3 (la ficha), § 9 y § 11; `catalog-barcode.md` § 4;
      `catalog-photo.md` § 5; `catalog-photo-request.md` § 5; `frame.md` § 7.4 y § 7.9.
   3. ADR-026, ADR-023 (las fotos).
-  4. `docs/project/glossary.md`, «Catálogo» y «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «Catálogo» y «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: la ficha en `docs/design/mockups/v15/desktop/products/` y `phone/products/` (con «Así se
      calcula» plegado en el celular).
   6. Reutiliza: `modules/catalog/product/` (`use-product.ts`, `lines.ts`), `photos/`, `scanner/`;
@@ -547,7 +547,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   con «Ver costos», < 2 KB) y «Un cambio de margen» (< 100 ms); la unidad, el IVA, el código de barras,
   la foto y «Así se calcula» dejan su tecla de arranque (Alt U, Alt I, Alt K, Alt H y F1, en
   `catalog/shortcuts/keys.ts`) y van a «Otras cosas» de la ficha, cada una con su letra sola (07 ·
-  pantalla 2; Zócalo 13 · R3.1), y `keys.test.ts` deja de exceptuar F1 (`functionKeysBefore`); `pnpm check`.
+  pantalla 2; 21 · R3.1), y `keys.test.ts` deja de exceptuar F1 (`functionKeysBefore`); `pnpm check`.
 - **Ojo:** el costo y el margen son sensibles y van por `ui/amount/`; lo privado de la captura de «Algo
   salió mal» se tapa (00 · R9.4). La foto se pide cuando la ficha se queda quieta 150 ms (con ↓
   apretada no se piden fotos una tras otra).
@@ -560,11 +560,11 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo 04 · R12.1, R12.3 y E76. `docs/chapters/15-offline/screens.md`, filas 1 a 3.
+  1. 04 · R12.1, R12.3 y E76. `docs/chapters/15-offline/screens.md`, filas 1 a 3.
   2. `docs/technical/modules/device-settings.md` § 6, § 13.2 («Las versiones de la pantalla»), § 13.5 y §
      13.7; `device-settings-b.md` § 7; `offline.md` § 7.
   3. ADR-026.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: `docs/design/mockups/v15/desktop/device-settings/` y `phone/device-settings/` (la
      simplificada, la completa y el aviso para instalar, `?prompt=install`).
   6. Reutiliza: `useSettings`, `useDeviceSettings`, `mine/` e `install-offer.ts`; `ui/setting-row/`,
@@ -572,7 +572,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Entrega:** Más → Configuración con la cara nueva: la simplificada para todos («Instalar» y «Lo tuyo»,
   con el interruptor «Dispositivos · IA conectadas» cuando haya algo de «Lo tuyo») y la completa con
   «Configuración completa»; el aviso para instalar en el celular.
-- **Terminado cuando:** Zócalo 04 · E76; el interruptor de «Lo tuyo» arma sus partes con las secciones
+- **Terminado cuando:** 04 · E76; el interruptor de «Lo tuyo» arma sus partes con las secciones
   `group: 'mine'` (con una sección de prueba); las capturas de la simplificada y la completa, de la
   sección «Trabajar sin conexión» y de los dos estados sin conexión de la entrada, en claro y en oscuro,
   en la computadora y el celular; la de punta a punta de sin conexión (`offline.spec.ts`) corre una vez
@@ -677,7 +677,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   1. ADR-026 entero; ADR-019, «Las pruebas».
   2. `docs/technical/architecture.md`, «Pasar un módulo hecho a la 1.5».
   3. `docs/project/constitution.md`, «Trabajo en paralelo» (la lista del código común); `roadmap.md`, T167.
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
 - **Entrega:** la aplicación de pruebas abre siempre con la cara nueva, sin `?view=v15`; la de antes ya
   no existe en el código.
 - **Terminado cuando:** `main.ts` monta solo `views/v15/` y `?view=` ya no se lee; no queda nada de
@@ -704,7 +704,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   2. `docs/technical/performance-review.md`, F3 (todo documento en `platform/workers/`).
   3. `docs/technical/architecture.md`, «Los registros», fila «Documentos».
   4. ADR-029, ADR-012 (las librerías del servidor).
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Reutiliza: `createWorkerPool` (`src/server/platform/workers/pool.ts`), como el proceso que achica las
      fotos; la letra Manrope de la aplicación (la misma fuente, en TTF).
 - **Entrega:** `documents.register(kind)` validado al arrancar, pdfmake con sus políticas en «nada», la
@@ -738,9 +738,9 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
      (`src/server/platform/download.ts`); `platform/ids.ts`.
 - **Entrega:** bajar el PDF de una clase, crear un enlace `/d/<token>` que vence y cortarlo, abrir el enlace
   sin sesión, la limpieza diaria, y `documents.sheet` para las planillas, probados con una clase de prueba; y
-  el botón «Imprimir» del mapa de atajos (Zócalo 13 · R6.1), que la sección de E1a.40 deja para cuando haya
+  el botón «Imprimir» del mapa de atajos (21 · R6.1), que la sección de E1a.40 deja para cuando haya
   `documents`.
-- **Terminado cuando:** 10 · E162, E165, E166, E167 y E171 en verde (con la clase de prueba); Zócalo 00 ·
+- **Terminado cuando:** 10 · E162, E165, E166, E167 y E171 en verde (con la clase de prueba); 00 ·
   E104 (una planilla con un importe sensible sale completa: el ojo es de la pantalla y el servidor no lo
   conoce); el enlace de
   una persona dada de baja y el de un dato borrado no abren; cortar; los límites (30 por minuto por
@@ -791,13 +791,13 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   más los toca mientras dure.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo `docs/chapters/06-administration/summary.md`; `rules.md` R9.8 y R9.10. De Ferrebress,
+  1. `docs/chapters/06-administration/summary.md`; `rules.md` R9.8 y R9.10. De Ferrebress,
      `docs/chapters/06-administration/rules.md` R9.8 a R9.10 (la tabla de tipos).
   2. `docs/technical/modules/anomalies.md` § 1, § 2, § 8 («Lo tapado»), § 10 y § 11.
   3. `docs/technical/architecture.md`, «Los registros» (la fila «Tipos de anomalía»).
   4. ADR-033 (`hideFields`).
   5. `docs/technical/security-review.md`, hallazgo 11 (`privateFields`).
-  6. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  6. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   7. Reutiliza: `hideFields` de `src/shared/visibility/hide.ts` (lo deja E1a, no se escribe otro); los tipos
      de hoy en `src/shared/contracts/anomalies.ts`; la forma de los demás armados de `src/shared/assembly/`.
 - **Entrega:** cada módulo puede declarar sus tipos de anomalía con su capítulo, su texto, lo que tapa,
@@ -818,18 +818,18 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo `docs/chapters/06-administration/summary.md`; `rules.md` R9.1 a R9.7, R9.11, R23.3 y R23.4.
+  1. `docs/chapters/06-administration/summary.md`; `rules.md` R9.1 a R9.7, R9.11, R23.3 y R23.4.
   2. `docs/technical/modules/anomalies.md` § 2, § 3, § 4, § 5, § 8 y § 10 («Lo que me piden los demás
      diseños»).
   3. `docs/technical/modules/price-lists.md` § 2, § 3 y § 6 (lo que el módulo tiene hoy).
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: el módulo de hoy (`src/server/modules/anomalies/`: `routes.ts`, `rules.ts`, `data.ts`, la
      migración `001`); `guards.ts` (`readBody`, `limit`, `record`); `header-fields.ts` para el campo `a`;
      `hideFields`.
 - **Entrega:** la lista de anomalías con lo que cada persona puede ver, la versión simplificada sin
   «Administración completa», «Marcar revisada» y «Volver a abrir» sin pisarse entre dos personas, y el
   número del menú que cuenta solo lo que la persona ve.
-- **Terminado cuando:** Zócalo 06 · E45, E46, E47, E82, E48, E49, E50 y E102; los dos `409`
+- **Terminado cuando:** 06 · E45, E46, E47, E82, E48, E49, E50 y E102; los dos `409`
   (`anomaly-changed`, `anomaly-decided`); el `404` igual para una que no existe y una que no se ve; el tapado
   sin el permiso de `shownWith`; de la tarea 7, 09 · E74 (otra nueva sobre la revisada, `overReviewed:
   'new'`) y R7.6 de 15 (`reviewed: true`: abierta ya revisada, la de `offline.impossible-time`, con un
@@ -851,16 +851,16 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo `docs/chapters/06-administration/rules.md` R9.5, R9.6, R9.10, R9.11 y R23.3; `screens.md`, la
+  1. `docs/chapters/06-administration/rules.md` R9.5, R9.6, R9.10, R9.11 y R23.3; `screens.md`, la
      pantalla de Anomalías.
   2. `docs/technical/modules/anomalies.md` § 6 y § 7 (el modelo y lo que se espeja).
   3. `docs/technical/architecture.md`, «Un módulo de la aplicación».
-  4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Reutiliza: el módulo de hoy (`src/app/modules/anomalies/`: `api.ts`, `model.ts`, `texts.ts`,
      `menu-count`, `shortcuts/`); `useMirrored` y `useMirroredQuery` (`src/app/platform/mirror/`).
 - **Entrega:** el modelo de Anomalías listo para dibujar: los filtros y estados según el permiso, la hoja
   de la nota, la acción de cada tipo solo para quien tiene su permiso, y el gris sin conexión.
-- **Terminado cuando:** Zócalo 06 · E51 (vacía), E52 (sin conexión), E93 y E94 (la hoja), E100 (en parte: con
+- **Terminado cuando:** 06 · E51 (vacía), E52 (sin conexión), E93 y E94 (la hoja), E100 (en parte: con
   y sin «Administración completa»); 06 · E77 (la acción solo con su `need`, con una tarjeta de mentira); `pnpm
   check`.
 - **Ojo:** el texto, el enlace y el capítulo los arma la aplicación con el registro, no el servidor. Lo
@@ -875,17 +875,17 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** ninguno (usa las piezas del kit sin cambiarlas).
 - **Esfuerzo:** medio.
 - **Leer:**
-  1. Zócalo `docs/chapters/06-administration/screens.md`, Anomalías.
+  1. `docs/chapters/06-administration/screens.md`, Anomalías.
   2. `docs/technical/modules/anomalies.md` § 7 (la vista, el detalle, el lugar `anomalies.action`).
   3. `docs/technical/architecture.md`, «La vista 1.5» y «Los lugares con nombre».
   4. ADR-026.
-  5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  5. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   6. Maqueta: `docs/design/mockups/v15/desktop/anomalies/` y `phone/anomalies/`.
   7. Reutiliza: `stat-pill/`, `dots/`, `split/`, `sheet/`, `help/`, `amount/` (el «$ •••»), `Slot.tsx` del
      marco (E1a).
 - **Entrega:** Más → Administración → Anomalías en la 1.5, en el celular y en la computadora, con el lugar
   donde cada módulo pone lo que resuelve su anomalía.
-- **Terminado cuando:** Zócalo 06 · E45 (en parte: sin el permiso no está), E97 (en parte: el acceso directo)
+- **Terminado cuando:** 06 · E45 (en parte: sin el permiso no está), E97 (en parte: el acceso directo)
   y E98 (Alt + M); las pruebas de captura en la computadora y el celular, claro y oscuro, con una anomalía con
   un importe tapado; la pantalla se baja al abrirla (< 10 KB, meta de «Lo de Administración y lo genérico»);
   `pnpm check`.
@@ -905,7 +905,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   2. Las secciones «Seguridad» de los diseños de esta entrega: `device-link.md` § 23.6, `device-settings.md`
      § 13.6, `device-settings-b.md` § 13.3, `price-lists.md` § 10 y § 14, `sign-in.md` § 13 y § 18,
      `catalog-app.md` § 8, `catalog-barcode.md` § 8, `catalog-photo.md` § 8, `catalog-photo-request.md` § 9.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
 - **Entrega:** la entrega revisada y probada por Carlos en el ambiente de pruebas.
 - **Terminado cuando:**
   1. **4b:** el agente `code-reviewer` compara el código con las reglas, la maqueta 1.5 y el diseño, y

@@ -3,7 +3,7 @@
 La revisión de diseño de la etapa 3 (tarea T163 del roadmap), sobre la [arquitectura](architecture.md),
 los [ADR](adr/README.md), el [plan del diseño](design-plan.md), [los datos del celular](mobile-data.md) y
 todos los diseños de [modules/](modules/README.md) (no las revisiones viejas). Se revisó contra la
-[constitución](../project/constitution.md), los capítulos (con las reglas de Zócalo que citan), la maqueta
+[constitución](../project/constitution.md), los capítulos, la maqueta
 1.5 y las 52 respuestas de Carlos a las preguntas de los grupos, que valen como reglas aunque el capítulo
 todavía no las diga. La seguridad va aparte, en `security-review.md`; aquí van solo los puntos de
 seguridad que salen de lo que cruza entre diseños.

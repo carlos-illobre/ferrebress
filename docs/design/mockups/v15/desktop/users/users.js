@@ -87,7 +87,7 @@
   /* ---------------- La tarjeta (R3 a R5) ---------------- */
   // 02 · R7.11: al único Superadministrador activo nadie le corta sesiones, le quita el celular ni lo da de baja
   function soleSuper(p) { return p.roles.indexOf("superadmin") >= 0 && p.status !== "off" && D.PEOPLE.filter(function (x) { return x.status !== "off" && x.roles.indexOf("superadmin") >= 0; }).length === 1; }
-  // 02 · R7.11 (Zócalo): el aviso nombra solo los permisos propios del Superadministrador que hay según lo instalado:
+  // 02 · R7.11: el aviso nombra solo los permisos propios del Superadministrador que hay según lo instalado:
   // la clave de la IA, con la extensión «IA»; el certificado de ARCA, siempre (es del núcleo de Ferrebress, 02 · R7.4).
   // Sin ninguno, el aviso no aparece (la protección sigue igual).
   function soleWhy() {

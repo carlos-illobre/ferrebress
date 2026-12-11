@@ -470,8 +470,8 @@ que la fila nueva lo aclare, porque en el código del espejo «foto» no es una 
 ### 31. Para mirar
 
 - **Llegar a la foto con el teclado:** es «Foto», en «Otras cosas» de la ficha (R8.11), sin letra fija
-  con Alt: Alt O es del modo en toda la aplicación (Zócalo 00 · R11.2). No comprobé que la letra sola de «Foto»
-  no se repita con las demás opciones de ese menú (Zócalo 00 · R2.15).
+  con Alt: Alt O es del modo en toda la aplicación (00 · R11.2). No comprobé que la letra sola de «Foto»
+  no se repita con las demás opciones de ese menú (00 · R2.15).
 - **La cámara de Android:** con `capture`, el navegador abre la cámara como otra aplicación; en un
   celular con poca memoria Android puede cerrar la pestaña y, al volver, la página se recarga y la foto
   se pierde. No lo pude probar: vale mirarlo en el celular del local antes de cerrar el módulo.

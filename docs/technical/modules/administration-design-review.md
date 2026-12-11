@@ -70,7 +70,7 @@ interpretación de R3.4 que tiene que decidir Carlos.
   prueba solo en la ruta.
 - **Qué veo:** si la pantalla decide con ese campo, después de un `403` sigue mostrando que se puede,
   hasta volver a pedir. Lo que ya existe se pone al día solo: la huella `p` de la cabecera cambia, la
-  aplicación vuelve a pedir `/api/start` y `can.ts` sabe los permisos de ahora (Zócalo 02 · R7.8). El diseño no
+  aplicación vuelve a pedir `/api/start` y `can.ts` sabe los permisos de ahora (02 · R7.8). El diseño no
   dice qué hace la pantalla al recibir el `403`, ni lo prueba.
 - **Propuesta:** sacar el campo del `GET` y decidir con los permisos de la sesión (`can`). Sumar a § 10 la
   prueba de la pantalla: `403`, el aviso «ya no tenés el permiso» y todo sin poder tocarse.
@@ -123,7 +123,7 @@ interpretación de R3.4 que tiene que decidir Carlos.
     «Cambiar N precios» P; «Ahora no» A y «Reintentar» R cuando falla el recálculo; «Reintentar» R sin
     conexión; el indicador L. La R choca con la del redondeo y gana la de lo que está encima.
   - Durante el recálculo, los botones se traban, a los 300 ms se ve la marca de espera y a los 2 s la
-    barra (Zócalo 00 · R7).
+    barra (00 · R7).
   - La hora del negocio avanza sola en la pantalla.
 - **Propuesta:** nombrarlos en § 7. En la hora: que salga de `nowMs()` (la hora del servidor más el
   cronómetro, constitución VI), con un temporizador local que no pide nada y se frena con la aplicación
@@ -192,7 +192,7 @@ pantalla en el diseño.
     (R2.3).
   - El `PUT` propio también cambia `a`: sin cuidado, la pantalla vuelve a pedir lo que acaba de guardar.
   - Ese pedido es automático: tiene que ir con `X-Auto` para no contar como uso de la sesión
-    (Zócalo 01 · R3.3), y el diseño no lo dice.
+    (01 · R3.3), y el diseño no lo dice.
 - **Propuesta:**
   - Opción A: sacar `a` y el pedido automático, y que Carlos no tenga que aprobar otra fila en
     mobile-data.md. El choque lo resuelve el `409`, y el otro dispositivo, el espejo (1.2).
@@ -400,7 +400,7 @@ Lo demás de § 8 está:
   dispositivo».
 - **Qué veo:**
   - El celular con la entrada sin conexión (15) abre la aplicación sin `/api/start`. Sin la zona,
-    `whenText` (`sign-in/offline/when.ts`, «hasta cuándo se puede entrar sin conexión», Zócalo 08 · R2.1) y
+    `whenText` (`sign-in/offline/when.ts`, «hasta cuándo se puede entrar sin conexión», 15 · R2.1) y
     cualquier hora del marco no tienen con qué escribirse.
   - Con la venta sin conexión, el día de una venta también sale de ahí.
   - Hoy anda porque la zona está en el código.

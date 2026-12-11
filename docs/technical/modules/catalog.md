@@ -261,7 +261,7 @@ El índice ([ADR-022](../adr/ADR-022-catalog-search.md)), en `src/shared/search/
   un texto en palabras y códigos (`words.ts`, con `searchKey`, sin repetirlo).
 - `src/shared/contracts/catalog.ts`: las rutas, los cuerpos y sus rangos.
 - `src/shared/contracts/header/server-header.ts`: la versión del contrato sube a 3, porque el paso del redondeo
-  cambió de unidad (Zócalo 00 · R5.5).
+  cambió de unidad (00 · R5.5).
 
 ### Lo que cambia en otros módulos
 

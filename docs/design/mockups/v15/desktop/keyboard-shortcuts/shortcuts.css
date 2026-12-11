@@ -1,4 +1,4 @@
-/* Configuración → Atajos de teclado (Zócalo 13 · pantallas 1 y 2): la lista es el mapa de atajos. */
+/* Configuración → Atajos de teclado (21 · pantallas 1 y 2): la lista es el mapa de atajos. */
 .ks { display: grid; gap: 14px; max-width: 900px; align-content: start; height: 100%; min-height: 0; overflow: auto; padding-bottom: 16px; }
 .ks-top { display: flex; gap: 10px; align-items: center; }
 .ks-top .search { flex: 1; max-width: 420px; position: relative; }

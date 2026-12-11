@@ -2,7 +2,7 @@
 
 Implementa la etapa a del [capítulo 03](../../chapters/03-device-link/rules.md) y, con ella, **el
 mecanismo único de lo que llega del servidor sin pedirlo** (R7), que después usan la espera del código
-de entrada (Zócalo 01 · R2.5), la auditoría que se actualiza sola (roadmap T118) y lo que venga. El porqué de
+de entrada (01 · R2.5), la auditoría que se actualiza sola (roadmap T118) y lo que venga. El porqué de
 las decisiones de fondo está en [ADR-017](../adr/ADR-017-realtime-channel-and-mirror.md); las cuatro
 formas de conectarse, en [ADR-003](../adr/ADR-003-realtime-connections.md). Corregido con sus dos
 revisiones ([diseño](device-link-design-review.md), [seguridad](device-link-security-review.md)).
@@ -21,7 +21,7 @@ se diagnostica un error que no se puede reproducir.
 - Las reglas R1 a R8 del capítulo 03 y sus escenarios E01 a E44 (con E17b, E22b, E23b, E26b, E33b, E33c y E39b).
 - De 01: que la espera del código QR de entrada pase al mecanismo común (R7.1), sin cambiar lo que ve
   la persona.
-- De Zócalo 00 · R4.3 y de la constitución (III): nada corre de fondo, y cada pedido automático nuevo queda en
+- De 00 · R4.3 y de la constitución (III): nada corre de fondo, y cada pedido automático nuevo queda en
   [mobile-data.md](../mobile-data.md) (§ 18.2).
 - El tema de la auditoría que se actualiza sola lo suma el diseño de 05 (§ 7), con el punto de extensión de § 14.1.
 
@@ -55,7 +55,7 @@ se comportan como valores comunes.
 - Los pedidos automáticos de § 18.2, para `mobile-data.md`.
 - **El vínculo es de cada persona** (R1.1).
 - E36 dice «Para vincular hace falta internet. Probá cuando vuelva la conexión».
-- **El espejo cuenta como uso de las dos sesiones** (Zócalo 03 · R2.5, Zócalo 01 · R3.3), con la confirmación cada 4
+- **El espejo cuenta como uso de las dos sesiones** (03 · R2.5, 01 · R3.3), con la confirmación cada 4
   minutos de uso (R2.6, § 7). Se acepta que una sesión desatendida siga viva mientras se use el otro.
 - **Sin internet, el directo sigue con la última confirmación** hasta que vuelva (R3.4).
 - **Para volver a encontrarse después de un corte de internet**, el reintento de `useReconnect` (R3.4,
@@ -433,7 +433,7 @@ export interface Transport {
   `device-link` le da `POST /api/device-link/relay` y el tema `device-link.pairing` de su lado: el código
   común no nombra ninguna ruta ni tema del módulo.
 - **Juntar:** lo que sale en los mismos 50 ms va en un lote, y dos parches de la misma clave se quedan con
-  el último. Lo escrito en un campo se junta durante 150 ms, la misma espera de la búsqueda (Zócalo 00 · R7.4):
+  el último. Lo escrito en un campo se junta durante 150 ms, la misma espera de la búsqueda (00 · R7.4):
   una persona escribe una letra cada 150 a 250 ms, así que «tornillo» sale en 2 o 3 pedidos, no en 8.
 - **Cerrar manda lo pendiente:** el adiós o la pausa que salen justo antes de cerrar el respaldo van en un
   último lote, sin esperar respuesta.
@@ -539,9 +539,9 @@ export function useMirroredQuery<T extends Json>(
   dispositivo. Es para lo que cada forma elige por su cuenta, como la primera persona que Usuarios abre
   sola en la computadora: viaja lo que elige la persona, no lo que la pantalla elige por su ancho.
 - **`refetch`** es para lo que se pide distinto en cada uno: Quién hizo qué pide de a 20 en la
-  computadora y de a 10 en lo angosto (Zócalo 05 · R4.3), así que viajan el filtro y la página, y cada uno pide
+  computadora y de a 10 en lo angosto (05 · R4.3), así que viajan el filtro y la página, y cada uno pide
   con su tamaño, su sesión y su permiso, como ya decía el diseño de 05.
-- **Qué no es un valor con nombre:** lo que es solo del dispositivo: el menú minimizado (Zócalo 00 · R1.6), Alt
+- **Qué no es un valor con nombre:** lo que es solo del dispositivo: el menú minimizado (00 · R1.6), Alt
   apretado, el foco, cuánto se bajó en una lista, la cámara abierta, la entrada y todo lo de `sign-in`, la
   sesión, la llave de prueba y los avisos del marco. En las pantallas **no hay `useState` sin un
   comentario `// local:`** que diga por qué; lo controla `pnpm check`, que es más simple y confiable que
@@ -634,7 +634,7 @@ sequenceDiagram
   salir un POST (falla en desarrollo), así un cambio que llega del otro nunca escribe. Con la respuesta,
   la pantalla llama a `update`: por el directo viaja el valor nuevo; por el servidor viaja el valor nuevo
   si pesa menos de 4 KB (una persona de la lista) y, si no, `{t:'stale', k}` y el otro lo vuelve a pedir.
-- **Las búsquedas** siguen esperando 150 ms y dejando sin efecto la anterior (Zócalo 00 · R7.4) en quien pide.
+- **Las búsquedas** siguen esperando 150 ms y dejando sin efecto la anterior (00 · R7.4) en quien pide.
 
 ### 5.4. La dirección
 
@@ -870,7 +870,7 @@ que el gráfico se lea, esas flechas no se dibujan: están en la tabla.
 | con vínculo | `serverSaid(none)` | `unpaired` | `send(bye unpair)`, `closeTransport`, `unsubscribe`, `strip.clear` (R2.4) |
 | con vínculo | `serverSaid(otro)` | `waiting` (nuevo) | `send(bye replaced)`, `closeTransport`, como `waiting` |
 | `unpaired` | `serverSaid(p)` | `waiting` | como `waiting` |
-| cualquiera | `sessionLost` | `asleep` | **antes que todo:** `send(bye signout)`, `closeTransport`, `unsubscribe`, `mirror.detach`; si entra **otra** persona, el espejo vuelve al valor inicial lo recibido del otro (con el descarte de lo que había a medio hacer); la misma persona lo conserva (Zócalo 01 · R3.4) |
+| cualquiera | `sessionLost` | `asleep` | **antes que todo:** `send(bye signout)`, `closeTransport`, `unsubscribe`, `mirror.detach`; si entra **otra** persona, el espejo vuelve al valor inicial lo recibido del otro (con el descarte de lo que había a medio hacer); la misma persona lo conserva (01 · R3.4) |
 | entrar a `waiting` | — | — | computadora: `subscribe`; celular: `subscribe` una vez para ver si está el otro y, si no, `unsubscribe` |
 | `waiting` | `peerPresent(a)` | `meeting` | computadora: `openDirect(a)`; celular: espera la oferta |
 | `meeting` con otro intento | `peerPresent(b)` | `meeting` con `b` | cierra lo que abría y empieza de nuevo: el servidor los presentó otra vez (el otro volvió a escuchar) |
@@ -909,8 +909,8 @@ terminaron sus comandos. Lo que manda por el vínculo (`otherDevice`, `peerFiles
 
 El `hello` trae la versión del código del otro. Si no es la misma, no espejan: cada uno cierra el
 transporte y queda «Esperando…». El que tiene la versión vieja se entera de que hay una nueva por la
-cabecera de su próximo pedido (Zócalo 00 · R5.1) y se actualiza solo si no tiene nada a medio hacer, o muestra
-«Hay una versión nueva» (Zócalo 00 · R5.2, R5.3). Al volver, se presentan de nuevo.
+cabecera de su próximo pedido (00 · R5.1) y se actualiza solo si no tiene nada a medio hacer, o muestra
+«Hay una versión nueva» (00 · R5.2, R5.3). Al volver, se presentan de nuevo.
 
 ### 8.5. «Sin internet»: cómo se sabe y cómo se vuelven a encontrar
 
@@ -952,7 +952,7 @@ erDiagram
 |---|---|
 | `id` | UUID v7 |
 | `user_id`, `phone_device_id`, `computer_device_id` | De quién y qué dispositivos, los de **sus sesiones**. El vínculo es de la persona y los dos dispositivos, no de las sesiones (R2.1): otra persona en el mismo dispositivo no lo ve (E11) |
-| `phone_label`, `computer_label` | El navegador y el sistema de cada uno, los de su sesión al vincular (lista cerrada del servidor). Al mostrar un lado, va su nombre si tiene (Zócalo 04 · R9.4, de la memoria de `sign-in`), y esta etiqueta de respaldo; cuando cambia un nombre, el otro lado se entera por su canal. En la auditoría, cada lado va por su nombre de ese momento y nunca por su identificador (diseño de 04b, § 8) |
+| `phone_label`, `computer_label` | El navegador y el sistema de cada uno, los de su sesión al vincular (lista cerrada del servidor). Al mostrar un lado, va su nombre si tiene (04 · R9.4, de la memoria de `sign-in`), y esta etiqueta de respaldo; cuando cambia un nombre, el otro lado se entera por su canal. En la auditoría, cada lado va por su nombre de ese momento y nunca por su identificador (diseño de 04b, § 8) |
 | `paired_by` | `button` o `sign-in`, para la auditoría (R8.1) |
 | `created_at` | «Desde cuándo» (R4.2) |
 | `mirrored_at` | La última vez que el servidor los presentó o les reenvió algo: vence a los días que fija Administración, 30 de arranque (R2.2); un vínculo vencido se termina en su próximo contacto. Una sesión dura como mucho el tope que fija Administración (hasta 24 horas), así que un espejo continuo se vuelve a presentar al menos una vez por sesión. Se escribe por tandas una vez por minuto |
@@ -1136,21 +1136,21 @@ Desde la maqueta aprobada, `docs/design/mockups/device-link-indicator/final/` (`
 pieza). Las clases pasan al CSS con el nombre de la pieza; los tokens, de `styles/`.
 
 **Lo que gasta la aplicación** (R4.5, E45, E46): la tarjeta de la conexión de la computadora, que se
-abre desde la luz del menú (Zócalo 00 · R4.1), y la pastilla del celular, en un renglón debajo del estado, muestran `useRate()` del medidor de la plataforma
+abre desde la luz del menú (00 · R4.1), y la pastilla del celular, en un renglón debajo del estado, muestran `useRate()` del medidor de la plataforma
 (diseño de 05, § 8.1), con la maqueta final de Quién hizo qué (`mockups/users-who-did-what/final/`).
 
 | Pieza | Dónde | Qué hace |
 |---|---|---|
 | `screens/Indicator/` | En la computadora, dentro de la tarjeta de la conexión (`link-box`), que se abre desde la luz al pie del lateral; en el celular, debajo del título, en el lugar de la luz | El punto y el texto del estado (§ 8.1); Alt L abre el detalle. En la computadora, en el menú queda solo la luz: la tarjeta, con el estado de la luz, el indicador y el medidor, se abre al tocarla o sola mientras la conexión tiene algo pendiente o el vínculo se cayó (R4.6); en el celular, la luz aparece al lado solo sin conexión. Viene en el arranque (unos 2 KB) |
 | `screens/Detail/` | Flota al lado del lateral; en el celular, una hoja | La frase del estado (o «No se pudo»), la ruta con la latencia, la tira, los datos y los botones de R4.2 (Alt D, R, P, V, X, C). La tira del día marca como mucho cuatro horas y ninguna en el último sexto, donde va «Ahora» |
-| `screens/Code/` | Solo la computadora | El QR de `/pair#…`; Alt R vuelve, como en el manual (la O es del modo en toda la aplicación, Zócalo 00 · R11.2). Dibuja con `platform/camera/qr-draw.ts`. Al leerse, el tilde y, después, el detalle se cierra (pedido de Carlos) |
+| `screens/Code/` | Solo la computadora | El QR de `/pair#…`; Alt R vuelve, como en el manual (la O es del modo en toda la aplicación, 00 · R11.2). Dibuja con `platform/camera/qr-draw.ts`. Al leerse, el tilde y, después, el detalle se cierra (pedido de Carlos) |
 | `screens/Read/` | Solo el celular | La cámara para leer el código, «Este celular está vinculado a Chrome en Windows. ¿Reemplazar?» (R1.4) y los avisos: «Este código es de otra cuenta», «Este código venció», «Para vincular hace falta internet…» (E36), «No se pudo vincular. Probá de nuevo en un momento» (un error que no es ninguno de esos) |
 | `screens/Confirm/` | Diálogo en la computadora, hoja en el celular | Desvincular (Alt C, Alt X) |
 | Las tostadas | Los dos | Las de la maqueta («Vinculados: fuiste a la pantalla de la compu», «Desconectados…», «Ahora van directo por el Wi-Fi»), en `screens/Detail/Over.tsx`, y la de R1.5, en `replaced.ts` |
 | La cámara | Solo el celular | Común: el lector y el dibujo del QR en `platform/camera/` y la pantalla en `ui/camera/Camera.tsx`; la entrada y el vínculo le pasan sus textos y qué código les sirve |
 
 - El indicador se enchufa en el marco por la composición de la vista (`views/basic/index.tsx`); quitarlo es quitar esa línea. Los textos, en
-  `device-link/texts.ts`: el corto a la vista y el largo en su «?», iguales en los dos (Zócalo 00 · R3.2).
+  `device-link/texts.ts`: el corto a la vista y el largo en su «?», iguales en los dos (00 · R3.2).
 - **La tira** (R4.4): tramos `[desde, hasta, grupo]` en `localStorage`, con la clave
   `device-link.strip.<hash corto de la persona>`, así otra persona en la misma computadora no ve ni suma
   los tramos de la anterior. Menos de 1 KB, del día del negocio según la hora del servidor (00 · R8.4).
@@ -1182,11 +1182,11 @@ abre desde la luz del menú (Zócalo 00 · R4.1), y la pastilla del celular, en 
   abre la tarjeta si la pide el vínculo o la conexión tiene algo pendiente, y la cierra cuando ninguno
   la pide. **Cerrada a mano** mientras alguno la sigue pidiendo, el marco recuerda en memoria el estado
   con que se cerró (el de la luz y el del vínculo) y no la vuelve a abrir sola hasta que uno de los
-  dos cambie; con el estado nuevo, la abre si también la pide (Zócalo 00 · R4.1, E80). Sumar algo por enviar
+  dos cambie; con el estado nuevo, la abre si también la pide (00 · R4.1, E80). Sumar algo por enviar
   sin cambiar de estado no la abre. No consulta nada: sale de los cambios de estado que ya tiene la
   máquina. En el celular, `PhoneLight`, debajo del
   título de cada pantalla, le pasa al indicador la luz de conexión: el indicador la pone a su lado sin
-  conexión, o en su lugar si no tiene nada que mostrar (Zócalo 00 · R4.1). Mientras el vínculo se baja, el
+  conexión, o en su lugar si no tiene nada que mostrar (00 · R4.1). Mientras el vínculo se baja, el
   indicador muestra lo que dijo `/api/start`, así no aparece de golpe.
 - **Un componente o una función no va suelto en un store:** `useStore` lo pasa a `useState`, que lo toma
   por el inicializador. `linkOver` y `linkStrip` lo llevan adentro de un objeto.
@@ -1286,7 +1286,7 @@ useTopic(live ? 'audit-log.new' : undefined, { onEvent: () => notice() });
 
 ### 15.2. Cómo llega a quien lo arregla
 
-- **Con «Algo salió mal»** (Zócalo 00 · R9): el aviso suma el diario de ese dispositivo, como suma los últimos
+- **Con «Algo salió mal»** (00 · R9): el aviso suma el diario de ese dispositivo, como suma los últimos
   pasos (tarea de `frame`, § 21).
 - **Del servidor**, una línea en el registro del contenedor por cada `report`:
   `{"t":"device-link","attempt":"a1b2c3d4","outcome":"direct-failed","ice":{"host":2,"mdns":2,"pairs":0,"state":"failed"},"ua":["chrome/android","chrome/windows"]}`,
@@ -1438,7 +1438,7 @@ reintento de § 8.5. Con los números de arriba, ya en `mobile-data.md`.
 - **Lo que se toca en uno, visto en el otro por el directo (R6.5, E34): menos de 50 ms.** Presupuesto: armar
   y mandar el parche, 1 ms; el Wi-Fi, menos de 10 ms; validar y aplicar, menos de 5 ms; dibujar en la
   notebook vieja, menos de 30 ms. La confirmación no suma: se pide antes de que venza solo cuando hay uso,
-  y mientras dura, los parches se retienen (lo que se ve es la espera común, Zócalo 00 · R7, si pasa de 300 ms).
+  y mientras dura, los parches se retienen (lo que se ve es la espera común, 00 · R7, si pasa de 300 ms).
 - Presentarse por el Wi-Fi: menos de 1 s; si en 5 s no hay directo, por el servidor.
 - Notar que el otro se fue: al instante si se ocultó (`bye`); en menos de 10 s si se apagó (ICE); un canal
   cortado, en menos de 55 s (R7.2).
@@ -1622,7 +1622,7 @@ Nada: lo decidido está en § 1 y en las reglas.
 
 ## 23. La 1.5 y los permisos de rol
 
-Lo que suma el diseño técnico de toda la aplicación: el espejo hecho permiso «Para vos» (Zócalo 03 ·
+Lo que suma el diseño técnico de toda la aplicación: el espejo hecho permiso «Para vos» (03 ·
 R11.2; 02 · R9.2, R9.5) y el indicador en el marco de la 1.5 (ADR-026). Lo de las secciones 1 a 22
 sigue; donde esta sección dice otra cosa, manda esta.
 
@@ -1630,15 +1630,15 @@ sigue; donde esta sección dice otra cosa, manda esta.
 
 | Reglas | Escenarios | Dónde |
 |---|---|---|
-| Zócalo 03 · R11.1 a R11.3; 02 · R9.2, R9.5 | 03 · E72 a E74; Zócalo 03 · E72 a E75 | § 23.2 |
-| Zócalo 03 · R11.4 | — (lo prueba keyboard-shortcuts.md) | § 23.4 |
+| 03 · R11.1 a R11.3; 02 · R9.2, R9.5 | 03 · E72 a E74, E77 | § 23.2 |
+| 03 · R11.4 | — (lo prueba keyboard-shortcuts.md) | § 23.4 |
 | 03 · R6.2, R9.1, R9.2, R9.8, R10.1, R10.3, R10.7, R10.9 | 03 · E61, E68, E75 | § 23.5 |
 
 ### 23.2. El espejo, con el permiso «Espejo»
 
 - **El permiso** `device-link.mirror` («Espejo», grupo Configuración, `personal`) en
   `src/shared/contracts/permissions/device-link.ts`. Vincular, el indicador, la conexión, el lector y
-  las fotos son de todos (Zócalo 03 · R11.1): no piden permiso.
+  las fotos son de todos (03 · R11.1): no piden permiso.
 - **Una sola puerta:** el espejo (`platform/mirror/`) recibe `enabled()` desde el arranque (ADR-020,
   ADR-027), que es `can(person, 'device-link.mirror')` de la persona de la sesión (los dos dispositivos
   del vínculo son de la misma persona). Con la puerta cerrada:
@@ -1649,7 +1649,7 @@ sigue; donde esta sección dice otra cosa, manda esta.
     porque es del núcleo (E73, E74). Lo prueba una unitaria con la puerta cerrada.
 - **Al cambiar el permiso** (la huella `p`, users.md § 20), la puerta se vuelve a mirar en cada
   dispositivo con su próximo pedido: al cerrarse, cada uno se queda en la pantalla que tenía y deja de
-  mandar (Zócalo 03 · R11.3, E75); al abrirse, el que tocó último manda su foto (`snapshot`), como al
+  mandar (03 · R11.3, E77); al abrirse, el que tocó último manda su foto (`snapshot`), como al
   vincular. **El protocolo no cambia:** un dispositivo con la puerta cerrada ignora lo que le llega del
   espejo (lo descarta `runtime.ts`), así un dispositivo que todavía no se enteró no le cambia la
   pantalla al otro.
@@ -1670,8 +1670,8 @@ sigue; donde esta sección dice otra cosa, manda esta.
 ### 23.4. Con «Atajos de teclado»
 
 Lo hace la puerta del teclado (keyboard-shortcuts.md § 7.1): sin el permiso, todo con el mouse o con el
-dedo (Zócalo 03 · R11.4). Con «Espejo», cada dispositivo usa sus teclas y lo que hace una tecla se espeja
-como su botón (Zócalo 13 · R7.4): la tecla llama al mismo comando.
+dedo (03 · R11.4). Con «Espejo», cada dispositivo usa sus teclas y lo que hace una tecla se espeja
+como su botón (21 · R7.4): la tecla llama al mismo comando.
 
 ### 23.5. Lo de la ferretería en el lector y en las fotos
 
@@ -1716,7 +1716,7 @@ del núcleo.
 ### 23.8. Tareas
 
 15. **El permiso y la puerta del espejo** (`permissions/device-link.ts`, `enabled()` en `platform/mirror/`,
-    descartar en `runtime.ts`, `mirrorByOwner` fuera de la puerta). Pruebas: 03 · E72 a E74; Zócalo 03 ·
+    descartar en `runtime.ts`, `mirrorByOwner` fuera de la puerta). Pruebas: 03 · E72 a E74; 03 ·
     E72 a E75. Depende del catálogo con `Need` (E1a).
 16. **El indicador en la 1.5** (`views/v15/device-link/`, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md)), con sus capturas en
     claro y oscuro. Depende de 15 y del marco (frame.md, tarea 7).

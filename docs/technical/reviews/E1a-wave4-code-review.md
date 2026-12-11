@@ -1,8 +1,7 @@
 # Revisión del código · E1a, ola 4 (E1a.21 a E1a.29)
 
 Lo que se revisó: cada paquete contra su «Leer», «Entrega», «Terminado cuando», «Código común» y «Ojo» de
-[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra (de Ferrebress y de Zócalo, en
-`/home/user/zocalo`), el diseño, la maqueta elegida (`docs/design/mockups/v15/`) en las vistas de E1a.25,
+[E1a.md](../../project/work-plan/E1a.md), las reglas que nombra, el diseño, la maqueta elegida (`docs/design/mockups/v15/`) en las vistas de E1a.25,
 E1a.26 y E1a.29, y «Lo que revisa cada paquete» del [plan](../../project/work-plan/README.md). Cada paquete
 se miró con `git show` de su commit.
 
@@ -102,8 +101,8 @@ Las explicaciones del catálogo cambiaron, con su prueba. Lo que no se ve no via
    **Corregido** en `4d1431d`.
 2. **Corregir · Administración no puede decir quién cambia los ajustes a quien no tiene «Ver las
    personas».** `useAdministration.ts:78-88` pide `holders` de `settings.change` para la línea de arriba
-   (Zócalo 06 · R1.2, E02: «dice qué permiso hace falta y quién lo tiene»); sin `users.view` recibe `403`,
-   la línea queda vacía y se anota un rechazo. 02 · R9.2 y Zócalo 06 · R1.2 chocan: lo decide Carlos («Lo
+   (06 · R1.2, E02: «dice qué permiso hace falta y quién lo tiene»); sin `users.view` recibe `403`,
+   la línea queda vacía y se anota un rechazo. 02 · R9.2 y 06 · R1.2 chocan: lo decide Carlos («Lo
    que decide Carlos», punto 2).
    **Corregido** en `00157e9`: lo decidió Carlos (06 · R1.2, E113; T177).
 3. **Corregir · La prueba de 02 · E87 cambia los permisos del Superadministrador, no los de Vendedor.**
@@ -127,7 +126,7 @@ Bien hecho: la inclusión se sacó en el mismo commit que puso el `shownWith` de
 lista; la lista y `/day` arman cada acción con `hiddenFor` y los permisos de la sesión, y la prueba busca el
 número en la respuesta entera, también en `/day` (`hidden-amounts.test.ts`). El precio de venta se declara
 con la condición vacía, así la prueba del catálogo pasa sin excepciones (`pendingInE1a23` ya no está). Los
-grupos de la ferretería usan el identificador de su grupo de permisos, y Zócalo 05 · E65 se prueba con un
+grupos de la ferretería usan el identificador de su grupo de permisos, y 05 · E65 se prueba con un
 tipo de un módulo que no se registró.
 
 Lo que informó el desarrollador y **no es un hallazgo**:
@@ -208,9 +207,9 @@ Lo que informó el desarrollador y **no es un hallazgo**:
 
 Bien hecho: el modelo (`modules/frame/layout/`) arma las partes, la barra de abajo, Más, la tira y lo que va
 gris sin conexión desde el registro, sin HTML, y la vista lo dibuja; Más abierto se espeja y el menú
-minimizado queda local y arranca agrandado (Zócalo 00 · R1.6). «Avisar» deja su punto para `tickets`
+minimizado queda local y arranca agrandado (00 · R1.6). «Avisar» deja su punto para `tickets`
 (`provideReport`). El logo se dibuja de una sola copia de sus formas, con los colores de la marca fijos.
-Las pruebas nombran y comprueban Zócalo 00 · E01d, E03b, E24 a E26, E67 y E71.
+Las pruebas nombran y comprueban 00 · E01d, E03b, E24 a E26, E67 y E71.
 
 Lo que informó el desarrollador y **no es un hallazgo**: **tocó `Frame/`, `Soon/`, `kit.tsx`,
 `testing-manifest.test.ts` y los íconos:** los íconos y la prueba del manifiesto los pide 00 · E125 y E126;
@@ -237,8 +236,8 @@ toda la ola»). El favicon sí es un hallazgo (punto 2).
    (E51, E76) buscan textos dentro de las hojas: rompen con cualquier cambio de forma. Lo de verdad lo mira la
    captura (T176).
    **Corregido** en `c2ac514`.
-5. **Mejora · Las pruebas dicen «Zócalo 00 · E125», «E126» y «E127», que son de Ferrebress.**
-   `brand.test.ts:18, 26` y `tools/testing-manifest.test.ts:14`: Zócalo 00 no tiene esos escenarios; son
+5. **Mejora · Las pruebas dicen «00 · E125», «E126» y «E127», que son de Ferrebress.**
+   `brand.test.ts:18, 26` y `tools/testing-manifest.test.ts:14`: 00 no tiene esos escenarios; son
    `00 · E125` a `E127` de `docs/chapters/00-app/rules.md:199-204`.
    **Corregido** en `c2ac514`.
 6. **Mejora · El menú de la persona no dice cómo ni cuándo entró.** La maqueta pone «Entró con Google · hoy
@@ -255,7 +254,7 @@ toda la ola»). El favicon sí es un hallazgo (punto 2).
 Bien hecho: `cardOpen` es pura y está en el modelo, con su prueba de cada caso; lo pendiente queda en 0 con
 `providePending`, sin inventar la fachada de `offline`, como pedía el «Ojo». «Sin permiso» y «Ya no tenés
 permiso» se rehacen sobre el registro de la 1.5, con la cuenta de 5 segundos que se detiene. Las pruebas
-nombran y comprueban Zócalo 00 · E20, E21, E23, E28 a E31, E42, E49 a E52, E56, E68 y E80, Zócalo 02 · E45,
+nombran y comprueban 00 · E20, E21, E23, E28 a E31, E42, E49 a E52, E56, E68 y E80, 02 · E45,
 E48 y E77, y 14 · E148.
 
 Lo que informó el desarrollador y **no es un hallazgo**: **lo pendiente y el vínculo quedaron vacíos:** el
@@ -267,7 +266,7 @@ Lo que informó el desarrollador y **no es un hallazgo**: **lo pendiente y el v�
 2. **Bloquea · `pnpm lint`: lo privado marcado a mano.** `NoLongerAllowed/NoLongerAllowed.tsx:34` pone
    `data-private=""` en lugar de `privateProps()` (`platform/view/private.ts`).
    **Corregido** en `74508cc`.
-3. **Corregir · La cinta del ambiente de pruebas no es la de la regla.** Zócalo 00 · R10.1 y E51 piden «una
+3. **Corregir · La cinta del ambiente de pruebas no es la de la regla.** 00 · R10.1 y E51 piden «una
    cinta de obra amarilla y negra»; el código copió la maqueta, un marco magenta (`TestRibbon/test-ribbon.css`),
    y la prueba que nombra E51 (`notices.test.tsx:128`) mira el cartel y no la cinta. Las reglas mandan sobre
    la maqueta, pero la maqueta la eligió Carlos: lo decide él («Lo que decide Carlos», punto 1). Además, el
@@ -276,17 +275,16 @@ Lo que informó el desarrollador y **no es un hallazgo**: **lo pendiente y el v�
    **Corregido** en `cf29718`: lo decidió Carlos (la cinta de obra, en la vista, su prueba y la maqueta; el cartel ya no se esconde del lector).
 4. **Corregir · La cuenta de «Ya no tenés permiso» se detiene solo sobre una parte del aviso.**
    `NoLongerAllowed.tsx:29-33` engancha el mouse y el dedo al cuerpo; el título, la cuenta y el botón «Ir a»
-   quedan afuera. Zócalo 02 · R7.8: «mientras la persona tiene el mouse o el dedo sobre el aviso». **Qué
+   quedan afuera. 02 · R7.8: «mientras la persona tiene el mouse o el dedo sobre el aviso». **Qué
    hacer:** engancharlo al diálogo entero.
    **Corregido** en `74508cc`.
-5. **Corregir · Parte de «las de hoy» no corre con la 1.5.** El «Terminado cuando» pide que Zócalo 00 · E27,
+5. **Corregir · Parte de «las de hoy» no corre con la 1.5.** El «Terminado cuando» pide que 00 · E27,
    E40, E41, E43 y E44 pasen con los conductores de la 1.5; ninguna prueba del marco de la 1.5 los nombra, y el
    proyecto `app-v15` solo cambia el conductor de `audit-log`. **Qué hacer:** correrlas con la 1.5 o decir en
    el plan dónde quedan (E40 y E41 son de la pieza del botón; E43 y E44, de la búsqueda).
    **Corregido** en `74508cc`.
-6. **Mejora · Referencias que no son.** El «Terminado cuando» dice «Zócalo 00 · E148» (`E1a.md:840`), que no
-   existe: es 14 · E148, como ya usan el código y la prueba; `TestRibbon.tsx:1` dice «00 · R10», que es Zócalo
-   00 · R10 (el 00 de Ferrebress no tiene R10). Y dos decisiones chicas en la vista: `PhoneStatus.tsx:16`
+6. **Mejora · Referencias que no son.** El «Terminado cuando» (`E1a.md:840`) tiene que decir «14 · E148», como ya usan el código y la prueba;
+   `TestRibbon.tsx:1` tiene que nombrar la regla de 00 que dice la cinta. Y dos decisiones chicas en la vista: `PhoneStatus.tsx:16`
    decide cuándo se ve la luz en el celular y `ConnectionCard.tsx:11` cuándo va la ruedita; el modelo ya
    tiene `light`, puede darlas resueltas.
    **Corregido** en `74508cc`.
@@ -297,13 +295,13 @@ Bien hecho: la huella `k` se escucha desde el arranque y lo elegido se baja una 
 con un temporizador; si la bajada falla se intenta con la próxima respuesta buena, y lo que llega de una
 persona que ya salió se descarta (con su prueba). La copia por persona es una pieza genérica de la plataforma
 (`by-person.ts`), con tope, validada al leer y con su prueba. El motor se vuelve a prender con
-`resolveKeymap`, sin recargar. Las pruebas nombran y comprueban Zócalo 13 · E39 y E40.
+`resolveKeymap`, sin recargar. Las pruebas nombran y comprueban 21 · E39 y E40.
 
 Lo que informó el desarrollador y **no es un hallazgo**: **`platform/device/by-person.ts` es nuevo (T175):**
 la plataforma es donde va una pieza así, y que Configuración la use queda en T175.
 
 1. **Mejora · Cambió el texto de una fila que dice «Aprobado por Carlos».** `mobile-data.md:70` pasó de
-   «Celular y computadora» a «Solo la computadora». Es menos datos y sigue a Zócalo 13 (en el celular no hay
+   «Celular y computadora» a «Solo la computadora». Es menos datos y sigue a 21 (en el celular no hay
    teclas), así que no es una regla nueva, pero la marca de aprobado ahora cubre un texto que Carlos no vio.
    **Qué hacer:** decírselo en el informe de la ola.
    **Corregido:** dicho en el informe de las correcciones.
@@ -335,15 +333,15 @@ tira, los filtros con su rótulo, la lista en columnas, el detalle al costado o 
 Lo que informó el desarrollador y **no es un hallazgo**: **el proyecto nuevo `app-v15`:** está escrito en la
 arquitectura («Pasar un módulo hecho a la 1.5», punto 5) y corre dentro de `pnpm test`, con la cobertura.
 
-1. **Corregir · «Otras N» en la cinta del celular es una regla, no algo de la maqueta.** Zócalo 05 · R4.11
+1. **Corregir · «Otras N» en la cinta del celular es una regla, no algo de la maqueta.** 05 · R4.11
    (`rules.md:173-177`) y E63 (`:383-385`) piden, en el celular, las seis personas con más acciones y
    «Otras N», que se abre. El modelo no lo da, ninguna prueba nombra E63, y `audit-log.md:861-863` y T182
    (`roadmap.md`, con `[carlos]`) lo tratan como una diferencia con la maqueta a decidir. No hace falta
    decidir: la regla ya lo dice. **Qué hacer:** pasar esa parte de T182 a `[agente]`, como un paquete con
    el cambio del diseño de 05 y la prueba de E63.
    **Corregido** en `06f90a5`: T182 pasa a `[agente]` con E1a.39, con el cambio del diseño de 05 y la prueba de E63.
-2. **Mejora · El resto de T182 tampoco necesita a Carlos.** «Rechazos» es la palabra de la regla (Zócalo
-   05 · E35c), así que el modelo está bien y la maqueta («Intentos rechazados») no; «Borró o sacó algo» y las
+2. **Mejora · El resto de T182 tampoco necesita a Carlos.** «Rechazos» es la palabra de la regla
+   (05 · E35c), así que el modelo está bien y la maqueta («Intentos rechazados») no; «Borró o sacó algo» y las
    fechas como botones son de la maqueta, que ninguna regla contradice, y la maqueta manda sobre el código.
    **Qué hacer:** dejar el primero, hacer los otros dos y sacar T182 de lo que espera a Carlos.
    **Corregido** en `06f90a5`: «Borró o sacó algo» ya está; las fechas como botones van con E1a.39 (cambian el filtro que usan los escenarios de las dos vistas).
@@ -434,7 +432,7 @@ arquitectura («Pasar un módulo hecho a la 1.5», punto 5) y corre dentro de `p
 | E1a.24 | El logo en WebP de 600 px (T179) | No: está escrito en el diseño y T179 cuida el PDF |
 | E1a.24 | T178: el tope de descuento | No: la regla es la misma con otro ajuste |
 | E1a.25/26 | La cinta: la regla dice amarilla y negra, la maqueta magenta | Sí, Corregir (E1a.26, 3) y Carlos 1 |
-| E1a.25/26 | «Zócalo 00 · E148» es 14 · E148 | Mejora (E1a.26, 6): el plan sigue diciendo lo otro |
+| E1a.25/26 | «14 · E148» es 14 · E148 | Mejora (E1a.26, 6): el plan sigue diciendo lo otro |
 | E1a.25/26 | El favicon no es `isotype-small.svg` | Sí, Corregir (E1a.25, 2) |
 | E1a.25/26 | Lo pendiente y el vínculo quedaron vacíos | No: lo pide el «Ojo» |
 | E1a.25/26 | Tocó `Frame/`, `Soon/`, `kit.tsx`, `testing-manifest.test.ts` y los íconos | No; `Frame/` y `Soon/` sin dueño en el plan, «Para toda la ola», 2 |

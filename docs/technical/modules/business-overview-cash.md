@@ -149,7 +149,7 @@ borra (R14.2).
 ## 4. API
 
 Todas piden sesión. Los cuerpos y las respuestas están en `src/shared/contracts/business-overview/cash.ts`.
-Cada rechazo por permiso es `403` con el permiso que falta y queda en Quién hizo qué (R1.4, Zócalo 05 ·
+Cada rechazo por permiso es `403` con el permiso que falta y queda en Quién hizo qué (R1.4, 05 ·
 R1.2).
 
 | Ruta | Qué | `Need` | Consultas |
@@ -303,7 +303,7 @@ Módulo de la aplicación `business-overview` (lógica) y `views/v15/business-ov
 | Pantalla | Modelo | Piezas de `ui/` | Espejado (valores con nombre) | Local |
 |---|---|---|---|---|
 | 1. Caja abierta | `useCashRegister` | `tabs/` (Caja · Cierres), `hero/` (debería haber, con su cuenta), `disclosure/` (medios electrónicos, E146), `amount/` (todos sensibles), `dots/` | `register.filters` (tipo, persona), `register.opened` (el movimiento elegido), `register.sheet` (retiro, gasto, ingreso o ajuste abierto); lo que trae el servidor, `refetch` | — |
-| 2. Retiro, gasto e ingreso | `useCashMovementForm` | `sheet/` en el celular, `dialog/` en la computadora; el selector de categoría (botones hasta 8, lista con buscador desde 9, R14.8, E135) | `register.movement` (lo tipeado) | Dónde está el cursor (R2.12 de Zócalo 00: en el celular no arranca en el campo) |
+| 2. Retiro, gasto e ingreso | `useCashMovementForm` | `sheet/` en el celular, `dialog/` en la computadora; el selector de categoría (botones hasta 8, lista con buscador desde 9, R14.8, E135) | `register.movement` (lo tipeado) | Dónde está el cursor (R2.12 de 00: en el celular no arranca en el campo) |
 | 3. Cerrar la caja | `useCloseRegister` (máquina de estados, `state.ts`) | Los pasos con «Siguiente» (E160), la ayuda por billete (`disclosure/` «Más billetes y monedas» en el celular, E131), `offline-pill/` | `closing.step`, `closing.counts`, `closing.typed` (lo que se va tipeando, E06), `closing.left`, `closing.terminal` | — |
 | 4. Cierres | `useRegisterClosings` | `stat-pill/` (con diferencia), filtros, página con `useSeen` | `closings.filters`; la página, `useMirroredQuery` | — |
 | 5. El cierre | `useRegisterClosing` | `group-head/` con el título, `hero/` triple (contado, esperado, diferencia), `disclosure/` por grupo, abiertos los que piden algo (R8.3, E144) | `closings.opened` | — |
@@ -331,7 +331,7 @@ Módulo de la aplicación `business-overview` (lógica) y `views/v15/business-ov
   `cash` (`/cash`, `{ any: [cash-move, closings, close-register] }`) y `closings` (`/cash/closings`,
   `closings`) (R1.3, E01).
 - **Los importes** van todos `{ cents, sensitive, private }` ([frame.md](frame.md), § 7.7): el ojo los tapa
-  (Zócalo 00 · R1.13) y la captura de un aviso también; quién movió o cerró se marca privado en el modelo.
+  (00 · R1.13) y la captura de un aviso también; quién movió o cerró se marca privado en el modelo.
 
 ## 8. Seguridad
 
@@ -356,7 +356,7 @@ Módulo de la aplicación `business-overview` (lógica) y `views/v15/business-ov
 - **Lo que no se cambia:** ninguna ruta cambia un cierre guardado salvo la comparación, una sola vez
   (E53); la tabla no tiene `update` de lo contado en `data.ts`.
 - **Secretos:** ninguno.
-- **Quién hizo qué:** § 5. Mirar no se anota (Zócalo 05 · R1.3); cada rechazo por permiso, sí.
+- **Quién hizo qué:** § 5. Mirar no se anota (05 · R1.3); cada rechazo por permiso, sí.
 
 ## 9. Metas de performance
 

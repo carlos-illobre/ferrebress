@@ -720,7 +720,7 @@ también la de un archivo: alguien manda un enlace a `https://<sitio>/sw.js` o a
 persona lo abre; el service worker lo guarda como si fuera la página y borra lo guardado que esa
 «página» no carga. La próxima vez que se abra **sin conexión**, sale el texto de un archivo en lugar de
 la aplicación. No ejecuta nada ajeno (todo es del propio origen), pero rompe justo el caso en que no
-hay cómo arreglarlo (Zócalo 00 · R3.6). Propongo guardar solo respuestas `text/html`. Cuesta: una condición y
+hay cómo arreglarlo (00 · R3.6). Propongo guardar solo respuestas `text/html`. Cuesta: una condición y
 una prueba.
 
 ### 35 · Detalles — Mejora

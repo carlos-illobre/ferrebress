@@ -1936,7 +1936,7 @@
   {
    "id": "v15-tickets",
    "title": "Más → Mejoras y errores → Mis avisos",
-   "module": "Versión 1.5 · Zócalo 09 · Mejoras y errores",
+   "module": "Versión 1.5 · 12 · Mejoras y errores",
    "variants": [
     {
      "device": "desktop",
@@ -1953,7 +1953,7 @@
   {
    "id": "v15-ticket",
    "title": "El aviso",
-   "module": "Versión 1.5 · Zócalo 09 · Mejoras y errores",
+   "module": "Versión 1.5 · 12 · Mejoras y errores",
    "variants": [
     {
      "device": "desktop",
@@ -1970,7 +1970,7 @@
   {
    "id": "v15-all-tickets",
    "title": "Todos",
-   "module": "Versión 1.5 · Zócalo 09 · Mejoras y errores",
+   "module": "Versión 1.5 · 12 · Mejoras y errores",
    "variants": [
     {
      "device": "desktop",
@@ -1987,7 +1987,7 @@
   {
    "id": "v15-unreported-errors",
    "title": "Errores sin aviso",
-   "module": "Versión 1.5 · Zócalo 09 · Mejoras y errores",
+   "module": "Versión 1.5 · 12 · Mejoras y errores",
    "variants": [
     {
      "device": "desktop",
@@ -2378,7 +2378,7 @@
   {
    "id": "v15-device-settings",
    "title": "Más → Configuración",
-   "module": "Versión 1.5 · Zócalo 04 · Configuración del dispositivo",
+   "module": "Versión 1.5 · 04 · Configuración del dispositivo",
    "variants": [
     {
      "device": "desktop",
@@ -5078,7 +5078,7 @@
   {
    "id": "v15-keyboard-shortcuts",
    "title": "Configuración → Atajos de teclado",
-   "module": "Versión 1.5 · Zócalo 13 · Atajos de teclado",
+   "module": "Versión 1.5 · 21 · Atajos de teclado",
    "variants": [
     {
      "device": "desktop",

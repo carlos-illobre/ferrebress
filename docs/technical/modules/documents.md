@@ -101,7 +101,7 @@ pide (14 · R17.1). Tope: 200.000 filas por planilla; pasado, el dueño parte po
   - `documents.link-cut`: «Cortó el enlace de <la clase> <número>»;
   - `documents.link-opened`: «Se abrió el enlace de <la clase> <número>», con autor `outsider`, quien lo
     creó en `targets` y la dirección (ADR-029); los rechazos de `/d/`, una vez por ventana (`recordOnce`).
-- **Bajar un PDF no se anota** (10 · R11.9; Zócalo 05 · R1.3).
+- **Bajar un PDF no se anota** (10 · R11.9; 05 · R1.3).
 
 ## 5. Conexiones
 

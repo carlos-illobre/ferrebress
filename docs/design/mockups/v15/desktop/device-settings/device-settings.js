@@ -115,7 +115,7 @@
     if (install === "installed") rows.push(prefRow("install", "app-window", "Instalar en este dispositivo", "Ya está instalada: abrila desde su ícono. Se desinstala desde el sistema.", '<span class="pill success">' + FB.icon("circle-check", "icon-s") + "Instalada</span>"));
     // Trabajar sin conexión (R5; 15 · R5, R6, R10.6): sin el permiso, no aparece
     if (FB.can("workOffline")) rows.push(offlineRow(off));
-    // Zócalo 13 · R5.1: con «Atajos de teclado», haya o no «Configuración completa»; solo en la computadora
+    // 21 · R5.1: con «Atajos de teclado», haya o no «Configuración completa»; solo en la computadora
     if (FB.ext.installed("shortcuts")) rows.push(prefRow("keys", "keyboard", "Atajos de teclado", "La tecla de cada acción: la cambiás a tu gusto y vale en todas tus computadoras. Ahí está también el mapa de atajos, para imprimir.",
       '<a class="btn sm" href="../keyboard-shortcuts/index.html" data-go="keyboard-shortcuts">' + FB.icon("keyboard", "icon-s") + "Ver y cambiar</a>"));
     $(".prefs").innerHTML = rows.join("");

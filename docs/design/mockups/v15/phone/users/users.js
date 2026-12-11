@@ -21,7 +21,7 @@
   document.body.insertBefore(tpl, document.body.firstChild);
 
   /* ---------------- Quién puede qué (R7.11; R3.3) ---------------- */
-  // 02 · R7.11 (Zócalo): el aviso nombra solo los permisos propios del Superadministrador que hay según lo instalado:
+  // 02 · R7.11: el aviso nombra solo los permisos propios del Superadministrador que hay según lo instalado:
   // la clave de la IA, con la extensión «IA»; el certificado de ARCA, siempre (es del núcleo de Ferrebress, 02 · R7.4).
   // Sin ninguno, el aviso no aparece (la protección sigue igual).
   function soleWhy() {
