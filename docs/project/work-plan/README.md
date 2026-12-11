@@ -35,7 +35,7 @@ ellas.
 
 | Entrega | Qué deja | Depende de | Paquetes | Olas | Hito |
 |---|---|---|---|---|---|
-| [E1a · La base de la 1.5](E1a.md) | El marco, el kit y las paletas de la 1.5, los registros, el catálogo de permisos con `Need`, los roles fijos, `reauth` y las piezas comunes del servidor | — | 43 | 7 | H1 |
+| [E1a · La base de la 1.5](E1a.md) | El marco, el kit y las paletas de la 1.5, los registros, el catálogo de permisos con `Need`, los roles fijos, `reauth` y las piezas comunes del servidor | — | 67 | 17 | H1 |
 | [E1b · Lo hecho, en la 1.5](E1b.md) | Lo de hoy en la 1.5, Anomalías, los documentos y el CUIT del proveedor; se borra `views/basic/` | E1a | 30 | 6 | H2 |
 | [E2 · Stock (09)](E2.md) | Stock con sectores, fallados y el stock en el catálogo; las funciones de proveedores | E1b | 22 | 7 | H3 |
 | [E3 · Mejoras y errores (12)](E3.md) | Avisar errores y mejoras, y atenderlos | E1b | 10 | 5 | H3 |
@@ -54,7 +54,7 @@ ellas.
 | [E18 · Conectar una IA (19)](E18.md) | Conectar una IA a la ferretería | E9 y E13 (E13.03) | 12 | 6 | H8 |
 | [E10 · La IA y la foto de la factura de compra](E10.md) | La IA con su clave y sus topes; la foto del comprobante de compra; duplicados con Claude y buscar con una foto | Los cierres de E11 a E14 y de E16 a E18 | 11 | 8 | H9 |
 | [E15 · Los lectores con IA (08 b)](E15.md) | Los lectores de listas que escribe la IA y las listas en PDF | E10 y los cierres de E11 a E14 y de E16 a E18 | 11 | 6 | H9 |
-| **Total** | | | **340** | **128** | |
+| **Total** | | | **364** | **138** | |
 
 Las filas van en el orden en que se construyen: E10 y E15, las de la IA, van últimas. «Depende de» dice
 qué entregas tienen que estar hechas, o qué paquetes de ellas; el número exacto de cada dependencia está
@@ -90,17 +90,17 @@ estaba, para y se lo dice a quien coordina, que se lo da a uno solo de los dos y
 
 ### La ruta crítica
 
-La cadena de paquetes más larga de punta a punta tiene **47 pasos** (cada paso es un paquete que
+La cadena de paquetes más larga de punta a punta tiene **53 pasos** (cada paso es un paquete que
 espera al anterior):
 
-E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.35 → E1b.02 → E1b.06 → E1b.18 → E1b.22 → E2.02 → E2.04 → E2.07 → E2.10 → E2.14 → E2.20 → E5.05 → E5.08 → E8.05 → E8.07 → E9.06 → E9.07 → E9.08 → E9.09 → E9.14 → E9.15 → E9.25 → E14.01 → E14.02 → E14.03 → E14.05 → E14.07 → E14.08 → E16.04a → E16.06 → E16.09 → E16.14 → E10.01 → E10.03 → E10.04 → E10.06 → E10.08 → E15.01 → E15.02 → E15.04a → E15.04b → E15.05 → E15.11
+E1a.01 → E1a.11 → E1a.15 → E1a.25 → E1a.34 → E1a.50 → E1a.59 → E1a.60 → E1a.64 → E1a.65 → E1a.66 → E1a.67 → E1a.55 → E1a.58 → E1b.22 → E2.02 → E2.04 → E2.07 → E2.10 → E2.14 → E2.20 → E5.05 → E5.08 → E8.05 → E8.07 → E9.06 → E9.07 → E9.08 → E9.09 → E9.14 → E9.15 → E9.25 → E14.01 → E14.02 → E14.03 → E14.05 → E14.07 → E14.08 → E16.04a → E16.06 → E16.09 → E16.14 → E10.01 → E10.03 → E10.04 → E10.06 → E10.08 → E15.01 → E15.02 → E15.04a → E15.04b → E15.05 → E15.11
 
-Pasa por la base y la vista única (E1a, E1b), el stock (E2), Vender (E5), los pedidos de clientes
-(E8.05 y E8.07, que «Para comprar» lee), Compras entera (E9), después del cierre de E9 el catálogo de 07 c
+Pasa por la base y la biblioteca de la 1.5 con las pantallas que ya estaban (E1a), la vista única
+(E1b.22), el stock (E2), Vender (E5), los pedidos de clientes (E8.05 y E8.07, que «Para comprar» lee), Compras entera (E9), después del cierre de E9 el catálogo de 07 c
 (E14) y el costo efectivo de 08 c (E16), y al final la IA: la clave y la puerta `ai.run`, la foto del
 comprobante y los duplicados con Claude (E10), y los lectores con IA (E15). Un atraso en cualquiera de esos
-paquetes atrasa el final; los demás tienen margen. E9.25 llega en el paso 26: es el primer momento en que
-se puede usar en la ferretería. Lo que no es de la IA termina en el paso 36 (E16.14).
+paquetes atrasa el final; los demás tienen margen. E9.25 llega en el paso 32: es el primer momento en que
+se puede usar en la ferretería. Lo que no es de la IA termina en el paso 42 (E16.14).
 
 ### Lo que espera a Carlos
 

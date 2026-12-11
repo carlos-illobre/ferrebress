@@ -4,11 +4,11 @@ Análisis de todas las pantallas de la maqueta final (`docs/design/mockups/v15/`
 (`desktop/`) y en el celular (`phone/`), para armar la biblioteca de componentes de Preact de la 1.5. La
 maqueta no se toca: se copia a `src/app/views/v15/` (ADR-034) y el refactor a componentes se hace sobre
 esa copia, que es el código final. Lo que este documento llama «el HTML de la maqueta» es el punto de partida
-de la copia; las inconsistencias se resuelven en la copia, con lo que decida Carlos (§ 5).
+de la copia; las inconsistencias se unifican en la copia (§ 5).
 
 Cómo se lee: § 1 dice cómo se recorrió la maqueta; § 2, las reglas que salen del recorrido para todos los
 componentes; § 3 es el resumen de la biblioteca; § 4, el catálogo, pieza por pieza; § 5, las inconsistencias
-para Carlos; § 6, lo que ya existe en `views/v15/ui/` y `views/v15/frame/`; § 7, el orden de construcción en
+y cómo quedan; § 6, lo que ya existe en `views/v15/ui/` y `views/v15/frame/`; § 7, el orden de construcción en
 paquetes; § 8, cómo se mira que un componente dibuja lo mismo que la maqueta.
 
 **Cómo se nombra una pantalla.** `sale` es la pantalla `docs/design/mockups/v15/desktop/sale/index.html` en
@@ -505,7 +505,7 @@ La maqueta titula un grupo de cuatro maneras (§ 5, I7): `div.group-head` (chico
 el celular `roles`), `div.section-title` (del celular: 13 pantallas; en la computadora solo
 `business-purchases`, de `business.css`), `div.sec-title` (de `sales-customers.css`: `customer`,
 `customer-orders`, `not-sold`, `quotes`, `today-sales`, `users`) y el `h3` de la cabecera de una tarjeta
-(`cash-register`). Un componente con `look`, mientras Carlos no decida.
+(`cash-register`). Un componente con `look`.
 
 #### `Facts`
 
@@ -663,134 +663,93 @@ lado de su familia (por ejemplo `views/v15/depot/`), no en `ui/`.
 | Listas (08) | `price-lists/lists.css` | 11 | `pl-top`, `pl-stat`, `pl-count`, `rv-*` (ver qué cambia) |
 | Mejoras y errores (12) | `tickets/tickets.css` | 10 | `tk-stat`, `tk-row`, `tk-count`, `tkt-head` |
 
-## 5. Las inconsistencias, para Carlos
+## 5. Las inconsistencias y cómo quedan
 
-La misma pieza, dibujada con otro HTML u otras clases en dos pantallas. Se resuelven en la copia: el
-componente dibuja la forma elegida y la hoja copiada de esa pantalla se ajusta en la copia para que se siga
-viendo igual. Las que cambian cómo se ve una pantalla lo dicen.
+La misma pieza, dibujada con otro HTML u otras clases en dos pantallas. Todas se unifican en la copia: el
+componente dibuja una sola forma y la hoja copiada de cada pantalla se ajusta en la copia. Las que cambian
+cómo se ve una pantalla lo dicen; las demás se ven igual que en la maqueta. Cada una la resuelve el paquete
+que la toca (§ 7).
 
-**I1 · Las piezas «que repetían las pantallas» de la vitrina no las usa ninguna pantalla.** `stat-pills`,
-`search-top`, `go-row`, `hero` y `active-filters` están en `v15.css`, en `phone.css` y en la vitrina del kit,
-pero ninguna de las 127 pantallas las dibuja: cada pantalla sigue con su propia versión (`pl-stat`,
-`tk-stat`, `dp-top`, `dp-hero-n`, `.toolbar`). `design-notes.md` lo dice («no se rehicieron para no tocar su
-marcado»). Hoy `views/v15/ui/` tiene `StatPills`, `SearchTop`, `GoRow` y `Hero`, que salieron de la vitrina.
+**I1 · Las piezas de la vitrina que no usa ninguna pantalla no entran.** `stat-pills`, `search-top`,
+`go-row`, `hero` y `active-filters` están en `v15.css`, en `phone.css` y en la vitrina del kit, pero ninguna
+de las 127 pantallas las dibuja: cada pantalla tiene su propia versión (`pl-stat`, `tk-stat`, `dp-top`,
+`dp-hero-n`, `.toolbar`). La biblioteca sigue a las pantallas, no a la vitrina: esas cinco piezas no entran
+hasta que una pantalla las use. `StatPills`, `SearchTop`, `GoRow` y `Hero` de `views/v15/ui/`, que salieron
+de la vitrina, se borran (C8). Ninguna pantalla cambia.
 
-- **a) (recomendada)** La biblioteca sigue a las pantallas, no a la vitrina: esas cinco piezas no entran
-  hasta que una pantalla las use, y los componentes de hoy que las dibujan se borran cuando su pantalla se
-  rehace.
-- **b)** Las pantallas pasan a las piezas de la vitrina: un componente por pieza, y cada pantalla cambia
-  `pl-stat`, `dp-top` y los demás por la pieza del kit. Cambia cómo se ven esas pantallas (otro alto, otro
-  color en el número): es un cambio de la maqueta.
-
-**I2 · Los números de arriba que filtran tienen seis formas.**
+**I2 · Los números de arriba que filtran son dos componentes.** Hoy tienen seis formas:
 `button.stat > span.ico + div > div.label + div.value.num` (`customers`, `customer-orders`, `not-sold`, con
 `stats.compact`); la misma con `span > span.label + span.value[style=display:block]` (`audit-log`,
 `audit-tape`, `price-list-review`); `div.stat` sin ícono (`own-list`, `not-sold`); `button.pl-stat > svg +
 span.label + b.value` (`price-lists`, y en el celular `all-tickets`, `price-list-review`); `button.tk-stat`
 igual a `pl-stat` (`all-tickets`); en el celular `button.stat > span.label + span.num.value` (`audit-log`,
-`cash-register`, `customer-orders`, `customers`, `users`).
+`cash-register`, `customer-orders`, `customers`, `users`). Quedan `Stat` (la tarjeta con su ícono, la del
+kit, con `div > div.label + div.value.num`, y `compact`) y `StatPill` (la píldora chica: `pl-stat`, que
+absorbe `tk-stat`). En el celular, la forma del celular. Se ven igual (C7).
 
-- **a) (recomendada)** Dos componentes: `Stat` (la tarjeta con su ícono, la del kit, con `div > div.label +
-  div.value.num`, y `compact`) y `StatPill` (la píldora chica: `pl-stat`, que absorbe `tk-stat`, iguales en
-  todo menos el nombre). En el celular, la forma del celular. Se ven igual que hoy.
-- **b)** Un solo `Stat` con la forma del kit en todas: `price-lists` y `all-tickets` pasan de píldora a
-  tarjeta (cambia cómo se ven).
+**I3 · La barra de arriba de una lista es `ListTopBar`.** Hoy tiene siete clases (`toolbar`, `dp-top`,
+`pl-top`, `filters`, `cash-list-head`, `an-filters`, `rd-search`, § 4.10), con las mismas piezas adentro
+(buscador, segmentado, chips, ayuda, `spacer`, una cuenta). `ListTopBar` dibuja la clase de su familia
+(`look`: `toolbar`, `dp-top`, `pl-top`, `filters`); el HTML de adentro lo arman los componentes de siempre.
+Se ven igual (C8).
 
-**I3 · La barra de arriba de una lista tiene siete clases** (`toolbar`, `dp-top`, `pl-top`, `filters`,
-`cash-list-head`, `an-filters`, `rd-search`, § 4.10). Adentro van las mismas piezas (buscador, segmentado,
-chips, ayuda, `spacer`, una cuenta).
+**I4 · La lista con el detalle al lado es un `Split` con dos formas.** Hoy tiene tres (`detail-pane` de
+`block.css`, `card.detail` de `sales-customers.css`, `st-pane` de `products` y `stock`; § 4.10). `Split`
+dibuja `pane` (`detail-pane`, 380 px) y `card` (`card.detail`, 452 px) con las clases de cada una tal cual;
+la ficha de `products` y `stock` queda en su familia. Se ven igual (C8).
 
-- **a) (recomendada)** Un componente `ListTopBar` que dibuja la clase de su familia (`look`: `toolbar`,
-  `dp-top`, `pl-top`, `filters`): el HTML de adentro lo arman los componentes de siempre. Se ven igual.
-- **b)** Una sola clase en la copia (`toolbar`) con las reglas de las siete juntas: menos clases, pero hay que
-  reescribir siete hojas copiadas y es fácil mover un píxel.
+**I5 · El vacío tiene una sola forma:** `div.empty > div.badge > svg.icon-xl` y el `?` directo dentro de
+`div.t-section`, en todas. Hoy el ícono va en `span.badge` en 8 pantallas de `sales-customers` (`customer`,
+`customer-orders`, `customers`, `free-items`, `not-sold`, `quotes`, `to-remember`, `today-sales`) y con
+`icon-l` en 18; el «?» va dentro de un `span` con `display:inline-flex` en línea (22) o con el `t-section` en
+`display:flex` en línea (16). **Cambia cómo se ven** las 18 pantallas con `icon-l`: el ícono del vacío pasa de
+24 a 32 px, en el mismo cuadro (C6).
 
-**I4 · La lista con el detalle al lado tiene tres formas** (`detail-pane` de `block.css`, `card.detail` de
-`sales-customers.css`, `st-pane` de `products` y `stock`; § 4.10). Las dos primeras son la misma pieza con
-otros nombres (`dp-head` y `detail-head`, `dp-body` y `detail-body`) y otro ancho (380 y 452 px).
+**I6 · Los números de Negocio son un `Kpi` con dos dibujos,** cada uno el de su dispositivo, porque las hojas
+son distintas: en la computadora `span.k-value` y `div.cmp > div.cmp-line` (`business.css`); en el celular
+`button.k-value.num` y `div.kpi-cmp > div.kpi-cmp-line` (`phone.css`). Se ven igual (C7).
 
-- **a) (recomendada)** Un `Split` con dos formas (`pane` y `card`), que dibuja las clases de cada una tal cual;
-  la ficha de `products` y `stock` queda en su familia.
-- **b)** Una sola forma (`card.detail`), con el ancho como dato: cambia cómo se ven `anomalies`, `audit-log`,
-  `audit-tape` y `readers` (el detalle pasa a tarjeta, más ancha).
+**I7 · El título de un grupo es `SectionHead` con `look`** (`group`, `section`, `sec`), para las cuatro clases
+de hoy (`group-head`, `section-title`, `sec-title`, `h3` de tarjeta; § 4.7), cada una con su tamaño y su peso.
+Se ven igual (C6).
 
-**I5 · El vacío tiene el ícono y el título de tres maneras.** El ícono va en `div.badge` en 78 pantallas y en
-`span.badge` en 8 (`customer`, `customer-orders`, `customers`, `free-items`, `not-sold`, `quotes`,
-`to-remember`, `today-sales`, todas de `sales-customers`); va `icon-xl` en 68 y `icon-l` en 18. El «?» del
-título va adentro del `t-section` (35), dentro de un `span` con `display:inline-flex` en línea (22) o con el
-`t-section` en `display:flex` en línea (16).
+**I8 · Cuántas hay, al pie, es `ListFoot`** para las que van al pie (`list-foot`, y `pl-count`, `tk-count`,
+`cn-count`, `rc-order-foot` como `look`); `pg-total` queda en el `Pager`, y las que van arriba, en la barra
+(`span.quiet` en `faulty`, `span.asof` en `customers`), siguen dentro de `ListTopBar`. Se ven igual (C6).
 
-- **a) (recomendada)** `div.badge > svg.icon-xl` y el `?` directo dentro de `div.t-section` en todas. El ícono
-  de las 18 con `icon-l` pasa de 24 a 32 px (cambia apenas cómo se ven; el cuadro es el mismo).
-- **b)** El componente acepta `iconSize` y `titleWrap`, y cada pantalla queda como está.
+**I9 · Los pasos tienen la forma del kit:** `Steps` dibuja `div.steps > span.st > b` en todas, la más usada y
+la del kit del celular. Las otras tres pasan a ella en la copia: `span.steps` (`customer` del celular),
+`ol.steps > li.done|now > span.mark` (`close-register`, `today-sales`) y `ol.steps > li > span.n + span.tx`
+(`ticket`). **Cambia cómo se ven** `close-register`, `ticket` y `today-sales`: los números van en círculo (C7).
 
-**I6 · Los números de Negocio son otro HTML en cada dispositivo.** En la computadora `span.k-value` y
-`div.cmp > div.cmp-line` (`business.css`); en el celular `button.k-value.num` y `div.kpi-cmp >
-div.kpi-cmp-line` (`phone.css`).
+**I10 · El marcado distinto que se ve igual se unifica** en la copia, sin cambiar cómo se ve (C1, C2, C5 y C6,
+cada uno en sus piezas):
 
-- **a) (recomendada)** Un `Kpi` con dos dibujos, cada uno el de su dispositivo, porque son hojas distintas.
-- **b)** Las mismas clases en los dos (las del celular): la hoja de la computadora se ajusta en la copia.
-
-**I7 · El título de un grupo tiene cuatro clases** (`group-head`, `section-title`, `sec-title`, `h3` de
-tarjeta; § 4.7), con tamaños y pesos distintos.
-
-- **a) (recomendada)** `SectionHead` con `look` (`group`, `section`, `sec`), sin cambiar cómo se ve.
-- **b)** Una por dispositivo: `group-head` en la computadora y `section-title` en el celular (cambia cómo se
-  ven las seis pantallas de `sec-title` y `cash-register`).
-
-**I8 · Cuántas hay, al pie de una lista, tiene seis clases:** `list-foot` (7 pantallas), `pl-count`,
-`tk-count`, `pg-total` (en el paginado), `cn-count`, `rc-order-foot`, y en varias va arriba, en la barra
-(`span.quiet` en `faulty`, `span.asof` en `customers`).
-
-- **a) (recomendada)** `ListFoot` para las que van al pie (`list-foot` y las de familia como `look`); las que
-  van arriba siguen dentro de `ListTopBar`.
-- **b)** Todas como `list-foot` al pie: cambia el lugar en `faulty`, `price-lists` y `tickets`.
-
-**I9 · Los pasos tienen cuatro formas:** `div.steps > span.st > b` (`sales-customers.css`, y el kit del
-celular), `span.steps` (`customer` del celular), `ol.steps > li.done|now > span.mark` (`close-register`,
-`today-sales`) y `ol.steps > li > span.n + span.tx` (`ticket`).
-
-- **a) (recomendada)** `Steps` con la forma del kit (`div.steps > span.st`) en todas: es la más usada y la del
-  kit del celular; las otras tres pasan a ella en la copia (cambia cómo se ven `close-register`, `ticket` y
-  `today-sales`: los números van en círculo).
-- **b)** Dos componentes: `Steps` (el del kit) y `StepList` (`ol.steps`), cada uno con sus variantes.
-
-**I10 · Marcado distinto que se ve igual.** Se unifica en la copia sin cambiar cómo se ve; Carlos solo tiene
-que decir que sí:
-
-- `span.help-q[role=button]` en lugar de `button.help-q`, en `business-sales`, `charge`, `expenses`,
-  `quotes`, `sale` (c) y `charge` (p): pasa a `button`.
-- `kbd.key` en la entrada, contra `span.key` en todas las demás: queda `span.key` (la entrada usa la tecla de
-  otra forma: no depende de Alt).
+- `span.help-q[role=button]` en `business-sales`, `charge`, `expenses`, `quotes`, `sale` (c) y `charge` (p)
+  pasa a `button.help-q`.
+- `kbd.key` de la entrada pasa a `span.key`, como en todas las demás (la entrada usa la tecla de otra forma: no
+  depende de Alt).
 - `div.search > span > svg` en `count`, `products`, `sale`, `stock` (el buscador de un código dentro de un
-  diálogo), contra `label.search > svg`: pasa a `label`.
-- `button.mn-clear` en `manual` contra `button.clear` en las demás; `input.input` dentro del buscador de
-  `keyboard-shortcuts`.
-- `btn-block` en un botón de `anomalies` (celular), que el kit no tiene y se arregla con `style` en línea: pasa
+  diálogo) pasa a `label.search > svg`.
+- `button.mn-clear` de `manual` pasa a `button.clear`; el `input.input` dentro del buscador de
+  `keyboard-shortcuts`, al `input` de las demás.
+- `btn-block` en un botón de `anomalies` (celular), que el kit no tiene y se arregla con `style` en línea, pasa
   a `block`.
-- `div.tile` en `audit-tape` y `sale` del celular contra `span.tile`; `i.dot` contra `span.dot` en la entrada.
-- `div.item > button.cr-tap` (Caja) y `button.cn-tap` (Conteo): la misma pieza (el renglón con una segunda
-  acción) con una clase por pantalla: pasa a una sola (`item-tap`).
-- La flecha del renglón del celular: `svg.icon.chev` en 14 pantallas, `svg.icon` sin `chev` en `tickets` y
-  `all-tickets`.
-- `.notice > span > svg` (el ícono envuelto) en `ai-authorize`, contra `svg` directo en las demás.
+- `div.tile` en `audit-tape` y `sale` del celular pasa a `span.tile`; `i.dot` de la entrada, a `span.dot`.
+- `div.item > button.cr-tap` (Caja) y `button.cn-tap` (Conteo), la misma pieza (el renglón con una segunda
+  acción), pasan a una sola clase: `item-tap`.
+- La flecha del renglón del celular es `svg.icon.chev` en todas, también en `tickets` y `all-tickets`.
+- `.notice > span > svg` (el ícono envuelto) de `ai-authorize` pasa a `svg` directo.
 
-**I11 · Lo que la maqueta define dos veces.** `.adj-qty` y `.adj-calc` (el «Hay N» de Stock) están en
-`v15.css` y otra vez en `depot.css`, con otro alto; `.table .group-row` dos veces en `depot.css`; `.split`,
-`.list-col` y `.steps` en el kit (o en `block.css`) y en `sales-customers.css`. No es HTML, pero el componente
-se ve distinto según la hoja que cargó la pantalla.
+**I11 · Lo que la maqueta define dos veces queda como está.** `.adj-qty` y `.adj-calc` (el «Hay N» de Stock)
+están en `v15.css` y otra vez en `depot.css`, con otro alto; `.table .group-row` dos veces en `depot.css`;
+`.split`, `.list-col` y `.steps` en el kit (o en `block.css`) y en `sales-customers.css`. La copia es tal cual
+y cada pantalla carga sus hojas: el componente se ve según la hoja que cargó la pantalla, y la página de
+muestra (§ 8) muestra la pieza con cada hoja. Ninguna pantalla cambia (C9a y C9b).
 
-- **a) (recomendada)** Se deja como está: la copia es tal cual y cada pantalla carga sus hojas. El catálogo
-  de la página de muestra (§ 8) muestra la pieza con cada hoja.
-- **b)** Se junta en la copia en una sola regla por clase: menos sorpresas, pero cambia cómo se ve la pieza en
-  las pantallas que cargaban la otra.
-
-**I12 · La columna de un número en una tabla.** 25 pantallas la alinean a la derecha con `th.r` y `td.r`;
-las de `sales-customers` (`customer`, `customers`, `free-items`, `not-sold`, `to-remember`) usan `th.num` y
-`td.num`, que no alinean, y el número queda a la izquierda.
-
-- **a) (recomendada)** `r` en todas: los importes de esas cinco pasan a la derecha (cambia cómo se ven).
-- **b)** Se deja: la columna dice cómo se alinea.
+**I12 · La columna de un número va a la derecha en todas,** con `th.r` y `td.r`, como en 25 pantallas. Las de
+`sales-customers` (`customer`, `customers`, `free-items`, `not-sold`, `to-remember`) usan hoy `th.num` y
+`td.num`, que no alinean. **Cambia cómo se ven** esas cinco: los importes pasan a la derecha (C6).
 
 ## 6. Lo que ya existe
 
@@ -816,10 +775,10 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/dots/MenuItems` | `dots-group-title` | `div.t-label`, `div.dots-group` | **Se ajusta** |
 | `ui/dots/FlipCard`, `ui/dots/DotsShown` | la ficha que se da vuelta; lo del «…» a la vista | la maqueta no da vuelta la ficha: abre el «…» de la ficha (`dots-corner`) | **Se pregunta** antes de seguir: la maqueta no lo dibuja |
 | `ui/tabs/Tabs` | `div.tabs > button.tab > span.tab-count` | `nav.tabs > a.tab > span.count` (c), `nav.ph-tabs > div.strip > a.ph-tab` (p) | **Se ajusta** (lo usa el marco: pasa a `frame/`) |
-| `ui/stat-pill/StatPills` | `fieldset.stat-pills` | ninguna pantalla lo usa (I1) | **Se borra** con a; se ajusta con b |
-| `ui/search-top/SearchTop` | `search-top > label.search-box`, `scan-btn` | ninguna pantalla lo usa (I1) | **Se borra** con a; `Search` lo reemplaza |
-| `ui/go-row/GoRow` | `button.go-row > span.grow > span.go-title` | ninguna pantalla lo usa (I1) | **Se borra** con a |
-| `ui/hero/Hero` | `div.hero > span.hero-label, span.hero-n, span.hero-line` | ninguna pantalla lo usa (I1); la pieza real es `dp-hero-n` | **Se borra** con a; va a la familia del depósito |
+| `ui/stat-pill/StatPills` | `fieldset.stat-pills` | ninguna pantalla lo usa (I1) | **Se borra** |
+| `ui/search-top/SearchTop` | `search-top > label.search-box`, `scan-btn` | ninguna pantalla lo usa (I1) | **Se borra**; `Search` lo reemplaza |
+| `ui/go-row/GoRow` | `button.go-row > span.grow > span.go-title` | ninguna pantalla lo usa (I1) | **Se borra** |
+| `ui/hero/Hero` | `div.hero > span.hero-label, span.hero-n, span.hero-line` | ninguna pantalla lo usa (I1); la pieza real es `dp-hero-n` | **Se borra**; va a la familia del depósito |
 | `ui/group-head/GroupHead` | `div.group-head` | igual | **Se reemplaza** por `SectionHead` |
 | `ui/setting-row/SettingRow` | `div.setting > span.s-name, span.s-range, span.s-ctl` | `div.setting > div.s-name, div.s-what, div.s-ctl > span.s-range + control, div.s-msg` | **Se ajusta** |
 | `ui/split/Split` | `div.split > div.split-list + aside.split-card` | `div.split > div.list-col + aside.detail-pane` o `aside.card.detail` (I4) | **Se ajusta** |
@@ -851,25 +810,26 @@ componente dibuja la clase de la maqueta; quedan solo las que dibujan lo que la 
 Lo más usado va primero, y cada paquete entra en una sesión. Cada uno: escribe sus componentes sobre la copia
 de la maqueta, los suma a la página de muestra (§ 8) con todas sus variantes y estados, cambia por ellos lo
 que ya existe (§ 6) en las pantallas hechas (`administration`, `audit-log`, `keyboard-shortcuts`) y corre las
-pruebas de lo que tocó. Las inconsistencias de § 5 que toca un paquete se deciden antes de empezarlo.
+pruebas de lo que tocó. Cada paquete unifica en la copia las inconsistencias de § 5 que toca.
 
-| Paquete | Qué deja | Depende de | Decisiones antes |
+| Paquete | Qué deja | Depende de | Unifica |
 |---|---|---|---|
-| **C0 · La página de muestra** | La página de § 8, vacía, con la maqueta al lado | La copia de la maqueta en `src/` (el otro agente) | — |
-| **C1 · La base** | `Icon`, `Key`, `Hint`, `Button`, `Pill`, `Pills`, `Count`, `Dot`, `Soon`, `Thumb`, `Avatar`, `Tile`, `TypeIco`, `Meter`, `Skeleton`, `Spinner`, `ProgressNote`, `Money`; ajusta `ui/button`, `ui/icon`, `ui/key` y borra `key-hint`, `mark`, `offline-pill` | C0 | I10 |
-| **C2 · Las capas** | `LayerRoot`, `Dialog`, `Drawer`, `Popover`, `MenuList`, `DotsMenu`, `Toast`, `HelpQ` con su globo y su hoja, `Explain` y `Calc`, `Sheet`, `MenuSheet`, `PickFrom`, `Choose`, `AskQty`, `Page` | C1 | — |
-| **C3 · El marco de la computadora** | `AppFrame`, `Sidebar`, `StatusCard`, `Header`, `Tabs`, `ScreenArea`, `OfflineBanner`, `TestFrame`, `Blocker`, `NoPermission`, `Soon`, el lector de códigos de la computadora | C1, C2 | — |
-| **C4 · El marco del celular** | `PhoneFrame`, `PhHead`, `PhCompact`, `PhTabs`, `ActionBar`, `BarRow`, `PhNav`, `NoPermission` del celular, la hoja del pedido de foto, la cámara | C1, C2 | — |
-| **C5 · Los campos y los filtros** | `Field`, `Input`, `Select`, `Textarea`, `InputGroup`, `Check`, `Switch`, `Qty`, `Search`, `Chip`, `Chips`, `Segmented`, `PickButton` | C1, C2 (`Choose`) | I10 |
-| **C6 · Tarjetas, listas y avisos** | `Card`, `SectionHead`, `Facts`, `Disclosure`, `Notice`, `Empty`, `Table`, `PhoneList`, `PhoneItem`, `ListFoot`, `Pager` | C1, C5 | I5, I7, I8, I12 |
-| **C7 · Los números** | `Stat`, `StatPill` (o el `Stat` único), `Kpis`, `Kpi`, `PeriodBar`, `Steps`, `Track` | C6 | I2, I6, I9 |
-| **C8 · Cómo se arma una lista** | `ListTopBar`, `Split`, `DetailPane`, `SettingRow`, `Settings`; borra lo que I1 deja sin uso | C5, C6, C7 | I1, I3, I4 |
-| **C9a · Familias: depósito y negocio** | Las piezas de `depot.css`, `depot-phone.css` y `business.css` | C6, C7, C8 | I11 |
-| **C9b · Familias: ventas, cobrar, listas y mejoras** | Las piezas de `sales-customers.css`, `sc.css`, `charge.css`, `lists.css`, `tickets.css` | C6, C7, C8 | I11 |
+| **C0 · La página de muestra** (E1a.59) | La página de § 8, vacía, con la maqueta al lado | La copia de la base en `src/` (E1a.50) y este catálogo (E1a.51) | — |
+| **C1 · La base** (E1a.60) | `Icon`, `Key`, `Hint`, `Button`, `Pill`, `Pills`, `Count`, `Dot`, `Soon`, `Thumb`, `Avatar`, `Tile`, `TypeIco`, `Meter`, `Skeleton`, `Spinner`, `ProgressNote`, `Money`; ajusta `ui/button`, `ui/icon`, `ui/key` y borra `key-hint`, `mark`, `offline-pill` | C0 | I10 |
+| **C2 · Las capas** (E1a.61) | `LayerRoot`, `Dialog`, `Drawer`, `Popover`, `MenuList`, `DotsMenu`, `Toast`, `HelpQ` con su globo y su hoja, `Explain` y `Calc`, `Sheet`, `MenuSheet`, `PickFrom`, `Choose`, `AskQty`, `Page` | C1 | I10 |
+| **C3 · El marco de la computadora** (E1a.62) | `AppFrame`, `Sidebar`, `StatusCard`, `Header`, `Tabs`, `ScreenArea`, `OfflineBanner`, `TestFrame`, `Blocker`, `NoPermission`, `Soon`, el lector de códigos de la computadora | C1, C2 | — |
+| **C4 · El marco del celular** (E1a.63) | `PhoneFrame`, `PhHead`, `PhCompact`, `PhTabs`, `ActionBar`, `BarRow`, `PhNav`, `NoPermission` del celular, la hoja del pedido de foto, la cámara | C1, C2 | — |
+| **C5 · Los campos y los filtros** (E1a.64) | `Field`, `Input`, `Select`, `Textarea`, `InputGroup`, `Check`, `Switch`, `Qty`, `Search`, `Chip`, `Chips`, `Segmented`, `PickButton` | C1 | I10 |
+| **C6 · Tarjetas, listas y avisos** (E1a.65) | `Card`, `SectionHead`, `Facts`, `Disclosure`, `Notice`, `Empty`, `Table`, `PhoneList`, `PhoneItem`, `ListFoot`, `Pager` | C1, C5 | I5, I7, I8, I10, I12 |
+| **C7 · Los números** (E1a.66) | `Stat`, `StatPill`, `Kpis`, `Kpi`, `PeriodBar`, `Steps`, `Track` | C6 | I2, I6, I9 |
+| **C8 · Cómo se arma una lista** (E1a.67) | `ListTopBar`, `Split`, `DetailPane`, `SettingRow`, `Settings`; borra lo que I1 deja sin uso | C5, C6, C7 | I1, I3, I4 |
+| **C9a · Familias: depósito y negocio** (E1a.68) | Las piezas de `depot.css`, `depot-phone.css` y `business.css` | C6, C7, C8 | I11 |
+| **C9b · Familias: ventas, cobrar, listas y mejoras** (E1a.69) | Las piezas de `sales-customers.css`, `sc.css`, `charge.css`, `lists.css`, `tickets.css` | C6, C7, C8 | I11 |
 
-C3 y C4 van a la vez; C5 puede ir a la vez que C2. Después de C8, cada pantalla se arma con los componentes
-y se conecta al servidor, en el orden del plan de trabajo; una pantalla que necesita una pieza de familia
-espera a su C9.
+Entre paréntesis, el número del paquete en el plan de trabajo. C3 y C4 van a la vez, y C5 a la vez que C2:
+`PickButton` recibe como acción lo que abre `Choose`, sin importarlo. Cada pantalla se arma con los
+componentes y se conecta al servidor cuando están los paquetes que usa, en el orden del plan de trabajo; una
+pantalla que necesita una pieza de familia espera a su C9.
 
 ## 8. Cómo se mira que un componente dibuja lo mismo
 

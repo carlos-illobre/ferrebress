@@ -25,33 +25,33 @@ tareas 3, 7 y 8) están en E1a; Anomalías (`anomalies` tareas 1 a 7, sin la fun
 |---|---|---|---|---|---|
 | E1b.01 | Los permisos de lo hecho: catálogo, listas, «Espejo» y «Configuración completa» | 1 | E1a.07, E1a.13 | Libre | medio |
 | E1b.02 | Lo que vende la entrada, desde el armado | 1 | E1a.08, E1a.09, E1a.35 | Libre | medio |
-| E1b.03 | El lector y la foto para la computadora en el marco 1.5 | 1 | E1a.08, E1a.09, E1a.25, E1a.26, E1a.52, E1a.53 | Libre | medio |
+| E1b.03 | El lector y la foto para la computadora en el marco 1.5 | 1 | E1a.08, E1a.09, E1a.25, E1a.26, E1a.62, E1a.63 | Libre | medio |
 | E1b.04 | Las paletas | 1 | E1a.04, E1a.25 | Libre | medio |
 | E1b.05 | Las teclas en el texto del manual | 1 | E1a.38 | Libre | medio |
-| E1b.06 | La entrada en la 1.5, con entrar sin conexión | 2 | E1b.02; E1a.08, E1a.09, E1a.25, E1a.52, E1a.53 | Libre | medio |
+| E1b.06 | La entrada en la 1.5, con entrar sin conexión | 2 | E1b.02; E1a.08, E1a.09, E1a.25, E1a.61, E1a.64 | Libre | medio |
 | E1b.07 | La puerta del espejo | 2 | E1b.01 | Libre | alto |
 | E1b.08 | «Configuración completa»: lo que vale, el recibo y el nombre | 2 | E1b.01, E1b.04 | Libre | medio |
 | E1b.09 | El catálogo: cambiar la unidad avisa y la ficha ofrece su lugar | 2 | E1b.01; E1a.16, E1a.31 | Libre | medio |
 | E1b.10 | Los proveedores: el CUIT, el alta al recibir y los descuentos sin orden | 2 | E1b.01 | Libre | medio |
 | E1b.11 | Un lector sin proveedor, en Lectores | 2 | E1b.01 | Libre | medio |
-| E1b.12 | El manual en la 1.5 | 2 | E1b.05; E1a.17, E1a.25, E1a.52, E1a.53 | Libre | medio |
-| E1b.13 | El indicador del vínculo en la 1.5 | 3 | E1b.07; E1a.17, E1a.26, E1a.52, E1a.53 | Libre | medio |
+| E1b.12 | El manual en la 1.5 | 2 | E1b.05; E1a.17, E1a.25, E1a.62, E1a.63, E1a.66 | Libre | medio |
+| E1b.13 | El indicador del vínculo en la 1.5 | 3 | E1b.07; E1a.17, E1a.26, E1a.62, E1a.63 | Libre | medio |
 | E1b.14 | Las secciones de Configuración y «Trabajar sin conexión» | 3 | E1b.08; E1a.16 | Libre | medio |
 | E1b.15 | La fachada de las listas y el lugar del proveedor | 3 | E1b.10 | Libre | medio |
-| E1b.16 | Productos en la 1.5 | 2 | E1b.01, E1b.03; E1a.08, E1a.09, E1a.25, E1a.52, E1a.53 | Libre | medio |
-| E1b.17 | La ficha del producto en la 1.5 | 3 | E1b.03, E1b.09, E1b.16, E1a.52, E1a.53 | Libre | medio |
-| E1b.18 | Configuración en la 1.5 | 4 | E1b.06, E1b.14; E1a.17, E1a.25, E1a.40, E1a.52, E1a.53 | Libre | medio |
-| E1b.19 | Listas y subir una lista en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.08, E1a.09, E1a.25, E1a.52, E1a.53 | Libre | medio |
-| E1b.20 | Ver qué cambia y aplicar, en la 1.5 | 4 | E1b.10, E1b.11, E1b.15, E1a.52, E1a.53 | Libre | medio |
-| E1b.21 | El proveedor, Archivos de listas y Lectores en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.32, E1a.52, E1a.53 | Libre | medio |
+| E1b.16 | Productos en la 1.5 | 2 | E1b.01, E1b.03; E1a.08, E1a.09, E1a.25, E1a.62, E1a.63, E1a.68 | Libre | medio |
+| E1b.17 | La ficha del producto en la 1.5 | 3 | E1b.03, E1b.09, E1b.16, E1a.62, E1a.63, E1a.68 | Libre | medio |
+| E1b.18 | Configuración en la 1.5 | 4 | E1b.06, E1b.14; E1a.17, E1a.25, E1a.40, E1a.62, E1a.63, E1a.65 | Libre | medio |
+| E1b.19 | Listas y subir una lista en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.08, E1a.09, E1a.25, E1a.62, E1a.63, E1a.69 | Libre | medio |
+| E1b.20 | Ver qué cambia y aplicar, en la 1.5 | 4 | E1b.10, E1b.11, E1b.15, E1a.62, E1a.63, E1a.69 | Libre | medio |
+| E1b.21 | El proveedor, Archivos de listas y Lectores en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.32, E1a.62, E1a.63, E1a.67 | Libre | medio |
 | E1b.22 | Una sola vista: se borra `views/basic/` | 5 | E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21, E1b.29; E1a.20, E1a.25, E1a.26, E1a.29, E1a.32, E1a.33, E1a.37, E1a.39, E1a.40, E1a.46, E1a.54 a E1a.58 | Libre | medio |
 | E1b.23 | Los documentos: el registro y el PDF cerrado | 1 | E1a.24, E1a.31 | Libre | alto |
 | E1b.24 | Los documentos en el servidor: el enlace, las rutas y las planillas | 3 | E1b.09, E1b.23; E1a.06, E1a.24, E1a.40 | Libre | alto |
-| E1b.25 | La hoja para mandar por WhatsApp | 4 | E1b.24; E1a.08, E1a.09, E1a.52, E1a.53 | Libre | medio |
+| E1b.25 | La hoja para mandar por WhatsApp | 4 | E1b.24; E1a.08, E1a.09, E1a.61, E1a.64 | Libre | medio |
 | E1b.26 | El registro de los tipos de anomalía | 1 | E1a.10, E1a.21 | Libre | medio |
 | E1b.27 | Anomalías: el servidor | 2 | E1b.26 | Libre | medio |
 | E1b.28 | Anomalías: la aplicación | 3 | E1b.26, E1b.27 | Libre | medio |
-| E1b.29 | Anomalías: la vista 1.5 | 4 | E1b.28; E1a.08, E1a.09, E1a.12, E1a.16, E1a.17, E1a.52, E1a.53 | Libre | medio |
+| E1b.29 | Anomalías: la vista 1.5 | 4 | E1b.28; E1a.08, E1a.09, E1a.12, E1a.16, E1a.17, E1a.62, E1a.63, E1a.67 | Libre | medio |
 | E1b.30 | El cierre de la entrega | 6 | Todos los anteriores | Libre | alto |
 
 La ruta más larga dentro de la entrega (6 olas): E1b.01 → E1b.08 → E1b.14 → E1b.18 → E1b.22 → E1b.30.
@@ -139,7 +139,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   17, en lo que es del catálogo (el lector de corrido y la foto de 5 MB por el servidor); `catalog-photo.md` §
   14, tareas 6 (la foto con caché `immutable`, F5) y 7 (achicarla antes de subir, M10).
 - **Depende de:** de otras entregas, E1a.25 y E1a.26 (la vista del marco 1.5) y E1a.08 y E1a.09 (las piezas
-  del kit); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+  del kit); de la biblioteca de la 1.5, E1a.62 (el marco de la computadora) y E1a.63 (el del celular).
 - **Ola:** 1 (va a la vez que E1b.01, E1b.02, E1b.04, E1b.05, E1b.23 y E1b.26).
 - **Código común:** toma `src/app/views/v15/ui/camera/` y `src/app/views/v15/ui/photo-pick/`, y en
   `views/v15/frame/` los archivos `Scanner.tsx` y `PhotoRequest.tsx`.
@@ -224,7 +224,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `sign-in.md` § 18.5, tareas 12 y 13; `offline.md` § 13, tarea 8, la parte de la entrada
   (los estados sin conexión de la entrada del celular).
-- **Depende de:** E1b.02; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25 (el sol y la luna); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+- **Depende de:** E1b.02; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25 (el sol y la luna);
+  de la biblioteca de la 1.5, E1a.61 (las capas) y E1a.64 (los campos).
 - **Ola:** 2 (va a la vez que E1b.07 a E1b.12, E1b.16 y E1b.27).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -394,7 +395,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `manual.md` § 12.7, tarea 11.
 - **Depende de:** E1b.05; de otras entregas, E1a.25 (Más con la opción `over`) y E1a.17 (los atajos en
-  `keys.ts`); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+  `keys.ts`); de la biblioteca de la 1.5, E1a.62 (el marco de la computadora), E1a.63 (el del celular) y
+  E1a.66 (los números).
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.11, E1b.16 y E1b.27).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -418,7 +420,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `device-link.md` § 23.8, tarea 16.
 - **Depende de:** E1b.07; de otras entregas, E1a.26 (la tarjeta de la conexión y el lugar debajo del título en
-  el celular) y E1a.17 (los atajos); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+  el celular) y E1a.17 (los atajos); de la biblioteca de la 1.5, E1a.62 (el marco de la computadora) y E1a.63
+  (el del celular).
 - **Ola:** 3 (va a la vez que E1b.14, E1b.15, E1b.17, E1b.24 y E1b.28).
 - **Código común:** ninguno (dibuja en `views/v15/device-link/` y se pone por `views/v15/index.tsx`, sin
   tocar el marco).
@@ -496,7 +499,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Diseño:** `catalog-app.md` § 11, «pasar Productos a la 1.5» (la lista, las marcas, la búsqueda y
   «Otras cosas»); `catalog-barcode.md` § 13, el botón «Escanear» en `views/v15/catalog/`.
 - **Depende de:** E1b.01 y E1b.03; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25 (el
-  marco); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+  marco); de la biblioteca de la 1.5, E1a.62 (el marco de la computadora), E1a.63 (el del celular) y E1a.68
+  (las familias del depósito y del negocio).
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.12 y E1b.27).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -528,7 +532,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   las tarjetas del lugar `catalog.product-sheet`; `catalog-barcode.md` § 13, el renglón del código en
   `views/v15/catalog/`; `catalog-photo.md` § 14, primer punto (`Photo.tsx`) y tarea 5 (la vista 1.5 de la
   foto); de `frame.md` § 12, tarea 11, lo de la ficha (00 · E121 y E128).
-- **Depende de:** E1b.03, E1b.09 y E1b.16; de la biblioteca de la 1.5, E1a.52 y E1a.53.
+- **Depende de:** E1b.03, E1b.09 y E1b.16; de la biblioteca de la 1.5, E1a.62 (el marco de la computadora),
+  E1a.63 (el del celular) y E1a.68 (las familias del depósito y del negocio).
 - **Ola:** 3 (va a la vez que E1b.13 a E1b.15, E1b.24 y E1b.28).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -563,8 +568,9 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 ### E1b.18 · Configuración en la 1.5
 
 - **Diseño:** `device-settings.md` § 13.8, tareas 10 y 11; `offline.md` § 13, tarea 9.
-- **Depende de:** E1b.06 y E1b.14; de otras entregas, E1a.25 (el marco), E1a.17 (los atajos) y E1a.40
-  (la sección «Atajos de teclado»); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+- **Depende de:** E1b.06 y E1b.14; de otras entregas, E1a.25 (el marco), E1a.17 (los atajos) y E1a.40 (la
+  sección «Atajos de teclado»); de la biblioteca de la 1.5, E1a.62 (el marco de la computadora), E1a.63 (el
+  del celular) y E1a.65 (tarjetas, listas y avisos).
 - **Ola:** 4 (va a la vez que E1b.19 a E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -599,7 +605,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `price-lists.md` § 14, tarea 5, parte a: Catálogo → Listas y subir una lista.
 - **Depende de:** E1b.10, E1b.11 y E1b.15; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25
-  (el marco); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+  (el marco); de la biblioteca de la 1.5, E1a.62 (el marco de la computadora), E1a.63 (el del celular) y
+  E1a.69 (las familias de ventas, cobrar, listas y mejoras).
 - **Ola:** 4 (va a la vez que E1b.18, E1b.20, E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -624,7 +631,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 ### E1b.20 · Ver qué cambia y aplicar, en la 1.5
 
 - **Diseño:** `price-lists.md` § 14, tarea 5, parte b: ver qué cambia y aplicar.
-- **Depende de:** E1b.10, E1b.11 y E1b.15; de la biblioteca de la 1.5, E1a.52 y E1a.53.
+- **Depende de:** E1b.10, E1b.11 y E1b.15; de la biblioteca de la 1.5, E1a.62 (el marco de la computadora),
+  E1a.63 (el del celular) y E1a.69 (las familias de ventas, cobrar, listas y mejoras).
 - **Ola:** 4 (va a la vez que E1b.18, E1b.19, E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -649,7 +657,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Diseño:** `price-lists.md` § 14, tarea 5, parte c (el proveedor, Archivos de listas y Lectores), y
   tarea 1, parte b (las pantallas de Administración en `administration.screens`).
 - **Depende de:** E1b.10, E1b.11 y E1b.15; de otras entregas, E1a.32 (los accesos directos y el lugar
-  `administration.screens`); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+  `administration.screens`); de la biblioteca de la 1.5, E1a.62 (el marco de la computadora), E1a.63 (el del
+  celular) y E1a.67 (cómo se arma una lista).
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.20, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -775,7 +784,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 ### E1b.25 · La hoja para mandar por WhatsApp
 
 - **Diseño:** `documents.md`, tarea 3.
-- **Depende de:** E1b.24; de otras entregas, E1a.08 y E1a.09 (las piezas `sheet/`, `dialog/` y `help/`); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+- **Depende de:** E1b.24; de otras entregas, E1a.08 y E1a.09 (las piezas `sheet/`, `dialog/` y `help/`); de la
+  biblioteca de la 1.5, E1a.61 (las capas) y E1a.64 (los campos).
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.21 y E1b.29).
 - **Código común:** toma `src/shared/phone/` y `src/app/platform/whatsapp.ts`.
 - **Esfuerzo:** medio.
@@ -888,7 +898,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `anomalies.md`, tarea 4.
 - **Depende de:** E1b.28; de otras entregas, E1a.08, E1a.09 y E1a.12 (el kit 1.5), E1a.16 (los lugares) y
-  E1a.17 (los atajos); de la biblioteca de la 1.5, E1a.52 y E1a.53.
+  E1a.17 (los atajos); de la biblioteca de la 1.5, E1a.62 (el marco de la computadora), E1a.63 (el del
+  celular) y E1a.67 (cómo se arma una lista).
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.21 y E1b.25).
 - **Código común:** ninguno (usa las piezas del kit sin cambiarlas).
 - **Esfuerzo:** medio.

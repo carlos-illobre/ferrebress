@@ -66,15 +66,19 @@ Si después Carlos cambia la maqueta, el cambio se pasa a mano a la copia, en el
 **Pasar a componentes, partir y limpiar no cambia cómo se ve:** las reglas se mudan con sus valores, y lo que
 dibuja el componente es el HTML de la maqueta. La computadora y el celular son dos HTML y dos kits distintos
 en la maqueta (`v15.css` y `phone.css`), y lo siguen siendo: un componente o una pantalla dibuja uno u otro
-según el ancho (`useNarrow`, 900 px), y sus reglas valen desde 900 px o por debajo.
+según el ancho (`useNarrow`, 900 px), y sus reglas valen desde 900 px o por debajo. Entre 430 y 899 px (una
+tableta, una ventana angosta) se usa el diseño del celular, como en la maqueta: no hay un tercer diseño
+intermedio.
 
 **La copia de la base.** El kit común de la maqueta está copiado en `views/v15/mockup/common/` (`v15.css`,
-`phone.css`, `palette.css`, `theme-dark.css`, `palettes/` y la letra), sin la pastilla «Estados», y lo carga
+`phone.css`, `palette.css` con los colores generales y los de los medios de pago, `theme-dark.css`, `palettes/`
+y la letra), sin la pastilla «Estados», y lo carga
 `views/v15/styles/index.css`: `palette.css` y `theme-dark.css` para todos los anchos, `v15.css` desde 900 px,
 `phone.css` por debajo, y las tres paletas. `mockup/` es lo copiado que todavía no pasó a la biblioteca: cada
-paquete de la biblioteca o de una pantalla muda de ahí las reglas que toma, y la carpeta se vacía. Mientras
-dura, queda fuera de los controles de forma (`biome`, `jscpd`, el tope de líneas y de archivos por carpeta);
-lo que sale de ahí, a un componente o a una pantalla, los cumple. La hoja de una pantalla se copia recién en
+paquete de la biblioteca o de una pantalla muda de ahí las reglas que toma, y la carpeta se vacía. Hasta que
+se vacía, queda fuera de los controles de forma: el formato (`biome`), el largo (el tope de líneas y de
+archivos por carpeta) y los repetidos (`jscpd`); lo que sale de ahí, a un componente o a una pantalla, los
+cumple. La hoja de una pantalla se copia recién en
 el paquete que la hace.
 
 **Qué se saca en la copia,** porque es solo de la maqueta: el panel «Estados», los datos de demostración
@@ -109,7 +113,7 @@ fidelidad ni control de que la copia sea igual a la maqueta:** lo igual lo asegu
   se olvida.
 - La base copiada pesa más que la reescrita (unos 32 KB comprimidos, cargada una vez con la 1.5, con
   `palette.css` en cada ancho); sigue lejos del tope de `pnpm boot`.
-- Los colores de los medios de pago están en `palette.css` de la maqueta, no en una hoja aparte de la
-  ferretería: la separación entre lo genérico y lo de la ferretería no llega a las hojas de la 1.5.
+- Los colores de los medios de pago quedan en el `palette.css` copiado, junto con los generales, no en una
+  hoja aparte de la ferretería: la separación entre lo genérico y lo de la ferretería no llega a las hojas de la 1.5.
 - Las hojas propias que reescribían la maqueta conviven con la base hasta que se rehace su pantalla, y la pisan
   donde definen la misma clase.
