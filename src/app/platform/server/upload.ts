@@ -1,8 +1,9 @@
 // Subir un archivo con su avance (08 · R4.9): fetch no dice cuánto se mandó, así que va con
 // XMLHttpRequest. El archivo viaja como cuerpo crudo (`application/octet-stream`), al único camino
 // del servidor que lo acepta (http.upload). Lleva las mismas cabeceras que cualquier pedido y lo que
-// vuelve se lee igual que en api.ts. Cancelar corta la subida: no queda nada (R4.11).
-import { type ApiResult, requestHeaders, settle } from './api.ts';
+// vuelve se lee igual que en api.ts, también la traba de las escrituras. Cancelar corta la subida: no
+// queda nada (R4.11).
+import { type ApiResult, requestHeaders, settle, writeBlocked } from './api.ts';
 
 export type Sent = (sent: number, total: number) => void;
 
@@ -26,6 +27,7 @@ export function upload<T>(
   // Cabeceras de más, que pisan las de siempre: con qué vínculo llegó el archivo (`X-Pairing`).
   extra: Record<string, string> = {},
 ): Promise<ApiResult<T> | 'cancelled'> {
+  if (writeBlocked(path)) return Promise.resolve({ ok: false, error: 'unexpected' });
   return new Promise((resolve) => {
     const request = new XMLHttpRequest();
     request.open('POST', path);

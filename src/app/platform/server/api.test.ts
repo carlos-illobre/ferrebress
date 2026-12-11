@@ -37,6 +37,15 @@ describe('hablar con el servidor', () => {
     expect(init.headers['X-Device-Id']).toMatch(/^[0-9a-f-]{36}$/);
   });
 
+  it('reemplazar algo entero va con PUT, con el mismo cuerpo y las mismas cabeceras', async () => {
+    const fetch = answer(200, {});
+    await api('/api/me/shortcuts', { choices: [] }, undefined, {}, 'PUT');
+    expect((fetch.mock.calls[0] as unknown as [string, RequestInit])[1]).toMatchObject({
+      method: 'PUT',
+      body: '{"choices":[]}',
+    });
+  });
+
   it('lee la hora del servidor y si hay una versión nueva', async () => {
     answer(200, {});
     await api('/api/start');

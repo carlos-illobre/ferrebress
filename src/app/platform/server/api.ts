@@ -65,25 +65,33 @@ export function guardWrites(blocked: () => boolean): () => void {
   return () => void writeGuards.delete(blocked);
 }
 
-// `extra`: cabeceras de ese pedido (lo que una pantalla pide sola, X-Auto).
+// Si una escritura está frenada ahora; la usan todas las que salen (api() y upload.ts), así la traba es
+// una sola.
+export function writeBlocked(path: string): boolean {
+  const blocked = [...writeGuards].some((guard) => guard());
+  if (blocked)
+    console.error(
+      `Escritura frenada: ${path} salió mientras el espejo aplicaba un cambio del otro`,
+    );
+  return blocked;
+}
+
+// `extra`: cabeceras de ese pedido (lo que una pantalla pide sola, X-Auto). `method`: con cuerpo, `POST`;
+// `PUT` para reemplazar algo entero.
 export async function api<T>(
   path: string,
   body?: unknown,
   signal?: AbortSignal,
   extra: Record<string, string> = {},
+  method: 'POST' | 'PUT' = 'POST',
 ): Promise<ApiResult<T>> {
-  if (body !== undefined && [...writeGuards].some((blocked) => blocked())) {
-    console.error(
-      `Escritura frenada: ${path} salió mientras el espejo aplicaba un cambio del otro`,
-    );
-    return { ok: false, error: 'unexpected' };
-  }
+  if (body !== undefined && writeBlocked(path)) return { ok: false, error: 'unexpected' };
   const headers = { ...requestHeaders(path, body !== undefined), ...extra };
   const init: RequestInit =
     body === undefined
       ? { headers }
       : {
-          method: 'POST',
+          method,
           body: JSON.stringify(body),
           headers: { ...headers, 'Content-Type': 'application/json' },
         };
