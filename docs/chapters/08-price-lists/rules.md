@@ -417,7 +417,7 @@ una línea, en el [resumen](summary.md).
 - **R10.18** **El mensaje se manda con «Mandar», o con Enter,** porque se escribe en un campo de una
   sola línea y Enter lo manda, como cualquiera del navegador: anda con o sin «Atajos de teclado».
 
-## 11. La IA (punto «Los usos de la IA»)
+## 11. La IA
 
 La clave, los modelos, el tope y los interruptores de la IA están en Administración
 ([06 · R13](../06-administration/rules.md)). Los usos:
@@ -571,7 +571,6 @@ La clave, los modelos, el tope y los interruptores de la IA están en Administra
 - **R17.6** **Quien no tiene «Productos propios y combos»** no ve la lista propia ni, en ningún lado,
   los productos propios, los servicios y los combos (R14.6; 10 · R20.4). Armar un combo pide este
   permiso y «Cambiar los datos de un producto», los dos (10 · R7.2).
-- **R17.7** **Fuera de esta etapa, con la tienda (18).** Desinstalar «Productos en dólares» no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3). **«Productos propios y combos»** no deja mientras haya un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente o una venta abiertos que tengan alguno: dice cuántos hay de cada cosa y dónde, para darlos de baja o terminarlos antes (18 · R4.3).
 - **R17.8** **A quien no tiene «Lectores generados por IA»,** los lectores que ya escribió la IA le
   siguen leyendo las planillas de sus proveedores, como cualquier lector; no ve lo conversado con la
   IA ni pide lectores nuevos. Lo vuelve a ver si se le da el permiso (02 · R9.6).
@@ -1102,16 +1101,4 @@ catálogo.
   propio, servicio o combo (R14.6, R17.6).
 - **E197** **Dado** un lector generado que ya leyó bien una lista, **cuando** la siguiente cambia el costo de 300 de sus 1.000 productos, cada uno menos del porcentaje de R6.4, **entonces** la lista espera revisión marcada «Muchos cambios: revisala» y no se aplica sola (R10.6).
 - **E188** **Dado** un proveedor con un lector escrito por la IA, **cuando** una persona sin «Lectores generados por IA» sube una lista de ese proveedor, **entonces** el lector la lee igual y no ve lo conversado con la IA.
-
-#### Fuera de esta etapa (con la tienda, 18)
-
-- **E186** **Dado** un proveedor con su lista en dólares, **cuando** se quiere desinstalar «Productos en dólares», **entonces** no deja y dice qué proveedor la tiene.
-- **E189** **Dado** un combo activo, **cuando** se quiere desinstalar «Productos propios y combos»,
-  **entonces** no deja y dice que hay un combo activo y dónde está.
-- **E190** **Dado** ningún producto propio, servicio ni combo activo y un presupuesto abierto con un
-  servicio, **cuando** se quiere desinstalar «Productos propios y combos», **entonces** no deja y dice
-  que hay que terminar o borrar ese presupuesto antes.
-- **E191** **Dado** los productos propios, los servicios y los combos dados de baja y nada abierto que
-  los tenga, **cuando** se desinstala «Productos propios y combos», **entonces** se desinstala y sus
-  datos se conservan.
-- **E187** **Dado** «Lectores generados por IA» y «IA» sin instalar, **cuando** se instala «Lectores generados por IA», **entonces** ofrece instalar también «IA» y se instalan las dos juntas.
+- **E187** **Dado** un rol sin «Lectores generados por IA» ni «IA», **cuando** se le tilda «Lectores generados por IA», **entonces** «IA» se tilda sola y no se puede destildar mientras siga «Lectores generados por IA» (R17.2; 02 · R9.3).

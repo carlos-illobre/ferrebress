@@ -324,7 +324,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   importe; cada unión, con cuál quedó y qué pasó del otro; cada baja y cada reactivación; y cada
   borrado de datos, sin los datos borrados. Mirar una ficha o mandar un resumen no se anota (05 ·
   R1.3).
-- **R12.3** **Los datos personales: la única lista de Ferrebress** (punto «Lo privado»):
+- **R12.3** **Los datos personales: la única lista de Ferrebress**:
   - **de un cliente:** el nombre, el teléfono, el DNI o CUIT, la razón social, el domicilio, el
     correo y la nota;
   - **de un proveedor:** su CUIT, su razón social, su nota y el contacto de su vendedor (nombre,

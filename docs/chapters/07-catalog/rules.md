@@ -507,7 +507,6 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R17.1** **Para cualquiera que use Catálogo,** con sus permisos: las etapas a y b: el producto, el margen y el precio, buscar, quién ve qué, el código de barras y la foto con la cámara del celular (R1 a R9).
 - **R17.2** **La etapa c es del permiso «Duplicados e historia»** (02 · R9.2): el proveedor en uso, encontrar duplicados, unir, separar, la historia y buscar con una foto (R10 a R16). Quien no lo tiene: no ve la pestaña Duplicados, la ficha no tiene la historia ni los proveedores de un producto unido, y la búsqueda no tiene el botón de la foto. El costo de un producto unido sale del proveedor en uso para todos (02 · R9.3).
 - **R17.3** **Buscar con una foto y las sugerencias de duplicados con IA:** piden además el permiso «IA» (02 · R9.3): quien no lo tiene no ve el botón de la foto, y las sugerencias que pide salen solo de las reglas.
-- **R17.4** **Fuera de esta etapa, con la tienda (18):** desinstalar «Duplicados e historia» no deja mientras haya productos unidos: primero se separan (18 · R4.3).
 - **R17.5** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo con el mouse, y la búsqueda sigue
   andando con un lector por USB (R7.6). Con ella, las teclas de la lista y de la ficha son sus atajos
   de arranque ([pantallas](screens.md)), que cada persona puede cambiar.
@@ -970,7 +969,3 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **E166** **Dado** una persona sin «Atajos de teclado», **cuando** abre Catálogo → Productos en la
   computadora, **entonces** las letras con Alt no hacen nada, ningún renglón muestra la marca de las
   flechas, y todo se hace con el mouse: elegir un producto, el margen rápido, «Otras cosas» y la foto.
-
-#### Fuera de esta etapa (con la tienda, 18)
-
-- **E165** **Dado** dos productos unidos, **cuando** se quiere desinstalar «Duplicados e historia», **entonces** no deja y dice que hay productos unidos para separar.

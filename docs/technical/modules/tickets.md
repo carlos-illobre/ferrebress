@@ -20,7 +20,7 @@ y errores» (`src/app/modules/frame/notices/crash/`).
 
 | Reglas de 12 | Escenarios |
 |---|---|
-| R1, la pantalla y los permisos; R11 en lo que queda (sin «Mejoras y errores» no hay nada: acá, sin el permiso no hay «Todos» ni «Errores sin aviso») | E01 a E08, E72, E74, E75 |
+| R1, la pantalla y los permisos; R11 en lo que queda (sin «Mejoras y errores» no hay nada: acá, sin el permiso no hay «Todos» ni «Errores sin aviso») | E01 a E08, E72; sacar y dar `tickets.handle` |
 | R2, mandar un aviso | E09 a E18 |
 | R3, la captura, las fotos y los pasos | E19 a E27 |
 | R4, sin conexión y sin sesión | E28 a E33, E65, E67 |
@@ -31,7 +31,7 @@ y errores» (`src/app/modules/frame/notices/crash/`).
 | R9, cuánto se guarda | E59 a E61 |
 | R10, Quién hizo qué | E62 a E64, E66 |
 
-E74 y E75 (desinstalar e instalar la extensión) se prueban como sacar y dar el permiso `tickets.handle`:
+Sacarle y darle a un rol el permiso `tickets.handle` se prueba sin escenario propio, con 02 · R9.6:
 los avisos se conservan y vuelven a verse (ADR-027).
 
 **La idea técnica:** un aviso es una fila con su número, su texto, sus pasos y las huellas de su captura y
@@ -386,7 +386,7 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 5. **De punta a punta, una** (a justificar con Carlos antes de escribirla, como pide la constitución):
    avisar con la captura en un navegador de verdad y ver el aviso en «Todos» con la captura tapada; una
    unitaria no prueba que `html-to-image` y el servidor juntos no dejan pasar lo privado. Depende de 4.
-6. **E74 y E75** como sacar y dar `tickets.handle`. Depende de 4.
+6. **Sacar y dar `tickets.handle`** (02 · R9.6): los avisos se conservan. Depende de 4.
 7. **La documentación:** `mobile-data.md` (lo guardado sin mandar), la arquitectura donde nombra `tickets`,
    el manual cuando Carlos lo pida. Depende de 3.
 

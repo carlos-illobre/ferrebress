@@ -67,7 +67,7 @@ navegación. Las dos trabajan sobre los modelos, no sobre el HTML, y ninguna sab
 - **Qué pantalla está arriba lo sabe la plataforma, no el teclado** (`platform/screens.ts`): cada
   modelo se anuncia al abrirse con un nombre (`users.list`) y se retira al cerrarse; lo que se abre
   encima (una hoja, una confirmación) es otra pantalla con su nombre. Las dos capas leen de ahí, y
-  solo vale la pantalla de más arriba (00 · R2.10). Sin ninguna capa, ese registro igual existe y no
+  solo vale la pantalla de más arriba (21 · R3.3). Sin ninguna capa, ese registro igual existe y no
   molesta.
 
 **La capa de los atajos** (`src/app/keyboard/shortcuts/`):
@@ -82,22 +82,22 @@ navegación. Las dos trabajan sobre los modelos, no sobre el HTML, y ninguna sab
   una tecla del mapa cuyo comando no existe es un error.
 - **Una tecla vale en el contexto de su pantalla:** la misma combinación puede hacer cosas
   distintas en pantallas distintas. Lo que valga en toda la aplicación lleva el contexto `app`
-  (Alt + . para «Otras cosas», Alt O para el modo claro u oscuro: 00 · R2.8, R11.2).
+  (Alt + . para «Otras cosas», Alt O para el modo claro u oscuro: 21 · R3.5; 00 · R11.2).
   `pnpm check` controla que dentro de un contexto, y entre un contexto y `app`, ninguna combinación
   se repita, y que no se use una que reserva el navegador (Ctrl+T, Ctrl+W, F5…).
-- **El menú no usa el mapa:** sus teclas son de la navegación (00 · R2.13). Alt 0 lleva la marca al
+- **El menú no usa el mapa:** sus teclas son de la navegación (21 · R2.7). Alt 0 lleva la marca al
   menú y ahí cada opción se elige con su letra sola. Así las pantallas tienen todas las letras con
   Alt para sus botones, sin que el menú les quite ninguna. La letra de cada opción es un dato del
   menú; la vista la pone con `data-key` en una región con `data-letters`.
 - **Lo que se ve:** qué atajo tiene cada acción, para mostrarlo sobre su botón mientras Alt está
-  apretado y en la ayuda (00 · R2.9), lo da `useShortcutHints(<pantalla>)`; sin la capa, devuelve
+  apretado y en la ayuda (21 · R3.2), lo da `useShortcutHints(<pantalla>)`; sin la capa, devuelve
   nada. No hay una fila fija de teclas al pie de la pantalla ni de las listas, y las ayudas «?» no
-  llevan letra (00 · R2.8).
+  llevan letra (21 · R3.1).
 
 **La capa de la navegación** (`src/app/keyboard/navigation/`):
 
 - **Las reglas de navegación son las mismas para toda la aplicación,** no cambian de una pantalla a
-  otra (00 · R2): por ejemplo, en una grilla o una tabla ↑ y ↓ recorren las filas, y ← y → salen de
+  otra (21 · § 2): por ejemplo, en una grilla o una tabla ↑ y ↓ recorren las filas, y ← y → salen de
   la grilla al menú del costado. Por eso no hay archivos de navegación por pantalla.
 - **Cada regla, en su archivo** (`keyboard/navigation/rules/<rule>.ts`), para sumarlas, cambiarlas o
   sacarlas de a una a medida que Carlos las va ajustando usando la aplicación.
@@ -109,10 +109,10 @@ navegación. Las dos trabajan sobre los modelos, no sobre el HTML, y ninguna sab
   que hace la fila al tocarla.
 - **Lo que los roles no dicen, la vista lo declara con un atributo, y ninguna vista escucha
   teclas:** `data-autofocus` (la caja donde arranca el cursor, 00 · R2.2), `data-default` (lo que
-  hace Enter en una caja sin nada marcado, R2.6), `data-commit` (Enter deja la caja y guarda), un
+  hace Enter en una caja sin nada marcado, 21 · R2.5), `data-commit` (Enter deja la caja y guarda), un
   botón `data-close` dentro de un formulario (lo que hace Esc en sus cajas), `data-roving` (← y →
   llevan el cursor por un grupo de opciones), `data-letters` (una región con teclas sin Alt, como
-  el menú, R2.13), `data-slash` («/» lleva a esa caja) y `data-clear` (Esc vacía la caja). Una caja
+  el menú, 21 · R2.7), `data-slash` («/» lleva a esa caja) y `data-clear` (Esc vacía la caja). Una caja
   con `aria-controls` hacia un `listbox` es un buscador con su lista (un «combobox»): ↑ ↓ eligen en
   la lista sin sacar el cursor de la caja, como un toque en la opción, y sin ninguna elegida, ↓
   elige la primera. Enter en la caja de un formulario lo manda y Espacio elige una fila. Las
@@ -134,7 +134,7 @@ navegación. Las dos trabajan sobre los modelos, no sobre el HTML, y ninguna sab
 - **Las capas se encuentran solas** (`import.meta.glob`): nadie las registra ni las importa a mano,
   así que borrar sus archivos no deja ninguna línea rota. Sin capas, la aplicación se sigue usando
   con el mouse, el dedo y el Tab del navegador.
-- **Las reglas del teclado de la aplicación (00 · R2)** siguen igual con las dos capas puestas: los
+- **Las reglas del teclado de la aplicación (21)** siguen igual con las dos capas puestas: los
   mapas de arranque son los de hoy.
 - **El teclado ya no depende de marcas propias en el HTML:** hoy el motor busca `data-key`,
   `data-mark` y `data-layer` escritos en cada pantalla; con las capas, los atajos trabajan sobre los

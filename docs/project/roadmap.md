@@ -50,7 +50,7 @@ El mismo nombre se usa en el capítulo (`docs/chapters/NN-<module>/`), en el dis
 | 16 | `stock-counts` | Contar por sector | | 09 | Libre |
 | 17 | `processes` | Los procesos del negocio, dibujados | Muy importante, pero puede ir al final | 02b | Libre |
 | 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio | Fuera de esta etapa: no hay extensiones; cada una es un permiso de rol (02 · R9) | 02b, 06a | Fuera de esta etapa: reglas y maqueta 1.5 aprobadas |
-| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer. Se programa acá, como cualquier módulo, con lo de 19 | Lo usa quien tiene el permiso «Conectar una IA» (02 · R9.2) | 02b, 05 | Libre: reglas y maqueta 1.5 aprobadas |
+| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer. Se programa acá, como cualquier módulo | Lo usa quien tiene el permiso «Conectar una IA» (02 · R9.2) | 02b, 05 | Libre: reglas y maqueta 1.5 aprobadas |
 
 Se pueden hacer a la vez dos módulos cuando ninguno depende del otro, ni directa ni
 indirectamente, y los dos tienen terminados los módulos de los que dependen. Por ejemplo, con 01 cerrado,
@@ -220,8 +220,7 @@ paralelo»).
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.
 - [ ] T137 [carlos] Las reglas de navegación con el teclado (21 · R2.1 a R2.7), del permiso
   «Atajos de teclado» (21; 02 · R9.2), iguales para toda la aplicación: Carlos las va pasando a medida que
-  usa la aplicación, hasta llegar al juego que le sirve. Cada una se escribe en las reglas de Ferrebress con el
-  número de 21, que está congelado (ADR-025), y es un archivo de `keyboard/navigation/rules/`, que es parte de los atajos de teclado. Con
+  usa la aplicación, hasta llegar al juego que le sirve. Cada una se escribe en 21 con su número, y es un archivo de `keyboard/navigation/rules/`, que es parte de los atajos de teclado. Con
   ellas, la navegación pasa a trabajar sobre los roles de accesibilidad (ADR-019) en vez de las
   marcas de hoy (`data-mark`, `data-layer`): cambia qué recorren las flechas, así que va con sus
   reglas.
@@ -248,7 +247,7 @@ paralelo»).
   hoy no se puede descifrar mañana. El de pruebas lo hace (Caddy 2.11.4 con Go 1.26.3, sin nada que
   lo apague; Chrome muestra TLS 1.3 con X25519MLKEM768). Producción, cuando nazca en la tercera
   etapa, va en la misma máquina y detrás del mismo proxy (ADR-014): lo hereda.
-- [ ] T192 [carlos] Aprobar 05 · E71 (el alta de una persona va al grupo «Usuarios» y el cambio de un
+- [x] T192 [carlos] Aprobar 05 · E71 (el alta de una persona va al grupo «Usuarios» y el cambio de un
   rol, a «Roles»), escrito a partir de la prueba que ya lo comprueba.
 
 ## Diseño técnico (etapa 3)

@@ -21,8 +21,6 @@ escrito: se analiza con Carlos si vuelve la tienda.
   necesita, precio («Gratis»), para quién es, si está instalada y capturas (R2).
 - **El catálogo:** el de Ferrebress, con sus 17 extensiones, firmadas por Ferrebress (R7.1, R7.2);
   una parte que pide otra extensión está solo con ella: buscar con una foto, con «IA» (R7.3).
-- **En curso:** un conteo abierto, productos unidos, un proveedor en dólares, una oferta vigente, y
-  productos propios, servicios o combos activos o algo abierto que los tenga (R4.3).
 - **Precio:** cada una tiene uno, hoy $ 0, «Gratis»; el día que se cobre, compra el
   Superadministrador (R8).
 - **Para vos o para toda la ferretería:** «Configuración completa», «Espejo» y «Atajos de teclado»

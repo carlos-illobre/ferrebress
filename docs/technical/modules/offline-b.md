@@ -25,7 +25,7 @@ Decisiones nuevas: [ADR-103](../adr/ADR-103-offline-storage-encryption.md) (lo g
 | Lo que ve la persona: la luz, las marcas, el aviso, Configuración | 15 · R10 | 15 · E67 a E71, E23 |
 | La anomalía «Hecho sin conexión» y quién la decide | 15 · R11; 06 · R9.9 | 15 · E72 a E77, E64, E65; 06 · E74 a E76, E81 |
 | Quién hizo qué y los números de Administración | 15 · R12, R13 | 15 · E77, E78 |
-| El núcleo y las extensiones | 15 · R14 | E90 y E91 valen con el permiso; E92 a E94 no aplican (§ 13) |
+| Lo que ve cada rol | 15 · R14 | Sin escenario propio: R14.1 se prueba sacando y dando el permiso `offline.work` (§ 13) |
 
 **La idea técnica** (ADR-007, que esta etapa completa):
 
@@ -555,12 +555,12 @@ Lo que baja y sube solo va en [mobile-data.md](../mobile-data.md).
 
 ## 13. Escenarios y pruebas
 
-Cada prueba nombra su escenario: `offline-E44` los de 15 y `offline-15-E55` los de Ferrebress.
+Cada prueba nombra su escenario de 15: `offline-E44`.
 
 | Escenarios | Prueba |
 |---|---|
 | 15 · E22 a E28 | Unitarias de `useOfflineWindow` con el reloj falso y del registro del marco con la red cortada |
-| 15 · E29 a E34 | De la sección de Configuración, con `dryRun` y el estado de la red simulado; E90 y E91 con el permiso `offline.work` quitado y puesto |
+| 15 · E29 a E34 | De la sección de Configuración, con `dryRun` y el estado de la red simulado; y 15 · R14.1, con el permiso `offline.work` quitado y puesto |
 | 15 · E35, E36, E96, E89 | La prueba de privacidad de cada parte (§ 7.5), con una persona con «Ver costos» |
 | 15 · E37 a E40, E43 | Unitarias de la puesta al día por cubetas con Wi-Fi, datos y sin lugar; la ruta con `dryRun` |
 | 15 · E41, E80 | De `sealed-store` (ADR-103): sin la llave no se lee nada; en la computadora, con la clave del servidor |

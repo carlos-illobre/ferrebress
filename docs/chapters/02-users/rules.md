@@ -321,8 +321,6 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **R8.8** **Si nadie con «Cortar sesiones y huellas» puede cortar un celular perdido,** la persona lo
   corta con «Se me perdió», desde su Configuración en otro dispositivo (04 · R8), o quien tiene
   «Administrar personas» la da de baja, que corta todo, y de alta otra vez (R4).
-- **R8.9** **Fuera de esta etapa, con la tienda (18):** al desinstalar «Usuarios completo», Vendedor
-  vuelve a sus permisos de R8.2. En esta etapa no se desinstala nada (R9.1).
 - **R8.10** **Sin el permiso «Atajos de teclado» (21):** todo lo de este capítulo se hace con el
   mouse o con el dedo, y el teclado hace solo lo del navegador (00 · R2.16). Las teclas que
   nombra son sus atajos de arranque, que valen con el permiso y que cada persona puede cambiar
@@ -381,9 +379,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   uno, el que arma el sistema («Chrome en Windows»). Ponerlo o cambiarlo pide «Configuración
   completa».
 - **R9.6** **Sacarle un permiso a un rol no borra nada:** lo hecho con él queda y se vuelve a ver al
-  darlo de nuevo. **Lo que se refiere a
-  instalar, desinstalar, pedir una extensión, lo que está «en curso» al desinstalar, borrar los datos
-  de una extensión y su precio** queda fuera de esta etapa, con la tienda (18).
+  darlo de nuevo, y lo que esté en curso no impide sacarlo. Nada se instala ni se desinstala: todo
+  viene instalado. **Pedir una extensión y su precio** quedan fuera de esta etapa, con la tienda (18).
 - **R9.7** **Una IA conectada** puede lo que puede la persona que la conectó, también con estos
   permisos (19 · R2.2).
 
@@ -677,7 +674,3 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E94** **Dado** un rol sin permisos de Catálogo, **cuando** se le tilda «Chatear con la IA»,
   **entonces** «Lectores generados por IA» e «IA» se tildan solos y no se pueden destildar mientras
   siga «Chatear con la IA».
-
-### Fuera de esta etapa (con la tienda, 18)
-
-- **E91** **Dado** Vendedor sin «Registrar devoluciones», cambiado con «Usuarios completo», y ninguna persona activa con un rol armado, **cuando** se desinstala la extensión, **entonces** Vendedor vuelve a tener «Registrar devoluciones».

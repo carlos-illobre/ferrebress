@@ -427,7 +427,6 @@ En orden, con su dependencia; cada una, primero sus pruebas.
 | E71 a E76, E85, E86 | 10, 11 |
 | E77 a E80 | 5, 4 |
 | E93 | 12 |
-| E92 | Fuera de esta etapa (la tienda, 18): no se cubre |
 
 **Tarea 15, lo que piden los demás diseños** (entrega: 16; va después de las tareas de arriba que toca): El puerto `SectorCounts` y el lugar `stock.sector-extra` (la ABM pasó a `stock`), «Conteo abierto hace mucho» con `clock.onBusinessDay` y el comando con `ask` (§ 10).
 

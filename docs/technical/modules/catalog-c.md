@@ -527,7 +527,6 @@ dice qué espeja (valores con nombre, `platform/mirror/`) y qué trae del servid
 | E149, E154 | Las tarjetas del mínimo, «viene de a N» y el sector: las prueban `stock` y `purchases` con el lugar `catalog.product-sheet` |
 | E152 | `parseQuantity` de `src/shared/quantity/` ([ADR-070](../adr/ADR-070-stock-quantities.md)), con su prueba en `stock` (G4) y un caso más acá |
 | E162 a E164, E166 | Lo que ve cada rol: las pestañas, la ficha y el botón de la foto |
-| E165 | Fuera de esta etapa (la tienda, 18) |
 
 - **Primero las pruebas,** una por escenario, contra la base de pruebas; las que cuentan consultas, en
   `queries.test.ts`.

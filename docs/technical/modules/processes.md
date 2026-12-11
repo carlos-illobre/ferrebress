@@ -382,7 +382,7 @@ La revisión de performance (3b) puede cambiar estas metas.
 | E29, E31 a E34, E36 a E38 | Rutas (borrador, publicar, descartar, auditoría) y `exportFlow` |
 | E39, E40, E41, E56 | `syncSystemProcesses` con dos versiones del registro; un proceso del sistema al que solo se le cambió el nombre deja de decir «Viene con la aplicación» y la versión nueva no lo pisa |
 | E55 | Modelo del zoom y captura; pellizcar, en la prueba de punta a punta del celular |
-| E51 | No aplica en esta etapa: no hay extensiones que desinstalar (02 · R9.6) |
+| Sacar un permiso | Sin escenario: sacarle «Ver procesos» o «Dibujar procesos» a un rol no borra nada (02 · R9.6) |
 | Seguridad | Un dibujo con flechas a cajas que no existen, ids raros, campos de más o 70 KB se rechaza; un borrador viejo no pisa uno nuevo |
 | Metas | La prueba de las rutas cuenta las consultas |
 

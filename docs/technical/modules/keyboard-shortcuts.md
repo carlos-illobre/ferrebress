@@ -32,9 +32,8 @@ teclas en los textos.
 | R7.4 (con el espejo) | — (lo prueba el espejo) | § 5 |
 | Seguridad | E50, E51 | § 3, § 8 |
 
-**21 · E47 y E48** («la instala desde la tienda», «la desinstala y la vuelve a instalar») se
-leen con el permiso, como dice 02 · R9.5: darle o sacarle «Atajos de teclado» a un rol de la persona.
-Se prueban así.
+**21 · E47 y E48** («se lo dan a uno de sus roles», «le sacan el permiso y se lo vuelven a dar») se
+prueban dándole o sacándole «Atajos de teclado» a un rol de la persona (02 · R9.5).
 
 ## 2. Entidades
 

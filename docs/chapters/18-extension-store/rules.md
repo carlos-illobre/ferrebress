@@ -1,7 +1,7 @@
 # 18 · Tienda de extensiones: reglas
 
 Donde se ven las extensiones de Ferrebress: su catálogo, qué agrega cada una, para quién es, su
-precio, lo que cada una considera en curso y cómo se nombra a la ferretería en sus textos. El
+precio y cómo se nombra a la ferretería en sus textos. El
 resumen está en [summary.md](summary.md); las pantallas, en [screens.md](screens.md).
 
 **Estado:** **fuera de esta etapa,** con sus escenarios. No hay extensiones ni tienda: en el servidor
@@ -13,8 +13,9 @@ equivalencia.
 
 - **Cómo se instala, se desinstala, se pide y se firma una extensión no está escrito:** en esta etapa
   todo viene instalado y lo que ve cada rol lo deciden los roles y los permisos que da el
-  administrador (02 · R9). Lo que sí está de eso (R1.2, R3.3, R4.3, R7.1 y los escenarios que
-  instalan) es lo que la ferretería ya decidió para cuando vuelva la tienda.
+  administrador (02 · R9). Dar o sacar un permiso no borra nada ni se frena por lo que esté en
+  curso (02 · R9.6). Lo que sí está (R1.2, R3.3 y R7.1) es lo que la ferretería ya decidió para
+  cuando vuelva la tienda.
 
 ## 1. La tienda y el permiso
 
@@ -37,17 +38,10 @@ equivalencia.
   capturas de lo que agrega.
 - **R2.3** **El precio** se ve en la lista y en la ficha. Hoy todas dicen «Gratis» (R8.1).
 
-## 3. Instalar
+## 3. Los permisos de cada extensión
 
 - **R3.3** **Los permisos de una extensión «Para toda la ferretería»** no se le suman a Vendedor
   (02 · R8.3).
-
-## 4. Desinstalar
-
-- **R4.3** **Lo que está en curso en Ferrebress,** que no deja desinstalar: un conteo abierto
-  (16 · R10.2), productos unidos (07 · R17.4), un proveedor con su lista en dólares o una oferta
-  vigente, y un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente
-  o una venta abiertos que tengan alguno (08 · R17.7).
 
 ## 7. Las extensiones de Ferrebress
 
@@ -102,8 +96,8 @@ equivalencia.
 - **E06** **Dado** la ficha de «Lectores generados por IA», **cuando** se abre, **entonces** dice que
   agrega el lector que escribe la IA y el chat con la IA, que necesita «IA» e internet, y tiene
   capturas.
-- **E22** **Dado** ninguna extensión instalada, **cuando** se vende, se cobra, se recibe mercadería y
-  se cierra la caja, **entonces** todo anda.
+- **E22** **Dado** una persona sin ninguno de los permisos de 02 · R9.2, **cuando** vende, cobra,
+  recibe mercadería y cierra la caja con los permisos de esas pantallas, **entonces** todo anda.
 - **E23** **Dado** cualquier extensión, **cuando** se mira su precio, **entonces** dice «Gratis» y no
   se pide ningún pago.
 - **E47** **Dado** la tienda, **cuando** se abre y el catálogo no contesta, **entonces** las
