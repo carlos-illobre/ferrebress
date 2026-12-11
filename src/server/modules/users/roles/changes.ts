@@ -8,7 +8,7 @@ import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { maxRoleDescription, maxRoleName, maxRoles } from '@ferrebress/shared/contracts/roles';
 import { newId } from '../../../platform/ids.ts';
 import type { Platform } from '../../../platform/modules.ts';
-import { refuseClosed, refuseClosedRoles } from './closed.ts';
+import { refuseClosed, refuseClosedElsewhere, refuseClosedRoles } from './closed.ts';
 import type { Role } from './data.ts';
 import { type By, type Holders, setHolders } from './holding.ts';
 import { type AuditFields, type Data, type Done, refuse, underLock } from './lock.ts';
@@ -68,6 +68,7 @@ const createRole =
     if ((await data.roles()).length >= maxRoles) refuse('too-many-roles');
     const permissions = catalog.withIncluded(fields.permissions as never);
     await refuseClosed(data, by.userId, permissions);
+    refuseClosedElsewhere(permissions);
     const { name, description } = clean(fields);
     const role =
       (await data.insertRole({
@@ -136,13 +137,14 @@ type Change = {
 };
 
 // Zócalo 02 · R7.15: al Superadministrador no se le destilda lo suyo. R7.14: lo cerrado que se le suma
-// al rol, o el rol que lo tiene dado a alguien, pide tenerlo.
+// al rol, o el rol que lo tiene dado a alguien, pide tenerlo. 02 · R7.16: a otro rol no se le suma.
 async function refuseClosedChange(data: Data, old: Role, change: Change) {
   const { before, permissions, fields, asking } = change;
-  if (old.system && losesOwn(permissions) && old.id === (await data.systemRoleId()))
-    refuse('superadmin-permissions');
+  const superadmin = old.system && old.id === (await data.systemRoleId());
+  if (superadmin && losesOwn(permissions)) refuse('superadmin-permissions');
   const added = permissions.filter((id) => !before.includes(id));
   await refuseClosed(data, asking, fields.give?.length ? permissions : added);
+  if (!superadmin) refuseClosedElsewhere(added);
 }
 
 // Los permisos que va a tener: los pedidos con lo que incluyen, o los de antes.

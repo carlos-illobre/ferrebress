@@ -20,6 +20,8 @@ sesiones son de Zócalo (Zócalo 02). Reglas completas en [rules.md](rules.md).
 - **El Superadministrador:** además de la clave de la IA, el único con «Cargar el certificado de
   ARCA» (R7.4). Al pasar a los roles fijos una instalación con personas, lo recibe el primer
   Administrador si sigue activo; si no, los Administradores activos que ya entraron (R7.10).
+  Sus permisos propios son solo de su rol: ningún otro rol los tiene ni se los suma (R7.16).
+  «Sin permiso» nombra a quien lo puede dar (R7.17).
 - **Vendedor:** «Vender», «Ver las ventas del día», «Vender en cuenta corriente», «Registrar
   devoluciones», «Cobrar cuentas corrientes», «Mover dinero de la caja» y «Cerrar la caja»; no anula,
   no ve costos ni la ganancia, no cambia ajustes; al empezar no tiene ninguno de los permisos que

@@ -919,6 +919,11 @@ Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en
   se pueden dar (E83).
 - **El Superadministrador no se borra y no pierde lo suyo** (R7.15): borrarlo, `409 system-role`;
   destildarle un permiso `superadmin`, `409 superadmin-permissions`.
+- **Lo cerrado es solo del rol Superadministrador** (02 · R7.16, E104): crear un rol, duplicar uno o
+  cambiar uno que no es el Superadministrador sumándole un permiso `superadmin`, `409 superadmin-only`,
+  también a quien lo tiene; se mira después del control de R7.14, así a quien no lo tiene se le dice qué
+  le falta (`forbidden`). Duplicar el Superadministrador en la aplicación arma el borrador sin ellos
+  (`duplicateOf`). El arranque (§ 25.3) se los saca a cualquier otro rol.
 - **Siempre lo tiene alguien activo que ya entró** (R7.15): el conteo de § 19 suma el rol
   `superadmin`; si queda en cero (dar de baja a la última, sacárselo, borrarla), `409
   last-superadmin`; sacárselo a sí mismo, `self`.
@@ -928,7 +933,7 @@ Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en
   cerrar sus sesiones y quitarle el celular no aparecen. La lista de Usuarios trae, de cada persona,
   `soleSuperadmin` (un booleano, en la misma consulta de la lista; como `outranks`, la respuesta de un
   cambio no lo trae y la aplicación conserva el de la lista).
-- **Cómo está hecho:** el control vive en `roles/closed.ts` (`refuseClosed`, `refuseClosedRoles`), con
+- **Cómo está hecho:** el control vive en `roles/closed.ts` (`refuseClosed`, `refuseClosedRoles`, `refuseClosedElsewhere`), con
   las reglas puras en `roles/rules.ts` (`closedMissing`, `losesOwn`). **Autorizar corre bajo el mismo
   bloqueo** que los cambios de roles: lee los permisos de los roles que da y, si dan lo cerrado, los de
   quien lo pide. Dar roles a una persona mira los roles que recibe antes de guardar, así quien se da el
@@ -936,7 +941,7 @@ Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en
   dice como `permission` el primero de sus permisos propios. En la aplicación, el selector de roles (la
   tarjeta y autorizar) apaga los roles cerrados para quien mira con los roles de la pestaña Roles
   (`closedRoles`), y la tarjeta usa `soleSuperadmin`.
-- **Los errores nuevos,** con su texto: `last-superadmin`, `superadmin-permissions`.
+- **Los errores nuevos,** con su texto: `last-superadmin`, `superadmin-permissions`, `superadmin-only`.
 
 ### 25.6. «Sin permiso» completo, solo con «Ver las personas»
 

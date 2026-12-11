@@ -30,6 +30,7 @@ export type Refused =
   | 'last-administrator'
   | 'last-superadmin'
   | 'superadmin-permissions'
+  | 'superadmin-only'
   | 'confirm-first'
   | 'forbidden';
 

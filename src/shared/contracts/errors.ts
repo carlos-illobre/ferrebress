@@ -34,9 +34,10 @@ export type UsersErrorCode =
   | 'self'
   | 'last-administrator'
   // El Superadministrador (Zócalo 02 · R7.15): no queda nadie activo que ya entró con el rol, o se le
-  // destilda uno de sus permisos propios.
+  // destilda uno de sus permisos propios; sus permisos propios no van en otro rol (02 · R7.16).
   | 'last-superadmin'
   | 'superadmin-permissions'
+  | 'superadmin-only'
   // Otra persona la cambió antes: la respuesta trae cómo está ahora.
   | 'changed'
   // Hace falta pasar por Google o la huella de los últimos 5 minutos (R3.8).

@@ -66,6 +66,15 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
   los conserva siempre (Zócalo 02 · R7.15). Al único Superadministrador activo, los botones que no
   aparecen dicen «Es el único que puede cargar la clave de la IA y el certificado de ARCA»
   (Zócalo 02 · R7.11).
+- **R7.16** **Los permisos propios del Superadministrador son solo del rol Superadministrador** (R7.4):
+  ningún otro rol los tiene. La pantalla de un rol no los ofrece en otro rol, y el servidor rechaza
+  sumárselos, al crear, duplicar o cambiar un rol, también a quien los tiene: «Los permisos propios del
+  Superadministrador son solo de su rol: no se suman a otro.» Duplicar el rol Superadministrador da un rol
+  sin ellos. Al arrancar, se le sacan a todo rol que no sea el Superadministrador.
+- **R7.17** **«Sin permiso» dice quién lo puede dar:** con «Ver las personas», nombra a las personas
+  que se lo pueden dar; si no hay ninguna, dice «Te lo da quien tiene «Administrar roles»». Uno de los
+  permisos propios del Superadministrador lo da solo quien lo tiene, así que nombra ese permiso: «Te lo
+  da quien tiene «Cargar el certificado de ARCA»».
 - **R7.10** **Al pasar a los roles fijos una instalación que ya tiene personas** (Zócalo 02 · R7.10),
   el rol Superadministrador lo recibe quien quedó como primer Administrador (Zócalo 02 · R1.2), si
   sigue activo; si no, todas las personas activas con el rol Administrador que ya entraron alguna vez.
@@ -191,6 +200,11 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
 - **E98** **Dado** E97, pero con el primer Administrador dado de baja y dos personas activas con
   Administrador, una que ya entró y otra que nunca entró, **cuando** pasa a los roles fijos,
   **entonces** el rol Superadministrador lo recibe solo la que ya entró (R7.10).
+
+- **E104** **Dado** una persona con el rol Superadministrador, **cuando** crea un rol, duplica uno o cambia
+  uno que no es el Superadministrador sumándole «Cargar el certificado de ARCA», **entonces** no se
+  guarda nada y dice «Los permisos propios del Superadministrador son solo de su rol: no se suman a otro.»
+  (R7.16).
 
 ### El nombre del dispositivo
 

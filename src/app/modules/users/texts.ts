@@ -125,6 +125,8 @@ export const refusalTexts: Record<string, string> = {
   'last-superadmin':
     'Siempre tiene que quedar alguien con el rol Superadministrador: primero dáselo a otra persona que ya haya entrado.',
   'superadmin-permissions': 'El Superadministrador conserva siempre sus permisos propios.',
+  'superadmin-only':
+    'Los permisos propios del Superadministrador son solo de su rol: no se suman a otro.',
   'no-roles': 'Elegí al menos un rol. Para que no pueda nada, dala de baja.',
   outranked: 'Tiene permisos que vos no tenés: eso lo tiene que hacer alguien con más permisos.',
   forbidden: 'No tenés permiso para eso.',

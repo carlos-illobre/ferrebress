@@ -1,5 +1,6 @@
 import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { refusals } from '@ferrebress/shared/audit-log/users';
+import { sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRolesKit, type RolesKit } from '../../../testing/users/roles-kit.ts';
 
@@ -10,11 +11,17 @@ const forbidden = { error: 'forbidden', permission: superadminOnly[0] };
 type Row = { id: string; name: string; version: number; permissions: string[] };
 
 // Los roles fijos por su nombre de arranque y una persona con todos los permisos sin el rol
-// Superadministrador, que arma el Superadministrador (Zócalo 02 · R7.14).
+// Superadministrador. Por la API no se puede armar (02 · R7.16): se escribe en la base, como quedaría
+// una instalación de antes hasta el arranque siguiente, para probar los controles que no dependen de eso.
 async function setUp(kit: RolesKit) {
   const rows: Row[] = (await kit.admin.request('/api/roles')).body.roles;
   const fixed = (name: string) => rows.find((one) => one.name === name) as Row;
-  const everything = await kit.role('Todo', all);
+  const open = all.filter((id) => !superadminOnly.includes(id));
+  const everything = await kit.role('Todo', open);
+  for (const permission of superadminOnly)
+    await sql`insert into users.role_permissions (role_id, permission) values (${everything}, ${permission})`.execute(
+      kit.server.platform.db,
+    );
   return {
     superadmin: fixed('Superadministrador'),
     admin: fixed('Administrador'),
@@ -79,12 +86,23 @@ describe('lo cerrado y el Superadministrador (users.md § 25.5)', () => {
     for (const [path, body] of tries) expect((await ask(path, body)).body).toEqual(forbidden);
     expect((await roleOf(plain)).permissions).toEqual(['users.view']);
     expect((await kit.row(roles.id)).roleIds).not.toContain(fixed.superadmin.id);
-    // Con ellos, sí (Zócalo 02 · E69): el Superadministrador arma un rol que los suma.
-    const withKey = await kit.admin.request('/api/roles', {
-      name: 'Con la clave',
-      permissions: [superadminOnly[0]],
-    });
-    expect(withKey.body.role.permissions).toContain(superadminOnly[0]);
+  });
+
+  it('02 · R7.16, E104: quien los tiene tampoco suma los permisos del Superadministrador a otro rol', async () => {
+    const plain = await kit.role('Sin lo cerrado tampoco', ['users.view']);
+    const { version } = await roleOf(plain);
+    const only = { error: 'superadmin-only' };
+    const tries = [
+      ['/api/roles', { name: 'Con la clave', permissions: [superadminOnly[0]] }],
+      ['/api/roles', { name: 'Copia', permissions: fixed.superadmin.permissions }],
+      [`/api/roles/${plain}`, { version, permissions: ['users.view', superadminOnly[0]] }],
+    ] as const;
+    for (const [path, body] of tries) {
+      const reply = await kit.admin.request(path, body);
+      expect([reply.status, reply.body]).toEqual([409, only]);
+    }
+    expect((await roleOf(plain)).permissions).toEqual(['users.view']);
+    expect(kit.audited('users.rejected').at(-1)?.data).toMatchObject({ reason: 'superadmin-only' });
   });
 
   it('Zócalo 02 · R7.15, E72; 02 · E96: el rol Superadministrador no se borra ni pierde lo suyo; se renombra', async () => {
@@ -124,6 +142,9 @@ describe('lo cerrado y el Superadministrador (users.md § 25.5)', () => {
       'el Superadministrador conserva siempre sus permisos propios',
     );
     expect(refusals['system-role']).toBe('un rol fijo no se borra');
+    expect(refusals['superadmin-only']).toBe(
+      'los permisos propios del Superadministrador son solo de su rol',
+    );
   });
 });
 

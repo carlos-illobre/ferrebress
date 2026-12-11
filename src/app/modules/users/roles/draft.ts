@@ -52,11 +52,12 @@ export const fromRole = (role: RoleRow, holders: string[]): Draft => {
   };
 };
 
-// Duplicar (E38): sus permisos y su descripción, sin personas, con un nombre para cambiar.
+// Duplicar (E38): sus permisos y su descripción, sin personas, con un nombre para cambiar. Los propios
+// del Superadministrador no pasan: son solo de su rol (02 · R7.16).
 export const duplicateOf = (role: RoleRow): Draft => ({
   ...emptyDraft(`Copia de ${role.name}`),
   description: role.description ?? '',
-  permissions: [...role.permissions],
+  permissions: role.permissions.filter((id) => !catalog.permissionOf(id).superadmin),
 });
 
 // Los permisos tildados que incluyen a este (R7.1): mientras estén, no se destilda.

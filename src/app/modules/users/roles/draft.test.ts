@@ -1,3 +1,4 @@
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import type { RoleRow } from '@ferrebress/shared/contracts/roles';
 import { describe, expect, it } from 'vitest';
 import {
@@ -104,6 +105,12 @@ describe('el borrador de un rol (02 · R7.13)', () => {
     expect(draft.permissions).toEqual(['users.cut', 'users.view']);
     expect(holdersOf(draft)).toEqual([]);
     expect(isDirty(draft)).toBe(true);
+  });
+
+  it('02 · R7.16: duplicar el Superadministrador da un rol sin sus permisos propios', () => {
+    const closed = catalog.permissions.filter((one) => one.superadmin).map((one) => one.id);
+    const draft = duplicateOf(role({ permissions: ['users.view', ...closed] }));
+    expect(draft.permissions).toEqual(['users.view']);
   });
 
   it('users-E37, E65: sin nombre, con un nombre que ya está o sin permisos, se dice todo junto', () => {

@@ -11,6 +11,12 @@ export async function refuseClosed(data: Data, asking: string, granted: readonly
   if (missing) refuse('forbidden', { permission: missing });
 }
 
+// Lo cerrado es solo del rol Superadministrador (02 · R7.16): quien lo tiene tampoco lo suma a otro rol.
+// Se mira después de `refuseClosed`, así a quien no lo tiene se le dice qué le falta.
+export function refuseClosedElsewhere(permissions: readonly string[]) {
+  if (permissions.some((id) => superadminPermissions.includes(id))) refuse('superadmin-only');
+}
+
 // Darle a alguien roles que tienen lo cerrado pide tenerlo. Se mira antes de guardar: quien se da el
 // rol a sí mismo no cuenta con lo que recibe.
 export async function refuseClosedRoles(data: Data, asking: string, roleIds: readonly string[]) {
