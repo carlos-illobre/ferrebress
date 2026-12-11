@@ -11,7 +11,7 @@ import {
   initial,
   openAdministration,
   seller,
-} from '../../views/v15/administration/admin-test-kit.tsx';
+} from '../../views/v15/administration/kit.tsx';
 
 const ok = (value: unknown, version = 1) => ({ body: { value, version } });
 const saveOf = (key: string) => `/api/administration/settings/${key}`;

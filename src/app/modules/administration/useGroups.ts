@@ -12,6 +12,7 @@ import * as z from 'zod/mini';
 import { useMirrored } from '../../platform/mirror/use-mirrored.ts';
 import { navigate, route } from '../../platform/router.ts';
 import { useScreen } from '../../platform/screens.ts';
+import { serverNow } from '../../platform/server/clock.ts';
 import { useStore } from '../../platform/store.ts';
 import type { Words } from '../../platform/view/words.ts';
 import {
@@ -26,6 +27,7 @@ import { useBusiness } from './business.ts';
 import { settingGroups } from './groups.ts';
 import { typedNumber } from './logic.ts';
 import { adminPaths } from './pages.ts';
+import { type PreviewLines, previewLines, previewOf } from './previews.ts';
 import { groupTexts, texts } from './texts.ts';
 import { useModel } from './useAdministration.ts';
 
@@ -76,8 +78,9 @@ function useJumps(screens: readonly AdministrationScreen[], open: string) {
 const waitingText = (failed: boolean, online: boolean) =>
   failed ? (online ? texts.loadFailed : texts.neverSeen) : texts.loading;
 
-// Los grupos con lo que la persona ve, y debajo de cada fila lo que se dijo de ella (R2.2).
-function groupsOf(model: ReturnType<typeof useModel>, panels: Placed['panels']) {
+// Los grupos con lo que la persona ve; debajo de cada fila, lo que se dijo de ella (R2.2), lo que haría
+// la opción que se mira y qué desplegable lleva (previews.ts).
+function groupsOf(model: ReturnType<typeof useModel>, panels: Placed['panels'], lines: Lines) {
   if (!model.panelSettings) return [];
   const said = model.said;
   return settingGroups({
@@ -87,9 +90,32 @@ function groupsOf(model: ReturnType<typeof useModel>, panels: Placed['panels']) 
     panels,
   }).map((one) => ({
     ...one,
-    rows: one.rows.map((row) => (said?.key === row.key ? { ...row, said: said.text } : row)),
+    rows: one.rows.map((row) => ({
+      ...row,
+      ...(said?.key === row.key && { said: said.text }),
+      effect: lines?.effect(row.key),
+      preview: previewOf[row.key],
+    })),
   }));
 }
+
+type Lines = PreviewLines | undefined;
+
+// Lo que haría cada opción, plegado (§ 13.5): la opción que se mira (el mouse encima, el dedo o el
+// cursor), o ninguna, y los días del vínculo deslizados, que se guardan al soltar si cambiaron (R7).
+const previewsOf = (model: ReturnType<typeof useModel>) =>
+  model.panelSettings &&
+  previewLines(model.panelSettings, model.looking, (serverNow() as Date).getTime());
+
+const looking = (model: ReturnType<typeof useModel>, lines: Lines) => ({
+  previews: lines,
+  look: (key: SettingKey, value?: number) =>
+    model.setLooking(value === undefined ? undefined : { key, value }),
+  letGo: (days: number) => {
+    model.setLooking(undefined);
+    if (days !== model.panelSettings?.pairingDays) void model.save('pairingDays', days);
+  },
+});
 
 function useGroupsModel({ screens, panels }: Placed) {
   const model = useModel();
@@ -100,7 +126,8 @@ function useGroupsModel({ screens, panels }: Placed) {
   );
   const [toGroups, setToGroups] = useState(0); // local: el cursor es de este dispositivo
   const opened = openOf(useStore(route).path, screens);
-  const shown = groupsOf(model, panels);
+  const lines = previewsOf(model);
+  const shown = groupsOf(model, panels, lines);
   const chosen = shown.find((one) => one.id === group);
   return {
     ...model,
@@ -115,6 +142,7 @@ function useGroupsModel({ screens, panels }: Placed) {
       saved: model.panelSettings?.business as Record<string, string | number> | undefined,
       save: model.save,
     }),
+    ...looking(model, lines),
     choose: (id: string) => setGroup(id),
     // El paso del redondeo elegido en la lista, como lo da la vista.
     chooseStep: (value: string) => model.chooseStep(Number(value)),

@@ -17,7 +17,7 @@ import {
   samplePanel,
   sampleScreen,
   seller,
-} from '../../views/v15/administration/admin-test-kit.tsx';
+} from '../../views/v15/administration/kit.tsx';
 import type { Menu } from '../frame/index.ts';
 
 const group = (name: string) => screen.getByRole('radio', { name: new RegExp(`^${name}`) });

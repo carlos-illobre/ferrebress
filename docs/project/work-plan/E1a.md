@@ -69,7 +69,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
 | E1a.43 | Cierre de la entrega | 8 | Todos los anteriores | Libre | alto |
 | E1a.44 | Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5 | 7 | E1a.32, E1a.34, E1a.35, E1a.39 | Libre | medio |
-| E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | En curso | medio |
+| E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | Hecho | medio |
 | E1a.46 | Quién hizo qué: «Otras N» y las fechas en botones (T182) | 6 | E1a.29 | Libre | medio |
 
 La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.44 → E1a.43.
@@ -1279,11 +1279,10 @@ La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Diseño:** `administration.md` § 7 y § 13.5; ADR-026 («las pruebas de los escenarios no cambian»).
 - **Depende de:** E1a.32 (Administración en la 1.5) y E1a.35 (la 1.5 montada).
 - **Ola:** 6 (va a la vez que E1a.37, E1a.39 a E1a.41 y E1a.46).
-- **Código común:** toma `src/app/views/v15/administration/` y su conductor de pruebas
-  (`admin-test-kit.tsx`, que pasa a tener el mismo nombre y lugar que el básico, `kit.tsx`), lo que la vista
-  pida resuelto en `src/app/modules/administration/` y `src/app/vitest.v15.config.ts` (suma
-  `administration` a `passed`). No toma `views/v15/ui/` ni `views/v15/frame/`: si una pieza común necesita
-  cambiar, se avisa a quien coordina antes (E1a.44 toca el marco).
+- **Código común:** toma `src/app/views/v15/administration/` y su conductor de pruebas (`kit.tsx`, con el
+  mismo nombre y lugar que el básico) y lo que la vista pida resuelto en `src/app/modules/administration/`.
+  No toma `views/v15/ui/` ni `views/v15/frame/`: si una pieza común necesita cambiar, se avisa a quien
+  coordina antes (E1a.44 toca el marco).
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/06-administration/summary.md`; de `rules.md`, lo que dice qué hace cada opción de un
@@ -1295,18 +1294,17 @@ La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 �
      (`views/basic/administration/kit.tsx`): lo que miran es lo que la 1.5 tiene que tener.
   5. Reutiliza: los paneles de la vista básica (`Options.tsx`, `Rounding.tsx`, `Pairing.tsx`) como guía de
      qué muestra cada uno, y las piezas de la 1.5 (`setting-row/`, `dialog/`).
-- **Entrega:** en la 1.5, lo que hoy tiene la vista básica y la maqueta por grupos no dibuja: lo que haría
-  cada opción de un ajuste al pasar el mouse (o al tocarla en el celular), el deslizador y el calendario de
-  los días del vínculo, y la tira del día del mostrador, con el estilo de la maqueta. La regla manda sobre
-  la maqueta: se agregan aunque la maqueta no los muestre, con el criterio de la 1.5 (constitución,
-  principio XV): la tarea del ajuste sigue a la vista, y la explicación de cada opción, el deslizador y el
-  calendario van plegados, en un desplegable o detrás de la ayuda «?», no a la vista todo el tiempo.
-- **Terminado cuando:** las pruebas de Administración de hoy (`src/app/modules/administration/`) corren
-  también con la 1.5 (`administration` en `vitest.v15.config.ts`, con el conductor de la 1.5) y pasan, sin
-  cambiar ninguna; las de E1a.32 siguen pasando; T189 marcada hecha; `pnpm check`.
-- **Ojo:** las pruebas no se cambian para que pase la vista. Si una prueba mira algo que es de la vista
-  básica y no de una regla (una clase, un texto de ayuda propio de esa vista), se le pregunta a Carlos
-  antes de tocarla.
+- **Entrega:** en la 1.5, igual a la maqueta (un grupo a la vez, el redondeo como lista desplegable), lo
+  que piden las reglas y la maqueta no dibuja, plegado o detrás de «?» (constitución, principio XV): lo que
+  haría cada opción de los tiempos al mirarla (el mouse encima, el dedo o el cursor), la tira del día del
+  mostrador, el deslizador y el calendario de los días del vínculo, y cuántos precios cambian con cada paso
+  del redondeo (`administration.md` § 13.5). Las pruebas de hoy que miran la forma de la vista básica (las
+  pestañas por ajuste, Alt + M, Z, S, T, V y R, la clase `admin-option`, las direcciones
+  `/administration/readers` y `/files`) quedan solo con la vista básica, sin cambiarlas.
+- **Terminado cuando:** las pruebas nuevas de lo plegado, con el conductor de la 1.5, pasan; las de hoy de
+  Administración y las de E1a.32 siguen pasando; las capturas de la aplicación y de la maqueta, lado a lado,
+  en computadora y celular, coinciden en lo que toca el paquete (lo demás, T194); T189 marcada hecha;
+  `pnpm check`.
 
 ## Ola 7
 

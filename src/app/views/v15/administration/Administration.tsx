@@ -16,18 +16,18 @@ import {
 import { isPhone } from '../../../platform/view/device.ts';
 import { GoRow } from '../ui/go-row/GoRow.tsx';
 import { Help } from '../ui/help/Help.tsx';
-import { administrationShapes } from '../ui/icon/administration-shapes.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { Key } from '../ui/key/Key.tsx';
 import { Business, Zone } from './Business.tsx';
 import { Confirm } from './Confirm.tsx';
 import { SettingRows } from './Rows.tsx';
+import { groupIcon, groupShapes } from './shapes.tsx';
 import './administration.css';
 import './controls.css';
 // Lo del celular, después de todo lo demás: lo pisa.
 import './phone.css';
 
-addShapes(administrationShapes);
+addShapes(groupShapes);
 
 type Props = { model: AdministrationGroups };
 
@@ -66,7 +66,7 @@ function Intro({ model }: Props) {
   const { forAll } = groupTexts;
   return (
     <p class="admin-note">
-      {isPhone() ? forAll.short : forAll.long}
+      {isPhone() ? forAll.short : [<Icon key="icon" name="users" size="small" />, forAll.long]}
       <Help label={forAll.long} text={forAll.help} ok={groupTexts.ok} />
     </p>
   );
@@ -75,7 +75,10 @@ function Intro({ model }: Props) {
 function Group({ model, group }: Props & { group: SettingGroup }) {
   return (
     <section class="settings-group" aria-label={group.name}>
-      <h2>{group.name}</h2>
+      <h2>
+        <Icon name={groupIcon(group.id)} />
+        {group.name}
+      </h2>
       {group.zone && <Zone zone={group.zone} />}
       {group.rows.length > 0 && (
         <div class="panel">
@@ -100,7 +103,10 @@ function GroupList({ model, shown }: Props & { shown: SettingGroup }) {
   }, [model.toGroups]);
   return (
     <fieldset class="group-nav" data-letters="">
-      <legend>{groupTexts.groups}</legend>
+      <legend>
+        <Icon name="list" size="small" />
+        {groupTexts.groups}
+      </legend>
       {model.groups.map((group) => (
         <label key={group.id} class={group.id === shown.id ? 'is-current' : ''}>
           <input
@@ -111,6 +117,7 @@ function GroupList({ model, shown }: Props & { shown: SettingGroup }) {
             checked={group.id === shown.id}
             onClick={() => model.choose(group.id)}
           />
+          <Icon name={groupIcon(group.id)} size="small" />
           <span class="grow">{group.name}</span>
           <Key>{group.letter}</Key>
         </label>
@@ -156,7 +163,7 @@ function Phone({ model }: Props) {
         {model.groups.map((group) => (
           <GoRow
             key={group.id}
-            icon="sliders-horizontal"
+            icon={groupIcon(group.id)}
             title={group.name}
             line={group.line}
             onGo={() => model.choose(group.id)}

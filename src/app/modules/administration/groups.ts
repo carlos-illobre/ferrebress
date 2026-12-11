@@ -17,6 +17,7 @@ import {
 import { settings as registry } from '@ferrebress/shared/contracts/settings/setting-registry/provided-settings';
 import { numberSettings, numberUnits, shown, thousands } from './logic.ts';
 import { zonePlace } from './panel-lines.ts';
+import type { Preview } from './previews.ts';
 import { groupTexts } from './texts.ts';
 
 // Cómo se cambia cada ajuste: el tipo obliga a decirlo cuando un módulo suma uno.
@@ -54,7 +55,7 @@ const ranges: Partial<Record<SettingKey, { min: number; max: number; unit: strin
   ...Object.fromEntries(
     Object.entries(numberSettings).map(([key, range]) => [
       key,
-      { ...range, unit: numberUnits[key as keyof typeof numberUnits] },
+      { ...range, unit: groupTexts.units[key] ?? numberUnits[key as keyof typeof numberUnits] },
     ]),
   ),
   pairingDays: { ...pairingDaysRange, unit: 'días' },
@@ -73,10 +74,17 @@ export type SettingRow = {
   range?: string;
   unit?: string;
   options?: { value: number; label: string; now: boolean }[];
+  // La unidad de las opciones, después de ellas («horas»), si va aparte.
+  suffix?: string | undefined;
+  pick?: boolean;
   // Los cinco márgenes rápidos, cada uno con su caja y su tecla (06 · R4).
   margins?: { index: number; value: string; label: string; key: string }[];
   // Lo que se dice debajo de la fila: lo que no vale, el cambio de otro o un error (R2.2).
   said?: string;
+  // Mientras se mira otra opción que la de ahora, lo que haría (previews.ts).
+  effect?: string | undefined;
+  // El desplegable con lo que haría cada opción, si el ajuste lo lleva.
+  preview?: Preview | undefined;
 };
 
 const rowOf = <K extends SettingKey>(key: K, value: Settings[K] | undefined): SettingRow => {
@@ -100,9 +108,13 @@ const rowOf = <K extends SettingKey>(key: K, value: Settings[K] | undefined): Se
     ...(optionsOf[key] && {
       options: (optionsOf[key] as readonly number[]).map((option) => ({
         value: option,
-        label: shown(key, option as Settings[K]),
+        // Con la unidad aparte (las horas sin conexión, como la maqueta), solo el número.
+        label: groupTexts.suffixes[key] ? String(option) : shown(key, option as Settings[K]),
         now: option === value,
       })),
+      suffix: groupTexts.suffixes[key],
+      // En el celular, de una lista desplegable (la maqueta: las horas sin conexión).
+      pick: key === 'offlineHours',
     }),
   };
 };
@@ -132,12 +144,34 @@ type Seen = {
   panels: readonly { id: string; group: string }[];
 };
 
-// Lo que dice un grupo en la lista del celular, debajo de su nombre: el valor de sus primeros ajustes.
-const lineOf = (rows: readonly SettingRow[]) =>
-  rows
-    .flatMap((row) => row.value ?? [])
-    .slice(0, 2)
-    .join(' · ');
+// Lo que dice un grupo en la lista del celular, debajo de su nombre, como la maqueta (phone/administration):
+// cada parte, solo si su ajuste llegó; el negocio, además, dónde está.
+type Part = [SettingKey, (value: never) => string];
+const t = groupTexts.lines;
+const summaries: Record<string, Part[]> = {
+  prices: [
+    ['roundingStep', (step: number) => t.rounding(shown('roundingStep', step))],
+    ['quickMargins', (margins: number[]) => t.margins(margins.join(', '))],
+  ],
+  lists: [['reviewPercent', t.review]],
+  business: [
+    [
+      'business',
+      (value: never) => (value ? shown('business', value) : groupTexts.business.missing),
+    ],
+  ],
+  access: [
+    ['sessionIdle', t.idle],
+    ['offlineHours', t.offline],
+  ],
+};
+const lineOf = (id: string, values: Partial<Settings>, zone: string) =>
+  [
+    ...(summaries[id] ?? [])
+      .filter(([key]) => key in values)
+      .map(([key, say]) => say(values[key] as never)),
+    ...(id === 'business' ? [zonePlace(zone)] : []),
+  ].join(' · ');
 
 // Los grupos que se listan, en su orden, con lo que la persona ve; los vacíos no van.
 export const settingGroups = ({ values, zone, clock, panels }: Seen): SettingGroup[] =>
@@ -155,7 +189,7 @@ export const settingGroups = ({ values, zone, clock, panels }: Seen): SettingGro
         name: group.name,
         letter: group.letter,
         rows: all.filter((row) => row.kind !== 'business'),
-        line: lineOf(all),
+        line: lineOf(group.id, values, zone),
         ...(hasZone && { zone: { ...groupTexts.zone, place: zonePlace(zone), clock } }),
         ...(business && { business }),
         panels: own,

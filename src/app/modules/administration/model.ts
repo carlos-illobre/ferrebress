@@ -29,6 +29,7 @@ export {
 } from './logic.ts';
 export { type AdminPage, openAdminPage, useAdminLinks, useAdminPage } from './pages.ts';
 export { hoursEffect, zonePlace } from './panel-lines.ts';
+export type { PreviewLines } from './previews.ts';
 export { administrationSettings } from './settings.ts';
 export { groupOf, groupTexts, names, type Panel, pagesTexts, texts, what } from './texts.ts';
 export {

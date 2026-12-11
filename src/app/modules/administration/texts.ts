@@ -7,6 +7,7 @@ import {
 } from '@ferrebress/shared/contracts/administration';
 
 type Words = { long: string; short: string };
+type Labels = Partial<Record<string, string>>;
 
 export type Panel =
   | 'roundingStep'
@@ -76,6 +77,24 @@ export const groupTexts = {
   zone: {
     name: 'Zona horaria del negocio',
     help: 'Se fijó al instalar y no se cambia desde acá: correría el día de las ventas y el cierre de la caja.',
+  },
+  // Lo que haría cada opción, plegado (§ 13.5): el desplegable de cada ajuste y la línea de su fila.
+  previews: {
+    rounding: 'Cuántos precios cambian',
+    day: 'Un día en el mostrador',
+    pairing: 'Hasta cuándo dura',
+  },
+  effect: (option: string, said: string) => `${option} · ${said}`,
+  // Las unidades cortas de la maqueta, donde no son las de la vista básica; la que va aparte de sus
+  // opciones; y lo que dice cada grupo en la lista del celular.
+  units: { googleAttempts: 'por min', passkeyAttempts: 'por min' } as Labels,
+  suffixes: { offlineHours: 'horas' } as Labels,
+  lines: {
+    rounding: (step: string) => `Redondeo ${step}`,
+    margins: (margins: string) => `márgenes ${margins} %`,
+    review: (percent: number) => `revisar desde ${percent} %`,
+    idle: (minutes: number) => `Sin uso ${minutes} min`,
+    offline: (hours: number) => `sin conexión ${hours} h`,
   },
   margin: (n: number) => `Margen rápido ${n}`,
   key: (n: number) => `Tecla ${n}`,

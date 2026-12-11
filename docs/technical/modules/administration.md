@@ -437,6 +437,35 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 - **Los paneles de otros dentro de un grupo:** lo que no es un valor con un rango (las categorías de
   gastos, que se dan de baja, 06 · R20.2; el CUIT y el certificado de ARCA, 06 · R16.3) lo pone su dueño en
   el lugar nuevo `administration.panels` (`{ id, group, need, panel }`), con su propia ruta.
+- **Lo que haría cada opción,** que la maqueta no dibuja y piden las reglas (06 · R3.7, R6, R7), va plegado
+  (constitución, principio XV), sin mover lo que dibuja la maqueta (el redondeo sigue siendo una lista
+  desplegable y los tiempos, opciones segmentadas):
+  - mientras se mira una opción de los tiempos de la sesión que no es la de ahora (el mouse encima, el
+    dedo o el cursor), una línea chica debajo de su fila dice lo que haría («24 h · Entró a las 8:00: el
+    tope llega a las 8:00, después de cerrar.»); mirar no elige;
+  - debajo de «Tope desde que se entró», el desplegable «Un día en el mostrador», con la tira y lo que
+    pasaría con los dos tiempos que se miran;
+  - debajo de «Días del vínculo», el desplegable «Hasta cuándo dura», con el día en que vence, el
+    deslizador (se guarda al soltarlo, R7) y el calendario de semanas (un año en la computadora, medio en
+    el celular);
+  - debajo del redondeo, el desplegable «Cuántos precios cambian», con cada paso y cuántos cambian con él;
+    mirar o tocar uno muestra cómo quedan los ejemplos (sin precios, el de la regla), sin elegirlo. Con la
+    confirmación abierta no está: los ejemplos van en ella.
+
+  Lo resuelve el modelo (`previews.ts`, puro): la línea de cada fila, qué desplegable lleva y lo que
+  muestra cada uno; la opción que se mira es local, como en la vista básica.
+- **Como la maqueta:** cada grupo con su ícono (en la lista, en su título y, en el celular, en una
+  baldosa); las letras de los grupos se ven solo con el cursor del teclado en la lista (Alt + G); el rango
+  corto va al lado del control (en el celular, debajo); las unidades cortas («por min») y las horas sin
+  conexión con su unidad aparte («24» y «horas»; en el celular, de una lista desplegable, «24 horas»); en
+  el celular, cada grupo dice debajo de su nombre lo de la maqueta («Redondeo $ 1.000 · márgenes 300,
+  200, 100, 50, 25 %», «revisar desde 50 %», el negocio y dónde está, «Sin uso 60 min · sin conexión
+  24 h»), cada parte solo si su ajuste llegó (`groups.ts`).
+- **Las pruebas:** las de la 1.5 usan su conductor (`views/v15/administration/kit.tsx`, con el mismo nombre
+  y lugar que el básico). Las de hoy que miran la forma de la vista básica (una pestaña por ajuste con su
+  valor, Alt + M, Z, S, T, V y R para elegir cada ajuste, la clase `admin-option`, el redondeo como
+  botones y las direcciones `/administration/readers` y `/administration/files`) corren solo con el
+  conductor básico y se van con la vista básica; por eso Administración no está en `vitest.v15.config.ts`.
 - **Sin permiso de cambiar** (E02, E05) y **sin conexión** (E06, E07): como hoy.
 - **El modelo de la 1.5** (`useAdministrationGroups`, en `modules/administration/useGroups.ts`) es el de
   siempre más lo de los grupos (`groups.ts`): cada grupo del registro con su letra, sus ajustes que llegaron

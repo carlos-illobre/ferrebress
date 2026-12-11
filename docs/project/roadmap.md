@@ -378,8 +378,7 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   Anomalías (con su número), Lectores, Archivos de listas, IA e IA conectadas se registren en
   `administration.screens` con su pantalla de la 1.5, cada una con su módulo; la opción de Más con
   `need: { any }` en el armado (E1a.35); los días de un costo viejo (06 · R14.4) en el grupo de los precios
-  (06 · E96 lo prueba sin ellos); y, de la maqueta, el ícono de cada grupo y la línea de cada grupo en el
-  celular («Redondeo $ 1.000 · márgenes…»), que hoy muestra los valores de sus dos primeros ajustes.
+  (06 · E96 lo prueba sin ellos).
 - [ ] T191 [agente] La ayuda «?» (frame.md § 7.6) escribe la tecla de cada acción con la marca de las teclas
   (`keysInText` y `keyResolver`, keyboard-shortcuts.md § 7.4; 21 · E44 a E46): E1a.38 dejó la pieza y
   la prueba con un texto armado en la prueba, pero ninguna ayuda la usa y ningún paquete la conecta. El
@@ -413,6 +412,17 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   con la 1.5 hasta E1b.22, y la 1.5 se prueba con pruebas propias, nuevas, sobre las reglas. Recomiendo
   la (a): es lo que pide la guía del proceso («pruebas escritas sobre la forma de una vista»). Lo que
   falta de E1a.39 espera esta respuesta; lo cerrado (T187) ya está.
+- [ ] T194 [agente] Administración de la 1.5 (E1a.45) contra la maqueta, lo que sigue distinto en las
+  capturas lado a lado y no es de ese paquete: los accesos directos (Anomalías, IA, IA conectadas,
+  Archivos de listas, Lectores) y «Días de un costo viejo» llegan con sus módulos (T190); los grupos sin
+  ajustes todavía (IA, Vender, La factura y los demás) no se listan hasta que llegan sus ajustes; los
+  ajustes de un grupo no van en tarjetas con título como la maqueta («Las fotos de los productos», «La
+  entrada») ni en su orden (en Acceso, «Días del vínculo» va después de los intentos), porque el registro de
+  los ajustes (`src/shared/assembly/settings.ts`) no dice la tarjeta ni el orden dentro del grupo; el «…» de
+  la cabecera y, en el celular, «‹ Administración» arriba en lugar de «Atrás», que son del marco; en el
+  celular, el rango sin el «De» («De 1 a 365 días»). La maqueta de la computadora muestra todos los grupos
+  uno debajo del otro y la lista de la izquierda los recorre; la 1.5 muestra uno a la vez (administration.md
+  § 13.5): que Carlos confirme cuál vale.
 
 ## Tareas futuras
 

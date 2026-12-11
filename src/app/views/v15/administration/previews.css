@@ -1,0 +1,141 @@
+/* Lo que haría cada opción, plegado debajo de su ajuste (Previews.tsx), con las piezas y los tokens de la
+   maqueta (common/v15.css y block.css): la línea chica en color secundario, los pasos del redondeo como
+   filas de una mini lista, la tira del día y el calendario de semanas. Solo transform y opacity. */
+.admin-row .s-effect {
+  margin-top: 0;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 600;
+}
+.admin-row .disclosure {
+  margin-top: -6px;
+}
+.preview-head {
+  margin: 10px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.preview-note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.steps {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 6px;
+}
+.steps .step {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  align-items: center;
+  cursor: default;
+}
+.steps .step:hover,
+.steps .step:focus-visible {
+  background: var(--sunken);
+}
+.steps .step.is-now {
+  border-color: var(--pine);
+  color: var(--pine-text);
+}
+.steps .step b {
+  font-weight: 750;
+}
+.showcase {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.showcase li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+}
+.showcase small {
+  color: var(--text-3);
+  font-size: 12px;
+}
+.showcase li.is-changed b {
+  color: var(--pine-text);
+}
+.day-strip {
+  position: relative;
+  height: 12px;
+  margin: 8px 0;
+  border-radius: var(--radius-round);
+  background: var(--sunken);
+  overflow: hidden;
+}
+.day-strip > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transform-origin: left;
+  transition: transform var(--time) var(--ease);
+}
+.day-max {
+  background: var(--pine-soft);
+}
+.day-idle {
+  background: var(--urgent-soft);
+}
+.day-says {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.pairing-slider {
+  width: 100%;
+  accent-color: var(--pine);
+}
+.weeks {
+  display: grid;
+  grid-template-columns: repeat(27, 1fr);
+  gap: 3px;
+  margin-top: 8px;
+}
+.weeks i {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--sunken);
+}
+.weeks .week-today {
+  background: var(--pine);
+}
+.weeks .week-lives {
+  background: var(--pine-soft);
+}
+.weeks .week-ends {
+  background: var(--urgent-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .day-strip > span {
+    transition: none;
+  }
+}

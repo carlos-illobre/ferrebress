@@ -13,6 +13,13 @@
 .admin .select {
   min-width: 150px;
   font-size: 14px;
+  font-weight: 600;
+  appearance: none;
+  padding-right: 36px;
+  background: var(--sunken)
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23545955' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>")
+    no-repeat right 12px center;
+  box-shadow: var(--shadow-field);
 }
 .admin .input-group {
   display: flex;
@@ -53,6 +60,9 @@
   border: 1px solid var(--border-strong);
 }
 .admin .segmented > button {
+  border: 0;
+  background: transparent;
+  font-family: var(--font-display);
   min-height: 32px;
   padding: 0 var(--s3);
   border-radius: 12px;
@@ -121,4 +131,10 @@
   inset: 0;
   opacity: 0;
   cursor: pointer;
+}
+.admin .t-detail {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--text-2);
 }

@@ -23,6 +23,9 @@
   color: var(--text-2);
   font-size: 14px;
 }
+.admin-note > .icon {
+  color: var(--pine);
+}
 
 .settings {
   display: grid;
@@ -82,11 +85,20 @@
   opacity: 0;
   pointer-events: none;
 }
-.group-nav label:focus-within {
+.group-nav label:has(:focus-visible) {
   box-shadow: var(--ring);
 }
 .group-nav .grow {
   flex: 1;
+}
+/* Las letras de los grupos, solo con el cursor del teclado en la lista (Alt + G), como en la maqueta. */
+.group-nav:not(:has(:focus-visible)) .key {
+  display: none;
+}
+.group-nav legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .settings-group {
@@ -95,7 +107,13 @@
 }
 .settings-group > h2 {
   margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font: 600 18px / 24px var(--font-display);
+}
+.settings-group > h2 .icon {
+  color: var(--pine-text);
 }
 .admin .panel {
   background: var(--surface);
@@ -116,9 +134,33 @@
   font-size: 13px;
   font-weight: 700;
 }
+/* Cada fila: la de la maqueta (desktop/administration/administration.css), con el rango al lado del
+   control; debajo, lo que se dice de ella y lo plegado. */
 .admin-row {
   border-bottom: 1px solid var(--border);
+}
+.admin-row .setting {
   padding: 12px var(--s5);
+  border-bottom: 0;
+}
+.admin-row .setting .s-ctl {
+  grid-row: 1;
+}
+.admin-row .setting .s-name {
+  font-size: 15px;
+  gap: 8px;
+}
+.admin-row .s-ctl .s-range {
+  color: var(--text-3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.admin-row > :not(.setting) {
+  margin-left: var(--s5);
+  margin-right: var(--s5);
+}
+.admin-row > :not(.setting):last-child {
+  margin-bottom: 12px;
 }
 .admin-row:last-child {
   border-bottom: 0;
@@ -128,7 +170,7 @@
   box-shadow: var(--ring);
 }
 .admin-row .s-msg {
-  margin: 6px 0 0;
+  margin-top: 0;
   color: var(--error-text);
   font-size: 14px;
   font-weight: 650;

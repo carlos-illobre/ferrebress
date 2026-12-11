@@ -17,6 +17,10 @@
   font-weight: 700;
 }
 .admin-back {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -34,4 +38,74 @@
   .admin .margins {
     flex-wrap: wrap;
   }
+}
+
+/* La página de un grupo (maqueta phone/administration, «.grp-head» y «.set»): el título grande con su
+   ícono en una baldosa, y cada ajuste en columna: el nombre, el control a todo el ancho y el rango. */
+.settings-page .settings-group > h2 {
+  gap: 12px;
+  margin: 2px 4px 0;
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 800;
+}
+.settings-page .settings-group > h2 .icon {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--pine-soft);
+}
+.settings-page .admin-row .setting {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 14px 16px;
+}
+.settings-page .admin-row .setting .s-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+.settings-page .admin-row .s-ctl {
+  grid-column: 1;
+  grid-row: auto;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.settings-page .admin-row .s-ctl .s-range {
+  order: 1;
+  font-size: 13px;
+}
+.settings-page .segmented {
+  display: flex;
+  width: 100%;
+}
+.settings-page .segmented > button {
+  flex: 1;
+  padding: 0 4px;
+}
+.settings-page .admin-row > :not(.setting) {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+/* La lista de los grupos (maqueta phone/administration, «.ad-group»): una tarjeta con una fila por grupo,
+   el ícono en su baldosa y la línea de una sola renglón. */
+.settings-page .panel .go-row {
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 14px;
+}
+.settings-page .panel .go-row + .go-row {
+  border-top: 1px solid var(--border);
+}
+.settings-page .panel .go-row > .icon:first-child {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--pine-soft);
+  color: var(--pine-text);
+}
+.settings-page .panel .go-row small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

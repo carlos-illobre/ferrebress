@@ -90,6 +90,10 @@ const parts = {
   letters: '.group-nav kbd',
   marked: '.marked',
   focused: ':focus',
+  // Lo que haría cada opción, plegado (Previews.tsx): el desplegable, sus semanas y la tira del día.
+  preview: '.admin-row details',
+  weeks: '.weeks i',
+  strip: '.day-strip',
 } as const;
 export const one = (name: keyof typeof parts) => document.querySelector<HTMLElement>(parts[name]);
 export const all = (name: keyof typeof parts) => [
