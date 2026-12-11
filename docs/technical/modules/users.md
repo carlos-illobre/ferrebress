@@ -851,18 +851,27 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
      los `superadmin`, al Administrador; a ningún otro rol, tampoco a Vendedor (Zócalo 02 · R7.4;
      02 · E88). Se anotan en `known_permissions`.
   3. **Lo incluido:** cada rol recibe lo que incluyen los suyos (una versión nueva puede sumar una
-     inclusión) (`role.permissions-added`).
+     inclusión).
   4. **Lo cerrado:** se sacan los permisos `superadmin` de todo rol que no sea el Superadministrador, y
-     el Superadministrador recibe los que le falten (Zócalo 02 · R7.15) (`role.permissions-removed`,
-     `role.permissions-added`).
-  Correrlo dos veces no cambia nada. Su prueba nombra 02 · E82, E84 y E88.
+     el Superadministrador recibe todo lo del catálogo que le falte, sea nuevo o no (Zócalo 02 · R7.15).
+  Lo que cambian los pasos 3 y 4 queda como un `role.changed` por rol, con los permisos de antes y de
+  después. Correrlo dos veces no cambia nada. Su prueba nombra 02 · E82, E84 y E88, y otra arma una base
+  como la dejó el arranque de antes (todo el catálogo en `known_permissions`) y mira los permisos de
+  cada fijo.
 - **Cómo está hecho el arranque** (`roles/boot.ts`, con las consultas en `boot-data.ts`):
   - Recibe del armado `{ catalog, fixedRoles }` (`bootRoles(platform, registries)`): esa es la forma de
     `registerFixedRole`. Mientras no esté `src/server/assembly/boot.ts`, lo llama el `register` de `users`.
+  - **La migración `004-role-keys`** solo suma la clave, se la pone al rol del sistema (`admin`) y borra
+    `system`. El rol `superadmin` lo crea el arranque, como a cualquier fijo que falta: su nombre, su
+    descripción y el « (anterior)» están en un solo lugar. Ese primer arranque no tiene todavía la fila que
+    bloquear; dos arranques a la vez chocan en el índice único de `key` y el segundo se deshace entero.
   - **El Superadministrador al pasar de la instalación de hoy** (§ 25.10) lo da el arranque, no la
     migración, así queda anotado: si nadie tiene el rol `superadmin` y hay personas, a quien quedó como
     primer Administrador (la persona más vieja que nadie autorizó: la cargó el comando de la instalación)
     si sigue activa; si no, a las activas con `admin` que ya entraron (02 · E97, E98). Les sube la versión.
+    Lo mira en cualquier arranque en que nadie lo tiene, no solo al pasar: hasta que no se pueda sacarle el
+    rol al último que lo tiene (E1a.30), quien quede sin ninguno lo recibe de nuevo así en el arranque
+    siguiente.
   - **Un rol del negocio con el nombre de un fijo que se crea** conserva sus permisos y sus personas, con
     « (anterior)» al final del nombre: el índice único de los nombres no deja otro camino sin borrar nada.
   - **En Quién hizo qué, hecho por el sistema:** `role.created` por cada fijo creado, una sola

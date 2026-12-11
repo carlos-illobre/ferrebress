@@ -73,7 +73,7 @@ export function fixedRoleSeeds(
 // Los permisos de un rol después del arranque: `withNew` con los permisos nuevos que le tocan (al
 // Superadministrador todos; al Administrador, los que no son del Superadministrador; a los demás,
 // ninguno), y `settled` además con lo que incluyen y lo cerrado: lo del Superadministrador solo lo
-// tiene él, y lo tiene todo (Zócalo 02 · R7.15).
+// tiene él, y él tiene todo el catálogo, también lo que no es nuevo (Zócalo 02 · R7.15).
 export function settledPermissions(
   role: RoleNow,
   newly: readonly string[],
@@ -90,7 +90,7 @@ export function settledPermissions(
   const included = withIncluded(withNew, permissions);
   const settled =
     role.key === 'superadmin'
-      ? sorted([...included, ...only])
+      ? sorted([...included, ...permissions.map((one) => one.id)])
       : included.filter((id) => !only.includes(id));
   return { withNew, settled };
 }

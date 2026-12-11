@@ -45,6 +45,11 @@ describe('las reglas del arranque de los roles (users.md § 25.3; Zócalo 02 · 
     expect(settledPermissions(superadmin, [], permissions).settled).toEqual(['a', 'b', 'key']);
   });
 
+  it('el Superadministrador lo tiene todo aunque ningún permiso sea nuevo, y lo suyo de antes se queda', () => {
+    const empty = { id: 's', key: 'superadmin', permissions: ['old'] };
+    expect(settledPermissions(empty, [], permissions).settled).toEqual(['a', 'b', 'key', 'old']);
+  });
+
   it('02 · R7.10: el Superadministrador va a quien quedó como primer Administrador si sigue activo; si no, a los Administradores activos que ya entraron', () => {
     const person = (id: string, over: Partial<Parameters<typeof superadminHeirs>[0][number]>) => ({
       id,

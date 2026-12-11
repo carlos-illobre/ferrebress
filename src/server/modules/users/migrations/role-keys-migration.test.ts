@@ -1,5 +1,5 @@
-// Las claves de los roles fijos (users.md § 25.2): el rol del sistema pasa a ser `admin`, se crea el
-// Superadministrador y la marca `system` deja de existir.
+// Las claves de los roles fijos (users.md § 25.2): el rol del sistema pasa a ser `admin` y la marca
+// `system` deja de existir. El Superadministrador lo crea el arranque (boot-existing.test.ts).
 import { type Kysely, sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { inMemoryUrl, migrate, openDatabase } from '../../../platform/storage/db.ts';
@@ -24,13 +24,12 @@ describe('las claves de los roles fijos', () => {
   });
   afterAll(() => db.destroy());
 
-  it('el Administrador queda con su clave, se crea el Superadministrador y el del negocio queda como «(anterior)»', async () => {
+  it('el Administrador queda con su clave y los demás roles quedan como estaban, sin clave', async () => {
     const { rows } = await sql<{ name: string; key: string | null }>`
       select name, key from users.roles order by lower(name)`.execute(db);
     expect(rows).toEqual([
       { name: 'Administrador', key: 'admin' },
-      { name: 'Superadministrador', key: 'superadmin' },
-      { name: 'superadministrador (anterior)', key: null },
+      { name: 'superadministrador', key: null },
     ]);
   });
 

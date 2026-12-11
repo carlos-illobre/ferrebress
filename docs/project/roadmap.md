@@ -343,7 +343,7 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   `role.permissions-added` dice «Le sumó al rol Administrador los permisos nuevos», y ahora los recibe
   también el Superadministrador; y en Usuarios, `system-role` dice «El Administrador no se borra», y ahora
   no se borra ninguno de los tres fijos. Los catálogos son de E1a.23 (`src/shared/audit-log/`) y de las
-  pantallas de Usuarios (E1a.30, E1a.34).
+  pantallas de Usuarios (E1a.30, E1a.39).
 
 ## Separar Zócalo (etapa 2c)
 
