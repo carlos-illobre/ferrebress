@@ -391,6 +391,19 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   pantalla miran lo que pide la regla»): esas pruebas corren solo con la vista básica; la 1.5 sigue su
   maqueta de manera exacta, con pruebas propias que usan su conductor; lo que pide una regla y la maqueta
   no dibuja se suma plegado o detrás de «?». Lo hace E1a.39.
+- [ ] T194 [agente] La versión corta de la descripción de un rol (02 · R7.3: obligatoria, hasta 40 letras;
+  en el celular se ve la corta con la larga plegada debajo): no está en la base, ni en `RoleRow`, ni en el
+  borrador del rol, y `users.md` no dice cómo se guarda ni qué tienen los roles que ya existen. Falta su
+  diseño (columna, migración, contrato y el valor de los roles fijos) antes de la pantalla de un rol de la
+  1.5 (E1a.49); hasta entonces la lista del celular muestra la larga en una línea.
+- [ ] T195 [carlos] El ícono de cada rol: la maqueta de Roles dibuja uno propio por rol (el escudo del
+  Superadministrador, el negocio del Administrador, el carrito del Vendedor, y los de los roles armados),
+  pero ninguna regla lo pide y el modelo no lo tiene. Opciones: (a) los roles fijos traen su ícono del
+  armado (`registerFixedRole`) y los armados llevan uno solo, el de la persona; (b) quien arma un rol elige
+  su ícono de una lista (regla nueva en 02 · R7.3, con columna y migración); (c) un mismo ícono para todos
+  salvo el Superadministrador. Hasta que decida, la 1.5 dibuja el escudo en el Superadministrador y la
+  persona en los demás (lo de un rol nuevo en la maqueta). Recomiendo la (a): no suma un paso al armar un
+  rol y los fijos se reconocen de un vistazo.
 
 ## Tareas futuras
 

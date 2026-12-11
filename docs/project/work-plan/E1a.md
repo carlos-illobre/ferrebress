@@ -63,16 +63,19 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.36 | Las reglas y el modelo de Configuración → Atajos | 5 | E1a.27 | Hecho | medio |
 | E1a.37 | Las flechas y «Otras cosas» en la 1.5 | 6 | E1a.08, E1a.17, E1a.25 | Hecho | medio |
 | E1a.38 | Las teclas en los textos | 5 | E1a.27 | Hecho | medio |
-| E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | En curso | medio |
+| E1a.39 | Usuarios y Roles en la 1.5: las pestañas y la lista de roles | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | En curso | alto |
 | E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Hecho | medio |
 | E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Hecho | alto |
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
-| E1a.43 | Cierre de la entrega | 8 | Todos los anteriores | Libre | alto |
-| E1a.44 | Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5 | 7 | E1a.32, E1a.34, E1a.35, E1a.39 | Libre | medio |
+| E1a.43 | Cierre de la entrega | 9 | Todos los anteriores | Libre | alto |
+| E1a.44 | Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5 | 8 | E1a.32, E1a.34, E1a.35, E1a.39, E1a.47 a E1a.49 | Libre | medio |
 | E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | Hecho | medio |
 | E1a.46 | Quién hizo qué: «Otras N» y las fechas en botones (T182) | 6 | E1a.29 | En curso | medio |
+| E1a.47 | Usuarios en la 1.5: la lista y la tarjeta | 7 | E1a.39 | Libre | alto |
+| E1a.48 | Usuarios en la 1.5: lo que se abre encima | 7 | E1a.39 | Libre | alto |
+| E1a.49 | Roles en la 1.5: la pantalla de un rol | 7 | E1a.39 | Libre | alto |
 
-La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.44 → E1a.43.
+La ruta más larga dentro de la entrega (9 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.47 → E1a.44 → E1a.43.
 
 **Lo que se mudó:** E1a.42 (el paso `reauth`) llegó de E7.04; el cierre es E1a.43.
 
@@ -1156,48 +1159,45 @@ La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ojo:** la capa lee el modelo del marco, no la vista. `src/app/main.ts` es de E1a.35 en esta ola: lo
   que la capa necesita del marco llega por su `index.ts`, no por `main.ts`.
 
-### E1a.39 · Usuarios y Roles en la 1.5
+### E1a.39 · Usuarios y Roles en la 1.5: las pestañas y la lista de roles
 
-- **Diseño:** `users.md`, tarea 16; de la tarea 17, la opción de Más de Usuarios (`moreOption`).
+- **Diseño:** `users.md`, tarea 16 (la parte de la lista de roles); de la tarea 17, la opción de Más de
+  Usuarios (`moreOption`).
 - **Depende de:** E1a.22, E1a.25, E1a.29 y E1a.30.
 - **Ola:** 6 (va a la vez que E1a.37, E1a.40, E1a.41, E1a.45 y E1a.46).
-- **Código común:** toma `src/app/assembly/more.ts` (la pestaña de Usuarios y la de Roles reciben su
-  dirección y su `import()`), `src/app/modules/frame/registry/visible.ts` (la pestaña de una dirección es la
-  más larga que la contiene: `/users/roles` es de Roles, no de Usuarios), `src/app/views/v15/ui/icon/` (los
-  íconos de los permisos) y `src/app/vitest.v15.config.ts` (suma `users` a `passed`, con sus dos
-  conductores; E1a.45 suma `administration` en la misma línea: quien sube segundo junta las dos). Los
-  ayudantes de prueba del servidor (`src/server/testing/`) y la configuración del armado (`vite.config.ts`,
-  `vitest.config.ts`) no los toma: si hace falta tocarlos, se avisa a quien coordina antes.
-- **Esfuerzo:** medio.
+- **Código común:** toma `src/app/assembly/more.ts` (la pestaña de Roles recibe su dirección y su
+  `import()`), `src/app/modules/frame/registry/visible.ts` (la pestaña de una dirección es la más larga que
+  la contiene: `/users/roles` es de Roles, no de Usuarios) y `src/app/vitest.v15.config.ts` (las pruebas
+  propias de la 1.5 de Usuarios). Los ayudantes de prueba del servidor (`src/server/testing/`) y la
+  configuración del armado (`vite.config.ts`, `vitest.config.ts`) no los toma: si hace falta tocarlos, se
+  avisa a quien coordina antes.
+- **Esfuerzo:** alto.
 - **Leer:**
-  1. `docs/chapters/02-users/summary.md`; `rules.md` R7.14 a R7.16, R9.2 y R9.3; `screens.md`.
+  1. `docs/chapters/02-users/summary.md`; `rules.md` R7.3, R7.12, R7.14 a R7.16, R9.2 y R9.3, y E81;
+     `screens.md`.
   2. `users.md` § 20 (el teclado de hoy), § 25.5 y § 25.7.
   3. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
-  4. Maqueta: `docs/design/mockups/v15/desktop/users/`, `phone/users/`, `desktop/roles/` y `phone/roles/`;
-     `screens.md`, «02 · Personas».
-  5. ADR-026.
-  6. Reutiliza: los modelos de `src/app/modules/users/` y `users/roles/` (`draft.ts`, `search.ts`), que no
-     cambian salvo lo cerrado (T187); las piezas del kit; `shortcuts/keys.ts` de E1a.17.
-- **Entrega:** con `?view=v15`, Más → Usuarios con sus pestañas Usuarios, Roles y Quién hizo qué, cada una
-  con su permiso; la tarjeta muestra sesiones y celulares solo con «Cortar sesiones y huellas». Y en la
-  pantalla de un rol, en las dos vistas, lo cerrado (T187; 02 · E96, R7.14 a R7.16): en el rol
-  Superadministrador, sus permisos propios tildados y sin poder destildarse; para quien no los tiene, esas
-  casillas sin poder tocarse, con el porqué en «?», también en el selector de roles; en otro rol, no se
-  ofrecen. El rol de la lista dice si es el Superadministrador (`RoleRow.superadmin`).
-- **Terminado cuando:** 02 · E81, E86, E87 y E96 (leídos con 02 · R9.3), y una prueba por cada caso de T187;
-  las pruebas de los escenarios de hoy de Usuarios y Roles con los conductores de la 1.5; la pestaña Roles
-  se baja al abrirse (users.md § 22); cada permiso y cada grupo lleva el ícono de la maqueta (`people.js`; los
-  de `frame/permission-icons.ts`, que compara `permission-icons.test.ts`), y Roles de la 1.5 dibuja todos
-  los de `permission-icons.ts`, también los que hoy llegan solo con otras pantallas (`calculator`,
-  `calendar`, `history` y los demás de los juegos que se bajan a pedido), con una prueba que lo mira;
-  capturas de la aplicación y de la maqueta lado a lado (computadora y celular) con las diferencias que
-  queden, explicadas; `pnpm check`.
-- **Ojo:** los textos que nombran permisos usan el nombre del catálogo. Lo que se ve según el permiso lo
-  decide el modelo con `can()`; la vista solo dibuja. Se partió al empezar: lo de Quién hizo qué que la
-  maqueta muestra y el modelo no daba («Otras N» y las fechas en botones, T182) pasó a E1a.46, y las
-  capturas de referencia de Usuarios y Roles (en la imagen de Playwright de Docker), a E1a.44. Lo cerrado
-  (T187) está hecho. Las pruebas de hoy de Usuarios y Roles que miran la forma de la vista básica corren
-  solo con la vista básica; la 1.5 sigue la maqueta con pruebas propias (T193, constitución XV).
+  4. Maqueta: `docs/design/mockups/v15/desktop/roles/` y `phone/roles/` (la lista), con
+     `desktop/users/people.js` (los datos); `screens.md`, «02 · Personas».
+  5. ADR-026 y la constitución, XV («Las pruebas de una pantalla miran lo que pide la regla»).
+  6. Reutiliza: los modelos de `src/app/modules/users/` y `users/roles/` (`search.ts`, `lines.ts`); las
+     piezas del kit; `shortcuts/keys.ts` de E1a.17.
+- **Entrega:** con `?view=v15`, Más → Usuarios con la pestaña Roles (`roles.manage`) y su dirección, que se
+  baja al abrirse; `/users/roles` y lo de adentro caen en Roles. La lista de roles igual a la maqueta, en la
+  computadora (la tabla) y en el celular (las tarjetas con los dos números): el buscador, cuántos hay,
+  «Nuevo rol», por qué coincidió lo buscado y, sin coincidencias, «Crear el rol «…»». Lo cerrado de la
+  pantalla de un rol en la vista básica (T187) ya está hecho.
+- **Terminado cuando:** 02 · E81 con el menú de la 1.5; las pruebas propias de la lista de roles de la 1.5
+  (02 · R7.12: la lista, buscar por nombre, permiso y persona con el porqué, nada coincide y crear con lo
+  buscado), con su conductor; la pestaña Roles se baja al abrirse (users.md § 22); capturas de la
+  aplicación y de la maqueta lado a lado (computadora y celular, claro y oscuro) sin diferencias de forma;
+  `pnpm check`.
+- **Ojo:** las pruebas de hoy de Usuarios y Roles miran la forma de la vista básica y corren solo con ella
+  (T193, constitución XV); la 1.5 lleva pruebas propias. Se partió al empezar: lo de Quién hizo qué que la
+  maqueta muestra y el modelo no daba pasó a E1a.46; las capturas de referencia, a E1a.44; la lista y la
+  tarjeta de Usuarios, a E1a.47; lo que se abre encima en Usuarios, a E1a.48; la pantalla de un rol, a
+  E1a.49. Lo cerrado (T187) está hecho. El ícono propio de cada rol y la versión corta de su descripción no
+  están en el modelo (T194, T195).
 
 ### E1a.46 · Quién hizo qué: «Otras N» y las fechas en botones (T182)
 
@@ -1308,13 +1308,90 @@ La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 �
 
 ## Ola 7
 
+### E1a.47 · Usuarios en la 1.5: la lista y la tarjeta
+
+- **Diseño:** `users.md`, tarea 16 (la pestaña Usuarios) y § 25.7.
+- **Depende de:** E1a.39 (las pestañas de Usuarios en la 1.5 y la lista de roles).
+- **Ola:** 7 (va a la vez que E1a.48 y E1a.49).
+- **Código común:** toma `src/app/assembly/more.ts` (la pestaña Usuarios recibe su dirección y su
+  `import()`). Si la cabecera del marco todavía no recibe los botones de la pantalla (T184), los suma con lo
+  mínimo, avisando a quien coordina.
+- **Esfuerzo:** alto.
+- **Leer:**
+  1. `docs/chapters/02-users/summary.md`; `rules.md` R3, R4, R5.1, R8.4, R9.2 y R9.3, y E85; `screens.md`.
+  2. `users.md` § 20, § 25.6 y § 25.7.
+  3. Maqueta: `docs/design/mockups/v15/desktop/users/` y `phone/users/` (la lista y la tarjeta, con
+     `people.js`).
+  4. ADR-026 y la constitución, XV («Las pruebas de una pantalla miran lo que pide la regla»).
+  5. Reutiliza: los modelos de `src/app/modules/users/`; lo que dejó E1a.39 en `views/v15/users/`.
+- **Entrega:** con `?view=v15`, la pestaña Usuarios igual a la maqueta: el buscador, Todas · Activas · De
+  baja y «Todos los roles» (solo con «Administrar roles»), la lista por grupos y la tarjeta al costado en la
+  computadora y en su lugar en el celular; la tarjeta propia lleva a Configuración («Tus sesiones y
+  celulares», 02 · R5.1); sesiones y celulares, solo con «Cortar sesiones y huellas» (E85). «Se perdió un
+  celular» y «Autorizar a alguien», en la cabecera en la computadora y abajo en el celular.
+- **Terminado cuando:** 02 · E85 y las pruebas propias de la 1.5 de la lista y la tarjeta (02 · R3, R4,
+  R5.1), con su conductor; capturas lado a lado sin diferencias de forma, en computadora y celular, claro y
+  oscuro; `pnpm check`.
+- **Ojo:** lo que pide una regla y la maqueta no dibuja (las cuentas «Sin entrar aún», el filtro «Sin
+  entrar») se suma plegado o detrás de «?» (constitución XV).
+
+### E1a.48 · Usuarios en la 1.5: lo que se abre encima
+
+- **Diseño:** `users.md`, tarea 16 (autorizar, «Se perdió un celular», los roles de una persona, cambiar el
+  nombre, dar de baja y borrar) y § 25.5.
+- **Depende de:** E1a.39.
+- **Ola:** 7 (va a la vez que E1a.47 y E1a.49).
+- **Código común:** ninguno fuera de `src/app/views/v15/users/`.
+- **Esfuerzo:** alto.
+- **Leer:**
+  1. `docs/chapters/02-users/rules.md` R2, R5.4 a R5.7, R6, R7.5, R7.11, R7.14 y E82, E83; `screens.md`.
+  2. `users.md` § 20 y § 25.5.
+  3. Maqueta: `docs/design/mockups/v15/desktop/users/` y `phone/users/` (los diálogos y las hojas de
+     `users.js`).
+  4. ADR-026 y la constitución, XV.
+  5. Reutiliza: `person-roles-model.ts`, `lost.ts`, `editable.ts`, `actions.ts`; `ui/dialog/` y
+     `ui/sheet/`.
+- **Entrega:** con `?view=v15`, autorizar a alguien, «Se perdió un celular», «Cambiar los roles» con «Con
+  este cambio» (lo que suma y lo que pierde), «Cambiar el nombre» con «Guardar» y «Cancelar», dar de baja,
+  volver a dar de alta y borrar, iguales a la maqueta; el selector de roles apaga los cerrados (T187).
+- **Terminado cuando:** 02 · E82 y E83 con la 1.5 y las pruebas propias de cada diálogo (02 · R2, R5.4,
+  R5.7, R6, R7.5), con su conductor; capturas lado a lado sin diferencias de forma; `pnpm check`.
+
+### E1a.49 · Roles en la 1.5: la pantalla de un rol
+
+- **Diseño:** `users.md`, tarea 16 (el rol), § 25.5 y § 25.7.
+- **Depende de:** E1a.39.
+- **Ola:** 7 (va a la vez que E1a.47 y E1a.48).
+- **Código común:** toma `src/app/views/v15/ui/icon/` (los íconos de los permisos). Necesita los botones de
+  la pantalla en la cabecera («Guardar rol» y el «…» con Duplicar y Borrar, T184): si no están, los suma
+  con lo mínimo, avisando a quien coordina.
+- **Esfuerzo:** alto.
+- **Leer:**
+  1. `docs/chapters/02-users/rules.md` R7.1, R7.3, R7.13 a R7.16, y E87, E96, E104; `screens.md`.
+  2. `users.md` § 20 y § 25.5.
+  3. Maqueta: `docs/design/mockups/v15/desktop/roles/` y `phone/roles/` (el rol, `?role=<id>`).
+  4. ADR-026 y la constitución, XV.
+  5. Reutiliza: `roles/draft.ts`, `roles/give-search.ts`, `roles/gives.ts`, `roles/role-lines.ts`.
+- **Entrega:** con `?view=v15`, la pantalla de un rol igual a la maqueta: la información del rol, los
+  permisos por grupo con su ícono, quiénes lo tienen y el resumen al costado; «Guardar rol» (o «Crear el
+  rol») arriba y Duplicar y Borrar en el «…»; lo cerrado (02 · E96, R7.14 a R7.16).
+- **Terminado cuando:** 02 · E87, E96 y E104 con la 1.5, y una prueba por cada caso de T187; cada permiso y
+  cada grupo lleva el ícono de la maqueta (`people.js`; los de `frame/permission-icons.ts`), y Roles de la
+  1.5 dibuja todos los de `permission-icons.ts`, también los que llegan solo con otras pantallas
+  (`calculator`, `calendar`, `history` y los demás), con una prueba que lo mira; capturas lado a lado sin
+  diferencias de forma; `pnpm check`.
+- **Ojo:** la versión corta de la descripción (02 · R7.3) no está en el modelo (T194): sin ella, la pantalla
+  no la ofrece.
+
+## Ola 8
+
 ### E1a.44 · Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5
 
 - **Diseño:** `frame.md`, tarea 7 (las capturas tocando en el navegador de verdad lo que se muestra encima) y
   § 9; `audit-log.md` § 10.
 - **Depende de:** E1a.34 (la medida y el servidor de las capturas con la 1.5), E1a.35 (la 1.5 montada con
-  `?view=v15`), E1a.32 (Administración en la 1.5) y E1a.39 (Usuarios y Roles en la 1.5).
-- **Ola:** 7.
+  `?view=v15`), E1a.32 (Administración en la 1.5), E1a.39 y E1a.47 a E1a.49 (Usuarios y Roles en la 1.5).
+- **Ola:** 8.
 - **Código común:** las pruebas de `tests/screens/` y sus capturas; para corregir lo que dice «Ojo», las
   hojas de `src/app/views/v15/frame/` y `views/v15/audit-log/`.
 - **Esfuerzo:** medio.
@@ -1324,7 +1401,7 @@ La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 �
   3. Revisión de performance, «Las metas de cada pantalla».
   4. Reutiliza: `tests/screens/kit.spec.ts` y `tests/screens/kit-measure.ts` (abrir con paleta, modo y
      animaciones apagadas; medir el contraste), `tests/screens/serve.ts`.
-- **Entrega:** lo que E1a.25, E1a.26, E1a.29, E1a.32 y E1a.39 dejaron para un navegador de verdad, con la 1.5
+- **Entrega:** lo que E1a.25, E1a.26, E1a.29, E1a.32, E1a.39 y E1a.47 a E1a.49 dejaron para un navegador de verdad, con la 1.5
   montada.
 - **Terminado cuando:** las capturas del marco de la 1.5 en claro y oscuro, en la computadora y el celular,
   tocando Más, el «…» y la tarjeta de la conexión, con la cinta de obra del ambiente de pruebas (T176); las
@@ -1340,13 +1417,13 @@ La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 �
   menú de abajo y la pestaña dice «Más · Qui…» cortado. Toma lo que haga falta de
   `src/app/views/v15/frame/` y `views/v15/audit-log/` para eso.
 
-## Ola 8
+## Ola 9
 
 ### E1a.43 · Cierre de la entrega
 
 - **Diseño:** `frame.md`, tarea 12; `keyboard-shortcuts.md`, tarea 10; constitución, etapas 4b y 4c.
 - **Depende de:** todos los paquetes de E1a.
-- **Ola:** 8.
+- **Ola:** 9.
 - **Código común:** ninguno, salvo lo que pidan arreglar las revisiones (se toma lo que se toque).
 - **Esfuerzo:** alto: el cierre de la entrega, con las revisiones 4b y lo que haya que arreglar.
 - **Leer:**
