@@ -9,7 +9,6 @@ import { fakeServer } from '../../testing/fake-server.ts';
 import { withoutCatalog } from '../../testing/menu.ts';
 import { goneRoles, media, open, person } from '../../views/basic/frame/frame-test-kit.tsx';
 import { Frame } from '../../views/basic/frame/index.ts';
-import { Toasts } from '../../views/basic/ui/toast/Toast.tsx';
 
 const seller: Person = {
   ...person,

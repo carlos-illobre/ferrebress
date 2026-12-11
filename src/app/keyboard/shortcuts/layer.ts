@@ -16,7 +16,6 @@ import {
 import { defaultKeys } from '../../modules/keyboard-shortcuts/defaults.ts';
 import {
   appKeyNames,
-  appKeys,
   capturing,
   followChoices,
   keyResolver,

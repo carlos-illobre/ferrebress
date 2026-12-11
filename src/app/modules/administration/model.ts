@@ -37,12 +37,7 @@ export {
   type Note,
   useAdministration,
 } from './useAdministration.ts';
-export {
-  type AdministrationGroups,
-  type Jump,
-  type Placed,
-  useAdministrationGroups,
-} from './useGroups.ts';
+export { type AdministrationGroups, type Jump, useAdministrationGroups } from './useGroups.ts';
 
 // Hasta cuándo dura un vínculo de tantos días, contando desde ahora en el servidor (R7).
 export const expiresIn = (days: number) => expiresOn(days, (serverNow() as Date).getTime());

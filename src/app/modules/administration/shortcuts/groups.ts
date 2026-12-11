@@ -6,7 +6,7 @@ import { texts } from '../texts.ts';
 import type { AdministrationGroups } from '../useGroups.ts';
 
 // «Reintentar» está solo si lo que se ve no está al día (sin conexión, o falló el pedido).
-const stale = (model: AdministrationGroups) => model.failed || !(model.fresh && model.online);
+const stale = (model: AdministrationGroups) => model.failed || model.stale;
 
 export const shortcuts = defineShortcuts<AdministrationGroups>('administration-groups', {
   retry: { run: (model) => stale(model) && model.retry(), name: texts.retry },

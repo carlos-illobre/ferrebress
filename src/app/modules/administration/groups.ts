@@ -72,6 +72,10 @@ export type SettingRow = {
   range?: string;
   unit?: string;
   options?: { value: number; label: string; now: boolean }[];
+  // Los cinco márgenes rápidos, cada uno con su caja y su tecla (Zócalo 06 · R4).
+  margins?: { index: number; value: string; label: string; key: string }[];
+  // Lo que se dice debajo de la fila: lo que no vale, el cambio de otro o un error (R2.2).
+  said?: string;
 };
 
 const rowOf = <K extends SettingKey>(key: K, value: Settings[K] | undefined): SettingRow => {
@@ -83,6 +87,15 @@ const rowOf = <K extends SettingKey>(key: K, value: Settings[K] | undefined): Se
     kind: kinds[key],
     value: value === undefined ? undefined : shown(key, value),
     ...(range && { range: rangeText(range), unit: range.unit }),
+    ...(key === 'quickMargins' &&
+      value !== undefined && {
+        margins: (value as number[]).map((margin, index) => ({
+          index,
+          value: String(margin),
+          label: groupTexts.margin(index + 1),
+          key: groupTexts.key(index + 1),
+        })),
+      }),
     ...(optionsOf[key] && {
       options: (optionsOf[key] as readonly number[]).map((option) => ({
         value: option,
@@ -100,8 +113,13 @@ export type SettingGroup = {
   id: string;
   name: string;
   letter: string;
+  // Los ajustes que van en filas; el del negocio no: va en su panel (`business`).
   rows: SettingRow[];
+  // Lo que dice el grupo en la lista del celular: el valor de sus primeros ajustes.
+  line: string;
   zone?: ZoneRow;
+  // El ajuste de los datos del negocio, que va en su panel y no en una fila (06 · R16.2).
+  business?: SettingRow;
   // Los paneles que ponen otros módulos en este grupo, por su identificador.
   panels: string[];
 };
@@ -113,26 +131,33 @@ type Seen = {
   panels: readonly { id: string; group: string }[];
 };
 
-// Los grupos que se listan, en su orden, con lo que la persona ve; los vacíos no van.
-export const settingGroups = ({ values, zone, clock, panels }: Seen): SettingGroup[] =>
-  registry.listedGroups
-    .map((group) => ({
-      id: group.id,
-      name: group.name,
-      letter: group.letter,
-      rows: registry.settings
-        .filter((def) => def.group === group.id && def.id in values)
-        .map((def) => rowOf(def.id, values[def.id])),
-      ...(group.id === 'business' && {
-        zone: { ...groupTexts.zone, place: zonePlace(zone), clock },
-      }),
-      panels: panels.filter((panel) => panel.group === group.id).map((panel) => panel.id),
-    }))
-    .filter((group) => group.rows.length + group.panels.length > 0 || group.zone);
-
 // Lo que dice un grupo en la lista del celular, debajo de su nombre: el valor de sus primeros ajustes.
-export const groupLine = (group: SettingGroup) =>
-  group.rows
+const lineOf = (rows: readonly SettingRow[]) =>
+  rows
     .flatMap((row) => row.value ?? [])
     .slice(0, 2)
     .join(' · ');
+
+// Los grupos que se listan, en su orden, con lo que la persona ve; los vacíos no van.
+export const settingGroups = ({ values, zone, clock, panels }: Seen): SettingGroup[] =>
+  registry.listedGroups.flatMap((group) => {
+    const all = registry.settings
+      .filter((def) => def.group === group.id && def.id in values)
+      .map((def) => rowOf(def.id, values[def.id]));
+    const own = panels.filter((panel) => panel.group === group.id).map((panel) => panel.id);
+    const hasZone = group.id === 'business';
+    const business = all.find((row) => row.kind === 'business');
+    if (all.length + own.length === 0 && !hasZone) return [];
+    return [
+      {
+        id: group.id,
+        name: group.name,
+        letter: group.letter,
+        rows: all.filter((row) => row.kind !== 'business'),
+        line: lineOf(all),
+        ...(hasZone && { zone: { ...groupTexts.zone, place: zonePlace(zone), clock } }),
+        ...(business && { business }),
+        panels: own,
+      },
+    ];
+  });

@@ -9,16 +9,10 @@ import {
   type AdministrationGroups,
   groupTexts,
   type Jump,
-  type Placed,
   type SettingGroup,
   texts,
   useAdministrationGroups,
 } from '../../../modules/administration/model.ts';
-import {
-  type AdministrationPanel,
-  type AdministrationScreen,
-  useSlotCards,
-} from '../../../modules/frame/model.ts';
 import { isPhone } from '../../../platform/view/device.ts';
 import { GoRow } from '../ui/go-row/GoRow.tsx';
 import { Help } from '../ui/help/Help.tsx';
@@ -88,7 +82,7 @@ function Group({ model, group }: Props & { group: SettingGroup }) {
           <SettingRows model={model} rows={group.rows} />
         </div>
       )}
-      {group.id === 'business' && <Business model={model} />}
+      {group.business && <Business model={model} row={group.business} />}
       {group.panels.map((id) => {
         const Panel = model.panelOf(id);
         return Panel && <Panel key={id} />;
@@ -175,11 +169,10 @@ function Phone({ model }: Props) {
 
 // Sin lo que trajo el servidor: cargando, o sin conexión y sin haberlo visto (R1.6, E07).
 function Waiting({ model }: Props) {
-  const never = model.failed;
   return (
     <div class="admin-wait">
-      <p>{never ? (model.online ? texts.loadFailed : texts.neverSeen) : texts.loading}</p>
-      {never && (
+      <p>{model.waiting}</p>
+      {model.failed && (
         <button type="button" class="btn" onClick={model.retry}>
           {texts.retry}
         </button>
@@ -190,24 +183,17 @@ function Waiting({ model }: Props) {
 
 function Settings({ model }: Props) {
   if (!model.data) return <Waiting model={model} />;
-  const stale = !model.fresh || !model.online;
   return (
-    <div class={stale ? 'admin is-stale' : 'admin'}>
-      {stale && <p class="notice">{texts.offline(model.seenAtShown).long}</p>}
+    <div class={model.stale ? 'admin is-stale' : 'admin'}>
+      {model.stale && <p class="notice">{texts.offline(model.seenAtShown).long}</p>}
       {isPhone() ? <Phone model={model} /> : <Desktop model={model} />}
       {model.asked && <Confirm model={model} />}
     </div>
   );
 }
 
-// Lo que pusieron otros módulos en Administración, que la persona puede ver (frame.md § 7.12).
-const usePlaced = (): Placed => ({
-  screens: useSlotCards('administration.screens') as unknown as AdministrationScreen[],
-  panels: useSlotCards('administration.panels') as unknown as AdministrationPanel[],
-});
-
 export function Administration() {
-  const model = useAdministrationGroups(usePlaced());
+  const model = useAdministrationGroups();
   const Other = model.opened?.screen;
   if (!Other) return <Settings model={model} />;
   return (

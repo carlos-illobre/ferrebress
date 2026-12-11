@@ -3,9 +3,10 @@
 // dispositivo: en la computadora es el que se ve al lado de la lista, y en el celular, la página abierta
 // («‹ Atrás» lo deja sin elegir, Zócalo 06 · R1.9). Arriba, los accesos directos a las pantallas que
 // ponen otros módulos en `administration.screens`, cada uno solo con su `need` (R1.10); la abierta sale
-// de la dirección, adentro de la de Administración.
+// de la dirección, adentro de la de Administración. Lo que pusieron otros módulos lo lee este modelo de
+// los lugares con nombre (frame.md § 7.12), y da resuelto lo que la vista dibuja: qué dice cada fila,
+// si lo que se ve no está al día y qué dice mientras no llegó nada.
 import type { SettingKey } from '@ferrebress/shared/contracts/administration';
-import type { ComponentType } from 'preact';
 import { useState } from 'preact/hooks';
 import * as z from 'zod/mini';
 import { useMirrored } from '../../platform/mirror/use-mirrored.ts';
@@ -13,29 +14,37 @@ import { navigate, route } from '../../platform/router.ts';
 import { useScreen } from '../../platform/screens.ts';
 import { useStore } from '../../platform/store.ts';
 import type { Words } from '../../platform/view/words.ts';
-import { type Menu, useMenuCounts } from '../frame/index.ts';
+import {
+  type AdministrationPanel,
+  type AdministrationScreen,
+  type Menu,
+  slotEntries,
+  useMenuCounts,
+} from '../frame/index.ts';
+import { person } from '../sign-in/index.ts';
 import { useBusiness } from './business.ts';
-import { groupLine, settingGroups } from './groups.ts';
+import { settingGroups } from './groups.ts';
 import { typedNumber } from './logic.ts';
 import { adminPaths } from './pages.ts';
+import { groupTexts, texts } from './texts.ts';
 import { useModel } from './useAdministration.ts';
 
 const settingsPath = adminPaths.settings;
 
-// Lo que pusieron otros módulos en los lugares `administration.screens` y `administration.panels`
-// (frame.md § 7.12), ya filtrado por su `need`: lo lee la vista del registro y lo resuelve este modelo.
-type AdministrationScreen = {
-  id: string;
-  title: Words;
-  screen: ComponentType;
-  jump?: boolean;
-  count?: { field: string };
-};
-type AdministrationPanel = { id: string; group: string; panel: ComponentType };
-export type Placed = {
+// Lo que pusieron otros módulos en los lugares `administration.screens` y `administration.panels`, ya
+// filtrado por su `need`.
+type Placed = {
   screens: readonly AdministrationScreen[];
   panels: readonly AdministrationPanel[];
 };
+
+function usePlaced(): Placed {
+  const who = useStore(person);
+  return {
+    screens: slotEntries<AdministrationScreen>('administration.screens', who),
+    panels: slotEntries<AdministrationPanel>('administration.panels', who),
+  };
+}
 
 // La pantalla de Administración abierta: la de los ajustes o la que puso otro módulo.
 const openOf = (path: string, screens: readonly AdministrationScreen[]) =>
@@ -55,12 +64,31 @@ export type Jump = { id: string; title: Words; count: number };
 function useJumps(screens: readonly AdministrationScreen[], open: string) {
   const counts = useJumpCounts(screens);
   const all: Jump[] = [
-    { id: 'settings', title: { long: 'Ajustes', short: 'Ajustes' }, count: 0 },
+    { id: 'settings', title: groupTexts.settingsJump, count: 0 },
     ...screens
       .filter((one) => one.jump)
       .map((one) => ({ id: one.id, title: one.title, count: counts[one.id] ?? 0 })),
   ];
   return all.filter((jump) => jump.id !== open);
+}
+
+// Lo que se dice mientras no llegó nada: cargando, o que falló o que hace falta conexión (R1.6, E07).
+const waitingText = (failed: boolean, online: boolean) =>
+  failed ? (online ? texts.loadFailed : texts.neverSeen) : texts.loading;
+
+// Los grupos con lo que la persona ve, y debajo de cada fila lo que se dijo de ella (R2.2).
+function groupsOf(model: ReturnType<typeof useModel>, panels: Placed['panels']) {
+  if (!model.panelSettings) return [];
+  const said = model.said;
+  return settingGroups({
+    values: model.panelSettings,
+    zone: (model.data as { businessTimeZone: string }).businessTimeZone,
+    clock: model.clock,
+    panels,
+  }).map((one) => ({
+    ...one,
+    rows: one.rows.map((row) => (said?.key === row.key ? { ...row, said: said.text } : row)),
+  }));
 }
 
 function useGroupsModel({ screens, panels }: Placed) {
@@ -72,26 +100,24 @@ function useGroupsModel({ screens, panels }: Placed) {
   );
   const [toGroups, setToGroups] = useState(0); // local: el cursor es de este dispositivo
   const opened = openOf(useStore(route).path, screens);
-  const groups = model.panelSettings
-    ? settingGroups({
-        values: model.panelSettings,
-        zone: (model.data as { businessTimeZone: string }).businessTimeZone,
-        clock: model.clock,
-        panels,
-      })
-    : [];
-  const chosen = groups.find((one) => one.id === group);
+  const shown = groupsOf(model, panels);
+  const chosen = shown.find((one) => one.id === group);
   return {
     ...model,
-    groups: groups.map((one) => ({ ...one, line: groupLine(one) })),
+    groups: shown,
+    // Lo que se ve no está al día: sin conexión, o lo de antes mientras llega lo nuevo (R1.6).
+    stale: !model.fresh || !model.online,
+    waiting: waitingText(model.failed, model.online),
     // En la computadora, sin elegir se ve el primero; en el celular, la lista.
     group: chosen,
-    shownGroup: chosen ?? groups[0],
+    shownGroup: chosen ?? shown[0],
     business: useBusiness({
       saved: model.panelSettings?.business as Record<string, string | number> | undefined,
       save: model.save,
     }),
     choose: (id: string) => setGroup(id),
+    // El paso del redondeo elegido en la lista, como lo da la vista.
+    chooseStep: (value: string) => model.chooseStep(Number(value)),
     back: () => setGroup(null),
     panelOf: (id: string) => panels.find((one) => one.id === id)?.panel,
     opened: opened && { id: opened.id, title: opened.title, screen: opened.screen },
@@ -109,8 +135,8 @@ function useGroupsModel({ screens, panels }: Placed) {
 }
 
 // El modelo de Más → Administración en la 1.5; la confirmación del redondeo es otra pantalla encima.
-export function useAdministrationGroups(placed: Placed) {
-  const model = useGroupsModel(placed);
+export function useAdministrationGroups() {
+  const model = useGroupsModel(usePlaced());
   useScreen('administration-groups', model);
   useScreen('administration-confirm', model, !!model.asked);
   return model;

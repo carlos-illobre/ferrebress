@@ -71,6 +71,8 @@ export const groupTexts = {
   readOnly: 'Solo para ver: cambiarlos pide «Cambiar los ajustes»',
   back: 'Atrás',
   jumps: 'Administración',
+  // El acceso que vuelve a los ajustes desde otra pantalla de Administración (R1.10).
+  settingsJump: { long: 'Ajustes', short: 'Ajustes' },
   zone: {
     name: 'Zona horaria del negocio',
     help: 'Se fijó al instalar y no se cambia desde acá: correría el día de las ventas y el cierre de la caja.',

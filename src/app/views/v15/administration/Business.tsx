@@ -4,6 +4,7 @@
 import type {
   AdministrationGroups,
   BusinessPanel,
+  SettingRow as Row,
   ZoneRow,
 } from '../../../modules/administration/model.ts';
 import { groupTexts } from '../../../modules/administration/model.ts';
@@ -47,10 +48,8 @@ function Fields({ business, editable }: { business: BusinessPanel; editable: boo
   );
 }
 
-export function Business({ model }: { model: AdministrationGroups }) {
+export function Business({ model, row: name }: { model: AdministrationGroups; row: Row }) {
   const { business, editable } = model;
-  const name = model.groups.flatMap((group) => group.rows).find((row) => row.key === 'business');
-  if (!name) return null;
   return (
     <div class="panel">
       <div class="panel-title">

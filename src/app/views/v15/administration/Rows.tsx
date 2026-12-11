@@ -54,7 +54,7 @@ function Rounding({ model, row }: Props) {
       class="select"
       aria-label={row.name}
       disabled={!model.editable}
-      onChange={(event) => model.chooseStep(Number(event.currentTarget.value))}
+      onChange={(event) => model.chooseStep(event.currentTarget.value)}
     >
       {row.options?.map((option) => (
         <option key={option.value} value={option.value} selected={option.now}>
@@ -65,24 +65,23 @@ function Rounding({ model, row }: Props) {
   );
 }
 
-function Margins({ model }: Props) {
-  const margins = (model.panelSettings as NonNullable<typeof model.panelSettings>).quickMargins;
+function Margins({ model, row }: Props) {
   return (
     <span class="margins">
-      {margins.map((margin, index) => (
-        <label class="m" key={`${index}-${margin}`}>
+      {row.margins?.map((margin) => (
+        <label class="m" key={`${margin.index}-${margin.value}`}>
           <span class="input-group">
             <input
               class="input num"
-              aria-label={groupTexts.margin(index + 1)}
-              value={String(margin)}
+              aria-label={margin.label}
+              value={margin.value}
               readOnly={!model.editable}
               data-commit=""
-              onBlur={(event) => model.typeMargin(index, event.currentTarget.value)}
+              onBlur={(event) => model.typeMargin(margin.index, event.currentTarget.value)}
             />
             <span class="affix end">%</span>
           </span>
-          <small>{groupTexts.key(index + 1)}</small>
+          <small>{margin.key}</small>
         </label>
       ))}
     </span>
@@ -94,25 +93,22 @@ const controls = { number: NumberBox, choice: Choice, select: Rounding, margins:
 export function SettingRows({ model, rows }: { model: AdministrationGroups; rows: Row[] }) {
   return (
     <>
-      {rows
-        .filter((row) => row.kind !== 'business')
-        .map((row) => {
-          const Control = controls[row.kind as keyof typeof controls];
-          const said = model.said?.key === row.key ? model.said.text : undefined;
-          return (
-            <div class="admin-row" data-mark="" key={row.key}>
-              <SettingRow
-                name={row.name}
-                help={row.help}
-                ok={groupTexts.ok}
-                {...(row.range && { range: row.range })}
-              >
-                <Control model={model} row={row} />
-              </SettingRow>
-              {said && <p class="s-msg">{said}</p>}
-            </div>
-          );
-        })}
+      {rows.map((row) => {
+        const Control = controls[row.kind as keyof typeof controls];
+        return (
+          <div class="admin-row" data-mark="" key={row.key}>
+            <SettingRow
+              name={row.name}
+              help={row.help}
+              ok={groupTexts.ok}
+              {...(row.range && { range: row.range })}
+            >
+              <Control model={model} row={row} />
+            </SettingRow>
+            {row.said && <p class="s-msg">{row.said}</p>}
+          </div>
+        );
+      })}
     </>
   );
 }
