@@ -943,7 +943,10 @@ Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en
   rol a sí mismo no cuenta con lo que recibe. El rechazo `self` por sacarse el rol Superadministrador
   dice como `permission` el primero de sus permisos propios. En la aplicación, el selector de roles (la
   tarjeta y autorizar) apaga los roles cerrados para quien mira con los roles de la pestaña Roles
-  (`closedRoles`), y la tarjeta usa `soleSuperadmin`.
+  (`closedRoles`), y la tarjeta usa `soleSuperadmin`. La pantalla de un rol sabe cuál es el Superadministrador por
+  `RoleRow.superadmin` (de su clave): solo ahí ofrece sus permisos propios, tildados y fijos, con el porqué
+  en su «?» (`permissionLines`, que recibe lo que tiene quien mira); en otro rol no aparecen, y `toggle`
+  no los suma ni los saca (02 · R7.14 a R7.16).
 - **Los errores nuevos,** con su texto: `last-superadmin`, `superadmin-permissions`, `superadmin-only`.
 
 ### 25.6. «Sin permiso» completo, solo con «Ver las personas»

@@ -349,7 +349,7 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   Superadministrador, y se podía sumar a otro rol. Decidido: los permisos propios del Superadministrador son
   solo de su rol (02 · R7.16); la pantalla del rol no los ofrece en otro (T187) y el servidor rechaza
   sumárselos (`superadmin-only`); el arranque sigue como está.
-- [ ] T187 [agente] La pantalla de un rol y lo cerrado (02 · E96, R7.14, R7.15), con E1a.39: en el
+- [x] T187 [agente] La pantalla de un rol y lo cerrado (02 · E96, R7.14, R7.15), con E1a.39: en el
   rol Superadministrador, sus permisos propios tildados y sin poder destildarse; para quien no los tiene, esas
   casillas sin poder tocarse, con el porqué en «?», también en el selector de roles. El servidor ya lo
   rechaza (`superadmin-permissions`, `forbidden`) y el selector ya apaga los roles cerrados (E1a.30); a
@@ -376,6 +376,36 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   (`keysInText` y `keyResolver`, keyboard-shortcuts.md § 7.4; 21 · E44 a E46): E1a.38 dejó la pieza y
   la prueba con un texto armado en la prueba, pero ninguna ayuda la usa y ningún paquete la conecta. El
   manual la toma en E1b.05; la ayuda va con la entrega de la pieza de ayuda de cada pantalla.
+- [ ] T193 [carlos] Usuarios y Roles de la 1.5 (E1a.39) contra sus pruebas de hoy: la maqueta final
+  (`v15/desktop|phone/users/` y `…/roles/`) choca con lo que miran las pruebas de los escenarios de
+  `src/app/modules/users/`, que se escribieron sobre la forma de la vista básica y no cambian (ADR-026).
+  Con la regla nueva (constitución XV: la pantalla igual a la maqueta), no se puede cumplir las dos cosas:
+  1. **Los roles de una persona:** las pruebas los tildan en la tarjeta, con «Guardar los roles» y
+     «Deshacer» ahí mismo (02 · E43); la maqueta pone en la tarjeta los roles como fichas y «Cambiar los
+     roles», que abre un diálogo con «Con este cambio» (lo que suma y lo que pierde) y «Cancelar».
+  2. **Las cuentas y los filtros:** las pruebas miran las cuentas de arriba («Sin entrar aún», sesiones y
+     celulares) y el filtro «Sin entrar»; la maqueta no tiene cuentas en la computadora, y sus filtros son
+     Todas, Activas y De baja, con «Todos los roles» como lista.
+  3. **Cambiar el nombre:** las pruebas tocan un lápiz que vuelve el nombre una caja (Enter guarda, Esc
+     cancela); la maqueta tiene el botón «Cambiar el nombre» arriba a la derecha, con «Guardar» y
+     «Cancelar».
+  4. **Los diálogos:** las pruebas los buscan como `alertdialog` (40 veces); el diálogo de la 1.5
+     (`ui/dialog/`) es `dialog`.
+  5. **Las pestañas:** las pruebas tocan Usuarios, Roles y Quién hizo qué dentro de la pantalla; en la
+     1.5 son la tira de pestañas del marco.
+  6. **La tarjeta propia:** las pruebas miran sus sesiones con la nota de la propia; la maqueta lleva a
+     Configuración («Tus sesiones y celulares», 02 · R5.1), que en la 1.5 llega con E1b.
+  7. **Lo que la maqueta tiene y el modelo no:** la versión corta de la descripción de un rol (02 · R7.3),
+     el ícono propio de cada rol y la tabla de la lista de roles en la computadora; «Guardar rol» y el «…»
+     en la cabecera del marco (T184, sin diseño).
+  Opciones: (a) las pruebas de Usuarios y Roles se reescriben sobre las reglas (lo que se ve y se puede
+  hacer, no la forma) y la 1.5 sigue la maqueta; las que solo existen por la forma de la vista básica se
+  borran cuando se borre `views/basic/` (E1b.22). (b) La 1.5 suma lo que las pruebas miran (fichas y
+  diálogo, cuentas, lápiz), apartándose de la maqueta donde choca. (c) Las pruebas de Usuarios no corren
+  con la 1.5 hasta E1b.22, y la 1.5 se prueba con pruebas propias, nuevas, sobre las reglas. Recomiendo
+  la (a): es lo que pide la guía del proceso («pruebas escritas sobre la forma de una vista»). Lo que
+  falta de E1a.39 espera esta respuesta; lo cerrado (T187) ya está.
+
 ## Tareas futuras
 
 No se construyen ahora; el diseño no les cierra la puerta.
