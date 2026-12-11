@@ -16,7 +16,8 @@ export type ShowGoogle = {
   theme: GoogleTheme;
 };
 
-export type ToFrame = { type: 'show' } & ShowGoogle;
+// `hello`: la aplicación empezó a escuchar y pregunta si el marco ya está; el marco contesta `ready`.
+export type ToFrame = { type: 'hello' } | ({ type: 'show' } & ShowGoogle);
 export type FromFrame =
   | { type: 'ready' }
   | { type: 'drawn' }

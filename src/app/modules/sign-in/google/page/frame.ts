@@ -8,6 +8,7 @@ export function startGoogleFrame(place: HTMLElement, app: Window): void {
   const tell = (message: FromFrame) => app.postMessage(message, location.origin);
   addEventListener('message', (event) => {
     const message = messageFrom<ToFrame>(event, app);
+    if (message?.type === 'hello') tell({ type: 'ready' });
     if (message?.type !== 'show') return;
     const { scriptUrl, clientId, nonce, width, theme } = message;
     void showGoogleButton(place, {

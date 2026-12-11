@@ -688,7 +688,8 @@ los desafíos y el `nonce`, y la versión mínima de la aplicación.
     línea, solo puede cargar el script de Google y solo la aplicación puede enmarcarla
     (`frame-ancestors 'self'`). La aplicación le pide por mensaje qué dibujar (el identificador,
     el `nonce` y el ancho) y recibe el pase de Google; cada lado escucha solo al otro y solo de
-    este origen. Apenas abre, la página del marco ya abre la conexión con Google y empieza a bajar
+    este origen. El marco avisa que está listo al abrir y también cuando la aplicación se lo
+    pregunta al empezar a escuchar: así no importa cuál de los dos llega primero. Apenas abre, la página del marco ya abre la conexión con Google y empieza a bajar
     su script (`preconnect` y `preload`), en paralelo con lo que tarda la aplicación en pedirle el
     botón: medido, el botón queda listo unos 300 ms antes. El marco aparece recién cuando el
     botón quedó dibujado: cuando cargaron los estilos de Google y el marco del botón

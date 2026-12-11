@@ -226,7 +226,10 @@ describe('el marco del botón de Google', () => {
       theme: 'filled_blue' as const,
     };
     connection.show(show);
-    expect(inside.postMessage).not.toHaveBeenCalled();
+    expect(inside.postMessage).not.toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'show' }),
+      location.origin,
+    );
     from({}, { type: 'ready' });
     from(inside, { type: 'ready' });
     expect(inside.postMessage).toHaveBeenCalledWith({ type: 'show', ...show }, location.origin);
@@ -245,5 +248,31 @@ describe('el marco del botón de Google', () => {
     const empty = connectGoogleFrame(document.createElement('iframe'), events);
     from(null, { type: 'ready' });
     empty.stop();
+  });
+
+  it('si el marco cargó antes de que la aplicación escuchara, se le pregunta y dibuja igual, una vez', () => {
+    const app = { postMessage: vi.fn() };
+    startGoogleFrame(document.createElement('div'), app as unknown as Window);
+    app.postMessage.mockClear();
+    const frame = document.createElement('iframe');
+    const inside = { postMessage: vi.fn() };
+    Object.defineProperty(frame, 'contentWindow', { value: inside });
+    const connection = connectGoogleFrame(frame, { drawn: vi.fn(), credential: vi.fn() });
+    const show = {
+      scriptUrl,
+      clientId: 'c',
+      nonce: 'n',
+      width: 320,
+      theme: 'filled_blue' as const,
+    };
+    connection.show(show);
+    expect(inside.postMessage).toHaveBeenCalledWith({ type: 'hello' }, location.origin);
+    from(app, { type: 'hello' });
+    expect(app.postMessage).toHaveBeenCalledWith({ type: 'ready' }, location.origin);
+    from(inside, { type: 'ready' });
+    from(inside, { type: 'ready' });
+    const shows = inside.postMessage.mock.calls.filter(([message]) => message.type === 'show');
+    expect(shows).toEqual([[{ type: 'show', ...show }, location.origin]]);
+    connection.stop();
   });
 });
