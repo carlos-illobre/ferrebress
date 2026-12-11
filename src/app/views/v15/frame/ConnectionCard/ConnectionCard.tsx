@@ -8,7 +8,7 @@ import { Icon } from '../../ui/icon/Icon.tsx';
 import './connection-card.css';
 
 export function Dot({ connection }: { connection: Connection }) {
-  return connection.light === 'sending' ? (
+  return connection.spinning ? (
     <span class="conn-spinner keeps-moving" aria-hidden="true" />
   ) : (
     <span class={`dot ${connection.tone}`} aria-hidden="true" />

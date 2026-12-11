@@ -48,7 +48,7 @@ describe('las piezas de la 1.5, segunda parte', () => {
     );
   });
 
-  it('Zócalo 00 · R7.2: pasados 300 ms el botón muestra la marca y no se vuelve a tocar', async () => {
+  it('Zócalo 00 · R7.2, E41: pasados 300 ms el botón muestra la marca y no se vuelve a tocar', async () => {
     vi.useFakeTimers();
     const onPress = vi.fn(() => new Promise((resolve) => setTimeout(resolve, 1000)));
     render(

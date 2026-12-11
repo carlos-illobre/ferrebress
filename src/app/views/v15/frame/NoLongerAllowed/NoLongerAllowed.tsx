@@ -1,8 +1,9 @@
 // «Ya no tenés permiso» (Zócalo 02 · R7.8; frame.md § 7.7): le sacaron el permiso de la pantalla abierta.
 // Dice quién le sacó qué rol, los roles que tenía y los que tiene, que lo demás sigue como lo dejó, y la
-// cuenta hasta la primera opción, que se detiene con el mouse o el dedo encima.
+// cuenta hasta la primera opción, que se detiene con el mouse o el dedo en cualquier parte del aviso.
 import type { NoLongerAllowed as Model } from '../../../../modules/frame/model.ts';
 import { noPermissionWords } from '../../../../modules/frame/model.ts';
+import { privateProps } from '../../../../platform/view/private.ts';
 import { Button } from '../../ui/button/Button.tsx';
 import { Dialog } from '../../ui/dialog/Dialog.tsx';
 import { Icon } from '../../ui/icon/Icon.tsx';
@@ -13,6 +14,7 @@ export function NoLongerAllowed({ lost }: { lost: Model }) {
     <Dialog
       title={lost.title}
       size="small"
+      onPointerInside={lost.hold}
       foot={
         <>
           <span class="lost-count" aria-live="polite">
@@ -24,12 +26,8 @@ export function NoLongerAllowed({ lost }: { lost: Model }) {
         </>
       }
     >
-      <div
-        class="lost-body"
-        onPointerEnter={() => lost.hold(true)}
-        onPointerLeave={() => lost.hold(false)}
-      >
-        <p data-private="">{lost.said}</p>
+      <div class="lost-body">
+        <p {...privateProps()}>{lost.said}</p>
         <dl class="lost-roles">
           <dt>{noPermissionWords.had}</dt>
           <dd class="pills">

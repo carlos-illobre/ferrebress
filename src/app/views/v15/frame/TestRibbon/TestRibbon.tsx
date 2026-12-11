@@ -1,4 +1,4 @@
-// El ambiente de pruebas (00 · R10; maqueta, v15.css y phone.css «.test-frame»): el marco magenta fijo
+// El ambiente de pruebas (Zócalo 00 · R10; maqueta, v15.css y phone.css «.test-frame»): el marco magenta fijo
 // alrededor de toda la pantalla y el cartel arriba, iguales en claro y en oscuro (E76). En producción no
 // está (E52): lo pone el marco solo con `testing`.
 import { layoutTexts } from '../../../../modules/frame/model.ts';

@@ -120,6 +120,26 @@ describe('el marco de la 1.5: «Sin permiso» y «Ya no tenés permiso»', () =>
     expect(route.get().path).toBe('/sell');
   });
 
+  it('Zócalo 02 · R7.8: la cuenta se detiene con el mouse o el dedo en cualquier parte del aviso, también el título y el botón', () => {
+    vi.useFakeTimers();
+    const { change } = openFrame({ who: admin, parts: counter, more: guarded, path: '/users' });
+    change(seller);
+    const lost = screen.getByRole('dialog', { name: 'Ya no tenés permiso para Usuarios' });
+    const title = within(lost).getByRole('heading');
+    fireEvent.pointerEnter(title);
+    // Pasar del título al botón no es salir del aviso.
+    fireEvent.pointerLeave(title, { relatedTarget: within(lost).getByRole('button') });
+    act(() => {
+      vi.advanceTimersByTime(8000);
+    });
+    expect(within(lost).getByText('En 5 s vas a Vender')).toBeTruthy();
+    fireEvent.pointerLeave(lost);
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(screen.queryByRole('dialog', { name: 'Ya no tenés permiso para Usuarios' })).toBeNull();
+  });
+
   it('Zócalo 02 · R7.8: si cambió un rol que tiene, no nombra a nadie, y «Ir a» va antes de la cuenta', () => {
     navigate('/', { replace: true });
     const { change } = openFrame({ who: admin, parts: counter, more: guarded, path: '/users' });

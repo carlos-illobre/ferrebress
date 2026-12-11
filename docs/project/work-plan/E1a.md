@@ -837,10 +837,13 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** la luz y la tarjeta de la conexión, lo del vínculo en el celular, «Sin permiso» (lo que
   falta, «Ir a…» y «Copiar el pedido»), «Ya no tenés permiso» con su cuenta, la versión nueva, «Hay que
   actualizar», «Algo salió mal» y la cinta del ambiente de pruebas.
-- **Terminado cuando:** Zócalo 00 · E20, E23, E68 y E80; Zócalo 00 · E148; las de hoy de los avisos y la
-  conexión (Zócalo 00 · E27 a E31, E40 a E44, E49 a E52, E56 y E76) pasan con los conductores de la 1.5;
-  las capturas en claro y oscuro, en la computadora y el celular, y tocando la tarjeta en el navegador de
-  verdad; `pnpm check`.
+- **Terminado cuando:** Zócalo 00 · E20, E23, E68 y E80; 14 · E148; las de hoy de los avisos y la
+  conexión (Zócalo 00 · E28 a E31, E42, E49 a E52, E56 y E76) pasan con los conductores de la 1.5; las
+  capturas en claro y oscuro, en la computadora y el celular, y tocando la tarjeta en el navegador de
+  verdad; `pnpm check`. Las demás de esa parte de Zócalo 00 no son de la vista del marco: E27 (se actualiza
+  sola al abrir) y E40 (sin espera) no dibujan nada y valen para las dos vistas (`notices/update/` y
+  `platform/waiting.ts`); E41 es de la pieza `button/` de la 1.5 (E1a.09); E43 y E44, del buscador que
+  pide mientras se escribe (`platform/view/typed-search.ts`, E4.14).
 - **Ojo:** la regla de la tarjeta (`cardOpen`) es pura y va en el modelo. Lo pendiente sin conexión (la luz
   en roja, E22 y E22b) lo da la fachada de `offline` (offline-b.md § 12, después de E9), y los avisos sin
   mandar y «Algo salió mal» que llama a `tickets` llegan con E3: acá quedan los puntos con su valor de

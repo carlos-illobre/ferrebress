@@ -13,12 +13,11 @@ export function PhoneStatus({
   connection: Connection;
   link?: ComponentChildren;
 }) {
-  const online = connection.light === 'online';
-  if (online && !link) return null;
+  if (!connection.onPhone && !link) return null;
   return (
     <>
       {link}
-      {!online && (
+      {connection.onPhone && (
         <span class="st-pill is-amber" role="status" aria-label={connection.label}>
           <Dot connection={connection} />
           <span>{connection.words.short}</span>

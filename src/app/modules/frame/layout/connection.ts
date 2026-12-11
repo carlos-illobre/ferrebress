@@ -47,6 +47,10 @@ export function useConnection(linkWantsCard = false) {
     label: layoutTexts.connection(words.long),
     // Sin conexión y sin nada por enviar, apagada; con algo, ámbar.
     tone: light === 'offline' && count === 0 ? 'off' : tones[light],
+    // Mientras envía, la ruedita en lugar del punto.
+    spinning: light === 'sending',
+    // En el celular la luz se ve solo si no está todo en línea (E20).
+    onPhone: light !== 'online',
     toggle: () => setHand(open ? { open: false, closedAt: light } : { open: true }),
   };
 }

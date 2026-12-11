@@ -76,9 +76,9 @@ const rolesSaid = ({ before, after }: Lost) => {
 
 // La cuenta: baja de a un segundo mientras nadie la retiene, y al llegar a 0 sigue sola.
 function useCountdown(running: boolean, onEnd: () => void) {
-  // local: los segundos que faltan y si el mouse o el dedo la retienen.
+  // local: los segundos que faltan, que cuenta cada dispositivo.
   const [left, setLeft] = useState(frameSettings.permissionLostSeconds);
-  const [held, setHeld] = useState(false);
+  const [held, setHeld] = useState(false); // local: el mouse o el dedo están en este dispositivo
   useEffect(() => setLeft(frameSettings.permissionLostSeconds), [running]);
   useEffect(() => {
     if (!running || held) return undefined;
