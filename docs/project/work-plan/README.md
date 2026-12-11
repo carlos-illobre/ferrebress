@@ -191,7 +191,12 @@ check`; los demás, el agente y después la revisión 4b.
    lo que entra de afuera se valida con su esquema, lo ajeno no se ve ni se cambia, y queda en la
    auditoría lo que la regla pide. Cada riesgo cubierto tiene una prueba que lo intenta.
 8. **Probado.** Una prueba por escenario, escrita antes que el código, y cobertura del 100 %.
-9. **La documentación sigue cierta.** Si el código obligó a precisar algo del diseño, se escribe en el
+9. **Igual a la maqueta.** Cada pantalla que toca el paquete es igual a su maqueta final, de manera
+   exacta (constitución, principio XV): se sacan las capturas de la aplicación y de la maqueta con los
+   mismos datos, en computadora y celular, en claro y oscuro, y se ponen lado a lado; no queda ninguna
+   diferencia de piezas, orden, textos, letra, tamaños, colores, íconos ni espacios. Si algo choca con una
+   regla o una prueba, se frena y se le pregunta a Carlos.
+10. **La documentación sigue cierta.** Si el código obligó a precisar algo del diseño, se escribe en el
    diseño del módulo; el comentario de cada archivo dice para qué existe.
 
 ## Con qué esfuerzo

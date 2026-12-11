@@ -255,6 +255,14 @@ la ayuda. La única excepción es la entrada (01), la puerta que vende la aplica
 contra de este criterio. Una maqueta nueva o un cambio de pantalla se arma con `pancake-mockup` sobre el kit
 de la 1.5, y lo elige Carlos.
 
+**El código sigue la maqueta final de manera exacta.** Cada pantalla programada es igual a su maqueta, en
+la computadora y en el celular: las mismas piezas, en el mismo orden y lugar, con los mismos textos, la
+misma letra, el mismo tamaño, peso y color, los mismos íconos, espacios y bordes, y los mismos estados. Solo
+cambian los datos de demostración. Lo que una regla pide y la maqueta no dibuja se suma con el criterio de
+arriba, sin mover lo que la maqueta dibuja. Si una regla, una prueba o el diseño técnico choca con la
+maqueta, se frena y se le pregunta a Carlos; nunca se aparta en silencio. Una pantalla no está terminada
+hasta que su captura, puesta al lado de la de la maqueta con los mismos datos, no muestra diferencias.
+
 ## Restricciones técnicas
 
 - **Cada tecnología elegida tiene su ADR**, con las opciones, sus pros y contras, y el porqué.
