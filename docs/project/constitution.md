@@ -245,6 +245,20 @@ uno por cada funcionalidad que la usa; cada uno muestra cuánto lleva gastado y 
 modelo trabaja. Apagada, la funcionalidad sigue andando por su camino sin IA. La única excepción: una lista
 de precios en un formato que ningún lector lee espera, sin IA, un lector de una versión nueva.
 
+### XV. Cada pantalla destaca su tarea (el criterio de la 1.5)
+
+La maqueta final es la versión 1.5, y su criterio vale para toda pantalla nueva o que cambie: el de la
+skill `pancake-mockup` (`.claude/skills/pancake-mockup/`), minimalista, al estilo de PancakeSwap. **Cada
+pantalla destaca su tarea principal** (en Vender, la lista y «Cobrar»; en Catálogo, la búsqueda y el
+producto encontrado). **La explicación y el resto de los datos van detrás de un desplegable o de un botón de
+ayuda «?»**, o más chicos y en un color secundario; los textos son mínimos, en la computadora y en el
+celular. Lo que una regla pide mostrar se muestra igual, con este criterio: plegado, en un desplegable o en
+la ayuda. La única excepción es la entrada (01), la puerta que vende la aplicación.
+
+**No se usa el director de arte** (la skill `art-director`), que suma información a la pantalla: va en
+contra de este criterio. Una maqueta nueva o un cambio de pantalla se arma con `pancake-mockup` sobre el kit
+de la 1.5, y lo elige Carlos.
+
 ## Restricciones técnicas
 
 - **Cada tecnología elegida tiene su ADR**, con las opciones, sus pros y contras, y el porqué.
@@ -331,7 +345,7 @@ recorre todas. Antes de tocar nada se decide el tamaño y se le dice a Carlos en
 | Arreglo | El código no cumple lo que la documentación ya dice | Nada más que anotar la tarea |
 | Ajuste | Un color, un texto, el orden de un menú | El documento actualizado; el pedido vale como aprobación |
 | Cambio de regla | Una regla nueva o distinta en un capítulo que existe | Etapa 1 y 3, solo en lo que cambia |
-| Cambio de interfaz | Una pantalla que cambia de un modo que Carlos tiene que ver | Etapa 2b, solo esa pantalla: se cambia en la maqueta final (la versión 1.5) y se anota en su `changes.md` |
+| Cambio de interfaz | Una pantalla que cambia de un modo que Carlos tiene que ver | Etapa 2b, solo esa pantalla: se cambia en la maqueta final (la versión 1.5), con el criterio del principio XV y la skill `pancake-mockup`, y se anota en su `changes.md` |
 | Funcionalidad nueva | Algo que no existe, que toca más de un capítulo o lleva más de un día | Las etapas 1 a 4, solo para eso |
 
 Ante la duda, vale el más grande.

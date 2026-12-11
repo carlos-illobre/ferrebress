@@ -1301,7 +1301,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** en la 1.5, lo que hoy tiene la vista básica y la maqueta por grupos no dibuja: lo que haría
   cada opción de un ajuste al pasar el mouse (o al tocarla en el celular), el deslizador y el calendario de
   los días del vínculo, y la tira del día del mostrador, con el estilo de la maqueta. La regla manda sobre
-  la maqueta: se agregan aunque la maqueta no los muestre.
+  la maqueta: se agregan aunque la maqueta no los muestre, con el criterio de la 1.5 (constitución,
+  principio XV): la tarea del ajuste sigue a la vista, y la explicación de cada opción, el deslizador y el
+  calendario van plegados, en un desplegable o detrás de la ayuda «?», no a la vista todo el tiempo.
 - **Terminado cuando:** las pruebas de Administración de hoy (`src/app/modules/administration/`) corren
   también con la 1.5 (`administration` en `vitest.v15.config.ts`, con el conductor de la 1.5) y pasan, sin
   cambiar ninguna; las de E1a.32 siguen pasando; T189 marcada hecha; `pnpm check`.

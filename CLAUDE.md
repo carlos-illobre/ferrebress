@@ -47,6 +47,10 @@ secundario.**
 - **Las pantallas se especifican por su funcionalidad** en `screens.md`, y la vista está separada de
   toda la lógica: así la maqueta elegida se pone sin tocar las reglas ni el servidor. La entrada (01)
   se rehace como las demás, y es la excepción al minimalismo: la puerta que vende la aplicación.
+- **El criterio de las pantallas es el de la 1.5 (`pancake-mockup`):** cada pantalla destaca su tarea
+  principal, y la explicación y el resto de los datos van en desplegables y botones de ayuda «?»
+  (constitución, principio XV). El director de arte (`art-director`), que suma información, no se usa en
+  este proyecto.
 - **El orden de autoridad:** reglas, maquetas, diseño técnico, pruebas y código. Las pruebas se
   escriben antes que el código y no se cambian para que el código pase.
 - **Las pruebas de punta a punta se justifican antes de escribirlas:** antes de crear una, se le
