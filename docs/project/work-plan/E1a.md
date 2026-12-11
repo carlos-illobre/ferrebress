@@ -70,7 +70,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.43 | Cierre de la entrega | 8 | Todos los anteriores | Libre | alto |
 | E1a.44 | Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5 | 7 | E1a.32, E1a.34, E1a.35, E1a.39 | Libre | medio |
 | E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | Hecho | medio |
-| E1a.46 | Quién hizo qué: «Otras N» y las fechas en botones (T182) | 6 | E1a.29 | Libre | medio |
+| E1a.46 | Quién hizo qué: «Otras N» y las fechas en botones (T182) | 6 | E1a.29 | En curso | medio |
 
 La ruta más larga dentro de la entrega (8 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.44 → E1a.43.
 
