@@ -126,9 +126,10 @@ function readingPeople(db: Db) {
   };
 }
 
-// Quién administra (R1.3), en una consulta: las personas activas que ya entraron con cada permiso, y
-// si quien hace el cambio tiene cada uno. Con `lock`, antes bloquea la fila del Superadministrador, el
-// bloqueo de todo lo que puede dejar sin quien administre (§ 19).
+// Quién administra (R1.3), en una consulta: las personas activas que ya entraron con cada permiso y
+// con el rol Superadministrador (Zócalo 02 · R7.15), y si quien hace el cambio tiene cada uno. Con
+// `lock`, antes bloquea la fila del Superadministrador, el bloqueo de todo lo que puede dejar sin
+// quien administre (§ 19).
 async function administration(db: Db, asking: string, lock: boolean): Promise<Administration> {
   const locked = lock
     ? sql`(select count(*) from (select id from users.roles where key = 'superadmin' for update) as l)`
@@ -136,26 +137,33 @@ async function administration(db: Db, asking: string, lock: boolean): Promise<Ad
   const row = await sql<{
     managers: number;
     role_managers: number;
+    superadmins: number;
     asking_manages: boolean;
     asking_manages_roles: boolean;
+    asking_superadmin: boolean;
   }>`select ${locked} as locked,
       count(distinct u.id) filter (where rp.permission = 'users.manage')::int as managers,
       count(distinct u.id) filter (where rp.permission = 'roles.manage')::int as role_managers,
+      count(distinct u.id) filter (where r.key = 'superadmin')::int as superadmins,
       coalesce(bool_or(u.id = ${asking} and rp.permission = 'users.manage'), false) as asking_manages,
       coalesce(bool_or(u.id = ${asking} and rp.permission = 'roles.manage'), false)
-        as asking_manages_roles
+        as asking_manages_roles,
+      coalesce(bool_or(u.id = ${asking} and r.key = 'superadmin'), false) as asking_superadmin
     from users.users u
     join users.user_roles ur on ur.user_id = u.id
+    join users.roles r on r.id = ur.role_id
     join users.role_permissions rp on rp.role_id = ur.role_id
     where u.active and (u.google_subject is not null or u.last_sign_in_at is not null)
-      and rp.permission in ('users.manage', 'roles.manage')`.execute(db);
+      and (rp.permission in ('users.manage', 'roles.manage') or r.key = 'superadmin')`.execute(db);
   // Una consulta que cuenta siempre trae una fila.
   const counts = row.rows[0] as (typeof row.rows)[number];
   return {
     managers: counts.managers,
     roleManagers: counts.role_managers,
+    superadmins: counts.superadmins,
     askingManages: counts.asking_manages,
     askingManagesRoles: counts.asking_manages_roles,
+    askingSuperadmin: counts.asking_superadmin,
   };
 }
 

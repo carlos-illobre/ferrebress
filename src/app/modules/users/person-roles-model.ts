@@ -7,7 +7,7 @@ import { useMirrored } from '../../platform/mirror/use-mirrored.ts';
 import { authorize } from './actions.ts';
 import { saveRoles } from './person-roles.ts';
 import { personRoleTexts } from './person-roles-texts.ts';
-import { abilitiesOf, diffOf, firstName, picksOf, toggled } from './role-picks.ts';
+import { abilitiesOf, closedRoles, diffOf, firstName, picksOf, toggled } from './role-picks.ts';
 import { useUsersContext } from './state.ts';
 import { refusalTexts } from './texts.ts';
 
@@ -29,6 +29,7 @@ export function usePersonRoles(person: PersonRow) {
     setChosen(next);
     setError(undefined);
   };
+  const locked = closedRoles(users.roleRows, users.may.has);
   // La lista ya está traída cuando se abre una tarjeta.
   const others = (users.people as PersonRow[]).filter((one) => one.id !== person.id && one.active);
   return {
@@ -38,8 +39,8 @@ export function usePersonRoles(person: PersonRow) {
     choose,
     title: personRoleTexts.title(firstName(person.displayName)),
     question: personRoleTexts.question(firstName(person.displayName)),
-    picks: picksOf(users.roles, chosen),
-    toggle: (id: string) => choose(toggled(chosen, id)),
+    picks: picksOf(users.roles, chosen, locked),
+    toggle: (id: string) => choose(toggled(chosen, id, locked)),
     abilities: abilitiesOf(users.roleRows, chosen),
     diff: diffOf(users.roles, person.roleIds, chosen),
     // «Igual que alguien»: las otras que pueden entrar; elegir una le da sus roles.
@@ -65,6 +66,7 @@ export function useAuthorize() {
   const [error, setError] = useState<string>(); // local: lo que contestó a este dispositivo
   const [roles, setRoles] = useMirrored<string[]>('users.authorize.roles', [], ids);
   const [noRoles, setNoRoles] = useState(false); // local: el aviso de este dispositivo
+  const locked = closedRoles(users.roleRows, users.may.has);
   const send = async (): Promise<unknown> => {
     if (!looksLikeEmail(email)) return setError(refusalTexts['bad-request']);
     if (roles.length === 0) return setNoRoles(true);
@@ -87,9 +89,9 @@ export function useAuthorize() {
       setEmail(value);
       setError(undefined);
     },
-    picks: picksOf(users.roles, roles),
+    picks: picksOf(users.roles, roles, locked),
     toggleRole(id: string) {
-      setRoles(toggled(roles, id));
+      setRoles(toggled(roles, id, locked));
       setNoRoles(false);
     },
   };

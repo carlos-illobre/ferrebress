@@ -6,6 +6,7 @@ import type { Kysely } from 'kysely';
 import { createServer } from '../../app.ts';
 import type { SettingConfirmations } from '../../modules/administration/index.ts';
 import type { PriceListsOptions } from '../../modules/price-lists/index.ts';
+import { type UsersTables, usersData } from '../../modules/users/data.ts';
 import { addFirstAdministrator } from '../../modules/users/first.ts';
 import { type RolesTables, rolesData } from '../../modules/users/roles/data.ts';
 import { createModules } from '../../modules.ts';
@@ -33,8 +34,9 @@ export type SignInServerOptions = {
 };
 
 // Da de baja a alguien como lo hace Usuarios, desde otra persona activa que se suma para eso, es
-// Administrador y ya entró: así la regla de no quedarse sin nadie (02 · R1.3) no frena las pruebas
-// que dan de baja a la única.
+// Superadministrador y ya entró: así la regla de no quedarse sin nadie (02 · R1.3; Zócalo 02 · R7.15)
+// no frena las pruebas que dan de baja a la única. La otra se carga directo en la base: autorizar pide
+// que quien lo hace tenga lo que da (Zócalo 02 · R7.14).
 function deactivator(
   server: Awaited<ReturnType<typeof createServer>>,
   users: Modules['users'],
@@ -42,9 +44,13 @@ function deactivator(
 ) {
   return async (userId: string) => {
     const system = await rolesData(server.platform.db as Kysely<RolesTables>).systemRoleId();
-    const other = (await people().authorize(userId, `otra-${userId}@example.com`, null, [
-      system,
-    ])) as { user: { id: string } };
+    const email = `otra-${userId}@example.com`;
+    const added = { id: randomUUID(), email, name: null, authorizedBy: userId };
+    const other = {
+      user: await usersData(server.platform.db as Kysely<UsersTables>).insert(added, [system]),
+    } as {
+      user: { id: string };
+    };
     await users.recordSignIn(other.user.id, server.platform.clock.now());
     const user = (await users.findById(userId)) as { version: number };
     return people().deactivate(other.user.id, userId, user.version);

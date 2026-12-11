@@ -1,19 +1,43 @@
 // Elegir roles (R3.3, R7.5), resuelto para cualquier vista: cada rol con si está elegido, tildar o
 // destildar uno, lo que va a poder con los elegidos (y de cuáles le viene cada permiso) y lo que
 // cambia contra los que tiene.
-import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { RoleRow, RoleSummary } from '@ferrebress/shared/contracts/roles';
 
-export const picksOf = (roles: readonly RoleSummary[], chosen: readonly string[]) =>
+// `locked`: lo tiene o no, y no se puede cambiar (Zócalo 02 · R7.14).
+export const picksOf = (
+  roles: readonly RoleSummary[],
+  chosen: readonly string[],
+  locked: ReadonlySet<string> = new Set(),
+) =>
   roles.map((role) => ({
     id: role.id,
     name: role.name,
     description: role.description,
     on: chosen.includes(role.id),
+    locked: locked.has(role.id),
   }));
 
-export const toggled = (chosen: readonly string[], id: string) =>
-  chosen.includes(id) ? chosen.filter((one) => one !== id) : [...chosen, id];
+// Los roles que tienen algún permiso del Superadministrador que quien mira no tiene: se ven sin poder
+// tocarse (Zócalo 02 · R7.14). Mientras no llegaron los roles, ninguno: el servidor igual lo rechaza.
+export function closedRoles(
+  roleRows: readonly RoleRow[] | undefined,
+  has: (id: PermissionId) => boolean,
+): ReadonlySet<string> {
+  const missing = catalog.permissions.filter((one) => one.superadmin && !has(one.id));
+  const closes = (role: RoleRow) => missing.some((one) => role.permissions.includes(one.id));
+  return new Set((roleRows ?? []).filter(closes).map((role) => role.id));
+}
+
+// Tildar o destildar uno; uno cerrado queda como está.
+export const toggled = (
+  chosen: readonly string[],
+  id: string,
+  locked: ReadonlySet<string> = new Set(),
+) => {
+  if (locked.has(id)) return [...chosen];
+  return chosen.includes(id) ? chosen.filter((one) => one !== id) : [...chosen, id];
+};
 
 // Cada permiso, si lo va a tener y de qué roles le viene; mientras no llegaron los roles, ninguno.
 export function abilitiesOf(roleRows: readonly RoleRow[] | undefined, chosen: readonly string[]) {

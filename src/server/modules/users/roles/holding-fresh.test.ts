@@ -1,5 +1,8 @@
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRolesKit, type RolesKit } from '../../../testing/users/roles-kit.ts';
+
+const superadminOnly = catalog.permissions.filter((one) => one.superadmin).map((one) => one.id);
 
 describe('guardar un rol con sus personas, en un servidor recién instalado', () => {
   let kit: RolesKit;
@@ -43,7 +46,8 @@ describe('guardar un rol con sus personas, en un servidor recién instalado', ()
     const system = await kit.systemRole();
     // Que el primero administre solo por ese rol: tiene también el Administrador (users.md § 25.2).
     expect((await kit.setRoles(kit.adminId, [system])).status).toBe(200);
-    const others = ['offline.work', 'roles.manage', 'users.cut', 'users.view'];
+    // Lo suyo no se le saca (Zócalo 02 · R7.15).
+    const others = ['offline.work', 'roles.manage', 'users.cut', 'users.view', ...superadminOnly];
     expect((await save(system, { permissions: others }, boss.device)).status).toBe(200);
     const reply = await save(managing, { name: 'Renombrado', take: [nico.id] }, boss.device);
     expect(reply.body).toEqual({ error: 'last-administrator' });

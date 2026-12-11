@@ -19,6 +19,8 @@ export type User = {
   rolesChangedAt: Date | null;
   // Los ids de sus roles (R3.1).
   roleIds: string[];
+  // Es el único Superadministrador activo que ya entró (Zócalo 02 · R7.11): solo lo trae la lista.
+  soleSuperadmin?: boolean;
 };
 
 export const normalizeEmail = (email: string): string => email.trim().toLowerCase();

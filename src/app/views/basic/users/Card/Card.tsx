@@ -116,6 +116,7 @@ function Middle({ person, card }: { person: PersonRow; card: CardLines }) {
 function Foot({ person, foot }: { person: PersonRow; foot: CardLines['foot'] }) {
   const users = useUsersContext();
   const keys = useShortcutHints('users');
+  if (foot === 'sole-superadmin') return <Note>{t.soleSuperadminNote}</Note>;
   if (foot === 'self') return <Note>{t.selfNote}</Note>;
   if (foot === 'activate')
     return (

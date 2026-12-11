@@ -45,6 +45,7 @@ export const person = (
   phones: 0,
   roleIds: [adminRole],
   outranks: false,
+  soleSuperadmin: false,
   ...fields,
 });
 

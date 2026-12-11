@@ -340,12 +340,27 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   `role.permissions-added` dice «Le sumó al rol Administrador los permisos nuevos», y ahora los recibe
   también el Superadministrador; y en Usuarios, `system-role` dice «El Administrador no se borra», y ahora
   no se borra ninguno de los tres fijos. Los catálogos son de E1a.23 (`src/shared/audit-log/`) y de las
-  pantallas de Usuarios (E1a.30, E1a.39).
+  pantallas de Usuarios (E1a.30, E1a.39). E1a.30 ya cambió `system-role`, en Quién hizo qué y en Usuarios;
+  falta `role.permissions-added`.
 - [ ] T184 [agente] Los botones de la pantalla en la cabecera de la 1.5 (frame.md § 7.2): `Header/` ya
   recibe `actions` y `dots`, pero `Frame/` no se los pasa y ningún diseño dice cómo una pantalla le da al
   marco sus botones y lo que va a su «…» (la arquitectura muestra un `<Screen title actions>` que no
   existe). Hay que fijarlo en frame.md antes de la primera pantalla de la 1.5 que los ponga arriba (hoy
   Quién hizo qué dibuja «Actualizar solo» en su cuerpo). Lo dejó anotado E1a.35.
+- [ ] T185 [agente] El único Superadministrador activo y sus propias sesiones (Zócalo 02 · R7.11, «tampoco él
+  mismo»): la aplicación ya no muestra cerrar sus sesiones ni quitar su celular en Usuarios, pero el servidor
+  (`sign-in/access/users-routes.ts`) solo lo rechaza a quien tiene menos (`outranked`); que lo rechace
+  también cuando lo pide él mismo, con su texto, y su prueba. Quedó fuera de E1a.30, que no toca `sign-in`.
+- [ ] T186 [carlos] Lo cerrado en otro rol: Zócalo 02 · R7.14 deja que quien tiene un permiso del
+  Superadministrador se lo sume a otro rol (E1a.30 lo controla así), pero el arranque de los roles (users.md
+  § 25.3, paso 4) se lo saca a todo rol que no sea el Superadministrador en el arranque siguiente. Decidir
+  cuál manda: que solo lo tenga el rol Superadministrador (y la pantalla del rol no lo ofrece en otro), o
+  que el arranque deje de sacarlo.
+- [ ] T187 [agente] La pantalla de un rol y lo cerrado (02 · E96; Zócalo 02 · R7.14, R7.15), con E1a.39: en el
+  rol Superadministrador, sus permisos propios tildados y sin poder destildarse; para quien no los tiene, esas
+  casillas sin poder tocarse, con el porqué en «?», también en el selector de roles. El servidor ya lo
+  rechaza (`superadmin-permissions`, `forbidden`) y el selector ya apaga los roles cerrados (E1a.30); a
+  `RoleRow` le falta decir cuál es el Superadministrador (su clave), que hoy no viaja.
 
 ## Separar Zócalo (etapa 2c)
 

@@ -1,16 +1,18 @@
-// Lo que se hace con los roles (02 · R7, R1.3, R3.8; diseño de 02, §§ 18 y 19): crearlos, cambiarlos,
-// borrarlos y darle roles a una persona. Todo corre bajo el bloqueo de lock.ts, con «Administrar
-// roles». Dar algo sin haber confirmado quién es (R3.8) se deshace. Cada cambio deja en la
+// Lo que se hace con los roles (02 · R7, R1.3, R3.8; diseño de 02, §§ 18, 19 y 25.5): crearlos,
+// cambiarlos, borrarlos y darle roles a una persona. Todo corre bajo el bloqueo de lock.ts, con
+// «Administrar roles». Dar algo sin haber confirmado quién es (R3.8), o lo cerrado sin tenerlo
+// (Zócalo 02 · R7.14), se deshace; el Superadministrador no pierde lo suyo (R7.15). Cada cambio deja en la
 // auditoría lo de antes y lo de después, con nombres e id, así se lee aunque el rol se renombre o se
 // borre.
 import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { maxRoleDescription, maxRoleName, maxRoles } from '@ferrebress/shared/contracts/roles';
 import { newId } from '../../../platform/ids.ts';
 import type { Platform } from '../../../platform/modules.ts';
+import { refuseClosed, refuseClosedRoles } from './closed.ts';
 import type { Role } from './data.ts';
 import { type By, type Holders, setHolders } from './holding.ts';
 import { type AuditFields, type Data, type Done, refuse, underLock } from './lock.ts';
-import { cleanRoleText, gives } from './rules.ts';
+import { cleanRoleText, gives, losesOwn } from './rules.ts';
 
 const clean = (fields: Pick<RoleFields, 'name' | 'description'>) => ({
   ...(fields.name !== undefined && {
@@ -65,6 +67,7 @@ const createRole =
     if (!confirmed) refuse('confirm-first');
     if ((await data.roles()).length >= maxRoles) refuse('too-many-roles');
     const permissions = catalog.withIncluded(fields.permissions as never);
+    await refuseClosed(data, by.userId, permissions);
     const { name, description } = clean(fields);
     const role =
       (await data.insertRole({
@@ -114,6 +117,7 @@ const changeRole =
     const old = (await data.roleById(id)) ?? refuse('not-found');
     const before = await permissionsOfRole(data, id);
     const permissions = withChanges(before, fields.permissions);
+    await refuseClosedChange(data, old, { before, permissions, fields, asking: by.userId });
     const changes = differs(old, before, fields, permissions);
     const role = await saved(data, old, version, changes && fields);
     if (gives(before, permissions) && !confirmed) refuse('confirm-first');
@@ -123,6 +127,23 @@ const changeRole =
     const audit = roleRecord(id, shownAs(old, before), shownAs(role, permissions));
     return { result: role, audit, affects: 'all', people };
   };
+
+type Change = {
+  before: string[];
+  permissions: string[];
+  fields: Holders;
+  asking: string;
+};
+
+// Zócalo 02 · R7.15: al Superadministrador no se le destilda lo suyo. R7.14: lo cerrado que se le suma
+// al rol, o el rol que lo tiene dado a alguien, pide tenerlo.
+async function refuseClosedChange(data: Data, old: Role, change: Change) {
+  const { before, permissions, fields, asking } = change;
+  if (old.system && losesOwn(permissions) && old.id === (await data.systemRoleId()))
+    refuse('superadmin-permissions');
+  const added = permissions.filter((id) => !before.includes(id));
+  await refuseClosed(data, asking, fields.give?.length ? permissions : added);
+}
 
 // Los permisos que va a tener: los pedidos con lo que incluyen, o los de antes.
 const withChanges = (before: string[], asked: string[] | undefined) =>
@@ -152,6 +173,11 @@ const setRolesOf =
     const nameOf = (roleId: string) => names.get(roleId) as string;
     if (!roleIds.every((roleId) => names.has(roleId))) refuse('bad-request');
     const before = await data.roleIdsOf(userId);
+    await refuseClosedRoles(
+      data,
+      asking,
+      roleIds.filter((roleId) => !before.includes(roleId)),
+    );
     const permissionsBefore = await data.permissionsOf(userId, false);
     const by = { userId: asking, at: platform.clock.now() };
     if (!(await data.setUserRoles(userId, version, roleIds, by)))

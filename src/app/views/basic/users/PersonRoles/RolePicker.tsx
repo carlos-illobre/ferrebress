@@ -1,10 +1,11 @@
 // Elegir los roles de una persona (R7.5; maqueta users-person-roles, variante 1): cada rol con su
 // descripción, tildado si lo tiene, y su número, que lo tilda con el teclado si el cursor está en
-// la lista. Lo usan autorizar y la tarjeta. No guarda nada: avisa el conjunto nuevo.
+// la lista. Lo usan autorizar y la tarjeta. No guarda nada: avisa el conjunto nuevo. Uno cerrado se ve
+// sin poder tocarse (Zócalo 02 · R7.14).
 import { Icon } from '../../ui/icon/Icon.tsx';
 import './RolePicker.css';
 
-type Pick = { id: string; name: string; description: string | null; on: boolean };
+type Pick = { id: string; name: string; description: string | null; on: boolean; locked: boolean };
 
 export function RolePicker({
   picks,
@@ -25,6 +26,7 @@ export function RolePicker({
           <input
             type="checkbox"
             checked={role.on}
+            disabled={role.locked}
             {...(index < 9 && { 'data-key': String(index + 1) })}
             onChange={() => toggle(role.id)}
           />

@@ -8,7 +8,12 @@ import type { Publish } from '../../../platform/events.ts';
 import type { RecordFields } from '../../../platform/guards.ts';
 import type { Platform } from '../../../platform/modules.ts';
 import { type RolesTables, rolesData } from './data.ts';
-import { type Administration, administrationProblem } from './rules.ts';
+import {
+  type Administration,
+  administrationProblem,
+  lostByAsking,
+  superadminPermissions,
+} from './rules.ts';
 
 export type Refused =
   | 'not-found'
@@ -23,6 +28,8 @@ export type Refused =
   | 'person-missing'
   | 'self'
   | 'last-administrator'
+  | 'last-superadmin'
+  | 'superadmin-permissions'
   | 'confirm-first'
   | 'forbidden';
 
@@ -67,13 +74,18 @@ export type LockOutcome<T> =
   | { result: T; audit?: AuditFields; people: PersonChange[] }
   | { refused: Refused; detail: RefusalDetail };
 
-// R1.3 después del cambio: si quien lo hace se sacó lo suyo, dice qué permiso (diseño de 02, § 18).
+// R1.3 y Zócalo 02 · R7.15 después del cambio: si quien lo hace se sacó lo suyo, dice qué permiso
+// (diseño de 02, § 18); si fue el rol Superadministrador, el primero de los suyos.
 async function checkAdministration(data: Data, before: Administration, asking: string) {
   const after = await data.administration(asking);
   const problem = administrationProblem(before, after);
-  const lostRoles = before.askingManagesRoles && !after.askingManagesRoles;
-  if (problem === 'self')
-    refuse('self', { permission: lostRoles ? 'roles.manage' : 'users.manage' });
+  const lost = (what: Parameters<typeof lostByAsking>[2]) => lostByAsking(before, after, what);
+  const permission = lost('askingManagesRoles')
+    ? 'roles.manage'
+    : lost('askingManages')
+      ? 'users.manage'
+      : superadminPermissions[0];
+  if (problem === 'self') refuse('self', { ...(permission && { permission }) });
   if (problem) refuse(problem);
 }
 

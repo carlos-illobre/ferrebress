@@ -52,10 +52,12 @@ describe('las consultas de cada ruta de Usuarios', () => {
     // Las escrituras con aviso abren una transacción: el comienzo y la confirmación cuentan.
     // La lista, el correo, la baja, el alta y borrar suman la de R7.11: los permisos de las personas.
     // El alta avisa que cambiaron sus permisos, en una transacción (comienzo y confirmación). La baja
-    // busca además los vínculos de la persona para terminarlos (03 · R2.3).
+    // busca además los vínculos de la persona para terminarlos (03 · R2.3). Autorizar corre bajo el
+    // bloqueo de § 19 (comienzo, bloqueo y conteo, conteo y confirmación) y mira lo cerrado (users.md
+    // § 25.5): los permisos de los roles y, como da el Superadministrador, los de quien lo pide.
     expect(counts).toEqual({
       list: 5,
-      authorize: 1,
+      authorize: 7,
       rename: 3,
       email: 2,
       deactivate: 9,
@@ -103,12 +105,13 @@ describe('las consultas de cada ruta de Usuarios', () => {
     counts.remove = await count(`/api/roles/${created}/delete`, { version: 2 });
     counts.holders = await count('/api/permissions/roles.manage/holders');
     // Bajo el bloqueo de § 19: el comienzo, el bloqueo con el primer conteo, el segundo conteo y la
-    // confirmación, más lo propio de cada cambio.
+    // confirmación, más lo propio de cada cambio. Dar roles a una persona lee además sus permisos, por
+    // lo cerrado (users.md § 25.5).
     expect(counts).toEqual({
       list: 2,
       create: 8,
       change: 11,
-      setRoles: 12,
+      setRoles: 13,
       remove: 7,
       holders: 4,
     });

@@ -14,9 +14,11 @@ export function useMay() {
     manage: has('users.manage'),
     // Cambiar el correo, dar de baja y de alta: no sobre quien tiene más.
     manageOver: (target: PersonRow) => has('users.manage') && over(target),
-    cutOver: (target: PersonRow) => has('users.cut') && over(target),
+    // Al único Superadministrador activo nadie le corta sesiones ni celulares (Zócalo 02 · R7.11).
+    cutOver: (target: PersonRow) => has('users.cut') && over(target) && !target.soleSuperadmin,
     cut: has('users.cut'),
     roles: has('roles.manage'),
     audit: has('audit-log.view'),
+    has,
   };
 }

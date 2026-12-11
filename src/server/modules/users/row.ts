@@ -1,5 +1,5 @@
-// Una persona como la muestra la lista de Usuarios (02 · R3.1; diseño de 02, §§ 4 y 18), para quien
-// mira: si es la propia y si tiene más permisos que quien mira. Sus sesiones y celulares, solo si
+// Una persona como la muestra la lista de Usuarios (02 · R3.1; diseño de 02, §§ 4, 18 y 25.5), para
+// quien mira: si es la propia, si tiene más permisos que quien mira y si es el único Superadministrador. Sus sesiones y celulares, solo si
 // vienen (con «Cortar sesiones y huellas», 02 · R9.2).
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
 import { displayName, neverSignedIn, type User } from './rules.ts';
@@ -28,5 +28,6 @@ export function rowOf(
     ...counts,
     roleIds: user.roleIds,
     outranks,
+    soleSuperadmin: user.soleSuperadmin === true,
   };
 }

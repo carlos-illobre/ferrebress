@@ -918,10 +918,19 @@ Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en
   `superadmin`; si queda en cero (dar de baja a la última, sacárselo, borrarla), `409
   last-superadmin`; sacárselo a sí mismo, `self`.
 - **Nadie actúa sobre quien tiene más** (R7.11, § 18) ya cubre al Superadministrador: tiene permisos que
-  nadie más tiene. **Al único Superadministrador activo**, en su propia tarjeta, los botones que no
-  aparecen (sacarse el rol, darse de baja) los reemplaza una línea con `soleSuperadminNote` (02 · R7.4).
-  La lista de Usuarios trae, de cada persona, `soleSuperadmin` (un booleano, en la misma consulta del
-  conteo).
+  nadie más tiene. **Al único Superadministrador activo**, en su tarjeta, la abra quien la abra (02 ·
+  E95), el pie (darse de baja o darlo de baja) es una línea con `soleSuperadminNote` (02 · R7.4), y
+  cerrar sus sesiones y quitarle el celular no aparecen. La lista de Usuarios trae, de cada persona,
+  `soleSuperadmin` (un booleano, en la misma consulta de la lista; como `outranks`, la respuesta de un
+  cambio no lo trae y la aplicación conserva el de la lista).
+- **Cómo está hecho:** el control vive en `roles/closed.ts` (`refuseClosed`, `refuseClosedRoles`), con
+  las reglas puras en `roles/rules.ts` (`closedMissing`, `losesOwn`). **Autorizar corre bajo el mismo
+  bloqueo** que los cambios de roles: lee los permisos de los roles que da y, si dan lo cerrado, los de
+  quien lo pide. Dar roles a una persona mira los roles que recibe antes de guardar, así quien se da el
+  rol a sí mismo no cuenta con lo que recibe. El rechazo `self` por sacarse el rol Superadministrador
+  dice como `permission` el primero de sus permisos propios. En la aplicación, el selector de roles (la
+  tarjeta y autorizar) apaga los roles cerrados para quien mira con los roles de la pestaña Roles
+  (`closedRoles`), y la tarjeta usa `soleSuperadmin`.
 - **Los errores nuevos,** con su texto: `last-superadmin`, `superadmin-permissions`.
 
 ### 25.6. «Sin permiso» completo, solo con «Ver las personas»

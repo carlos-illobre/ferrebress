@@ -46,12 +46,16 @@ function useList(filtersByRole: boolean) {
     setPeople(result.data.people);
     setRoles(result.data.roles);
   };
-  // Una persona como quedó después de un cambio: conserva sus cantidades y si tiene más permisos,
-  // que el cambio no trae.
+  // Una persona como quedó después de un cambio: conserva sus cantidades, si tiene más permisos y si
+  // es el único Superadministrador, que el cambio no trae.
   const put = (row: PersonRow) =>
     setPeople((all = []) =>
       all.some((one) => one.id === row.id)
-        ? all.map((one) => (one.id === row.id ? { ...one, ...row, outranks: one.outranks } : one))
+        ? all.map((one) =>
+            one.id === row.id
+              ? { ...one, ...row, outranks: one.outranks, soleSuperadmin: one.soleSuperadmin }
+              : one,
+          )
         : [...all, row],
     );
   const drop = (id: string) => setPeople((all = []) => all.filter((one) => one.id !== id));

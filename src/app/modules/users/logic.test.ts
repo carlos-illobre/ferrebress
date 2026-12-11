@@ -19,6 +19,7 @@ const person = (fields: Partial<PersonRow>): PersonRow => ({
   phones: 0,
   roleIds: [],
   outranks: false,
+  soleSuperadmin: false,
   ...fields,
 });
 

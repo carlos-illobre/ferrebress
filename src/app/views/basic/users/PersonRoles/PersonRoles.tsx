@@ -106,6 +106,7 @@ function RoleSwitches({ roles }: { roles: Roles }) {
             class="role-switch"
             aria-checked={role.on}
             aria-label={role.name}
+            disabled={role.locked}
             onClick={() => roles.toggle(role.id)}
           />
         </div>

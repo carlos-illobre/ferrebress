@@ -1,6 +1,7 @@
 // Los textos de Usuarios (maquetas aprobadas de 02, users-a/final). Largos en la computadora, que
 // explican; cortos en el celular (00 · R3). Los del servidor no llegan a la pantalla: cada error
 // tiene su texto acá.
+import { soleSuperadminNote } from '@ferrebress/shared/assembly/roles';
 import type { Words } from '../../platform/view/words.ts';
 
 const words = (long: string, short: string): Words => ({ long, short });
@@ -94,6 +95,8 @@ export const cardTexts = {
   linked: (date: string) => `Vinculado el ${date}`,
   usedPhone: (since: string | undefined) => (since ? `Usado ${since}` : 'Todavía no se usó'),
   selfNote: 'No te podés dar de baja vos: lo tiene que hacer otro Administrador.',
+  // El único Superadministrador activo (02 · R7.4; Zócalo 02 · R7.11): lo pone la ferretería.
+  soleSuperadminNote,
   activate: 'Dar de alta',
   deactivate: 'Dar de baja',
   delete: 'Borrar el alta',
@@ -119,12 +122,15 @@ export const refusalTexts: Record<string, string> = {
   self: 'Eso te lo tiene que hacer otra persona: no te podés sacar lo que te deja administrar.',
   'last-administrator':
     'No puede quedar nadie que administre: hace falta alguien más, que ya haya entrado, con ese permiso.',
+  'last-superadmin':
+    'Siempre tiene que quedar alguien con el rol Superadministrador: primero dáselo a otra persona que ya haya entrado.',
+  'superadmin-permissions': 'El Superadministrador conserva siempre sus permisos propios.',
   'no-roles': 'Elegí al menos un rol. Para que no pueda nada, dala de baja.',
   outranked: 'Tiene permisos que vos no tenés: eso lo tiene que hacer alguien con más permisos.',
   forbidden: 'No tenés permiso para eso.',
   'role-name-taken': 'Ya hay un rol con ese nombre (sin importar mayúsculas).',
   'role-in-use': 'Alguien tiene ese rol: primero sacáselo a esas personas.',
-  'system-role': 'El Administrador no se borra.',
+  'system-role': 'Los roles fijos (Superadministrador, Administrador y Vendedor) no se borran.',
   'role-no-name': 'Ponele un nombre.',
   'too-many-roles': 'Ya hay 100 roles: borrá alguno que no se use antes de crear otro.',
   changed: 'Alguien la cambió recién: ahora se ve como quedó. Revisala y probá de nuevo.',

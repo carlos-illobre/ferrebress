@@ -52,6 +52,9 @@ export type PersonRow = {
   // Tiene algún permiso que quien mira no tiene (R7.11): sus botones no aparecen. Lo trae la lista;
   // la respuesta de un cambio dice `false` y la aplicación conserva el de la lista.
   outranks: boolean;
+  // Es el único Superadministrador activo que ya entró (Zócalo 02 · R7.11, R7.15): nadie la da de baja
+  // ni le corta sesiones o celulares, y su tarjeta dice por qué. Como `outranks`, lo trae la lista.
+  soleSuperadmin: boolean;
 };
 
 // `roles`: los nombres para las pastillas y el filtro por rol (R3.1), una sola vez.

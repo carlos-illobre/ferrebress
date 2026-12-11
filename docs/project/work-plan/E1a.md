@@ -54,7 +54,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.27 | Los atajos elegidos, en la aplicación | 4 | E1a.05, E1a.17, E1a.18 | Hecho | medio |
 | E1a.28 | La historia de un dato y «lo que había» | 4 | E1a.19 | Hecho | medio |
 | E1a.29 | Quién hizo qué y la cinta en la 1.5 | 4 | E1a.08 a E1a.10, E1a.19 | Hecho | medio |
-| E1a.30 | Lo cerrado y el Superadministrador | 5 | E1a.21 | En curso | alto |
+| E1a.30 | Lo cerrado y el Superadministrador | 5 | E1a.21 | Hecho | alto |
 | E1a.31 | El armado del servidor | 5 | E1a.18, E1a.21, E1a.22, E1a.24 | En curso | alto |
 | E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | En curso | medio |
 | E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | Hecho | medio |
@@ -930,9 +930,12 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Leer:**
   1. `docs/chapters/02-users/rules.md` R7.4 y los escenarios «El Superadministrador»; Zócalo 02 · R7.11,
      R7.14 y R7.15.
-  2. `users.md` § 25.5 y § 25.8.
+  2. `users.md` § 19, § 25.5 y § 25.8; los escenarios 02 · E95 y E96 y Zócalo 02 · E68, E72 a E75, E92 y
+     E93.
   3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
-  4. Reutiliza: `src/server/modules/users/roles/rules.ts`, `lock.ts` y `holding.ts` (el conteo de § 19).
+  4. Reutiliza: `src/server/modules/users/roles/rules.ts`, `lock.ts` y `holding.ts` (el conteo de § 19);
+     `users/people.ts` (autorizar y la baja), y en la aplicación `modules/users/logic.ts` (`footOf`),
+     `may.ts` y `role-picks.ts`.
 - **Entrega:** un permiso de Superadministrador solo lo da quien lo tiene; el Superadministrador no se
   borra, no pierde lo suyo y siempre lo tiene alguien activo; el único ve en su tarjeta por qué no puede
   sacarse el rol.

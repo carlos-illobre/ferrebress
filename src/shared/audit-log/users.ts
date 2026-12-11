@@ -1,10 +1,12 @@
-// Los tipos de acción de Usuarios (capítulo 02, etapa a) en Quién hizo qué.
+// Los tipos de acción de Usuarios (capítulo 02) en Quién hizo qué, y por qué no se hizo un cambio.
 import { type Entry, listOf, text, whom } from './kinds.ts';
 
 // Por qué no se hizo un cambio; los demás módulos que piden confirmar usan el mismo texto.
 export const refusals: Record<string, string> = {
   self: 'no se puede sobre uno mismo',
   'last-administrator': 'es la última persona que administra',
+  'last-superadmin': 'es la última persona con el rol Superadministrador',
+  'superadmin-permissions': 'el Superadministrador conserva siempre sus permisos propios',
   changed: 'otra persona lo cambió antes',
   'confirm-first': 'faltaba confirmar con Google o la huella',
   outranked: 'esa persona tiene permisos que no tiene quien lo pidió',
@@ -15,7 +17,7 @@ export const refusals: Record<string, string> = {
   'no-roles': 'le faltaba algún rol',
   'role-name-taken': 'ya hay un rol con ese nombre',
   'role-in-use': 'alguien tiene ese rol',
-  'system-role': 'el rol Administrador no se borra',
+  'system-role': 'un rol fijo no se borra',
   'too-many-roles': 'ya hay demasiados roles',
   'person-inactive': 'esa persona está dada de baja',
   'person-missing': 'esa persona no existe',

@@ -9,7 +9,8 @@ import { newId } from '../../platform/ids.ts';
 import type { Platform } from '../../platform/modules.ts';
 import { personChanges } from './audit.ts';
 import { type UsersTables, usersData } from './data.ts';
-import { type Refused, refuse, underLock } from './roles/lock.ts';
+import { refuseClosedRoles } from './roles/closed.ts';
+import { type RefusalDetail, type Refused, refuse, underLock } from './roles/lock.ts';
 import { cleanName, normalizeEmail, type User } from './rules.ts';
 
 // Por qué un cambio no se guardó: otra persona lo cambió antes (`changed`), ya entró, es la propia, o
@@ -17,10 +18,10 @@ import { cleanName, normalizeEmail, type User } from './rules.ts';
 export type Refusal = Refused | 'already-entered' | 'email-taken';
 
 // `unchanged`: ya estaba así (dada de alta o de baja); se contesta cómo está, sin anotar nada.
-// `audit`: lo que se suma a su línea de la auditoría.
+// `audit`: lo que se suma a su línea de la auditoría. `detail`: el permiso que faltaba.
 export type Outcome =
   | { user: User; unchanged?: true; audit?: Pick<RecordFields, 'changes' | 'data'> }
-  | { refused: Refusal; user?: User };
+  | { refused: Refusal; user?: User; detail?: RefusalDetail };
 
 // Lo que no se tocó: o no existe, o cambió (y se devuelve como está), o con la misma versión no
 // hacía falta (`same`: ya estaba dada de baja o de alta) o ya entró.
@@ -76,7 +77,8 @@ export function createPeople(platform: Platform) {
 }
 
 // Autorizar con sus roles (R3.3), en una sola sentencia: el correo repetido no guarda nada, y un rol
-// que no existe tampoco.
+// que no existe tampoco. Corre bajo el bloqueo de lock.ts, porque dar un rol que tiene lo cerrado pide
+// tenerlo, contra la base (Zócalo 02 · R7.14).
 async function authorize(
   platform: Platform,
   asking: string,
@@ -88,16 +90,28 @@ async function authorize(
     name: cleanName(given.name),
     authorizedBy: asking,
   };
+  const outcome = await underLock(platform, asking, 'roles.manage', async (data, trx) => {
+    await refuseClosedRoles(data, asking, given.roles);
+    const inserted = await insertWithRoles(trx as Kysely<UsersTables>, user, given.roles);
+    return { result: inserted ?? null, affects: [] };
+  });
+  if ('refused' in outcome) return { refused: outcome.refused, detail: outcome.detail };
+  if (!outcome.result) return { refused: 'email-taken' };
+  const { roleNames, ...saved } = outcome.result;
+  return { user: { ...saved, roleIds: given.roles }, audit: { data: { roles: roleNames } } };
+}
+
+// Un rol que no existe frena la sentencia entera (la clave foránea): es un pedido mal hecho.
+async function insertWithRoles(db: Kysely<UsersTables>, user: NewUser, roles: string[]) {
   try {
-    const inserted = await usersData(platform.db as Kysely<UsersTables>).insert(user, given.roles);
-    if (!inserted) return { refused: 'email-taken' };
-    const { roleNames, ...saved } = inserted;
-    return { user: { ...saved, roleIds: given.roles }, audit: { data: { roles: roleNames } } };
+    return await usersData(db).insert(user, roles);
   } catch (error) {
-    if ((error as { code?: string }).code === '23503') return { refused: 'bad-request' };
+    if ((error as { code?: string }).code === '23503') refuse('bad-request');
     throw error;
   }
 }
+
+type NewUser = Parameters<ReturnType<typeof usersData>['insert']>[0];
 
 // R1.3: nunca la propia, y nunca dejar sin quien administre: corre bajo el bloqueo de quien
 // administra (diseño de 02, § 19), con «Administrar personas». Lo de después de confirmar (sign-in

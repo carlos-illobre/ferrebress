@@ -64,15 +64,17 @@ export function counts(people: PersonRow[]) {
   };
 }
 
-// Qué va al pie de la tarjeta (R4, R7.11): la nota de la propia; dar de alta a quien está de baja,
-// borrar el alta de quien nunca entró o dar de baja, con «Administrar personas» y no sobre quien
-// tiene más. Nada, si no puede.
-export type Foot = 'self' | 'activate' | 'delete' | 'deactivate' | undefined;
+// Qué va al pie de la tarjeta (R4, R7.11): el aviso del único Superadministrador activo, que nadie da
+// de baja (Zócalo 02 · R7.11); la nota de la propia; dar de alta a quien está de baja, borrar el alta
+// de quien nunca entró o dar de baja, con «Administrar personas» y no sobre quien tiene más. Nada, si
+// no puede.
+export type Foot = 'sole-superadmin' | 'self' | 'activate' | 'delete' | 'deactivate' | undefined;
 
 export function footOf(
   person: PersonRow,
   may: { manageOver: (person: PersonRow) => boolean },
 ): Foot {
+  if (person.soleSuperadmin) return 'sole-superadmin';
   if (person.self) return 'self';
   if (!may.manageOver(person)) return undefined;
   if (!person.active) return 'activate';

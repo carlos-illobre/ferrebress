@@ -28,6 +28,20 @@ const columns = [
   ),
 ] as const;
 
+// Ya entró (R1.3): tiene la cuenta de Google atada o una entrada anotada.
+const signedIn = (table: string) =>
+  sql`(${sql.ref(`${table}.google_subject`)} is not null or ${sql.ref(`${table}.last_sign_in_at`)} is not null)`;
+
+// Es el único Superadministrador activo que ya entró (Zócalo 02 · R7.11, R7.15), en la misma consulta
+// de la lista: la cuenta de todos se calcula una vez.
+const soleSuperadmin = sql<boolean>`users.active and ${signedIn('users')}
+  and exists (select 1 from users.user_roles ur join users.roles r on r.id = ur.role_id
+    where ur.user_id = users.id and r.key = 'superadmin')
+  and (select count(distinct o.id) from users.users o
+    join users.user_roles ur on ur.user_id = o.id
+    join users.roles r on r.id = ur.role_id
+    where r.key = 'superadmin' and o.active and ${signedIn('o')}) = 1`.as('soleSuperadmin');
+
 type Db = Kysely<UsersTables>;
 // Quién tiene cada rol, que crea la migración de los roles: para autorizar con sus roles.
 type WithRoles = Pick<DB, 'users.users' | 'users.user_roles'>;
@@ -39,7 +53,8 @@ function finding(db: Db) {
     findById: (id: string): Promise<User | undefined> =>
       users().where('id', '=', id).executeTakeFirst(),
 
-    findAll: (): Promise<User[]> => users().execute(),
+    // La lista de Usuarios, con quién es el único Superadministrador.
+    findAll: (): Promise<User[]> => users().select(soleSuperadmin).execute(),
 
     findByIds: (ids: string[]): Promise<User[]> =>
       ids.length === 0 ? Promise.resolve([]) : users().where('id', 'in', ids).execute(),

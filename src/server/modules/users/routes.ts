@@ -103,7 +103,7 @@ function answer(route: Route, c: Context, outcome: Outcome, type: string) {
     return c.json<PersonResponse>({ person: rowOf(outcome.user, asking) });
   }
   const person = outcome.user ? { person: rowOf(outcome.user, asking) } : {};
-  return rejected(route, c, outcome.refused, person);
+  return rejected(route, c, outcome.refused, { ...outcome.detail, ...person });
 }
 
 // El correo, como autorizar, pide confirmar (R3.8) y no se le cambia a quien tiene más (R7.11).

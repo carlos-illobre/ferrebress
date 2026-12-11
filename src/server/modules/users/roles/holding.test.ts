@@ -1,6 +1,9 @@
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRolesKit, type RolesKit } from '../../../testing/users/roles-kit.ts';
+
+const superadminOnly = catalog.permissions.filter((one) => one.superadmin).map((one) => one.id);
 
 describe('guardar un rol con sus personas, todo junto (02 · R7.13)', () => {
   let kit: RolesKit;
@@ -207,7 +210,7 @@ describe('guardar un rol con sus personas, todo junto (02 · R7.13)', () => {
     const { version } = await roleOf(system);
     await kit.admin.request(`/api/roles/${system}`, {
       version,
-      permissions: ['roles.manage', 'users.view', 'users.cut', 'offline.work'],
+      permissions: ['roles.manage', 'users.view', 'users.cut', 'offline.work', ...superadminOnly],
     });
     expect((await save(people, { take: [kit.adminId] })).body).toEqual({
       error: 'self',
