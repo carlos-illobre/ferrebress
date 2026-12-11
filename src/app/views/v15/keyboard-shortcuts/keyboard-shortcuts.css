@@ -43,6 +43,10 @@
 .ks-top .search-box input {
   font-size: 15px;
 }
+/* La maqueta no tiene la cruz del navegador para borrar. */
+.ks-top .search-box input::-webkit-search-cancel-button {
+  appearance: none;
+}
 .ks-list {
   display: grid;
   gap: 14px;
@@ -176,14 +180,4 @@
   .ks-pick {
     padding: 6px 0;
   }
-}
-/* «Cambiarlas de lugar», el botón lleno de la maqueta (`.btn-dark`). */
-.ks-msg .btn-secondary {
-  background: var(--pine);
-  border-color: var(--pine);
-  color: var(--on-pine);
-  box-shadow: var(--shadow-2);
-}
-.ks-msg .btn-secondary:hover {
-  background: var(--pine-2);
 }

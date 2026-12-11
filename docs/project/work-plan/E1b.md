@@ -40,7 +40,7 @@ tareas 3, 7 y 8) están en E1a; Anomalías (`anomalies` tareas 1 a 7, sin la fun
 | E1b.15 | La fachada de las listas y el lugar del proveedor | 3 | E1b.10 | Libre | medio |
 | E1b.16 | Productos en la 1.5 | 2 | E1b.01, E1b.03; E1a.08, E1a.09, E1a.25 | Libre | medio |
 | E1b.17 | La ficha del producto en la 1.5 | 3 | E1b.03, E1b.09, E1b.16 | Libre | medio |
-| E1b.18 | Configuración en la 1.5 | 4 | E1b.06, E1b.14; E1a.17, E1a.25 | Libre | medio |
+| E1b.18 | Configuración en la 1.5 | 4 | E1b.06, E1b.14; E1a.17, E1a.25, E1a.40 | Libre | medio |
 | E1b.19 | Listas y subir una lista en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.08, E1a.09, E1a.25 | Libre | medio |
 | E1b.20 | Ver qué cambia y aplicar, en la 1.5 | 4 | E1b.10, E1b.11, E1b.15 | Libre | medio |
 | E1b.21 | El proveedor, Archivos de listas y Lectores en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.32 | Libre | medio |
@@ -507,7 +507,9 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
      `ui/search-top/`, `ui/stat-pill/`, `ui/amount/`, `ui/dots/`, `ui/split/`; `useImage`; `useSeen`
      (`platform/view/page.ts`).
 - **Entrega:** Catálogo → Productos con la cara nueva: la búsqueda grande con «Escanear», cada renglón con
-  el precio y las marcas, los filtros y las miniaturas.
+  el precio y las marcas, los filtros y las miniaturas. En el mapa de atajos de Configuración, «Los
+  márgenes rápidos» se ve como en la maqueta `desktop/keyboard-shortcuts/`: «Alt + 1 a 5» y, debajo,
+  «Una fila: cuenta como una sola» (el renglón lo dibuja la vista de E1a.40 con el `detail` de la lista).
 - **Terminado cuando:** los escenarios de la lista de `catalog-app.md` § 9 (E29, E30, E31, E36, E38)
   siguen en verde con los conductores nuevos; las capturas en la computadora y el celular, en claro y en
   oscuro (`tests/screens/catalog.spec.ts` con `?view=v15`); las metas de Catálogo «Buscar», «Cada
@@ -555,7 +557,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 ### E1b.18 · Configuración en la 1.5
 
 - **Diseño:** `device-settings.md` § 13.8, tareas 10 y 11; `offline.md` § 13, tarea 9.
-- **Depende de:** E1b.06 y E1b.14; de otras entregas, E1a.25 (el marco) y E1a.17 (los atajos).
+- **Depende de:** E1b.06 y E1b.14; de otras entregas, E1a.25 (el marco), E1a.17 (los atajos) y E1a.40
+  (la sección «Atajos de teclado»).
 - **Ola:** 4 (va a la vez que E1b.19 a E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -571,7 +574,10 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
      `ui/palette-pick/`, `ui/tabs/`, `ui/sheet/`; `views/v15/slots/Slot.tsx`.
 - **Entrega:** Más → Configuración con la cara nueva: la simplificada para todos («Instalar» y «Lo tuyo»,
   con el interruptor «Dispositivos · IA conectadas» cuando haya algo de «Lo tuyo») y la completa con
-  «Configuración completa»; el aviso para instalar en el celular.
+  «Configuración completa»; el aviso para instalar en el celular. La sección «Atajos de teclado» (E1a.40)
+  como en la maqueta: su renglón con «Ver y cambiar» en Configuración y, al abrirla, la cabecera de
+  `desktop/keyboard-shortcuts/` (la ruta «Configuración», el título «Atajos de teclado» y el ojo), con la
+  letra V para «Volver a como viene» de todos (un `shortcuts/` del módulo `keyboard-shortcuts`).
 - **Terminado cuando:** 04 · E76; el interruptor de «Lo tuyo» arma sus partes con las secciones
   `group: 'mine'` (con una sección de prueba); las capturas de la simplificada y la completa, de la
   sección «Trabajar sin conexión» y de los dos estados sin conexión de la entrada, en claro y en oscuro,
@@ -739,7 +745,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Entrega:** bajar el PDF de una clase, crear un enlace `/d/<token>` que vence y cortarlo, abrir el enlace
   sin sesión, la limpieza diaria, y `documents.sheet` para las planillas, probados con una clase de prueba; y
   el botón «Imprimir» del mapa de atajos (21 · R6.1), que la sección de E1a.40 deja para cuando haya
-  `documents`.
+  `documents`, en la cabecera y con la letra M, como en la maqueta `desktop/keyboard-shortcuts/`.
 - **Terminado cuando:** 10 · E162, E165, E166, E167 y E171 en verde (con la clase de prueba); 00 ·
   E104 (una planilla con un importe sensible sale completa: el ojo es de la pantalla y el servidor no lo
   conoce); el enlace de

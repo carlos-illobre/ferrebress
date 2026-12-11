@@ -9,11 +9,15 @@ import { GroupHead } from '../ui/group-head/GroupHead.tsx';
 import { Help } from '../ui/help/Help.tsx';
 import { deviceSettingsShapes } from '../ui/icon/device-settings-shapes.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
+import { peopleShapes } from '../ui/icon/people-shapes.tsx';
 import { SearchTop } from '../ui/search-top/SearchTop.tsx';
 import { Row } from './Row.tsx';
 import './keyboard-shortcuts.css';
 
-addShapes({ 'rotate-ccw': deviceSettingsShapes['rotate-ccw'] });
+addShapes({
+  'rotate-ccw': deviceSettingsShapes['rotate-ccw'],
+  'search-x': peopleShapes['search-x'],
+});
 
 export function KeyboardShortcuts() {
   const list = useKeyboardShortcuts();
@@ -41,7 +45,7 @@ export function KeyboardShortcuts() {
         )}
       </div>
       <div class="ks-list">
-        {list.empty && <Empty title={list.empty} icon="search" ok={listTexts.ok} />}
+        {list.empty && <Empty title={list.empty} icon="search-x" ok={listTexts.ok} />}
         {list.groups.map((group) => (
           <section key={group.title} class="ks-group">
             <GroupHead>{group.title}</GroupHead>

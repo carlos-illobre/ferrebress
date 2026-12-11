@@ -30,7 +30,7 @@ function Clash({ text, actions }: { text: string; actions: RowActions }) {
     <div class="ks-msg warn" role="alert">
       <Icon name="triangle-alert" size="small" />
       <span class="grow">{text}</span>
-      <Button doing={listTexts.swap} size="small" onPress={actions.swap}>
+      <Button doing={listTexts.swap} size="small" look="outline" onPress={actions.swap}>
         {listTexts.swap}
       </Button>
       <Button doing={listTexts.cancel} size="small" look="plain" onPress={actions.cancel}>

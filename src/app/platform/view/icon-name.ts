@@ -103,6 +103,7 @@ export type IconName =
   | 'scan-qr-code'
   | 'scissors'
   | 'search'
+  | 'search-x'
   | 'send'
   | 'settings'
   | 'shield'
