@@ -181,8 +181,10 @@ E17 a E21): hoy `app.dots` solo está en `app-keys.ts`. Lo que cambia con la 1.5
   { run, name } })`, donde `name` es el mismo texto del botón (de `texts/`). El nombre de la pantalla y
   la parte salen del registro del menú (frame.md § 7.1) por el prefijo de la pantalla
   (`screens: string[]` en cada pestaña, assembly.md).
-- **La capa junta los mapas** con un glob (`modules/*/shortcuts/keys.ts`, ADR-020), los resuelve con lo
-  elegido (§ 7.5) y se los pasa a `startShortcuts` como hoy.
+- **Los mapas se juntan** con un glob (`modules/*/shortcuts/keys.ts`, ADR-020) en
+  `modules/keyboard-shortcuts/defaults.ts`, con las de toda la aplicación: lo usan la capa, que los
+  resuelve con lo elegido (§ 7.5) y se los pasa a `startShortcuts` como hoy, y el manual sin haber entrado
+  (§ 7.4).
 - **Las de toda la aplicación son comandos de la pantalla `app`**, que declara el marco en
   `modules/frame/shortcuts/app.ts` (el modo y el ojo). `app.<comando>` hace el comando de ese nombre de
   la pantalla de arriba si lo tiene, así Alt + E escanea donde la pantalla ofrece «Escanear» sin que la
@@ -209,11 +211,17 @@ E17 a E21): hoy `app.dots` solo está en `app-keys.ts`. Lo que cambia con la 1.5
   la tecla de esa acción; `{{con teclas||con el mouse}}` elige un texto según haya teclado (como en la
   maqueta). La marca se resuelve en `platform/view/keys-in-text.ts` (genérico, sin negocio):
   `keysInText(text, resolve)` donde `resolve(command)` devuelve la tecla o nada.
-- **Quién llena `resolve`:** la capa de atajos, al prenderse, con las teclas de la persona (las
-  elegidas o las de arranque). Sin la capa (sin el permiso, en el celular), `resolve` no devuelve nada y
-  se usa la forma «con el mouse» (E46). **En el manual abierto sin haber entrado** (R6.2, E45), el
-  manual pide las de arranque a `keyboard-shortcuts` por su fachada (`defaultKeys()`), que no lee la
-  sesión.
+- **Quién llena `resolve`:** la capa de atajos, al prenderse y con cada cambio de lo elegido, deja en
+  `keyResolver` de la fachada las teclas de la persona (las elegidas o las de arranque), dichas como en la
+  lista («Alt + Y»; una acción «Sin tecla» dice «Sin tecla»), y lo saca al apagarse. Sin la capa (sin el
+  permiso, en el celular), `keyResolver` está vacío, `keysInText` recibe nada y usa la forma «con el
+  mouse» (E46); una marca suelta, fuera de `{{…||…}}`, no dice nada. **En el manual abierto sin haber
+  entrado** (R6.2, E45), el manual pide las de arranque a la fachada: `defaultKeys()` las baja recién
+  entonces (devuelve una promesa, así no suman al arranque) y no lee la sesión; `resolverOf(keymap)` las
+  convierte en `resolve`.
+- **«Escapa lo que inserta»:** los textos se dibujan como texto, nunca como HTML, así que no se pasan a
+  entidades; `keysInText` resuelve cada marca en una sola pasada, y lo que inserta (la tecla, que puede
+  elegir la persona) no se vuelve a leer como marca.
 - **En el capítulo del manual que explica los atajos** se ven siempre las de arranque (R6.2, excepción).
 - Lo usan el modelo de `help/` (frame.md § 7.6) y el del manual (manual.md § 12).
 
