@@ -19,6 +19,7 @@ import { keyboardShortcutsSettings } from './settings.ts';
 import { listTexts } from './texts.ts';
 
 export type { ShortcutGroup, ShortcutRow, ShortcutsScreen } from './list/types.ts';
+export { registerShortcutsSection } from './section.ts';
 export { listTexts } from './texts.ts';
 
 class ShortcutsList {

@@ -1,0 +1,189 @@
+/* Configuración → Atajos de teclado (maqueta desktop/keyboard-shortcuts, shortcuts.css): el buscador
+   arriba, un grupo por «Parte · Pantalla» en su tarjeta, y cada renglón con la acción, «Volver a como
+   viene» y la tecla grande. La tecla cambiada, violeta suave; «Sin tecla», con borde cortado; la que
+   espera, latiendo. Sin conexión, la lista en gris. */
+.ks {
+  display: grid;
+  gap: 14px;
+  max-width: 900px;
+  align-content: start;
+  padding-bottom: 16px;
+  color: var(--ink);
+  font-family: var(--font);
+}
+.ks .grow {
+  flex: 1;
+}
+.ks-off {
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius);
+  background: var(--sunken);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.ks-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ks-top search {
+  flex: 1;
+  max-width: 420px;
+}
+.ks-top .search-box {
+  height: 48px;
+  padding-left: 14px;
+  border-radius: 16px;
+}
+.ks-top .search-box input {
+  font-size: 15px;
+}
+.ks-list {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.ks.is-off .ks-list {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ks-group {
+  padding: 6px 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-1);
+}
+.ks-group .group-head {
+  padding: 12px 20px 4px;
+  margin: 0;
+}
+/* El renglón: la acción ocupa todo y deja lugar a «Volver a como viene» entre el nombre y la tecla. */
+.ks-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  transition: background-color var(--time-micro) var(--ease);
+}
+.ks-row:hover {
+  background: var(--surface-hover);
+}
+.ks-row.is-wait {
+  background: var(--action-soft);
+}
+.ks-pick {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ks-pick .nm {
+  grid-column: 1;
+  font-weight: 650;
+  font-size: 15px;
+}
+.ks-pick .nm small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-3);
+  font-weight: 600;
+}
+.ks-pick > :last-child {
+  grid-column: 3;
+}
+.ks-reset {
+  grid-row: 1;
+  grid-column: 2;
+  margin-right: 12px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--pine-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ks-reset:hover {
+  background: var(--pine-soft);
+}
+.ks-row .key {
+  min-width: 44px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border-color: var(--border);
+  background: var(--sunken);
+  color: var(--ink);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.ks-row .key-changed {
+  background: var(--pine-soft);
+  border-color: color-mix(in srgb, var(--pine) 35%, var(--border));
+  color: var(--pine-text);
+}
+.ks-none .key {
+  background: transparent;
+  border-style: dashed;
+  color: var(--urgent-text);
+}
+.ks-row .key-waiting {
+  background: var(--surface);
+  border-color: var(--action);
+  color: var(--action-text);
+}
+.ks-msg {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 20px 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.ks-msg.warn {
+  background: var(--urgent-soft);
+  color: var(--urgent-text);
+}
+.ks-msg.bad {
+  background: var(--error-soft);
+  color: var(--error-text);
+}
+@media print {
+  .ks-top,
+  .ks-reset {
+    display: none;
+  }
+  .ks-pick {
+    padding: 6px 0;
+  }
+}
+/* «Cambiarlas de lugar», el botón lleno de la maqueta (`.btn-dark`). */
+.ks-msg .btn-secondary {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--on-pine);
+  box-shadow: var(--shadow-2);
+}
+.ks-msg .btn-secondary:hover {
+  background: var(--pine-2);
+}

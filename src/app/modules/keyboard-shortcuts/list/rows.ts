@@ -35,11 +35,13 @@ function rowOf(
 ): Indexed {
   const name = names[command] as string;
   const combo = keymap[command] as string | null;
-  const key = combo === null ? null : keyWords(combo);
+  const key = combo === null ? null : keyWords(combo).replace(/ 0$/, ` ${listTexts.zero}`);
+  const detail = listTexts.details[command];
   const pending = state.pending?.command === command ? state.pending : undefined;
   const row: ShortcutRow = {
     command,
     name,
+    ...(detail && { detail }),
     key,
     changed: changed(keymap, defaultsNow(), command),
     waiting: state.waiting === command,

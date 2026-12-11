@@ -4,6 +4,8 @@
 export type ShortcutRow = {
   command: string;
   name: string;
+  // Una línea chica debajo del nombre («Donde la pantalla lo ofrece»).
+  detail?: string;
   // La tecla como se dice («Alt + G»); nula es «Sin tecla» (21 · R5.9).
   key: string | null;
   changed: boolean;

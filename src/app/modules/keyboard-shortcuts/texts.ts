@@ -11,6 +11,8 @@ export const appKeyNames = {
 
 // Los textos de Configuración → Atajos de teclado (21 · R5; la maqueta de la 1.5).
 export const listTexts = {
+  // El título de la sección en Configuración.
+  title: 'Atajos de teclado',
   appGroup: 'En toda la aplicación',
   more: 'Más',
   // Las pantallas que no están en el menú (los avisos del marco, una hoja suelta).
@@ -20,6 +22,10 @@ export const listTexts = {
   nothing: (term: string) => `Ningún atajo con «${term}»`,
   waiting: 'Apretá la tecla nueva',
   noKey: 'Sin tecla',
+  // El cero se dice entero, que no se confunda con la O («Alt + 0 (cero)»).
+  zero: '0 (cero)',
+  // La línea chica de abajo de una acción que la necesita.
+  details: { 'app.scan': 'Donde la pantalla lo ofrece' } as Readonly<Record<string, string>>,
   browser: 'Esa tecla la usa el navegador; elegí otra',
   navigation: 'Esa tecla es para moverse',
   clash: (key: string, name: string) => `${key} ya es “${name}”`,
@@ -33,4 +39,5 @@ export const listTexts = {
   lostPermission: 'Ya no tenés «Atajos de teclado»: no se cambió.',
   help: 'Tocá una acción y apretá la tecla nueva: queda en el momento, en todas tus computadoras. Esc la deja como estaba. Las flechas, Enter, Esc y Tab no se cambian. No va a Quién hizo qué.',
   helpTitle: 'Cambiar un atajo',
+  ok: 'Entendido',
 };

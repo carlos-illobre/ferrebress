@@ -229,7 +229,8 @@ E17 a E21): hoy `app.dots` solo está en `app-keys.ts`. Lo que cambia con la 1.5
 ### 7.5. Configuración → Atajos de teclado
 
 Una sección de Configuración que este módulo pone por el lugar `device-settings.sections`
-(`{ id: 'keyboard-shortcuts', need: 'keyboard-shortcuts.use', title, screen, desktopOnly: true }`):
+(`{ id: 'keyboard-shortcuts', need: 'keyboard-shortcuts.use', title, section, group: 'preferences',
+desktopOnly: true }`, con `registerShortcutsSection` del modelo, que llama la vista al importarse):
 con el permiso, en la computadora, haya o no «Configuración completa» (R5.1). En el celular no está
 (E46).
 
