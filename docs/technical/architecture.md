@@ -817,7 +817,7 @@ es una tarea por módulo, que no toca las reglas ni el servidor:
    estado, qué hace un gesto) va al modelo del módulo y no se copia: el control de repetidos compara las
    dos. El modelo no toca la página: lo que mide o mueve el navegador (dónde cayó un toque, arrastrar,
    deslizar, desplazar una lista y lo que la contiene) es una pieza genérica de `platform/view/`
-   (`pointer.ts`, `scroll-chain.ts`), y el modelo solo decide qué hacer con lo que mide (el lugar de 0 a 1,
+   (`touch/pointer.ts`, `touch/scroll-chain.ts`), y el modelo solo decide qué hacer con lo que mide (el lugar de 0 a 1,
    cuánto se movió el dedo).
 
 Mientras dura el paso, la aplicación de pruebas abre la 1.5 con `?view=v15`; producción sigue con la

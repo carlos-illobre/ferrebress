@@ -1,3 +1,7 @@
+// La cinta (R4.11; maqueta users-who-did-what, variante 3, «La cinta»): un día como una grabación, a
+// pantalla completa. Una fila por persona, un punto por acción y la línea de quién a quién; el
+// cabezal, que se arrastra, se pasa con ← → o los botones, o recorre solo con «Reproducir el día»;
+// tocar una fila aísla a esa persona. La acción del cabezal se lee abajo, como un subtítulo.
 import {
   type TapeState,
   tapeShows,

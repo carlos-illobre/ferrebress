@@ -1,10 +1,10 @@
 // Lo que la pantalla hace con lo que se toca, igual en cada vista (ADR-019): si la lista está arriba de
 // todo, a qué acción lleva un toque en la tira, dónde va cada cosa de la cinta, el cabezal que se arrastra
 // y el deslizar del celular. Acá solo las reglas (`nearest`, `nearestMark`, `swipeOf`); lo que mide y toca
-// la página son piezas genéricas de `platform/view/` (`pointer.ts`, `scroll-chain.ts`).
+// la página son piezas genéricas de `platform/view/` (`touch/pointer.ts`, `touch/scroll-chain.ts`).
 import type { AuditView, StripMark } from '@ferrebress/shared/contracts/audit-log';
-import { dragAlong, useSwipe } from '../../platform/view/pointer.ts';
-import { useScrollChain } from '../../platform/view/scroll-chain.ts';
+import { dragAlong, useSwipe } from '../../platform/view/touch/pointer.ts';
+import { useScrollChain } from '../../platform/view/touch/scroll-chain.ts';
 import { ledgerScroll } from './loading.ts';
 import { nearestMark, stripScale } from './logic.ts';
 import { auditLogSettings } from './settings.ts';

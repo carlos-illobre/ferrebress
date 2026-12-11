@@ -1,3 +1,8 @@
+// La cinta de la 1.5 (R4.11; maqueta desktop/audit-tape y phone/audit-tape): el día como una grabación,
+// a pantalla completa y encima del menú. Arriba el día, cuántas acciones tiene y los siete días de su
+// semana con sus colores; en el medio el tablero; abajo los controles y, como un subtítulo, la acción
+// del cabezal. Se pasa con ← →, los botones, arrastrando o deslizando en el celular, y «Reproducir el
+// día» la recorre sola.
 import {
   dayTitle,
   type TapeState,

@@ -208,4 +208,15 @@ describe('el catálogo de Quién hizo qué', () => {
     expect(listOf(['A'])).toBe('A');
     expect(difference('nada', ['A'])).toEqual({ added: ['A'], removed: [] });
   });
+
+  it('06 · E114: pedir cambiar un ajuste que no ve queda rechazado, con su porqué', () => {
+    const event = {
+      ...{ id: '2026:9', at: '2026-11-07T13:00:00.000Z', type: 'administration.rejected' },
+      ...{ tone: 'amber', actor: { kind: 'person', id: 'u-ana', name: 'Ana' }, targets: [] },
+      ...{ changes: {}, data: { reason: 'not-visible' } },
+    } as AuditView;
+    expect(entryOf('administration.rejected').says(event)).toEqual([
+      { text: 'No se pudo cambiar un ajuste: es un ajuste que no puede ver' },
+    ]);
+  });
 });

@@ -854,7 +854,7 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   con su `Hidden` (05 · R3.1, R3.2).
 - **Lo que las dos vistas hacen igual** está en el modelo: `screen-hooks.ts` (qué hace cada gesto: a qué
   acción lleva un toque en la tira, la geometría de la cinta, adónde va el cabezal que se arrastra y qué
-  hace deslizar, sobre lo que miden las piezas genéricas de `platform/view/`, `pointer.ts` y
+  hace deslizar, sobre lo que miden las piezas genéricas de `platform/view/touch/`, `pointer.ts` y
   `scroll-chain.ts`, porque el modelo no toca la página); `screen-props.ts` (la llave de «Actualizar
   solo», cuántas nuevas esperan, el nombre de una persona, lo que muestra la cinta, sus líneas y su
   capa); y, resueltos, el período del resumen y qué número va marcado (`period`, `toneOn`), el nombre de

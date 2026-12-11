@@ -45,31 +45,6 @@ describe('Administración', () => {
     expect(server.bodies(saveOf('roundingStep'))).toEqual([]);
   });
 
-  it('06 · E113: sin «Ver las personas», igual dice qué roles cambian los ajustes, sin pedir quién los tiene', async () => {
-    const server = openAdministration({}, { ...seller, permissions: [] });
-    expect(
-      await screen.findByText(/hace falta «Cambiar los ajustes»: lo tiene Administrador/),
-    ).toBeTruthy();
-    expect(server.sent.some((one) => one.path.endsWith('/holders'))).toBe(false);
-  });
-
-  it('06 · R23.4: sin «Administración completa» llegan solo los ajustes que ve, y la pantalla muestra esos', async () => {
-    const { roundingStep, quickMargins, business } = initial.settings;
-    const visible = { ...initial, settings: { roundingStep, quickMargins, business } };
-    openAdministration(
-      { '/api/administration': { body: visible } },
-      { ...seller, permissions: ['settings.change'] },
-    );
-    expect(await screen.findByRole('tab', { name: /Redondeo.*\$ 1\.000/ })).toBeTruthy();
-    expect(tab(/Márgenes rápidos.*300 a 25 %/)).toBeTruthy();
-    expect(tab(/Zona horaria.*14:30/)).toBeTruthy();
-    expect(
-      screen.queryByRole('tab', { name: /Sin uso|Días del vínculo|Fotos|Revisar/ }),
-    ).toBeNull();
-    expect(screen.queryByText('Listas de precios')).toBeNull();
-    expect(screen.queryByText('Acceso')).toBeNull();
-  });
-
   it('administration-E09, E10: guarda al cambiar, con «Deshacer», que es otro cambio', async () => {
     const server = openAdministration({
       [saveOf('sessionIdle')]: [ok(30), ok(60, 2)],

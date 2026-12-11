@@ -10,8 +10,8 @@ import {
   texts,
   useAuditLogContext,
 } from '../../../modules/audit-log/model.ts';
-import { placeOn } from '../../../platform/view/pointer.ts';
 import { formatHourOfDay } from '../../../platform/view/time.ts';
+import { placeOn } from '../../../platform/view/touch/pointer.ts';
 import { Icon, type IconName } from '../ui/icon/Icon.tsx';
 import './summary.css';
 

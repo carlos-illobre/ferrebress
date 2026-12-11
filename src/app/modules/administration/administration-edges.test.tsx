@@ -44,6 +44,14 @@ describe('Administración, los bordes', () => {
     expect(server.sent).toHaveLength(asked);
   });
 
+  it('06 · E113: sin «Ver las personas», igual dice qué roles cambian los ajustes, sin pedir quién los tiene', async () => {
+    const server = openAdministration({}, { ...seller, permissions: [] });
+    expect(
+      await screen.findByText(/hace falta «Cambiar los ajustes»: lo tiene Administrador/),
+    ).toBeTruthy();
+    expect(server.sent.some((one) => one.path.endsWith('/holders'))).toBe(false);
+  });
+
   it('sin poder decir quién tiene el permiso, igual dice cuál falta; y sin él, escribir no guarda', async () => {
     const server = openAdministration(
       {
