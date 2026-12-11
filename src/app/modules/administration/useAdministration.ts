@@ -165,7 +165,9 @@ function panelsOf(seen: {
   };
 }
 
-function useModel() {
+// Lo que comparten las dos vistas: la básica la usa por ajuste (useAdministration) y la 1.5, por grupo
+// (useAdministrationGroups).
+export function useModel() {
   const shown = useShown();
   const { query, preview, panel, setPanel, said, asked, setAsked } = shown;
   // local: la opción sobre la que pasa el mouse es del dispositivo que tiene el mouse.

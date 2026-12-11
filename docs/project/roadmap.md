@@ -362,6 +362,22 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   rechaza (`superadmin-permissions`, `forbidden`) y el selector ya apaga los roles cerrados (E1a.30); a
   `RoleRow` le falta decir cuál es el Superadministrador (su clave), que hoy no viaja.
 
+- [ ] T188 [agente] Administración en la 1.5 (E1a.32), en un navegador de verdad: las capturas en claro y
+  oscuro, en la computadora y el celular (con el panel de cada ajuste, la confirmación del redondeo y sin
+  permiso), y la medida de la pantalla, unos 12 KB (administration.md § 9), van con las de T172, T176 y T181,
+  en E1a.34, cuando E1a.35 monte la 1.5. La sesión no tenía navegador y la 1.5 todavía no se abre.
+- [ ] T189 [carlos] Las pruebas de hoy de Administración con la 1.5 (ADR-026, «las pruebas de los escenarios
+  no cambian»): la maqueta final es por grupos y no tiene lo que esas pruebas miran de la vista básica (lo
+  que haría cada opción al pasar el mouse, el deslizador y el calendario de los días del vínculo, la tira
+  del día del mostrador). E1a.32 probó sus escenarios con el conductor de la 1.5 en pruebas propias y no sumó
+  `administration` a `vitest.v15.config.ts`. Decidir si la 1.5 suma esos paneles o si esas pruebas pasan a
+  ser solo de la vista básica.
+- [ ] T190 [agente] Lo que Administración de la 1.5 espera de otros (administration.md § 13.5 y § 13.8): que
+  Anomalías (con su número), Lectores, Archivos de listas, IA e IA conectadas se registren en
+  `administration.screens` con su pantalla de la 1.5, cada una con su módulo; la opción de Más con
+  `need: { any }` en el armado (E1a.35); los días de un costo viejo (06 · R14.4) en el grupo de los precios
+  (06 · E96 lo prueba sin ellos); y, de la maqueta, el ícono de cada grupo y la línea de cada grupo en el
+  celular («Redondeo $ 1.000 · márgenes…»), que hoy muestra los valores de sus dos primeros ajustes.
 ## Separar Zócalo (etapa 2c)
 
 **En pausa, con Zócalo** (ADR-025). Las tareas que faltan (T147, T148, T149 y T151) se retoman cuando

@@ -10,7 +10,7 @@ describe('Administración con el teclado', () => {
 
   it('R1.8: la tecla del ajuste lleva a su opción elegida', async () => {
     openAdministration();
-    fireEvent.click(await screen.findByRole('tab', { name: /Sin uso/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tiempo sin uso/ }));
     await waitFor(() => expect(document.activeElement?.className).toBe('admin-option'));
     expect(document.activeElement?.textContent).toContain('60 min');
     fireEvent.click(screen.getByRole('tab', { name: /Días del vínculo/ }));
@@ -19,7 +19,7 @@ describe('Administración con el teclado', () => {
 
   it('R1.8: si la pantalla se cierra antes, el cursor no va a ningún lado', async () => {
     openAdministration();
-    fireEvent.click(await screen.findByRole('tab', { name: /Sin uso/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tiempo sin uso/ }));
     cleanup();
     await new Promise((settled) => setTimeout(settled, 250));
     expect(document.activeElement?.tagName).toBe('BODY');

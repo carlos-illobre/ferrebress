@@ -438,6 +438,20 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   gastos, que se dan de baja, 06 · R20.2; el CUIT y el certificado de ARCA, 06 · R16.3) lo pone su dueño en
   el lugar nuevo `administration.panels` (`{ id, group, need, panel }`), con su propia ruta.
 - **Sin permiso de cambiar** (E02, E05) y **sin conexión** (E06, E07): como hoy.
+- **El modelo de la 1.5** (`useAdministrationGroups`, en `modules/administration/useGroups.ts`) es el de
+  siempre más lo de los grupos (`groups.ts`): cada grupo del registro con su letra, sus ajustes que llegaron
+  (nombre, ayuda, rango corto y control) y los paneles de otros en ese grupo; un grupo sin nada no va, salvo
+  «El negocio», que siempre tiene la zona. Lo que hay en `administration.screens` y `administration.panels`
+  lo lee la vista del registro (como `<Slot>`, ya filtrado por su `need`) y se lo pasa al modelo, que decide.
+  El grupo elegido es un valor con nombre (`administration.group`); en el celular, sin elegir, se ve la
+  lista. La pantalla de otro se abre en `/administration/<id>`, con los accesos arriba.
+- **Las letras de los grupos:** la lista es una región con letras propias (`data-letters`) de casillas, cada
+  una con su `data-key`; Alt + G (`administration-groups.groups`) lleva el cursor a la elegida y la letra
+  sola elige otra. La 1.5 se anuncia como `administration-groups`, con sus propias teclas, en lugar de
+  `administration` (las de cada ajuste son de la vista básica).
+- **Los datos del negocio** se escriben en un borrador del modelo (`business.ts`) y se guardan cuando el
+  objeto entero vale (con el logo ya subido); mientras el ajuste no tiene valor, el panel dice «Falta
+  cargarlo». El panel suma el nombre de fantasía, que la maqueta no muestra y pide 06 · R16.2.
 - **Solo lo que llega:** el tipo de la respuesta dice que puede faltar cualquier ajuste
   (`Partial<SettingStates>`). La lista muestra solo los ajustes que llegaron y un grupo sin ninguno no va;
   un panel se ofrece (en la lista y con su atajo) solo si llegaron todos los ajustes que muestra

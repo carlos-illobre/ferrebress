@@ -11,6 +11,8 @@ export const keys: Record<string, string> = {
   'administration.sessionMax': 'Alt+T',
   'administration.pairingDays': 'Alt+V',
   'administration.photos': 'Alt+F',
+  'administration-groups.retry': 'Alt+R',
+  'administration-groups.groups': 'Alt+G',
   'administration-confirm.confirm': 'Alt+P',
   'administration-confirm.cancel': 'Alt+C',
   'administration-confirm.retry': 'Alt+R',

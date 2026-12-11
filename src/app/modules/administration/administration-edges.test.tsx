@@ -86,7 +86,7 @@ describe('Administración con el teclado y el espejo', () => {
     const sent: Patch[] = [];
     mirror.attach({ send: (patches) => sent.push(...patches), leader: true, over: 'relayed' });
     openAdministration({ [saveOf('sessionMax')]: { body: { value: 12, version: 1 } } });
-    fireEvent.click(await screen.findByRole('tab', { name: /Tope de la sesión/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tope desde que se entró/ }));
     fireEvent.click(option(/12 h/));
     await waitFor(() =>
       expect(

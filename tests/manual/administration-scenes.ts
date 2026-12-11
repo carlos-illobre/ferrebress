@@ -70,7 +70,7 @@ async function confirming(page: Page): Promise<void> {
 }
 
 async function saved(page: Page): Promise<void> {
-  await open(page, /Sin uso/);
+  await open(page, /Tiempo sin uso/);
   await page.getByRole('button', { name: /^30 min/ }).click();
   await expect(page.locator('.toast')).toContainText('Deshacer');
 }
@@ -109,7 +109,7 @@ export const administrationScenes: Scene[] = [
   {
     name: 'desktop-administration-session',
     device: 'computer',
-    prepare: at(/Sin uso/),
+    prepare: at(/Tiempo sin uso/),
     points: { idle: option(/^30 min/), day: (page) => shown(page.locator('.admin-day')) },
   },
   {

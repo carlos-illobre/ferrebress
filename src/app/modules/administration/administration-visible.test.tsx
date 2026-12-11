@@ -16,7 +16,7 @@ describe('Administración, con lo que ve cada uno', () => {
     expect(tab(/Márgenes rápidos.*300 a 25 %/)).toBeTruthy();
     expect(tab(/Zona horaria.*14:30/)).toBeTruthy();
     expect(
-      screen.queryByRole('tab', { name: /Sin uso|Días del vínculo|Fotos|Revisar/ }),
+      screen.queryByRole('tab', { name: /Tiempo sin uso|Días del vínculo|Fotos|Revisar/ }),
     ).toBeNull();
     expect(screen.queryByText('Listas de precios')).toBeNull();
     expect(screen.queryByText('Acceso')).toBeNull();

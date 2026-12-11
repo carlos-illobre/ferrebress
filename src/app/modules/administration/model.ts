@@ -5,6 +5,8 @@ import { initialSettings } from '@ferrebress/shared/contracts/administration';
 import { serverNow } from '../../platform/server/clock.ts';
 import { expiresOn } from './logic.ts';
 
+export type { BusinessPanel } from './business.ts';
+export type { SettingGroup, SettingRow, ZoneRow } from './groups.ts';
 export {
   counterDay,
   entryAttempts,
@@ -28,13 +30,19 @@ export {
 export { type AdminPage, openAdminPage, useAdminLinks, useAdminPage } from './pages.ts';
 export { hoursEffect, zonePlace } from './panel-lines.ts';
 export { administrationSettings } from './settings.ts';
-export { groupOf, names, type Panel, pagesTexts, texts, what } from './texts.ts';
+export { groupOf, groupTexts, names, type Panel, pagesTexts, texts, what } from './texts.ts';
 export {
   type Administration,
   type Confirm,
   type Note,
   useAdministration,
 } from './useAdministration.ts';
+export {
+  type AdministrationGroups,
+  type Jump,
+  type Placed,
+  useAdministrationGroups,
+} from './useGroups.ts';
 
 // Hasta cuándo dura un vínculo de tantos días, contando desde ahora en el servidor (R7).
 export const expiresIn = (days: number) => expiresOn(days, (serverNow() as Date).getTime());

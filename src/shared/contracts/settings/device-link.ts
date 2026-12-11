@@ -9,7 +9,7 @@ export const deviceLinkSettings = [
     id: 'pairingDays',
     group: 'access',
     name: 'Días del vínculo',
-    help: 'Lo que dura el vínculo sin estar en espejo',
+    help: 'Cuánto dura el vínculo entre celular y computadora desde la última vez que estuvieron en espejo.',
     edition: 'full',
     see: {},
     change: 'settings.change',

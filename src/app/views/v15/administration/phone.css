@@ -1,0 +1,37 @@
+/* Administración de la 1.5 en el celular (maqueta phone/administration/admin.css). */
+/* El celular: la lista de los grupos y una página por grupo (Zócalo 06 · R1.9). */
+.settings-page {
+  display: grid;
+  gap: var(--s4);
+}
+.admin-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 16px;
+}
+.admin-list-head .admin-note {
+  font-size: 13px;
+  color: var(--pine);
+  font-weight: 700;
+}
+.admin-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+  color: var(--pine);
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .door-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .biz-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin .margins {
+    flex-wrap: wrap;
+  }
+}

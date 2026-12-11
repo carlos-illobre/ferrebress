@@ -56,7 +56,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.29 | Quién hizo qué y la cinta en la 1.5 | 4 | E1a.08 a E1a.10, E1a.19 | Hecho | medio |
 | E1a.30 | Lo cerrado y el Superadministrador | 5 | E1a.21 | Hecho | alto |
 | E1a.31 | El armado del servidor | 5 | E1a.18, E1a.21, E1a.22, E1a.24 | En curso | alto |
-| E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | En curso | medio |
+| E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | Hecho | medio |
 | E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | Hecho | medio |
 | E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | En curso | medio |
 | E1a.35 | El armado de la aplicación y `?view=v15` | 5 | E1a.11, E1a.21, E1a.25, E1a.26 | Hecho | medio |
@@ -986,6 +986,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   6. Reutiliza: el modelo de hoy de `src/app/modules/administration/` (`useAdministration.ts`, `model.ts`,
      `pages.ts`), las piezas `setting-row/`, `group-head/`, `go-row/`, `toast/` y `dialog/`, `<Slot>` de
      E1a.16.
+  7. Lo que hizo falta además: el registro de los lugares (`src/app/modules/frame/slots/registry.ts`), la
+     navegación del teclado (`packages/keyboard/src/navigation/navigation.ts`: `data-letters`, `data-key`,
+     `data-commit`) y `src/app/testing/fake-request.ts` para la subida del logo.
 - **Entrega:** con `?view=v15`, Administración simplificada y completa: los grupos con sus ajustes, el
   rango corto, Alt + G y la letra del grupo, en el celular una página por grupo con «‹ Atrás», y los
   accesos directos arriba, cada uno solo con su permiso.

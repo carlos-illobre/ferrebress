@@ -1,0 +1,124 @@
+/* Los controles de los ajustes en Administración de la 1.5: las cajas, la lista, las opciones, los
+   márgenes rápidos y los datos del negocio (maqueta common/v15.css y common/block.css). */
+.admin .input,
+.admin .select {
+  height: 36px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  padding: 0 12px;
+}
+.admin .select {
+  min-width: 150px;
+  font-size: 14px;
+}
+.admin .input-group {
+  display: flex;
+  align-items: center;
+  width: 150px;
+  height: 36px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--sunken);
+  overflow: hidden;
+}
+.admin .input-group .input {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  text-align: right;
+  font-weight: 750;
+}
+.admin .input-group .affix {
+  padding: 0 var(--s3) 0 0;
+  color: var(--text-2);
+  font-weight: 700;
+}
+.admin .input:focus,
+.admin .select:focus,
+.admin .input-group:focus-within {
+  border-color: var(--pine);
+  box-shadow: var(--ring);
+  outline: none;
+}
+.admin .segmented {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius);
+  background: var(--sunken);
+  border: 1px solid var(--border-strong);
+}
+.admin .segmented > button {
+  min-height: 32px;
+  padding: 0 var(--s3);
+  border-radius: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--pine);
+}
+.admin .segmented > button.is-selected {
+  background: var(--selected);
+  color: var(--on-selected);
+}
+.margins {
+  display: flex;
+  gap: 8px;
+}
+.margins .m {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+}
+.margins .m small {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--text-3);
+}
+.admin .margins .input-group {
+  width: 92px;
+}
+
+.biz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px var(--s5);
+  padding: 14px var(--s5) 16px;
+}
+.admin .field {
+  display: grid;
+  gap: 6px;
+}
+.admin .field .label {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.logo-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.logo-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px dashed var(--border-strong);
+  display: grid;
+  place-items: center;
+  color: var(--text-3);
+  background: var(--background);
+}
+.logo-row .btn {
+  position: relative;
+  overflow: hidden;
+}
+.logo-file {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}

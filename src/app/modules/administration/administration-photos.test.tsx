@@ -22,9 +22,9 @@ describe('Administración, las fotos de los productos', () => {
 
   it('administration-R12: el grupo dice el tamaño de una foto, y el panel solo ese, con su arranque', async () => {
     openAdministration();
-    fireEvent.click(await screen.findByRole('tab', { name: /Tamaño de una foto.*20 MB/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tamaño máximo de una foto.*20 MB/ }));
     expect(screen.getByRole('heading', { name: /Fotos de los productos/ })).toBeTruthy();
-    expect(field('Tamaño de una foto').value).toBe('20');
+    expect(field('Tamaño máximo de una foto').value).toBe('20');
     expect(screen.getByText('De arranque, 20 MB')).toBeTruthy();
     expect(screen.queryByLabelText('Foto grande')).toBeNull();
     expect(screen.queryByLabelText('Miniatura')).toBeNull();
@@ -34,8 +34,8 @@ describe('Administración, las fotos de los productos', () => {
     const server = openAdministration({
       [saveOf('photoMaxMb')]: { body: { value: 10, version: 1 } },
     });
-    fireEvent.click(await screen.findByRole('tab', { name: /Tamaño de una foto/ }));
-    type('Tamaño de una foto', '10');
+    fireEvent.click(await screen.findByRole('tab', { name: /Tamaño máximo de una foto/ }));
+    type('Tamaño máximo de una foto', '10');
     await waitFor(() =>
       expect(server.bodies(saveOf('photoMaxMb'))).toEqual([{ value: 10, version: 0 }]),
     );
@@ -43,24 +43,24 @@ describe('Administración, las fotos de los productos', () => {
 
   it('administration-E61: fuera del rango no guarda y dice entre cuánto va', async () => {
     const server = openAdministration();
-    fireEvent.click(await screen.findByRole('tab', { name: /Tamaño de una foto/ }));
-    type('Tamaño de una foto', '31');
+    fireEvent.click(await screen.findByRole('tab', { name: /Tamaño máximo de una foto/ }));
+    type('Tamaño máximo de una foto', '31');
     expect(await screen.findByText('Va un entero entre 1 y 30.')).toBeTruthy();
     expect(server.sent.filter((s) => s.path.startsWith(saveOf('')))).toEqual([]);
   });
 
   it('sin el permiso, se ven y no se escriben', async () => {
     openAdministration({}, seller);
-    fireEvent.click(await screen.findByRole('tab', { name: /Tamaño de una foto/ }));
-    expect(field('Tamaño de una foto').readOnly).toBe(true);
+    fireEvent.click(await screen.findByRole('tab', { name: /Tamaño máximo de una foto/ }));
+    expect(field('Tamaño máximo de una foto').readOnly).toBe(true);
   });
 
   it('app-E12: Alt F abre el panel de las fotos', async () => {
     openAdministration();
-    await screen.findByRole('tab', { name: /Tamaño de una foto/ });
+    await screen.findByRole('tab', { name: /Tamaño máximo de una foto/ });
     fireEvent.keyDown(window, { key: 'F', code: 'KeyF', altKey: true });
     await waitFor(() =>
-      expect(tab(/Tamaño de una foto/).getAttribute('aria-selected')).toBe('true'),
+      expect(tab(/Tamaño máximo de una foto/).getAttribute('aria-selected')).toBe('true'),
     );
   });
 });

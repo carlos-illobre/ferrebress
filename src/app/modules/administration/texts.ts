@@ -59,8 +59,42 @@ export const pagesTexts = {
   files: { name: 'Archivos de listas', detail: 'Los originales de las listas subidas' },
 };
 
+// Lo que dice la 1.5, por grupos (maqueta final, desktop/administration y phone/administration).
+export const groupTexts = {
+  groups: 'Grupos',
+  settings: 'Los ajustes',
+  forAll: {
+    long: 'Vale para todos · se guarda al cambiarlo',
+    short: 'Valen para todos',
+    help: 'Lo que se fija acá vale para todos los dispositivos, desde su próximo pedido al servidor. Cada ajuste se guarda al cambiarlo y se puede deshacer unos segundos.',
+  },
+  readOnly: 'Solo para ver: cambiarlos pide «Cambiar los ajustes»',
+  back: 'Atrás',
+  jumps: 'Administración',
+  zone: {
+    name: 'Zona horaria del negocio',
+    help: 'Se fijó al instalar y no se cambia desde acá: correría el día de las ventas y el cierre de la caja.',
+  },
+  margin: (n: number) => `Margen rápido ${n}`,
+  key: (n: number) => `Tecla ${n}`,
+  business: {
+    missing: 'Falta cargarlo',
+    legalName: { label: 'Razón social', hint: 'Como figura en ARCA' },
+    name: { label: 'Nombre de fantasía', hint: 'Lo que dice el cartel' },
+    address: { label: 'Domicilio', hint: 'Calle, número y localidad' },
+    vatCondition: { label: 'Condición frente al IVA', hint: 'Elegila' },
+    pointOfSale: { label: 'Punto de venta', hint: 'De 1 a 99.999' },
+    phone: { label: 'Teléfono', hint: '11 5555-0100' },
+    logo: 'Logo',
+    chooseLogo: 'Elegir el logo',
+    changeLogo: 'Cambiar',
+  },
+  ok: 'Entendido',
+};
+
 export const texts = {
   title: 'Administración',
+  groups: groupTexts.groups,
   back: 'Más',
   forAll: { long: 'Lo que se fija acá vale para todos', short: 'Vale para todos' },
   loading: 'Cargando los ajustes…',

@@ -22,7 +22,7 @@ export const catalogSettings = [
     ...common,
     id: 'roundingStep',
     name: 'Redondeo',
-    help: 'El precio que calcula el sistema sube al múltiplo siguiente',
+    help: 'A qué múltiplo se lleva, siempre para arriba, el precio que calcula el sistema. Cambiarlo recalcula todos los precios.',
     edition: 'simple',
     initial: 100_000,
     schema: oneOf(roundingSteps),
@@ -32,7 +32,7 @@ export const catalogSettings = [
     ...common,
     id: 'quickMargins',
     name: 'Márgenes rápidos',
-    help: 'Los cinco atajos para el margen de un producto, teclas 1 a 5',
+    help: 'Los cinco atajos para elegir el margen de un producto, con las teclas 1 a 5. Cambiarlos no toca ningún producto.',
     edition: 'simple',
     initial: [300, 200, 100, 50, 25],
     schema: z
@@ -42,8 +42,8 @@ export const catalogSettings = [
   {
     ...common,
     id: 'photoMaxMb',
-    name: 'Tamaño de una foto',
-    help: 'El archivo más grande que se acepta como foto de un producto',
+    name: 'Tamaño máximo de una foto',
+    help: 'Vale desde la próxima foto que se pone; las guardadas quedan como están.',
     edition: 'full',
     initial: 20,
     schema: between(photoMaxMbRange),

@@ -27,8 +27,8 @@ describe('Administración', () => {
     openAdministration();
     expect(await screen.findByRole('tab', { name: /Redondeo.*\$ 1\.000/ })).toBeTruthy();
     expect(tab(/Márgenes rápidos.*300 a 25 %/)).toBeTruthy();
-    expect(tab(/Sin uso.*60 min/)).toBeTruthy();
-    expect(tab(/Tope de la sesión.*8 h/)).toBeTruthy();
+    expect(tab(/Tiempo sin uso.*60 min/)).toBeTruthy();
+    expect(tab(/Tope desde que se entró.*8 h/)).toBeTruthy();
     expect(tab(/Días del vínculo.*30 días/)).toBeTruthy();
     expect(tab(/Zona horaria.*14:30/)).toBeTruthy();
     expect(screen.getAllByText('Precios').length).toBeGreaterThan(0);
@@ -49,19 +49,19 @@ describe('Administración', () => {
     const server = openAdministration({
       [saveOf('sessionIdle')]: [ok(30), ok(60, 2)],
     });
-    fireEvent.click(await screen.findByRole('tab', { name: /Sin uso/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tiempo sin uso/ }));
     fireEvent.click(option(/30 min/));
-    await waitFor(() => expect(toast()).toContain('Sin uso: 30 min'));
+    await waitFor(() => expect(toast()).toContain('Tiempo sin uso: 30 min'));
     expect(server.bodies(saveOf('sessionIdle'))).toEqual([{ value: 30, version: 0 }]);
-    expect(tab(/Sin uso.*30 min/)).toBeTruthy();
+    expect(tab(/Tiempo sin uso.*30 min/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Deshacer' }));
-    await waitFor(() => expect(tab(/Sin uso.*60 min/)).toBeTruthy());
+    await waitFor(() => expect(tab(/Tiempo sin uso.*60 min/)).toBeTruthy());
     expect(server.bodies(saveOf('sessionIdle'))[1]).toEqual({ value: 60, version: 1 });
   });
 
   it('administration-E11: «Deshacer» se va a los 5 segundos', async () => {
     openAdministration({ [saveOf('sessionMax')]: ok(12) });
-    fireEvent.click(await screen.findByRole('tab', { name: /Tope de la sesión/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tope desde que se entró/ }));
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     fireEvent.click(option(/12 h/));
     await vi.advanceTimersByTimeAsync(4900);
@@ -127,7 +127,7 @@ describe('Administración', () => {
 
   it('administration-E32: los tiempos de la sesión, solo de la lista, con lo que harían', async () => {
     openAdministration();
-    fireEvent.click(await screen.findByRole('tab', { name: /Tope de la sesión/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tope desde que se entró/ }));
     expect(
       screen
         .getAllByRole('button')
@@ -191,7 +191,7 @@ describe('Administración', () => {
         body: { error: 'forbidden', permission: 'settings.change' },
       },
     });
-    fireEvent.click(await screen.findByRole('tab', { name: /Tope de la sesión/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tope desde que se entró/ }));
     fireEvent.click(option(/24 h/));
     expect(
       await screen.findByText('Ya no tenés «Cambiar los ajustes»: no se guardó.'),
@@ -200,7 +200,7 @@ describe('Administración', () => {
 
   it('un error inesperado lo dice en el lugar', async () => {
     openAdministration({ [saveOf('sessionMax')]: 'offline' });
-    fireEvent.click(await screen.findByRole('tab', { name: /Tope de la sesión/ }));
+    fireEvent.click(await screen.findByRole('tab', { name: /Tope desde que se entró/ }));
     fireEvent.click(option(/24 h/));
     expect(await screen.findByText('No se pudo guardar. Probá de nuevo.')).toBeTruthy();
   });

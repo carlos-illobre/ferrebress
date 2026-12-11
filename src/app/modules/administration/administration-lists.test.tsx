@@ -22,11 +22,13 @@ describe('Administración, las listas de precios', () => {
 
   it('administration-R8: el grupo muestra sus valores, y el panel los seis con su valor de arranque', async () => {
     openAdministration();
-    expect(await screen.findByRole('tab', { name: /Para revisar.*50 %/ })).toBeTruthy();
-    expect(tab(/Tamaño de una lista.*30 MB/)).toBeTruthy();
-    fireEvent.click(tab(/Espacio de los archivos.*100 MB/));
-    expect(field('Aviso de filas').value).toBe('200.000');
-    expect(field('Listas sin aplicar').value).toBe('30');
+    expect(
+      await screen.findByRole('tab', { name: /Cuánto cambia un costo para revisarlo.*50 %/ }),
+    ).toBeTruthy();
+    expect(tab(/Tamaño máximo del archivo.*30 MB/)).toBeTruthy();
+    fireEvent.click(tab(/Cuánto ocupan entre todos.*100 MB/));
+    expect(field('Desde cuántas filas se avisa').value).toBe('200.000');
+    expect(field('Días del archivo de una lista que no se aplicó').value).toBe('30');
     expect(screen.getByText('De arranque, 200.000 filas')).toBeTruthy();
     expect(screen.getByText('De arranque, 20 %')).toBeTruthy();
   });
@@ -35,9 +37,11 @@ describe('Administración, las listas de precios', () => {
     const server = openAdministration({
       [saveOf('confirmRows')]: { body: { value: 250_000, version: 1 } },
     });
-    fireEvent.click(await screen.findByRole('tab', { name: /Para revisar/ }));
-    type('Aviso de filas', '200.000');
-    type('Aviso de filas', '250.000');
+    fireEvent.click(
+      await screen.findByRole('tab', { name: /Cuánto cambia un costo para revisarlo/ }),
+    );
+    type('Desde cuántas filas se avisa', '200.000');
+    type('Desde cuántas filas se avisa', '250.000');
     await waitFor(() =>
       expect(server.bodies(saveOf('confirmRows'))).toEqual([{ value: 250_000, version: 0 }]),
     );
@@ -45,27 +49,35 @@ describe('Administración, las listas de precios', () => {
 
   it('administration-R8.1: fuera del rango, vacío o con letras, dice entre cuánto va y no guarda', async () => {
     const server = openAdministration();
-    fireEvent.click(await screen.findByRole('tab', { name: /Para revisar/ }));
-    type('Para revisar', '0');
+    fireEvent.click(
+      await screen.findByRole('tab', { name: /Cuánto cambia un costo para revisarlo/ }),
+    );
+    type('Cuánto cambia un costo para revisarlo', '0');
     expect(await screen.findByText('Va un entero entre 1 y 1.000.')).toBeTruthy();
-    type('Espacio de los archivos', '');
+    type('Cuánto ocupan entre todos', '');
     expect(await screen.findByText('Va un entero entre 10 y 100.000.')).toBeTruthy();
-    type('Aviso de bajas', 'mucho');
+    type('Bajas que avisan antes de aplicar', 'mucho');
     expect(await screen.findByText('Va un entero entre 1 y 100.')).toBeTruthy();
     expect(server.sent.filter((s) => s.path.startsWith(saveOf('')))).toEqual([]);
   });
 
   it('sin el permiso, se ven y no se escriben', async () => {
     openAdministration({}, seller);
-    fireEvent.click(await screen.findByRole('tab', { name: /Para revisar/ }));
-    expect(field('Tamaño de una lista').readOnly).toBe(true);
+    fireEvent.click(
+      await screen.findByRole('tab', { name: /Cuánto cambia un costo para revisarlo/ }),
+    );
+    expect(field('Tamaño máximo del archivo').readOnly).toBe(true);
   });
 
   it('app-E12: Alt L abre el panel de las listas', async () => {
     openAdministration();
-    await screen.findByRole('tab', { name: /Para revisar/ });
+    await screen.findByRole('tab', { name: /Cuánto cambia un costo para revisarlo/ });
     fireEvent.keyDown(window, { key: 'L', code: 'KeyL', altKey: true });
-    await waitFor(() => expect(tab(/Para revisar/).getAttribute('aria-selected')).toBe('true'));
+    await waitFor(() =>
+      expect(tab(/Cuánto cambia un costo para revisarlo/).getAttribute('aria-selected')).toBe(
+        'true',
+      ),
+    );
   });
 
   it('cómo se escribe cada valor', () => {

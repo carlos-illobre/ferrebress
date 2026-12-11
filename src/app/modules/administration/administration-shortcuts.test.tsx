@@ -30,7 +30,7 @@ describe('Administración con los atajos', () => {
     for (const [letter, name] of [
       ['M', /Márgenes/],
       ['Z', /Zona/],
-      ['S', /Sin uso/],
+      ['S', /Tiempo sin uso/],
       ['T', /Tope/],
       ['V', /Días del vínculo/],
       ['R', /Redondeo/],

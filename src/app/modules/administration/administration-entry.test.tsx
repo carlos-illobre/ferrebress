@@ -13,7 +13,9 @@ const type = (name: string, value: string) => {
 };
 const open = async (replies = {}) => {
   const server = openAdministration(replies);
-  fireEvent.click(await screen.findByRole('tab', { name: /Horas sin conexión.*24 h/ }));
+  fireEvent.click(
+    await screen.findByRole('tab', { name: /Horas para entrar y trabajar sin conexión.*24 h/ }),
+  );
   return server;
 };
 
@@ -27,9 +29,9 @@ describe('Administración, la entrada', () => {
   it('administration-R11: el grupo Acceso muestra las horas, y el panel los intentos', async () => {
     await open();
     expect(screen.getByRole('heading', { name: 'La entrada' })).toBeTruthy();
-    expect(field('Intentos con Google').value).toBe('10');
-    expect(field('Intentos con la huella').value).toBe('20');
-    expect(field('Intentos fallidos').value).toBe('20');
+    expect(field('Intentos por minuto con Google').value).toBe('10');
+    expect(field('Intentos por minuto con la huella').value).toBe('20');
+    expect(field('Intentos fallidos por hora').value).toBe('20');
     expect(screen.getAllByText('por minuto')).toHaveLength(2);
   });
 
@@ -43,13 +45,13 @@ describe('Administración, la entrada', () => {
 
   it('administration-E59: 2 o 61 por minuto, o 4 o 101 por hora, no se guardan y dicen el rango', async () => {
     const server = await open();
-    type('Intentos con Google', '2');
+    type('Intentos por minuto con Google', '2');
     expect(await screen.findByText('Va un entero entre 3 y 60.')).toBeTruthy();
-    type('Intentos con la huella', '61');
+    type('Intentos por minuto con la huella', '61');
     expect(await screen.findByText('Va un entero entre 3 y 60.')).toBeTruthy();
-    type('Intentos fallidos', '4');
+    type('Intentos fallidos por hora', '4');
     expect(await screen.findByText('Va un entero entre 5 y 100.')).toBeTruthy();
-    type('Intentos fallidos', '101');
+    type('Intentos fallidos por hora', '101');
     expect(await screen.findByText('Va un entero entre 5 y 100.')).toBeTruthy();
     expect(server.sent.filter((s) => s.path.startsWith(saveOf('')))).toEqual([]);
   });
