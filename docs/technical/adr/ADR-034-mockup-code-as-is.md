@@ -1,4 +1,4 @@
-# ADR-034: La 1.5 toma el código de la maqueta tal cual
+# ADR-034: La 1.5 se arma con componentes tomados de la maqueta tal cual
 
 **Estado:** aceptado
 
@@ -25,8 +25,9 @@ Para cómo se arma cada pantalla:
 
 | Opción | A favor | En contra |
 |---|---|---|
-| **Tomar el HTML y las hojas de la maqueta tal cual, conectar los datos y recién después sacar componentes** | Igual por construcción: las mismas clases con las mismas hojas dan el mismo dibujo; el refactor parte de algo que ya se ve bien | Las clases de la maqueta, en castellano o con otras reglas de nombres, quedan en el código; la maqueta tiene que separar lo que es solo de la maqueta |
-| Componentes primero y la pantalla armada con ellos (como se hizo) | Se reutiliza desde el principio | Cada componente se escribe de memoria: es lo que hizo que no se pareciera |
+| **Un catálogo de lo común a todas las pantallas, una biblioteca de componentes con el HTML y las hojas de la maqueta tal cual, y las pantallas armadas con ella** | Igual por construcción: las mismas clases con las mismas hojas dan el mismo dibujo; cada pieza común se toma una vez, mirando todas las pantallas que la usan | Las clases de la maqueta, en castellano o con otras reglas de nombres, quedan en el código; la maqueta tiene que separar lo que es solo de la maqueta; las pantallas esperan a la biblioteca |
+| Cada pantalla tomada tal cual y conectada, y los componentes sacados después | Cada pantalla se ve igual desde el primer día | Lo común se copia en cada pantalla hasta el refactor, y el refactor parte de pantallas sueltas, no de todas |
+| Componentes escritos de memoria y la pantalla armada con ellos (como se hizo) | Se reutiliza desde el principio | Es lo que hizo que no se pareciera |
 | Reescribir y controlar con una prueba de fidelidad | Deja libre la forma del código | Cara de armar y de mantener, y aprueba diferencias en lugar de evitarlas |
 
 Para cómo llegan las hojas a `src/`:
@@ -39,21 +40,26 @@ Para cómo llegan las hojas a `src/`:
 
 ## Decisión
 
-**Cada pantalla de la 1.5 se hace en tres pasos, en este orden:**
+**La 1.5 se hace en tres pasos, en este orden:**
 
-1. **Se toma el código de la maqueta tal cual.** El HTML de la pantalla pasa a JSX de Preact sin cambiar la
-   estructura, las clases ni los textos. Si la maqueta lo arma con JS (`frame.js`, `phone-frame.js`, el JS de
-   la pantalla), se toma el HTML que queda dibujado, sin los datos de demostración. Las hojas se copian sin
-   tocar. La computadora y el celular son dos HTML distintos en la maqueta, y lo siguen siendo: la vista
-   dibuja uno u otro según el ancho (`useNarrow`, 900 px), como el marco.
-2. **Se conecta al servidor.** Los datos de demostración se reemplazan por los del modelo de la pantalla
-   (`src/app/modules/<módulo>/`), y los botones y campos llaman a sus acciones. La vista sigue sin lógica
-   (ADR-019): qué se muestra, con qué texto y qué hace cada cosa lo decide el modelo. Si la maqueta muestra
-   algo que el modelo no da, se frena y se pregunta, como hasta ahora.
-3. **Después, un refactor.** Lo que se repite se saca a componentes de Preact (`views/v15/ui/` o el marco),
-   para usarlos en las demás pantallas. El HTML que dibujan y sus clases siguen iguales a la maqueta: el
-   refactor no cambia cómo se ve. Va después de conectar, no antes, para no reescribir la maqueta de memoria:
-   un componente sale de dos pantallas que ya se ven como la maqueta, no de la idea de cómo es la pieza.
+1. **El catálogo.** Un análisis de todas las pantallas de la maqueta, en la computadora y en el celular,
+   encuentra lo que tienen en común (las piezas, el marco, las capas, las filas, los estados) y lo escribe
+   en `docs/technical/v15-components.md`: cada componente con las pantallas que lo usan, su HTML, sus
+   clases y sus variantes.
+2. **La biblioteca.** Cada componente del catálogo es un componente de Preact de `views/v15/ui/` (o del marco,
+   `views/v15/frame/`) que dibuja el HTML de la maqueta tal cual: la misma estructura y las mismas clases, con
+   lo que cambia (los textos, los datos, las variantes) como propiedades. Si la maqueta arma el HTML con JS
+   (`frame.js`, `phone-frame.js`, el JS de la pantalla), se toma el HTML que queda dibujado, sin los datos de
+   demostración. Su aspecto lo dan las hojas de la maqueta, copiadas sin tocar: la biblioteca no cambia cómo
+   se ve. No tiene lógica: recibe datos y avisa lo que se toca (ADR-019).
+3. **Las pantallas.** Cada pantalla se arma con los componentes de la biblioteca siguiendo el HTML de su
+   maqueta; lo que es solo de esa pantalla se toma de su HTML tal cual, en JSX. Se conecta al servidor: los
+   datos de demostración se reemplazan por los del modelo de la pantalla (`src/app/modules/<módulo>/`) y los
+   botones y campos llaman a sus acciones. La vista sigue sin lógica: qué se muestra, con qué texto y qué hace
+   cada cosa lo decide el modelo. Si la maqueta muestra algo que el modelo no da, se frena y se pregunta.
+
+La computadora y el celular son dos HTML distintos en la maqueta, y lo siguen siendo: un componente o una
+pantalla dibuja uno u otro según el ancho (`useNarrow`, 900 px), como el marco.
 
 **Las hojas de la maqueta se copian tal cual a `src/app/views/v15/mockup/`,** con la misma ruta que en
 `docs/design/mockups/v15/` (`mockup/common/v15.css`, `mockup/desktop/audit-log/audit-log.css`):
@@ -93,17 +99,20 @@ código (constitución, X y XII): las reglas de nombres valen para lo que se esc
 controles no miran las copias: `biome`, `jscpd`, el tope de líneas y de archivos por carpeta y el comentario
 de arriba excluyen `views/v15/mockup/`. Las pruebas buscan por rol y por texto, como siempre, no por clase.
 
-**El kit de piezas (`views/v15/ui/`)** son los componentes que salen del refactor: dibujan el HTML de la
-maqueta con sus clases. Las piezas que ya existen se ajustan para dibujar ese HTML o se reemplazan por las que
-salgan del refactor; su CSS propio se borra a medida que la pieza dibuja la clase de la maqueta.
+**El kit de piezas (`views/v15/ui/`) es la biblioteca.** Las piezas que ya existen se reemplazan por los
+componentes del catálogo o se rehacen para dibujar su HTML; su CSS propio se borra cuando la pieza dibuja la
+clase de la maqueta, y no antes, para no romper las pantallas que todavía la usan. La página del kit
+(`kit.html`) muestra los componentes de la biblioteca.
 
 **Las pruebas de captura de la 1.5 (`tests/screens/`)** siguen: guardan cómo se ve la aplicación para que
-un cambio sin querer se note. Su referencia se saca de nuevo cuando un paquete rehace una pantalla con este
-método, y el paquete dice en su informe por qué cambió. No comparan con la maqueta: lo igual lo asegura el
+un cambio sin querer se note. Su referencia se saca de nuevo cuando un paquete rehace una pantalla o un componente
+con este método, y el paquete dice en su informe por qué cambió. No comparan con la maqueta: lo igual lo asegura el
 código tomado tal cual.
 
 ## Consecuencias
 
+- Las pantallas de la 1.5 esperan al catálogo y a la biblioteca; a cambio, cada pieza común se toma una
+  sola vez, mirando todas las pantallas que la usan.
 - La pantalla se parece a la maqueta por construcción; lo que se ve distinto es un dato del modelo o una
   regla, que se pregunta.
 - Un cambio de aspecto es un cambio de la maqueta, que elige Carlos, seguido de `pnpm mockup:css`.

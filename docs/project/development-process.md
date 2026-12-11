@@ -81,11 +81,11 @@ referencia visual propio (un diseño suyo en Figma, por ejemplo), se parte de el
   regla obliga a mostrar se muestra, plegado o corto. La única excepción es la pantalla de entrada, que
   vende la aplicación. Es el criterio de la skill `pancake-mockup`, escrito también en la constitución.
 - **No se usa un director de arte** que sume información a la pantalla.
-- **El código toma la maqueta tal cual:** el HTML de cada pantalla pasa a JSX con la misma estructura,
-  clases y textos, y las hojas se copian sin tocar (un comando las copia y un control las compara byte a
-  byte). Después se conecta al modelo, y recién entonces se sacan los componentes que se repiten. Para
-  cambiar el aspecto se cambia la maqueta. Si una regla o una prueba choca con la maqueta, se le pregunta a
-  Carlos.
+- **El código toma la maqueta tal cual, en este orden:** un análisis de todas las pantallas encuentra lo que
+  tienen en común; cada pieza común es un componente que dibuja el HTML de la maqueta con sus clases, sobre las
+  hojas copiadas sin tocar (un comando las copia y un control las compara byte a byte); recién después cada
+  pantalla se arma con esos componentes y se conecta al servidor. Para cambiar el aspecto se cambia la
+  maqueta. Si una regla o una prueba choca con la maqueta, se le pregunta a Carlos.
 - **Consistencia:** celular y computadora con las mismas reglas, la misma paleta y los mismos textos
   (largos en la computadora, resumidos en el celular); un color con significado es siempre el mismo.
 - **La vista está separada de toda la lógica:** la pantalla tiene un modelo que decide y una vista que

@@ -290,11 +290,13 @@ lo hecho («Pasar un módulo hecho a la 1.5», abajo).
 
 ### El código de la maqueta, tal cual
 
-La 1.5 toma el código de la maqueta tal cual ([ADR-034](adr/ADR-034-mockup-code-as-is.md)). Cada pantalla se
-hace en tres pasos: **se toma** el HTML de la maqueta y se pasa a JSX sin cambiar la estructura, las clases ni
-los textos (el que queda dibujado, si lo arma el JS de la maqueta, sin los datos de demostración); **se
-conecta** al modelo de la pantalla, que da los datos y las acciones; y **después se refactoriza**: lo que se
-repite pasa a un componente de `ui/` o del marco, que dibuja el mismo HTML con las mismas clases.
+La 1.5 se arma con componentes tomados de la maqueta tal cual ([ADR-034](adr/ADR-034-mockup-code-as-is.md)), en
+tres pasos y en este orden: **el catálogo** de lo que tienen en común todas las pantallas de la maqueta, en la
+computadora y en el celular (`docs/technical/v15-components.md`); **la biblioteca**, un componente de Preact de
+`ui/` o del marco por cada pieza del catálogo, que dibuja el HTML de la maqueta con la misma estructura y las
+mismas clases (el que queda dibujado, si lo arma el JS de la maqueta, sin los datos de demostración); y **las
+pantallas**, armadas con la biblioteca siguiendo el HTML de su maqueta y conectadas al modelo, que da los
+datos y las acciones.
 
 Las hojas de la maqueta no se escriben: se copian sin tocar a `views/v15/mockup/`, con la misma ruta que en
 `docs/design/mockups/v15/`, con `pnpm mockup:css`, y `pnpm mockup` controla que sean iguales byte a byte. La
@@ -308,7 +310,7 @@ Para cambiar el aspecto se cambia la maqueta.
 ### El kit, en piezas
 
 Cada pieza del kit (`common/index.html`, `common/phone.html` y las notas de diseño, «Piezas») es un
-componente de `views/v15/ui/<pieza>/` que sale del refactor: dibuja el HTML de la maqueta con sus clases, sin
+componente de `views/v15/ui/<pieza>/` de la biblioteca: dibuja el HTML de la maqueta con sus clases, sin
 lógica; recibe datos y avisa lo que se toca. Su aspecto lo dan las hojas de la maqueta. Las que usan todas las
 pantallas:
 
@@ -820,9 +822,9 @@ es una tarea por módulo, que no toca las reglas ni el servidor:
 1. Se lee la pantalla de la 1.5 (`docs/design/mockups/v15/`) y su `screens.md`, y se lista lo que la
    maqueta muestra y el modelo no da. Si falta un dato o una acción, es un cambio de diseño de ese
    módulo, aparte, con su prueba.
-2. Se arma `views/v15/<module>/` en los tres pasos de «El código de la maqueta, tal cual» (arriba): el HTML y
-   las hojas de la maqueta tal cual, conectado al modelo, y después los componentes; la pantalla se registra
-   en el menú.
+2. Se arma `views/v15/<module>/` con la biblioteca, siguiendo el HTML de su maqueta, y lo que es solo de la
+   pantalla, tomado de su HTML tal cual («El código de la maqueta, tal cual», arriba); se conecta al modelo y
+   se registra en el menú.
 3. Las capturas de referencia de `tests/screens/` se sacan de nuevo con `?view=v15` en el celular y la
    computadora, en claro y oscuro; las de punta a punta, una vez, en claro (el modo es solo CSS).
 4. Lo que la maqueta pone en otra pantalla va por un lugar con nombre.
