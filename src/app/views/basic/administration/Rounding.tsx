@@ -42,7 +42,7 @@ export function RoundingPanel({ view }: PanelProps) {
         group={groupOf.roundingStep}
         icon="calculator"
         title={t.title}
-        subtitle={`${what.roundingStep.long}. ${t.subtitle}`}
+        subtitle={`${what.roundingStep.long} ${t.subtitle}`}
         locked={locked(view)}
         big={lines.big}
       />

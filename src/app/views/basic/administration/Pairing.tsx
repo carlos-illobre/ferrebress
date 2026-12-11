@@ -112,7 +112,7 @@ export function PairingPanel({ view, settings }: PanelProps) {
         group={groupOf.pairingDays}
         icon="link"
         title={t.title}
-        subtitle={`${what.pairingDays.long}. ${t.subtitle}`}
+        subtitle={`${what.pairingDays.long} ${t.subtitle}`}
         locked={props.locked}
         big={{
           label: t.expires,

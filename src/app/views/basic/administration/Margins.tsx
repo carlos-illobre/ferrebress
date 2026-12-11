@@ -12,7 +12,7 @@ export function MarginsPanel({ view }: PanelProps) {
         group={groupOf.quickMargins}
         icon="percent"
         title={t.title}
-        subtitle={`${what.quickMargins.long}. ${t.subtitle}`}
+        subtitle={`${what.quickMargins.long} ${t.subtitle}`}
         locked={locked(view)}
       />
       <Subhead>{t.touch}</Subhead>
