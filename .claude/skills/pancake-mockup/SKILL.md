@@ -10,6 +10,14 @@ fondo suave, tarjetas blancas muy redondeadas, una sola acción fuerte en turque
 títulos y números, Manrope en el texto. Sirven para que alguien **elija** cómo se va a ver
 una pantalla antes de programarla: son baratas, verosímiles y no tienen lógica de verdad.
 
+## El criterio
+
+**Cada pantalla destaca su función principal; la explicación y el resto de los datos van en
+desplegables y botones de ayuda «?».** Es lo contrario de sumar información a la vista: ante la
+duda, menos. Lo que una regla obliga a mostrar se muestra, plegado o corto. Este criterio manda
+sobre cualquier otro estilo (por ejemplo, el de un director de arte que llena la pantalla de datos);
+la única excepción es la pantalla de entrada (abajo).
+
 El kit está en `assets/kit/`. Antes de armar nada, abrí `assets/kit/showcase.html` mentalmente
 (o leelo): muestra cada pieza con su HTML. Las referencias se leen cuando hacen falta:
 
