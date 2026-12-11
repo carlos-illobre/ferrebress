@@ -69,7 +69,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
 | E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
 | E1a.44 | Las capturas del marco y de Quién hizo qué en la 1.5 | 6 | E1a.32, E1a.34, E1a.35 | Libre | medio |
-| E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | Libre | medio |
+| E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | En curso | medio |
 
 La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.43.
 
