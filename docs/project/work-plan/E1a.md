@@ -57,7 +57,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.30 | Lo cerrado y el Superadministrador | 5 | E1a.21 | En curso | alto |
 | E1a.31 | El armado del servidor | 5 | E1a.18, E1a.21, E1a.22, E1a.24 | En curso | alto |
 | E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | En curso | medio |
-| E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | En curso | medio |
+| E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | Hecho | medio |
 | E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | En curso | medio |
 | E1a.35 | El armado de la aplicación y `?view=v15` | 5 | E1a.11, E1a.21, E1a.25, E1a.26 | En curso | medio |
 | E1a.36 | Las reglas y el modelo de Configuración → Atajos | 5 | E1a.27 | En curso | medio |

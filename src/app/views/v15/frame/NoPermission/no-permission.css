@@ -46,3 +46,47 @@
     color: var(--pine-text);
   }
 }
+/* El desplegable de quién lo tiene y quién lo da (maqueta, v15.css y phone.css «.np-who»). */
+.np-who .disclosure > summary {
+  padding-left: 0;
+}
+.no-permission .who {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--sunken);
+}
+.no-permission .who > div {
+  display: flex;
+  gap: var(--s3);
+  align-items: baseline;
+}
+.no-permission .who dt {
+  width: 130px;
+  flex: none;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 650;
+}
+.no-permission .who dd {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .no-permission .who {
+    gap: 10px;
+    margin-top: 6px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--background);
+  }
+  .no-permission .who > div {
+    display: block;
+  }
+  .no-permission .who dt {
+    width: auto;
+    font-size: 13px;
+    font-weight: 700;
+  }
+}

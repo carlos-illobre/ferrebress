@@ -349,6 +349,11 @@ llevan adentro, para que todas las pantallas las cumplan igual:
   quién lo da** se arma solo para quien tiene «Ver las personas» (02 · R9.2: es el «Sin permiso»
   completo); sin él, a la vista solo qué falta, «Ir a <primera opción>» y «Copiar el pedido» (E86;
   users.md § 25).
+  En la 1.5 el desplegable va cerrado debajo de las dos salidas: el resumen dice quién lo da («Te lo da
+  Ana, Luis o Marta», o «Te lo da quien tiene «Administrar roles»» si no hay nadie) y adentro van «Lo
+  tienen» (cada rol con sus personas), «Te lo puede dar» y «Tus roles». Al pasar a otra pestaña sin
+  permiso no se muestra lo del permiso anterior mientras llega el nuevo; si el pedido falla, no hay
+  desplegable.
 - **«Ya no tenés permiso»** (R7.8): como hoy, con la cuenta de 5 segundos que se detiene con el mouse o
   el dedo encima.
 - **La versión nueva, «Hay que actualizar» y «Algo salió mal»** (R5, R9): los modelos de hoy, en la

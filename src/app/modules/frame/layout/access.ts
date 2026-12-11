@@ -1,14 +1,16 @@
 // «Sin permiso» y «Ya no tenés permiso» de la 1.5, sobre el registro (Zócalo 02 · R7.7 y R7.8; frame.md
 // § 7.7), sin HTML. Si la dirección es de una pestaña que la persona no ve, va «Sin permiso»: nombra el
 // primero de `all` que falta o, si están todos, el primero de `any`; a la vista, qué falta, «Ir a» la
-// primera opción y «Copiar el pedido» (quién lo tiene y quién lo da es de E1a.33). Si se lo sacan con
+// primera opción y «Copiar el pedido». Quién lo tiene y quién lo da, en el desplegable, solo para quien
+// tiene «Ver las personas» (02 · R9.2): sin él no se pide, porque la ruta lo niega. Si se lo sacan con
 // la pantalla abierta, «Ya no tenés permiso» cuenta 5 segundos, que se detienen con el mouse o el dedo
 // encima, y lleva a la primera opción.
 import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import type { HoldersResponse } from '@ferrebress/shared/contracts/roles';
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { navigate, route } from '../../../platform/router.ts';
-import { online } from '../../../platform/server/api.ts';
+import { api, online } from '../../../platform/server/api.ts';
 import { useStore } from '../../../platform/store.ts';
 import { notify } from '../../../platform/view/notify.ts';
 import { words } from '../no-permission-texts.ts';
@@ -36,20 +38,59 @@ function useFirst(person: Person) {
 
 const openTab = (path: string) => tabAt(registeredMenu(), path);
 
+// Quiénes tienen el permiso y quiénes lo dan, si la persona puede verlo (02 · R9.2); lo de otro
+// permiso no se muestra mientras llega el nuevo.
+function useHolders(permission: PermissionId | undefined, seesPeople: boolean) {
+  // local: lo que trajo el servidor para este dispositivo, con el permiso que pidió.
+  const [got, setGot] = useState<{ permission: PermissionId; holders: HoldersResponse }>();
+  useEffect(() => {
+    if (!permission || !seesPeople) return;
+    void api<HoldersResponse>(`/api/permissions/${permission}/holders`).then(
+      (reply) => reply.ok && setGot({ permission, holders: reply.data }),
+    );
+  }, [permission, seesPeople]);
+  return seesPeople && got?.permission === permission ? got?.holders : undefined;
+}
+
+const anyOf = new Intl.ListFormat('es', { type: 'disjunction' });
+
+// El desplegable: quién lo da en el resumen; adentro, los roles que lo tienen con sus personas, quién
+// lo puede dar y los roles propios (maqueta, common/frame.js, «Sin permiso»). Solo nombres.
+function whoLines(holders: HoldersResponse, person: Person) {
+  const granter = catalog.permissionOf('roles.manage').name;
+  const givers = holders.grantedBy.length > 0 ? anyOf.format(holders.grantedBy) : undefined;
+  return {
+    summary: givers ? words.givenBy(givers) : words.givenByAnyone(granter),
+    rows: [
+      {
+        label: words.holders,
+        value:
+          holders.roles.map((role) => words.role(role.name, role.people)).join(' · ') ||
+          words.nobody,
+      },
+      { label: words.canGive, value: words.whoGives(granter, givers) },
+      { label: words.yourRoles, value: person.roles.map((role) => role.name).join(', ') },
+    ],
+  };
+}
+
 export function useNoPermission(person: Person) {
   const tab = openTab(useStore(route).path);
   const first = useFirst(person);
-  if (!tab || meets(person, tab.need)) return undefined;
-  const permission = catalog.permissionOf(
-    missingOf(person, tab.need as Exclude<TabNeed, 'session'>) as PermissionId,
-  );
-  const screen = tab.name.short;
+  const blocked = tab && !meets(person, tab.need) ? tab : undefined;
+  const missing =
+    blocked && (missingOf(person, blocked.need as Exclude<TabNeed, 'session'>) as PermissionId);
+  const holders = useHolders(missing, meets(person, 'users.view'));
+  if (!blocked) return undefined;
+  const permission = catalog.permissionOf(missing as PermissionId);
+  const screen = blocked.name.short;
   return {
     screen,
     title: words.title(screen),
     missing: layoutTexts.missing(permission.name),
     why: permission.explanation,
     goTo: first.name && { label: words.goTo(first.name), go: first.go },
+    who: holders && whoLines(holders, person),
     async copy() {
       await navigator.clipboard.writeText(words.request(person.name, permission.name, screen));
       notify(words.copied, 'copy');

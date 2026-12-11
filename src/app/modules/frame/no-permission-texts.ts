@@ -15,6 +15,15 @@ export const words = {
     short: 'Te lo dan',
   },
   yours: 'Vos tenés',
+  // El desplegable de la 1.5 (maqueta, common/frame.js, «Sin permiso»).
+  givenBy: (names: string) => `Te lo da ${names}`,
+  givenByAnyone: (granter: string) => `Te lo da quien tiene «${granter}»`,
+  role: (name: string, people: string[]) =>
+    people.length > 0 ? `${name} (${people.join(', ')})` : name,
+  canGive: 'Te lo puede dar',
+  whoGives: (granter: string, names?: string) =>
+    `Quien tiene «${granter}»${names ? `: ${names}` : ''}`,
+  yourRoles: 'Tus roles',
   goTo: (option: string) => `Ir a ${option}`,
   going: 'Yendo',
   copy: 'Copiar el pedido',

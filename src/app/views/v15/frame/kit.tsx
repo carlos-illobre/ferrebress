@@ -85,6 +85,20 @@ export const frameKit = {
   isMinimized: () => frameKit.minimizeButton().getAttribute('aria-expanded') === 'false',
   themeButton: () => button(/^Modo (oscuro|claro)$/),
   eyeButton: () => button(/los importes$/),
+  // El desplegable de «Sin permiso» (02 · R9.2): su resumen y lo que dice cada fila, o nada si no está.
+  noPermissionWho: () => {
+    const who = screen.queryByText(/^Te lo da/)?.closest('details');
+    if (!who) return undefined;
+    const said = (role: string) =>
+      within(who)
+        .getAllByRole(role)
+        .map((one) => one.textContent);
+    const values = said('definition');
+    return {
+      summary: (who.firstElementChild as HTMLElement).textContent,
+      rows: Object.fromEntries(said('term').map((label, index) => [label, values[index]])),
+    };
+  },
   // Más: el menú flotante o la hoja.
   openMore: () => fireEvent.click(button(/^Más/, frameKit.menu())),
   moreOptions: () =>
