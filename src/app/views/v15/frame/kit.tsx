@@ -115,6 +115,9 @@ export const frameKit = {
       .getAllByRole('menuitem')
       .map((one) => one.textContent),
   toast: () => screen.queryByRole('status', { name: '' })?.textContent ?? '',
+  // El ambiente de pruebas: el cartel, que se lee, y la cinta de obra alrededor (00 · R10.1).
+  testSign: () => screen.queryByRole('note')?.textContent ?? '',
+  testTape: () => document.querySelector('[data-test-tape]') !== null,
   // Se espera a que baje la pantalla de la pestaña.
   settle: () => act(async () => {}),
 };

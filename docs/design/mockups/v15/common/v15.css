@@ -417,9 +417,9 @@ body.show-menu-keys .nav-part .count { visibility: hidden; }
 .offline-banner .grow { flex: 1; }
 .is-offline-dim { filter: grayscale(1); opacity: .5; pointer-events: none; user-select: none; }
 
-/* Ambiente de pruebas (00 · R10): no sigue el lenguaje, a propósito */
-.test-frame { position: fixed; inset: 0; border: 6px solid #D6249F; pointer-events: none; z-index: 200; }
-.test-frame span { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: #D6249F; color: #fff; font: 700 14px/1 var(--font); padding: 6px 16px 8px; border-radius: 0 0 10px 10px; }
+/* Ambiente de pruebas (00 · R10): la cinta de obra amarilla y negra; no sigue el lenguaje ni el modo, a propósito */
+.test-frame { position: fixed; inset: 0; pointer-events: none; z-index: 200; border: 8px solid #F5C400; border-image: repeating-linear-gradient(-45deg, #F5C400 0 10px, #161616 10px 20px) 8; }
+.test-frame span { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: #F5C400; color: #161616; border: 3px solid #161616; border-top: 0; font: 800 14px/1 var(--font); padding: 6px 16px 8px; border-radius: 0 0 10px 10px; white-space: nowrap; }
 
 /* Bloqueo de versión (00 · R5.5) */
 .blocker { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; background: rgba(244, 242, 236, .86); backdrop-filter: blur(6px); pointer-events: auto; animation: fade-in var(--time-nav) var(--ease); }

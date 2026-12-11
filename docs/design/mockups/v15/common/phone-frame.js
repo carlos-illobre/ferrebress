@@ -1164,7 +1164,7 @@
   }
   function applyEnv() {
     var f = $(".test-frame");
-    if (state.env === "test" && !f) device.appendChild(h('<div class="test-frame"><span>Ambiente de prueba</span></div>'));
+    if (state.env === "test" && !f) device.appendChild(h('<div class="test-frame"><span>Ambiente de prueba · nada de esto es real</span></div>'));
     if (state.env !== "test" && f) f.remove();
   }
   function applyNotice() {

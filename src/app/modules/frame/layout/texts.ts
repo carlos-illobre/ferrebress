@@ -35,6 +35,6 @@ export const layoutTexts = {
   understood: 'Entendido',
   // «Ya no tenés permiso» (R7.8): la cuenta hasta la primera opción.
   leavingIn: (seconds: number, first: string) => `En ${seconds} s vas a ${first}`,
-  // El ambiente de pruebas (00 · R10; maqueta, `.test-frame`).
+  // El ambiente de pruebas: el cartel de la cinta de obra (00 · R10.1).
   testing: 'Ambiente de prueba · nada de esto es real',
 } as const;

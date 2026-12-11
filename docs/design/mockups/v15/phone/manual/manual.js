@@ -221,7 +221,7 @@
   }
   function applyEnv() {
     var dev = $(".ph-device"), f = $(".test-frame");
-    if (S.env === "test" && !f) dev.appendChild(FB.h('<div class="test-frame"><span>Ambiente de prueba</span></div>'));
+    if (S.env === "test" && !f) dev.appendChild(FB.h('<div class="test-frame"><span>Ambiente de prueba · nada de esto es real</span></div>'));
     if (S.env !== "test" && f) f.remove();
     renderList();
   }

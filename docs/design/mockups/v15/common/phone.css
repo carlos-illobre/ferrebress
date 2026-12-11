@@ -478,9 +478,9 @@ body.is-offline .net-why { display: inline; }
 .no-permission .who { display: grid; gap: 10px; margin: 0; padding: 14px; border-radius: 14px; background: var(--background); }
 .no-permission .who dt { font-size: 13px; font-weight: 700; color: var(--text-2); }
 
-/* ---------------- Ambiente de prueba (00 · R10): marco magenta fijo ---------------- */
-.test-frame { position: absolute; inset: 0; z-index: 90; pointer-events: none; box-shadow: inset 0 0 0 5px #D9138A; }
-.test-frame span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); padding: 3px 12px 5px; border-radius: 0 0 12px 12px; background: #D9138A; color: #fff; font-size: 12px; font-weight: 800; }
+/* ---------------- Ambiente de prueba (00 · R10): cinta de obra amarilla y negra fija ---------------- */
+.test-frame { position: absolute; inset: 0; z-index: 90; pointer-events: none; border: 6px solid #F5C400; border-image: repeating-linear-gradient(-45deg, #F5C400 0 8px, #161616 8px 16px) 6; }
+.test-frame span { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); padding: 3px 10px 5px; border: 2px solid #161616; border-top: 0; border-radius: 0 0 12px 12px; background: #F5C400; color: #161616; font-size: 11px; font-weight: 800; white-space: nowrap; }
 
 /* ---------------- Hay que actualizar (00 · R5) ---------------- */
 .blocker { position: absolute; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, var(--background) 96%, transparent); }

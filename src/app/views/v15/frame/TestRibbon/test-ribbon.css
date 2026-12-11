@@ -1,33 +1,41 @@
-/* El marco del ambiente de pruebas (maqueta): el magenta es fijo, no de la paleta ni del modo (E76). */
+/* La cinta de obra del ambiente de pruebas (00 · R10): amarilla y negra, fija, sin la paleta ni el modo,
+   para que nadie confunda pruebas con el negocio de verdad (R10.2, E76). */
 .test-frame {
+  --tape: repeating-linear-gradient(-45deg, #f5c400 0 10px, #161616 10px 20px);
   position: fixed;
   inset: 0;
   z-index: 200;
-  border: 6px solid #d6249f;
   pointer-events: none;
 }
-.test-frame span {
+.test-tape {
   position: absolute;
-  top: -6px;
+  inset: 0;
+  border: 8px solid #f5c400;
+  border-image: var(--tape) 8;
+}
+.test-sign {
+  position: absolute;
+  top: 0;
   left: 50%;
+  margin: 0;
   padding: 6px 16px 8px;
+  border: 3px solid #161616;
+  border-top: 0;
   border-radius: 0 0 10px 10px;
-  background: #d6249f;
-  color: #fff;
-  font: 700 14px / 1 var(--font);
+  background: #f5c400;
+  color: #161616;
+  font: 800 14px / 1 var(--font);
+  white-space: nowrap;
   transform: translateX(-50%);
 }
 @media (max-width: 900px) {
-  .test-frame {
-    border-width: 5px;
-    border-color: #d9138a;
+  .test-tape {
+    border-width: 6px;
+    border-image: var(--tape) 6;
   }
-  .test-frame span {
-    top: -5px;
-    padding: 3px 12px 5px;
-    border-radius: 0 0 12px 12px;
-    background: #d9138a;
-    font-size: 12px;
-    font-weight: 800;
+  .test-sign {
+    padding: 3px 10px 5px;
+    border-width: 2px;
+    font-size: 11px;
   }
 }

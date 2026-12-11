@@ -123,17 +123,21 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     expect(screen.queryByRole('dialog', { name: 'Algo salió mal' })).toBeNull();
   });
 
-  it('Zócalo 00 · E51, E76: en el ambiente de pruebas, el cartel y el marco, iguales en claro y en oscuro', () => {
+  it('Zócalo 00 · E51, E76: en el ambiente de pruebas, la cinta de obra y el cartel, iguales en claro y en oscuro', () => {
     openFrame({ who: admin, parts: counter, testing: true });
-    expect(screen.getByText('Ambiente de prueba · nada de esto es real')).toBeTruthy();
+    // El cartel se lee también sin ver la pantalla: no está escondido para el lector.
+    expect(kit.testSign()).toBe('Ambiente de prueba · nada de esto es real');
+    expect(kit.testTape()).toBe(true);
     setMode('dark');
-    expect(screen.getByText('Ambiente de prueba · nada de esto es real')).toBeTruthy();
-    // Que el marco tenga los mismos colores en claro y en oscuro lo mira la captura (T176).
+    expect(kit.testSign()).toBe('Ambiente de prueba · nada de esto es real');
+    expect(kit.testTape()).toBe(true);
+    // Que la cinta sea amarilla y negra, igual en claro y en oscuro, lo mira la captura (T176).
   });
 
   it('Zócalo 00 · E52: en producción no hay cinta ni cartel', () => {
     openFrame({ who: admin, parts: counter });
     expect(screen.queryByText('Ambiente de prueba · nada de esto es real')).toBeNull();
+    expect(kit.testTape()).toBe(false);
   });
 
   it('14 · E148: sin conexión, el aviso se ve en cada paso de lo que se abre encima, en la computadora y el celular', () => {

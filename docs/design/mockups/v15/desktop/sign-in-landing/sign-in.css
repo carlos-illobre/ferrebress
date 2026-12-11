@@ -254,8 +254,8 @@ html[data-theme="dark"] .scrim { background: rgba(0, 0, 0, .6); }
 .mock-states .acts button { padding: 6px 10px; border-radius: 8px; background: #34205F; color: #fff; font-weight: 600; font-size: 12px; }
 .mock-states .acts button:hover { background: #46307A; }
 .mock-states p { margin: 10px 0 0; opacity: .6; line-height: 1.4; }
-.test-frame { position: fixed; inset: 0; border: 6px solid #D6249F; pointer-events: none; z-index: 200; }
-.test-frame span { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: #D6249F; color: #fff; font: 700 14px/1 var(--font); padding: 6px 16px 8px; border-radius: 0 0 10px 10px; }
+.test-frame { position: fixed; inset: 0; pointer-events: none; z-index: 200; border: 8px solid #F5C400; border-image: repeating-linear-gradient(-45deg, #F5C400 0 10px, #161616 10px 20px) 8; }
+.test-frame span { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: #F5C400; color: #161616; border: 3px solid #161616; border-top: 0; font: 800 14px/1 var(--font); padding: 6px 16px 8px; border-radius: 0 0 10px 10px; white-space: nowrap; }
 
 /* El cambio de modo: un fundido corto (View Transitions: solo opacidad) */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; animation-timing-function: var(--ease); }

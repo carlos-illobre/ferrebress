@@ -287,7 +287,7 @@
   var env = params.get("env") === "test" ? "test" : "prod";
   function applyEnv() {
     var f = $(".test-frame");
-    if (env === "test" && !f) { f = document.createElement("div"); f.className = "test-frame"; f.innerHTML = "<span>Ambiente de prueba</span>"; ph.appendChild(f); }
+    if (env === "test" && !f) { f = document.createElement("div"); f.className = "test-frame"; f.innerHTML = "<span>Ambiente de prueba · nada de esto es real</span>"; ph.appendChild(f); }
     if (env !== "test" && f) f.remove();
   }
   function syncPanel() {
