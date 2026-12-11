@@ -142,7 +142,7 @@ Lo que informó el desarrollador y **no es un hallazgo**:
   tildar «Ver quién hizo qué» se tilda solo «Ver costos»; 05 · R3.1 y 07 · R4.1 dicen lo contrario, y el
   código sigue a las reglas. No hace falta una decisión: el escenario quedó de antes. **Qué hacer:**
   reescribirlo con R3.1 (o borrarlo) y avisarle a Carlos al subir.
-   **No se corrigió:** es reescribir un escenario de 07, y en esta corrección las reglas no se cambian. Queda para Carlos.
+   **Corregido:** Carlos eligió borrarlo; 07 · E28 ya no existe y el número no se reusa.
 2. **Corregir · La nota de un proveedor va con su valor a Quién hizo qué.** `privateSupplierFields`
    (`src/shared/contracts/price-lists.ts:13`) es vendedor, teléfono y correo; 08 · R9.1 y 13 · R12.3
    suman la nota (y el CUIT y la razón social, que hoy no son campos del proveedor). `suppliers.changed`

@@ -588,8 +588,6 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   recibe nada.
 - **E27** **Dado** dos productos dados de baja, «Gancho Bremen» y «Grampa», **cuando** con el filtro
   «Dados de baja» se busca «ganc» o se elige la marca Bremen, **entonces** aparece solo el gancho.
-- **E28** **Dado** un rol al que se le tilda «Ver quién hizo qué», **cuando** se lo mira, **entonces**
-  «Ver costos» quedó tildado solo y no se puede destildar.
 
 ### El código de barras (b1)
 
