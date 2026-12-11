@@ -138,6 +138,7 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     openFrame({ who: admin, parts: counter });
     expect(screen.queryByText('Ambiente de prueba · nada de esto es real')).toBeNull();
     expect(kit.testTape()).toBe(false);
+    expect(kit.testSign()).toBe('');
   });
 
   it('14 · E148: sin conexión, el aviso se ve en cada paso de lo que se abre encima, en la computadora y el celular', () => {

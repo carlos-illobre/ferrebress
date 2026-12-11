@@ -16,10 +16,11 @@ export type SaidPiece = Exclude<Piece, Hidden> | HiddenValue;
 const valueAt = (event: AuditView, path: string): unknown =>
   path.split('.').reduce<unknown>((value, key) => (value as Record<string, unknown>)?.[key], event);
 
-// Lo tapado de la acción dice con qué permiso se ve: el del primer campo tapado de su `shownWith`.
+// Lo tapado de la acción dice con qué permiso se ve: el del primer campo tapado de su `shownWith`. Solo
+// un tipo con `shownWith` llega con algo tapado.
 function hiddenOf(event: AuditView): HiddenValue {
   const { shownWith } = entryOf(event.type);
-  const path = Object.keys(shownWith ?? {}).find((one) => isHidden(valueAt(event, one)));
+  const path = Object.keys(shownWith as object).find((one) => isHidden(valueAt(event, one)));
   return { hidden: hiddenLabel(shownWith, event, path as string) };
 }
 

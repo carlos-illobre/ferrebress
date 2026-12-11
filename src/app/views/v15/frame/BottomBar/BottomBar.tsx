@@ -9,7 +9,7 @@ import { MoreSheet } from '../More/More.tsx';
 import { Marks } from '../Side/Marks.tsx';
 import './bottom-bar.css';
 
-type Item = Pick<ShownPart, 'mark' | 'closed'> & { name: string; icon: IconName };
+type Item = { mark?: ShownPart['mark'] | undefined; closed: boolean; name: string; icon: IconName };
 
 function Button({ item, on, onPress }: { item: Item; on: boolean; onPress: () => void }) {
   return (
@@ -47,7 +47,7 @@ export function BottomBar({ frame }: { frame: FrameModel }) {
             name: texts.more,
             icon: 'menu',
             closed: false,
-            ...(frame.moreMark && { mark: frame.moreMark }),
+            mark: frame.moreMark,
           }}
           on={moreOn}
           onPress={frame.moreMenu.toggle}
