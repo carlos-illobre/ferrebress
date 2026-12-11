@@ -41,7 +41,7 @@ Cada tecnología elegida tiene su ADR, con las opciones, los pros, los contras y
 | [ADR-031](ADR-031-ai-module.md) | La IA, un módulo genérico con el gasto medido y topeado | Aceptado |
 | [ADR-032](ADR-032-arca.md) | ARCA directo, con un adaptador propio | Aceptado |
 | [ADR-033](ADR-033-shared-platform-pieces.md) | Piezas comunes de la plataforma: el día del negocio, las claves derivadas, lo tapado, las letras y el actor | Aceptado |
-| [ADR-034](ADR-034-mockup-code-as-is.md) | La 1.5 se arma con componentes tomados de la maqueta tal cual: el catálogo de lo común, la biblioteca con su HTML y sus hojas copiadas, y después las pantallas | Aceptado |
+| [ADR-034](ADR-034-mockup-code-as-is.md) | La 1.5 se arma con componentes tomados de una copia de la maqueta: el catálogo de lo común, la biblioteca y después las pantallas | Aceptado |
 | [ADR-040](ADR-040-keyboard-shortcuts-per-person.md) | Los atajos de arranque, en cada módulo; los elegidos, de la persona en el servidor | Propuesto |
 | [ADR-041](ADR-041-keys-in-texts-and-layer-gate.md) | Las teclas en los textos con una marca, y una sola puerta que prende el teclado | Propuesto |
 | [ADR-042](ADR-042-explicit-assembly-lists.md) | El armado, con listas escritas a mano; los globs, solo para las capas | Propuesto |

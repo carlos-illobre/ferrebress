@@ -30,13 +30,13 @@ módulos hechos.
 ```
 views/v15/
 ├── index.tsx        la composición: la entrada, el marco, el manual, los diálogos y las tostadas
-├── mockup/          las hojas de la maqueta, copiadas tal cual con la misma ruta (ADR-034)
+├── mockup/          lo copiado de la maqueta que todavía no pasó a la biblioteca (ADR-034)
 ├── styles/          la hoja de arranque, que carga la base de la maqueta, y lo impreso
 ├── ui/              las piezas del kit, una carpeta por pieza
 ├── frame/           el marco: menú lateral, barra de abajo, Más, cabecera, tarjeta de la conexión
 ├── slots/           los lugares con nombre donde un módulo pone algo en la pantalla de otro
 └── <module>/        las pantallas de cada módulo: <Screen>.tsx, el HTML de la maqueta en JSX, y
-                     sheets.css, que importa sus hojas de la maqueta (ADR-034)
+                     su hoja, copiada de la de la maqueta (ADR-034)
 ```
 
 - **Cada pieza del kit es un componente de `ui/`,** con el mismo nombre que su clase en la maqueta, en

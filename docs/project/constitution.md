@@ -262,14 +262,15 @@ cambian los datos de demostración. Lo que una regla pide y la maqueta no dibuja
 arriba, sin mover lo que la maqueta dibuja. Si una regla, una prueba o el diseño técnico choca con la
 maqueta, se frena y se le pregunta a Carlos; nunca se aparta en silencio.
 
-**La 1.5 se arma con componentes tomados de la maqueta tal cual** (ADR-034), en este orden: primero un
-análisis de todas las pantallas de la maqueta encuentra lo que tienen en común; después cada pieza común es un
-componente de Preact que dibuja el HTML de la maqueta, con la misma estructura y las mismas clases, sobre las
-hojas de la maqueta copiadas sin tocar; recién entonces cada pantalla se arma con esos componentes, siguiendo
-su maqueta, y se conecta al servidor. Una hoja copiada no se edita: **para cambiar el aspecto, se cambia la
-maqueta**. Lo que una regla pide y la maqueta no dibuja va en una hoja propia y chica que usa los tokens y las
-clases de la maqueta y nunca la pisa. Así la pantalla es igual a su maqueta por construcción, y no hace falta
-una prueba que las compare.
+**La 1.5 se arma con componentes tomados de la maqueta** (ADR-034). La maqueta no se modifica: su HTML y su
+CSS se copian una sola vez a la aplicación, y esa copia es el código. En este orden: primero un análisis de
+todas las pantallas de la maqueta encuentra lo que tienen en común; después cada pieza común es un componente
+de Preact que dibuja el HTML de la maqueta, con la misma estructura y las mismas clases, con las reglas de CSS
+de la copia; recién entonces cada pantalla se arma con esos componentes, siguiendo su maqueta, y se conecta al
+servidor. Limpiar la copia, partirla y pasarla a componentes no cambia cómo se ve. Si Carlos cambia la
+maqueta, el cambio se pasa a mano a la copia. Lo que una regla pide y la maqueta no dibuja va en una hoja
+propia y chica que usa los tokens y las clases de la maqueta y nunca pisa lo tomado de ella. Así la pantalla
+es igual a su maqueta por construcción, y no hace falta una prueba que las compare.
 
 **Las pruebas de una pantalla miran lo que pide la regla, no la forma de una vista.** Las pruebas que
 miran la forma de la vista básica (sus pestañas, clases, letras por ajuste o lugares) corren solo con la

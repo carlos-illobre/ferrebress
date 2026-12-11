@@ -290,29 +290,33 @@ lo hecho («Pasar un módulo hecho a la 1.5», abajo).
 
 ### El código de la maqueta, tal cual
 
-La 1.5 se arma con componentes tomados de la maqueta tal cual ([ADR-034](adr/ADR-034-mockup-code-as-is.md)), en
-tres pasos y en este orden: **el catálogo** de lo que tienen en común todas las pantallas de la maqueta, en la
+La 1.5 se arma con componentes tomados de la maqueta ([ADR-034](adr/ADR-034-mockup-code-as-is.md)). El HTML y
+el CSS de la maqueta se copian **una sola vez** a `views/v15/`, y esa copia es el código de la aplicación: la
+maqueta no se toca, y en la copia se saca lo que es solo de la maqueta (el panel «Estados», los datos de
+demostración, su JS, los selectores por id), se parten las hojas y se pasa el HTML a Preact, sin cambiar cómo
+se ve. Si después cambia la maqueta, el cambio se pasa a mano a la copia.
+
+Tres pasos, en este orden: **el catálogo** de lo que tienen en común todas las pantallas de la maqueta, en la
 computadora y en el celular (`docs/technical/v15-components.md`); **la biblioteca**, un componente de Preact de
 `ui/` o del marco por cada pieza del catálogo, que dibuja el HTML de la maqueta con la misma estructura y las
-mismas clases (el que queda dibujado, si lo arma el JS de la maqueta, sin los datos de demostración); y **las
-pantallas**, armadas con la biblioteca siguiendo el HTML de su maqueta y conectadas al modelo, que da los
+mismas clases, con sus reglas de CSS tomadas de la copia; y **las pantallas**, armadas con la biblioteca
+siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de ella, y conectadas al modelo, que da los
 datos y las acciones.
 
-Las hojas de la maqueta no se escriben: se copian sin tocar a `views/v15/mockup/`, con la misma ruta que en
-`docs/design/mockups/v15/`, con `pnpm mockup:css`, y `pnpm mockup` controla que sean iguales byte a byte. La
-base (`styles/index.css`) carga `palette.css` y `theme-dark.css`, el kit de la computadora (`v15.css`) desde
-900 px, el del celular (`phone.css`) por debajo, y las tres paletas; cada pantalla importa las suyas con la
-misma condición desde el `sheets.css` de su carpeta, y dibuja el HTML de la computadora o el del celular
-según `useNarrow`. Lo que una regla pide y la maqueta no dibuja va en una hoja propia y chica, con los tokens
-y las clases de la maqueta, que nunca redefine una regla de la maqueta; lo impreso, en `styles/print.css`.
-Para cambiar el aspecto se cambia la maqueta.
+La base copiada está en `views/v15/mockup/common/` y la carga `styles/index.css`: `palette.css` y
+`theme-dark.css` para todos los anchos, el kit de la computadora (`v15.css`) desde 900 px, el del celular
+(`phone.css`) por debajo, y las tres paletas. `mockup/` es lo copiado que todavía no pasó a la biblioteca:
+cada paquete muda de ahí las reglas que toma, y se vacía; mientras dura, queda fuera de los controles de forma.
+Cada componente y cada pantalla dibuja el HTML de la computadora o el del celular según `useNarrow`. Lo que una
+regla pide y la maqueta no dibuja va en una hoja propia y chica, con los tokens y las clases de la maqueta, que
+nunca pisa una regla tomada de ella; lo impreso, en `styles/print.css`.
 
 ### El kit, en piezas
 
 Cada pieza del kit (`common/index.html`, `common/phone.html` y las notas de diseño, «Piezas») es un
 componente de `views/v15/ui/<pieza>/` de la biblioteca: dibuja el HTML de la maqueta con sus clases, sin
-lógica; recibe datos y avisa lo que se toca. Su aspecto lo dan las hojas de la maqueta. Las que usan todas las
-pantallas:
+lógica; recibe datos y avisa lo que se toca. Sus reglas de CSS son las de la maqueta, tomadas de la copia.
+Las que usan todas las pantallas:
 
 | Pieza | En la maqueta | Qué recibe del modelo |
 |---|---|---|
@@ -333,7 +337,7 @@ pantallas:
 | `icon/` | Los íconos | Su nombre (`platform/view/icon-name.ts`) |
 
 Los tokens (`common/palette.css`, `theme-dark.css`, `palettes/`), la letra (Kanit y Manrope, locales) y los
-colores de los medios de pago son los de la maqueta, copiados en `views/v15/mockup/common/`. El movimiento es
+colores de los medios de pago son los de la maqueta, copiados en `views/v15/mockup/common/` (ADR-034). El movimiento es
 el de la maqueta: solo `transform` y `opacity`, de 160 a 320 ms, y nada con las animaciones apagadas o
 `prefers-reduced-motion`.
 
@@ -1008,7 +1012,5 @@ el módulo que los usa, y la vista y el servidor los miran igual que «Ver costo
 - Complejidad, tamaño de archivo y de función, y código repetido, con los límites del ADR-016.
 - Pruebas unitarias con cobertura del 100 % (ADR-005).
 - Los enlaces de `docs/` funcionan.
-- Que las hojas copiadas de la maqueta (`views/v15/mockup/`) sean iguales byte a byte a las de
-  `docs/design/mockups/v15/` y tengan todo lo que nombran (`pnpm mockup`, ADR-034).
 - El peso del arranque de la aplicación y que el código del manual vaya aparte (`pnpm boot`).
 - Que la aplicación no arme HTML con texto ni ponga estilos en el HTML (en `pnpm lint`).
