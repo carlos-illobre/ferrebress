@@ -68,7 +68,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Libre | alto |
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
 | E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
-| E1a.44 | Las capturas del marco y de Quién hizo qué en la 1.5 | 6 | E1a.34, E1a.35 | Libre | medio |
+| E1a.44 | Las capturas del marco y de Quién hizo qué en la 1.5 | 6 | E1a.32, E1a.34, E1a.35 | Libre | medio |
 
 La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.43.
 
@@ -1049,6 +1049,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   E99, que la unitaria solo controla leyendo el CSS); `pnpm check`. Zócalo 00 · E84 (elegir la paleta y que
   se recuerde) va con E1b.04, que arma `platform/appearance/palette.ts`. Las capturas del marco (T176) y de
   Quién hizo qué (T181) y los 40 KB de cada pantalla necesitan la 1.5 montada: van en E1a.44.
+- **Ojo:** un valor que no da se corrige en la hoja de tokens, igual en el celular y la computadora; si
+  cambia un color de la maqueta, se para y se le muestra a Carlos (es un cambio de interfaz). **No se
+  cumplió:** el paquete oscureció `--error` en las cuatro paletas y los dos modos, `--urgent-text` de
+  Lavanda claro y el número de la pestaña elegida sin mostrárselo; está en «Lo que decide Carlos» de la
+  revisión de la ola 5, y hasta que decida la maqueta sigue con los valores de antes.
 
 ### E1a.35 · El armado de la aplicación y `?view=v15`
 
@@ -1133,7 +1138,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `src/app/views/v15/frame/Side/`, `TabStrip/` y `Header/`, `src/app/views/v15/ui/dots/` (las opciones como
   capa: marcas, Esc y letras) y, de `src/app/modules/frame/`, `kit/actions.ts` (`groupActions` decide la
   letra de cada opción, R2.9) y lo que haga falta para leer el menú visible de la persona fuera de
-  `useFrame`.
+  `useFrame`. No toma `src/app/keyboard/shortcuts/` (es de E1a.40): si la navegación necesita algo de la
+  capa de los atajos, se avisa a quien coordina antes.
 - **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R2.
@@ -1153,7 +1159,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.22, E1a.25, E1a.29 y E1a.30.
 - **Ola:** 6 (va a la vez que E1a.37, E1a.40 y E1a.41).
 - **Código común:** toma `src/app/modules/audit-log/` (la cinta y los filtros de fecha), sus vistas
-  (`src/app/views/v15/audit-log/` y `views/basic/audit-log/`) y sus conductores de pruebas.
+  (`src/app/views/v15/audit-log/` y `views/basic/audit-log/`) y sus conductores de pruebas; y
+  `src/app/assembly/more.ts` (la pestaña de Usuarios y la de Roles reciben su dirección y su `import()`).
+  Los ayudantes de prueba del servidor (`src/server/testing/`) y la configuración del armado
+  (`vite.config.ts`, `vitest.config.ts`, `src/app/vitest.v15.config.ts`) no los toma: si hace falta
+  tocarlos, se avisa a quien coordina antes.
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/02-users/summary.md`; `rules.md` R9.2 y R9.3; `screens.md`.
@@ -1189,7 +1199,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Diseño:** `keyboard-shortcuts.md`, tarea 7.
 - **Depende de:** E1a.08, E1a.09, E1a.16 y E1a.36.
 - **Ola:** 6 (va a la vez que E1a.37, E1a.39 y E1a.41).
-- **Código común:** ninguno.
+- **Código común:** toma `src/app/keyboard/shortcuts/` (la capa de los atajos, que le pasa al modelo la
+  tecla que espera la lista) y `src/app/modules/keyboard-shortcuts/` si la vista pide algo que el modelo
+  no da.
 - **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R5.1 y R6.1.
@@ -1237,23 +1249,32 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 
 - **Diseño:** `frame.md`, tarea 7 (las capturas tocando en el navegador de verdad lo que se muestra encima) y
   § 9; `audit-log.md` § 10.
-- **Depende de:** E1a.34 (la medida y el servidor de las capturas con la 1.5) y E1a.35 (la 1.5 montada con
-  `?view=v15`).
+- **Depende de:** E1a.34 (la medida y el servidor de las capturas con la 1.5), E1a.35 (la 1.5 montada con
+  `?view=v15`) y E1a.32 (Administración en la 1.5).
 - **Ola:** 6 (va a la vez que E1a.37 y E1a.39 a E1a.41).
-- **Código común:** ninguno; sus archivos son las pruebas de `tests/screens/` y sus capturas.
+- **Código común:** las pruebas de `tests/screens/` y sus capturas; para corregir lo que dice «Ojo», las
+  hojas de `src/app/views/v15/frame/` y `views/v15/audit-log/`.
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `frame.md` § 7.2, § 7.5, § 7.7 y § 9 («Abrir una pantalla»).
-  2. `audit-log.md` § 10.
+  2. `audit-log.md` § 10; `administration.md` § 9 y § 13.5.
   3. Revisión de performance, «Las metas de cada pantalla».
   4. Reutiliza: `tests/screens/kit.spec.ts` y `tests/screens/kit-measure.ts` (abrir con paleta, modo y
      animaciones apagadas; medir el contraste), `tests/screens/serve.ts`.
-- **Entrega:** lo que E1a.25, E1a.26 y E1a.29 dejaron para un navegador de verdad, con la 1.5 montada.
+- **Entrega:** lo que E1a.25, E1a.26, E1a.29 y E1a.32 dejaron para un navegador de verdad, con la 1.5
+  montada.
 - **Terminado cuando:** las capturas del marco de la 1.5 en claro y oscuro, en la computadora y el celular,
   tocando Más, el «…» y la tarjeta de la conexión, con la cinta de obra del ambiente de pruebas (T176); las
-  de Quién hizo qué y su cinta, con una acción tapada y una «vía IA» (T181); cada pantalla del marco y Quién
-  hizo qué por debajo de 40 KB, medida (meta «Abrir una pantalla»); `pnpm check`.
-- **Ojo:** salió de E1a.34, que no podía abrir la 1.5 porque E1a.35 iba en la misma ola.
+  de Quién hizo qué y su cinta, con una acción tapada y una «vía IA» (T181); las de Administración en
+  claro y oscuro, en la computadora y el celular, con el panel de cada ajuste, la confirmación del redondeo
+  y sin permiso (T188); cada pantalla del marco y Quién hizo qué por debajo de 40 KB, y Administración por
+  debajo de unos 12 KB (administration.md § 9), medidas (meta «Abrir una pantalla»); `pnpm check`.
+- **Ojo:** salió de E1a.34, que no podía abrir la 1.5 porque E1a.35 iba en la misma ola. **Antes de sacar
+  las capturas de referencia,** mirar lo que la revisión de la ola 5 vio en las capturas de E1a.35 y
+  corregirlo si sigue: en Quién hizo qué de la computadora, la fila de filtros pisa el panel de la derecha
+  y los textos secundarios salen con letra con serifa (T181); en el celular, «Pronto» tapa los íconos del
+  menú de abajo y la pestaña dice «Más · Qui…» cortado. Toma lo que haga falta de
+  `src/app/views/v15/frame/` y `views/v15/audit-log/` para eso.
 
 ## Ola 7
 

@@ -370,8 +370,8 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 
 - [ ] T188 [agente] Administración en la 1.5 (E1a.32), en un navegador de verdad: las capturas en claro y
   oscuro, en la computadora y el celular (con el panel de cada ajuste, la confirmación del redondeo y sin
-  permiso), y la medida de la pantalla, unos 12 KB (administration.md § 9), van con las de T172, T176 y T181,
-  en E1a.34, cuando E1a.35 monte la 1.5. La sesión no tenía navegador y la 1.5 todavía no se abre.
+  permiso), y la medida de la pantalla, unos 12 KB (administration.md § 9), van con las de T176 y T181 en
+  E1a.44, con la 1.5 montada. La sesión no tenía navegador y la 1.5 todavía no se abría.
 - [ ] T189 [carlos] Las pruebas de hoy de Administración con la 1.5 (ADR-026, «las pruebas de los escenarios
   no cambian»): la maqueta final es por grupos y no tiene lo que esas pruebas miran de la vista básica (lo
   que haría cada opción al pasar el mouse, el deslizador y el calendario de los días del vínculo, la tira
@@ -384,6 +384,10 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   `need: { any }` en el armado (E1a.35); los días de un costo viejo (06 · R14.4) en el grupo de los precios
   (06 · E96 lo prueba sin ellos); y, de la maqueta, el ícono de cada grupo y la línea de cada grupo en el
   celular («Redondeo $ 1.000 · márgenes…»), que hoy muestra los valores de sus dos primeros ajustes.
+- [ ] T191 [agente] La ayuda «?» (frame.md § 7.6) escribe la tecla de cada acción con la marca de las teclas
+  (`keysInText` y `keyResolver`, keyboard-shortcuts.md § 7.4; Zócalo 13 · E44 a E46): E1a.38 dejó la pieza y
+  la prueba con un texto armado en la prueba, pero ninguna ayuda la usa y ningún paquete la conecta. El
+  manual la toma en E1b.05; la ayuda va con la entrega de la pieza de ayuda de cada pantalla.
 ## Separar Zócalo (etapa 2c)
 
 **En pausa, con Zócalo** (ADR-025). Las tareas que faltan (T147, T148, T149 y T151) se retoman cuando

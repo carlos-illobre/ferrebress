@@ -188,8 +188,9 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   7. Reutiliza: la pieza `palette-pick/`; el fundido del modo (`platform/motion.ts`); `platform/store.ts`.
 - **Entrega:** se puede elegir entre Lavanda, Arcilla, Acero y Bosque, en claro y en oscuro; la entrada
   abre con la paleta elegida sin parpadear y sin red; lo impreso sale siempre neutro.
-- **Terminado cuando:** las pruebas de `platform/appearance/palette.ts` (un valor que no es de la lista vale como
-  Lavanda; la marca solo con otra paleta); la prueba de captura del renglón «Colores» y de la entrada con
+- **Terminado cuando:** Zócalo 00 · E84 (elegir la paleta y que se recuerde; salió de E1a.34); las pruebas de
+  `platform/appearance/palette.ts` (un valor que no es de la lista vale como Lavanda; la marca solo con otra
+  paleta); la prueba de captura del renglón «Colores» y de la entrada con
   cada paleta en claro y en oscuro; la impresión igual con las cuatro; cero pedidos, el cambio dentro de
   un cuadro y las tres hojas dentro del tope de `pnpm boot`; `pnpm check`.
 - **Ojo:** las hojas redefinen solo colores, con más especificidad que `:root` y que el modo
