@@ -357,27 +357,27 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   la única cuenta con todo no lo podría cortar. Opciones: que «tampoco él mismo» valga solo para cerrar
   sesiones y quitar la huella desde la tarjeta, no para el celular perdido; o que valga para todo, y esas
   pruebas cambien.
-- [ ] T186 [carlos] Lo cerrado en otro rol: Zócalo 02 · R7.14 deja que quien tiene un permiso del
-  Superadministrador se lo sume a otro rol (E1a.30 lo controla así), pero el arranque de los roles (users.md
-  § 25.3, paso 4) se lo saca a todo rol que no sea el Superadministrador en el arranque siguiente. Decidir
-  cuál manda: que solo lo tenga el rol Superadministrador (y la pantalla del rol no lo ofrece en otro), o
-  que el arranque deje de sacarlo.
+- [x] T186 [carlos] Lo cerrado en otro rol: el arranque de los roles se lo saca a todo rol que no sea el
+  Superadministrador, y se podía sumar a otro rol. Decidido: los permisos propios del Superadministrador son
+  solo de su rol (02 · R7.16); la pantalla del rol no los ofrece en otro (T187) y el servidor rechaza
+  sumárselos (`superadmin-only`); el arranque sigue como está.
 - [ ] T187 [agente] La pantalla de un rol y lo cerrado (02 · E96; Zócalo 02 · R7.14, R7.15), con E1a.39: en el
   rol Superadministrador, sus permisos propios tildados y sin poder destildarse; para quien no los tiene, esas
   casillas sin poder tocarse, con el porqué en «?», también en el selector de roles. El servidor ya lo
   rechaza (`superadmin-permissions`, `forbidden`) y el selector ya apaga los roles cerrados (E1a.30); a
-  `RoleRow` le falta decir cuál es el Superadministrador (su clave), que hoy no viaja.
+  `RoleRow` le falta decir cuál es el Superadministrador (su clave), que hoy no viaja. En otro rol, esos
+  permisos no se ofrecen (02 · R7.16, E104): el servidor ya los rechaza (`superadmin-only`) y duplicar el
+  Superadministrador ya da un rol sin ellos.
 
 - [ ] T188 [agente] Administración en la 1.5 (E1a.32), en un navegador de verdad: las capturas en claro y
   oscuro, en la computadora y el celular (con el panel de cada ajuste, la confirmación del redondeo y sin
   permiso), y la medida de la pantalla, unos 12 KB (administration.md § 9), van con las de T176 y T181 en
   E1a.44, con la 1.5 montada. La sesión no tenía navegador y la 1.5 todavía no se abría.
-- [ ] T189 [carlos] Las pruebas de hoy de Administración con la 1.5 (ADR-026, «las pruebas de los escenarios
+- [x] T189 [carlos] Las pruebas de hoy de Administración con la 1.5 (ADR-026, «las pruebas de los escenarios
   no cambian»): la maqueta final es por grupos y no tiene lo que esas pruebas miran de la vista básica (lo
   que haría cada opción al pasar el mouse, el deslizador y el calendario de los días del vínculo, la tira
-  del día del mostrador). E1a.32 probó sus escenarios con el conductor de la 1.5 en pruebas propias y no sumó
-  `administration` a `vitest.v15.config.ts`. Decidir si la 1.5 suma esos paneles o si esas pruebas pasan a
-  ser solo de la vista básica.
+  del día del mostrador). Decidido: la 1.5 los suma, con el estilo de la maqueta (la regla manda sobre la
+  maqueta), y esas pruebas corren también con la 1.5. Lo hace E1a.45.
 - [ ] T190 [agente] Lo que Administración de la 1.5 espera de otros (administration.md § 13.5 y § 13.8): que
   Anomalías (con su número), Lectores, Archivos de listas, IA e IA conectadas se registren en
   `administration.screens` con su pantalla de la 1.5, cada una con su módulo; la opción de Más con

@@ -69,6 +69,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
 | E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
 | E1a.44 | Las capturas del marco y de Quién hizo qué en la 1.5 | 6 | E1a.32, E1a.34, E1a.35 | Libre | medio |
+| E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | Libre | medio |
 
 La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.43.
 
@@ -1275,6 +1276,38 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   y los textos secundarios salen con letra con serifa (T181); en el celular, «Pronto» tapa los íconos del
   menú de abajo y la pestaña dice «Más · Qui…» cortado. Toma lo que haga falta de
   `src/app/views/v15/frame/` y `views/v15/audit-log/` para eso.
+
+### E1a.45 · Administración de la 1.5 con lo que miran sus pruebas de hoy (T189)
+
+- **Diseño:** `administration.md` § 7 y § 13.5; ADR-026 («las pruebas de los escenarios no cambian»).
+- **Depende de:** E1a.32 (Administración en la 1.5) y E1a.35 (la 1.5 montada).
+- **Ola:** 6 (va a la vez que E1a.37, E1a.39 a E1a.41 y E1a.44).
+- **Código común:** toma `src/app/views/v15/administration/` y su conductor de pruebas
+  (`admin-test-kit.tsx`, que pasa a tener el mismo nombre y lugar que el básico, `kit.tsx`), lo que la vista
+  pida resuelto en `src/app/modules/administration/` y `src/app/vitest.v15.config.ts` (suma
+  `administration` a `passed`). No toma `views/v15/ui/` ni `views/v15/frame/`: si una pieza común necesita
+  cambiar, se avisa a quien coordina antes (E1a.44 toca el marco).
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. `docs/chapters/06-administration/summary.md`; de `rules.md`, lo que dice qué hace cada opción de un
+     ajuste, el redondeo y los días del vínculo; `screens.md`.
+  2. `administration.md` § 7 y § 13.5; ADR-026.
+  3. Maqueta: `docs/design/mockups/v15/desktop/administration/` y `phone/administration/` (el estilo de los
+     paneles), `docs/design/mockups/v15/design-notes.md` (las piezas).
+  4. Las pruebas de `src/app/modules/administration/*.test.tsx` y el conductor de la vista básica
+     (`views/basic/administration/kit.tsx`): lo que miran es lo que la 1.5 tiene que tener.
+  5. Reutiliza: los paneles de la vista básica (`Options.tsx`, `Rounding.tsx`, `Pairing.tsx`) como guía de
+     qué muestra cada uno, y las piezas de la 1.5 (`setting-row/`, `dialog/`).
+- **Entrega:** en la 1.5, lo que hoy tiene la vista básica y la maqueta por grupos no dibuja: lo que haría
+  cada opción de un ajuste al pasar el mouse (o al tocarla en el celular), el deslizador y el calendario de
+  los días del vínculo, y la tira del día del mostrador, con el estilo de la maqueta. La regla manda sobre
+  la maqueta: se agregan aunque la maqueta no los muestre.
+- **Terminado cuando:** las pruebas de Administración de hoy (`src/app/modules/administration/`) corren
+  también con la 1.5 (`administration` en `vitest.v15.config.ts`, con el conductor de la 1.5) y pasan, sin
+  cambiar ninguna; las de E1a.32 siguen pasando; T189 marcada hecha; `pnpm check`.
+- **Ojo:** las pruebas no se cambian para que pase la vista. Si una prueba mira algo que es de la vista
+  básica y no de una regla (una clase, un texto de ayuda propio de esa vista), se le pregunta a Carlos
+  antes de tocarla.
 
 ## Ola 7
 
