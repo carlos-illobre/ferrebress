@@ -201,8 +201,8 @@ describe('entrar con Google', () => {
 describe('las llaves de Google', () => {
   it('sin llaves de prueba usa las de Google, y no las pide hasta que alguien entra', async () => {
     const { createServer } = await import('../../../app.ts');
-    const { createSignInModule } = await import('../index.ts');
-    const { createUsersModule } = await import('../../users/index.ts');
+    const { create: createSignInModule } = await import('../index.ts');
+    const { create: createUsersModule } = await import('../../users/index.ts');
     const { testConfig } = await import('../../../testing/config.ts');
     const { module, users } = createUsersModule({ accessCounts: async () => new Map() });
     const { initialSettings } = await import('@ferrebress/shared/contracts/administration');

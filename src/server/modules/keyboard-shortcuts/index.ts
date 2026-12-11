@@ -33,7 +33,7 @@ function createHashes(): ChoicesHashes & { load(all: Map<string, ShortcutChoice[
   };
 }
 
-export function createKeyboardShortcutsModule(): ServerModule {
+export function create(): ServerModule {
   return {
     name: 'keyboard-shortcuts',
     schema: { schema: 'keyboard_shortcuts', migrations: { '001-choices': createChoices } },

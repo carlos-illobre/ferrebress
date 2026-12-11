@@ -185,7 +185,7 @@ describe('los ajustes para todos', () => {
 describe('lo guardado se valida al arrancar', () => {
   it('un valor que no vale frena el arranque', async () => {
     const { createSignInServer } = await import('../../testing/sign-in/sign-in-server.ts');
-    const { createModules } = await import('../../modules.ts');
+    const { createModules } = await import('../../assembly/modules.ts');
     const first = await createSignInServer();
     await sql`insert into administration.settings values ('sessionIdle', '"mucho"', 1, gen_random_uuid())`.execute(
       first.platform.db,
@@ -204,14 +204,15 @@ describe('lo guardado se valida al arrancar', () => {
       again.platform.db,
     );
     const fresh = createModules();
-    await fresh.modules[0]?.register({ ...again.platform } as never);
+    const freshAdmin = fresh.modules.find((one) => one.name === 'administration');
+    await freshAdmin?.register({ ...again.platform } as never);
     expect(fresh.administration.settings().pairingDays).toBe(15);
     expect(again.administration.settings().pairingDays).toBe(30);
     await again.close();
   });
 
   it('antes de cargarse, nadie lee los ajustes', async () => {
-    const { createModules } = await import('../../modules.ts');
+    const { createModules } = await import('../../assembly/modules.ts');
     expect(() => createModules().administration.settings()).toThrow('todavía no se cargaron');
   });
 });

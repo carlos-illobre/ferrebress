@@ -1,6 +1,6 @@
 // La fachada de las anomalías (06 · R9; diseño de 08, § 1): cada capítulo abre y cierra las suyas
 // dentro de su transacción, sin conocer la tabla, y la cabecera lleva cuántas hay abiertas a quien
-// tiene «Revisar las anomalías» (R9.5). No conoce a quien la usa: la recibe en server/modules.ts.
+// tiene «Revisar las anomalías» (R9.5). No conoce a quien la usa: la recibe en server/assembly/modules.ts.
 import {
   type AnomalyKind,
   type AnomalySummary,
@@ -26,7 +26,7 @@ export type Anomalies = {
   close(trx: Transaction<unknown>, subject: string, kind?: AnomalyKind): Promise<AfterCommit>;
 };
 
-export function createAnomaliesModule(dependencies: AnomaliesDependencies) {
+export function create(dependencies: AnomaliesDependencies) {
   const count = createOpenCount();
   // El reloj del servidor: la fachada se usa recién con el servidor armado, ya registrada.
   let clock = undefined as unknown as Clock;

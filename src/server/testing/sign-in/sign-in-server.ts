@@ -3,13 +3,14 @@
 import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { deviceProofHeaderName, deviceProofMessage } from '@ferrebress/shared/contracts/sign-in';
 import type { Kysely } from 'kysely';
-import { createServer } from '../../app.ts';
+import type { createServer } from '../../app.ts';
+import { boot } from '../../assembly/boot.ts';
+import { createModules } from '../../assembly/modules.ts';
 import type { SettingConfirmations } from '../../modules/administration/index.ts';
 import type { PriceListsOptions } from '../../modules/price-lists/index.ts';
 import { type UsersTables, usersData } from '../../modules/users/data.ts';
 import { addFirstAdministrator } from '../../modules/users/first.ts';
 import { type RolesTables, rolesData } from '../../modules/users/roles/data.ts';
-import { createModules } from '../../modules.ts';
 import type { Clock } from '../../platform/clock.ts';
 import type { Platform } from '../../platform/modules.ts';
 import { appHeaders, testConfig } from '../config.ts';
@@ -62,7 +63,7 @@ type Modules = ReturnType<typeof createModules>;
 export async function createSignInServer(clock?: Clock, options: SignInServerOptions = {}) {
   const google = await createTestGoogle(testConfig.GOOGLE_CLIENT_ID);
   const { filesPath, imagesUrl, testRoutes, ...moduleOptions } = options;
-  const { modules, users, people, administration, anomalies, catalog, priceLists } = createModules({
+  const assembled = createModules({
     googleKeys: google.keys,
     checkImages: false,
     ...moduleOptions,
@@ -79,7 +80,8 @@ export async function createSignInServer(clock?: Clock, options: SignInServerOpt
     ...(filesPath && { FILES_PATH: filesPath }),
     ...(imagesUrl && { IMAGES_URL: imagesUrl }),
   };
-  const server = await createServer(config, modules, {
+  const { users, people, administration, anomalies, catalog, priceLists } = assembled;
+  const server = await boot(config, assembled, {
     ...(clock && { clock }),
     schedule,
     onQuery: () => void queries.count++,

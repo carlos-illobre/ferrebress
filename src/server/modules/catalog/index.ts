@@ -2,7 +2,7 @@
 // productos, en lote y dentro de su transacción (ADR-001), que al confirmar pone al día el índice de
 // búsqueda (`committed`); quien recalcula los precios cuando cambia el redondeo, para Administración;
 // y las rutas de buscar, ver y cambiar un producto y su foto. No conoce a las listas de precios: la
-// cuenta del costo le llega en `costSourceOf`, que conecta server/modules.ts. Las fotos van en su
+// cuenta del costo le llega en `costSourceOf`, que conecta server/assembly/modules.ts. Las fotos van en su
 // carpeta del almacén; el proceso que las achica arranca con el servidor, que achica una imagen de
 // prueba (ADR-023), y la limpieza corre cada hora.
 import type { CostSource } from '@ferrebress/shared/contracts/catalog';
@@ -103,7 +103,7 @@ async function startPhotos(platform: Platform, check: boolean): Promise<Photos> 
 
 const dbOf = (db: Kysely<unknown>) => db as Kysely<CatalogTables>;
 
-export function createCatalogModule(options: CatalogOptions) {
+export function create(options: CatalogOptions) {
   const index = createSearchIndex();
   let db: Kysely<CatalogTables>;
   const refresh = refresher(index, () => pagesData(db));

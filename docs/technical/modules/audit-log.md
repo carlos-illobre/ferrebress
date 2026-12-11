@@ -390,7 +390,7 @@ su detalle.». Al arrancar se le suma solo al Administrador (diseño de 02, § 1
   `permissions.of(userId)`, que pregunta lo mismo que usa cada pedido (`provide`). Para que la nueva
   mirada nunca lea lo viejo, el canal vuelve a preguntar recién después de todo lo que corre al
   confirmar la transacción (`queueMicrotask`), así `users` ya borró su memoria de permisos, sea cual
-  sea el orden de los módulos en `modules.ts`. Una prueba registra quien borra después del tema.
+  sea el orden de los módulos en `src/server/assembly/modules.ts`. Una prueba registra quien borra después del tema.
 - **El rechazo con su código:** si el canal se abre solo con este tema y lo rechazan, el hub contesta
   `403` con `{ error: 'forbidden' }` y `realtime/channel.ts` le pasa ese código a los temas que esperaban,
   no `'403'`: la pantalla hace lo mismo que con un `refused` (§ 7.2).

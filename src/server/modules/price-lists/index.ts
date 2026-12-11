@@ -1,6 +1,6 @@
 // La fachada de las listas de precios (capítulo 08; diseño de 08): los proveedores, cómo cobra cada
 // uno, sus listas, sus lectores y sus artículos. Escribe en el catálogo y abre y cierra anomalías por
-// sus fachadas, dentro de su transacción; no conoce a nadie más. Las recibe en server/modules.ts.
+// sus fachadas, dentro de su transacción; no conoce a nadie más. Las recibe en server/assembly/modules.ts.
 import type { CostSource } from '@ferrebress/shared/contracts/catalog';
 import type { Kysely } from 'kysely';
 import type { Platform, ServerModule } from '../../platform/modules.ts';
@@ -69,10 +69,7 @@ async function start(
   return { reading, applying, resume: resumeNow };
 }
 
-export function createPriceListsModule(
-  dependencies: PriceListsDependencies,
-  options: PriceListsOptions = {},
-) {
+export function create(dependencies: PriceListsDependencies, options: PriceListsOptions = {}) {
   let running: Running | undefined;
   let db: Kysely<unknown>;
   const module: ServerModule = {

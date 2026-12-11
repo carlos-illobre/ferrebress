@@ -7,9 +7,9 @@ registros, el menú y lo que vende la entrada. Cumple lo que fijan la arquitectu
 juntan está en [ADR-042](../adr/ADR-042-explicit-assembly-lists.md). **Qué registra cada módulo** lo
 dice el diseño de cada uno, en su «Lo que ofrezco»; este diseño fija solo la forma.
 
-**Lo que ya existe y se conserva:** `src/server/modules.ts` (`createModules`, que conecta los módulos a
-mano) pasa a `src/server/assembly/modules.ts` sin cambiar cómo se conecta; las capas enchufables
-(`src/app/keyboard/*`, ADR-020) siguen encontrándose solas con un glob.
+**Lo que se conserva:** `createModules`, que conecta los módulos a mano, está en
+`src/server/assembly/modules.ts`; las capas enchufables (`src/app/keyboard/*`, ADR-020) siguen
+encontrándose solas con un glob.
 
 ## 1. Qué resuelve
 
@@ -72,8 +72,10 @@ export const catalog = createPermissionCatalog([...usersPermissions, ...salesPer
 
 | Archivo | Qué exporta | Qué hace |
 |---|---|---|
-| `modules.ts` | `createModules(platform)` | Crea los módulos en el orden de la arquitectura (1 `users` … 12, después los de la ferretería), le pasa a cada uno las fachadas de los anteriores, llena los puertos hacia adelante y llama a `register` de cada uno |
-| `boot.ts` | `boot(modules)` | Lo que corre al arrancar, en orden: las migraciones, el arranque de los roles fijos (users.md § 25.3) con `catalog` y `fixedRoles`, y el control de los registros (§ 4) |
+| `modules.ts` | `createModules(options)` | Crea los módulos en el orden de la arquitectura (1 `users` … 12, después los de la ferretería), le pasa a cada uno las fachadas de los anteriores y llena los puertos hacia adelante cuando ya existe quien los llena. Devuelve los módulos en ese orden, los puertos, lo que junta lo compartido (`registries`: `catalog`, `fixedRoles`, `headerFields`) y las fachadas que usan las pruebas |
+| `ports.ts` | `createPorts()` | Cada puerto hacia adelante, con su nombre, el módulo que lo pide y el que lo llena; `unfilled()` dice los que quedaron sin llenar |
+| `check.ts` | `checkRegistries(...)` | El control del servidor (§ 4) |
+| `boot.ts` | `boot(config, assembled, options)` | Lo que corre al arrancar, en orden: el control de los registros (§ 4), **antes de tocar la base**, así un registro mal escrito no llega a escribir nada; las migraciones y el `register` de cada módulo, en el orden de la lista (`createServer` de `app.ts`); el arranque de los roles fijos (users.md § 25.3) con `catalog` y `fixedRoles`; y, con `E2E_FIRST_ADMIN_EMAIL`, la primera persona de las pruebas de punta a punta. Lo usan `main.ts` y el servidor de las pruebas |
 
 **Cada módulo del servidor exporta, desde su `index.ts`:**
 
@@ -87,6 +89,17 @@ export const register = (r: ServerRegistries, facade) => {    // lo que pone en 
 
 `ServerRegistries` es la unión de los puntos de registro de los genéricos ya creados; un módulo solo
 registra en los que existen antes que él o en los de la plataforma.
+
+**Hoy** cada `index.ts` exporta `create(dependencias)`, que devuelve el módulo de la plataforma
+(`ServerModule`, con su esquema y su `register(platform)`) y la fachada. Los únicos puntos de registro que
+existen son los de la plataforma (la cabecera, el tiempo real, `/api/start`, los permisos, las sesiones),
+y cada módulo registra en ellos desde ese `register(platform)`. El `register(r, facade)` aparte llega con
+el primer genérico que ofrece un registro a los demás (`documents`, `ai`, `mcp`).
+
+**Los puertos de hoy:** `accessCounts` (lo pide `users`, lo llena `sign-in`), `SettingConfirmations.roundingStep`
+e `images` (los pide `administration`, los llena `catalog`) y `costSourceOf` (lo pide `catalog`, lo llena
+`price-lists`). Quien pide recibe una función que lee el puerto cuando la usa; el armado lo llena después
+de crear al otro.
 
 ### 3.3. `src/app/assembly/`
 
@@ -143,6 +156,8 @@ error que nombra el registro y el módulo; la de cada lado le suma lo suyo:
   (`v`, `t`, `e`, `p`) usada por un módulo.
 - **Menú:** lo de frame.md § 7.1 (identificadores y direcciones únicos, `pinnedBeside` que existe).
 - **Lugares:** ninguno registrado en un lugar que nadie ofrece (frame.md § 7.12).
+- **Puertos (solo en el servidor):** ninguno sin llenar; el error dice el puerto, el módulo que lo pide y
+  el que lo llena (ADR-028).
 
 En el servidor, un fallo detiene el arranque con el registro y el módulo; en la aplicación, solo en
 desarrollo y en las pruebas (en producción ya pasó por la prueba).

@@ -4,7 +4,7 @@
 // se prueba en modules/users/users.test.ts.
 //   docker compose exec server node src/server/first-administrator.ts <correo> [nombre]
 import { addFirstAdministrator } from './modules/users/first.ts';
-import { createUsersModule } from './modules/users/index.ts';
+import { create as createUsersModule } from './modules/users/index.ts';
 import { systemClock } from './platform/clock.ts';
 import { migrate, openDatabase } from './platform/storage/db.ts';
 

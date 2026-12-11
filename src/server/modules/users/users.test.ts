@@ -1,10 +1,13 @@
+import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { fixedRoles } from '@ferrebress/shared/assembly/roles';
 import { type Kysely, sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createServer } from '../../app.ts';
 import { testConfig } from '../../testing/config.ts';
 import { addFirstAdministrator } from './first.ts';
-import { createUsersModule, type Users } from './index.ts';
+import { create as createUsersModule, type Users } from './index.ts';
 import type { People } from './people.ts';
+import { bootRoles } from './roles/boot.ts';
 import { type RolesTables, rolesData } from './roles/data.ts';
 
 describe('las personas', () => {
@@ -17,6 +20,8 @@ describe('las personas', () => {
     const created = createUsersModule({ accessCounts: async () => new Map() });
     users = created.users;
     server = await createServer(testConfig, [created.module]);
+    // El arranque de los roles fijos, que en el servidor corre el armado (assembly/boot.ts).
+    await bootRoles(server.platform, { catalog, fixedRoles });
     people = created.people();
     expect(
       await addFirstAdministrator(server.platform.db, server.platform.clock, ' Admin@Example.com '),
@@ -107,18 +112,5 @@ describe('las personas', () => {
       users.matchGoogle('sub-doble-2', 'doble@example.com', 'Dos'),
     ]);
     expect(both.map((match) => match.kind).sort()).toEqual(['found', 'not-authorized']);
-  });
-});
-
-describe('la persona de las pruebas de punta a punta', () => {
-  it('con E2E_FIRST_ADMIN_EMAIL, el arranque la carga con la misma regla que el comando', async () => {
-    const created = createUsersModule({ accessCounts: async () => new Map() });
-    const config = { ...testConfig, E2E_FIRST_ADMIN_EMAIL: 'e2e@example.com' };
-    const server = await createServer(config, [created.module]);
-    const rows = await sql<{ email: string }>`select email from users.users`.execute(
-      server.platform.db,
-    );
-    expect(rows.rows).toEqual([{ email: 'e2e@example.com' }]);
-    await server.close();
   });
 });

@@ -15,7 +15,7 @@ import { defineTopics } from './topics.ts';
 
 const day = 24 * 60 * 60 * 1000;
 
-export function createDeviceLinkModule(dependencies: DeviceLinkDependencies): ServerModule {
+export function create(dependencies: DeviceLinkDependencies): ServerModule {
   return {
     name: 'device-link',
     schema: { schema: 'device_link', migrations: { '001-device-link': createPairings } },

@@ -21,7 +21,7 @@ Corregido con sus dos revisiones ([diseño](administration-design-review.md),
   base: `sign-in` en cada pedido y en cada latido, y `device-link` en cada contacto. Así un cambio vale en
   el próximo pedido de cualquier dispositivo (R2.4, R6.3, R7.3).
 - **`administration` no conoce a quien lo usa.** `sign-in` y `device-link` reciben su fachada al
-  registrarse, en `server/modules.ts`, como reciben hoy la de otros módulos. `administration` no importa
+  registrarse, en `server/assembly/modules.ts`, como reciben hoy la de otros módulos. `administration` no importa
   a ninguno de los dos.
 - **El redondeo recalcula precios que son del catálogo.** `administration` define la forma de quien
   recalcula (`PriceRecalculator`: contar cuántos precios cambian, dar ejemplos y aplicar dentro de una

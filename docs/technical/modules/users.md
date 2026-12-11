@@ -83,7 +83,7 @@ borran a los 30 días) y ya hay uno por persona.
   al crearse, una función: `accessCounts(userIds, asking)`, cuántas sesiones abiertas y celulares con
   huella tiene cada persona, sin la sesión de quien pregunta, que no se muestra (R5.2); sus celulares sí
   (R5.5). Las conecta
-  `src/server/modules.ts`, que usan `main.ts` y las pruebas.
+  `src/server/assembly/modules.ts`, que usan `main.ts` y las pruebas.
 - **La sesión del pedido, para cualquier módulo** (`platform/session.ts`): `sign-in` le da a la
   plataforma cómo leerla (`sessions.provide`) y cualquier módulo la pide con `sessions.require` y la
   lee con `sessionOf(c)`: quién es, su sesión, su dispositivo y cuándo confirmó quién es por última
@@ -863,7 +863,9 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
   cada fijo.
 - **Cómo está hecho el arranque** (`roles/boot.ts`, con las consultas en `boot-data.ts`):
   - Recibe del armado `{ catalog, fixedRoles }` (`bootRoles(platform, registries)`): esa es la forma de
-    `registerFixedRole`. Mientras no esté `src/server/assembly/boot.ts`, lo llama el `register` de `users`.
+    `registerFixedRole`. Lo llama `src/server/assembly/boot.ts`, después de registrar todos los módulos;
+    la primera persona de las pruebas de punta a punta se carga después, así recibe los dos roles como con
+    el comando de la instalación.
   - **La migración `004-role-keys`** solo suma la clave, se la pone al rol del sistema (`admin`) y borra
     `system`. El rol `superadmin` lo crea el arranque, como a cualquier fijo que falta: su nombre, su
     descripción y el « (anterior)» están en un solo lugar. Ese primer arranque no tiene todavía la fila que

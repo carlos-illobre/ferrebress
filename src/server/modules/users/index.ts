@@ -1,23 +1,20 @@
 // La fachada de las personas (diseños de 01, § 2, y de 02, § 3): lo único que los otros módulos
 // usan de users. Publica `user.deactivated` y `user.renamed`, así sign-in cierra las sesiones y
 // olvida lo que recordaba sin que users lo conozca; y declara `user.sessions-cut`, que publica
-// sign-in desde las rutas de Usuarios. En las pruebas de punta a punta, el arranque
-// carga a la primera persona (02, § 7).
+// sign-in desde las rutas de Usuarios. El arranque de los roles fijos y la primera persona de las pruebas
+// de punta a punta los corre el armado (server/assembly/boot.ts), después de registrar todos los módulos.
 import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
-import { fixedRoles } from '@ferrebress/shared/assembly/roles';
 import type { Kysely } from 'kysely';
 import type { Platform, ServerModule } from '../../platform/modules.ts';
 import { createActive } from './active.ts';
 import { peopleNow } from './audit.ts';
 import { type UsersTables, usersData } from './data.ts';
-import { addFirstAdministrator } from './first.ts';
 import { createUsers } from './migrations/001-users.ts';
 import { addPeople } from './migrations/002-people.ts';
 import { addRoles } from './migrations/003-roles.ts';
 import { addRoleKeys } from './migrations/004-role-keys.ts';
 import { createPeople, type People } from './people.ts';
 import { type Access, createAccess } from './roles/access.ts';
-import { bootRoles } from './roles/boot.ts';
 import { createRoleChanges } from './roles/changes.ts';
 import { type RolesTables, rolesData } from './roles/data.ts';
 import { registerRoleRoutes } from './roles/routes.ts';
@@ -48,7 +45,7 @@ export type { AccessCounts, GoogleMatch, User };
 export { displayName };
 
 // `accessCounts`: cuántas sesiones y celulares tiene cada persona, que da sign-in (02, § 3).
-export function createUsersModule({ accessCounts }: { accessCounts: AccessCounts }) {
+export function create({ accessCounts }: { accessCounts: AccessCounts }) {
   let platform: Platform;
   let people: People;
   let access: Access;
@@ -72,13 +69,10 @@ export function createUsersModule({ accessCounts }: { accessCounts: AccessCounts
       access = createAccess(given);
       isActive = createActive(given);
       given.permissions.provide(access.permissionsOf);
-      await bootRoles(given, { catalog, fixedRoles });
       registerPeopleRoutes(given, people, () => data().findAll(), accessCounts, access);
       // Las personas que ya estaban, para «(hoy: …)» y los filtros de Quién hizo qué (05, § 3).
       given.audit.knowPeople(peopleNow(await data().findAll()));
       registerRoleRoutes(given, createRoleChanges(given), access);
-      const first = given.config.E2E_FIRST_ADMIN_EMAIL;
-      if (first) await addFirstAdministrator(given.db, given.clock, first);
     },
   };
 

@@ -7,7 +7,7 @@ import { openAuditReader } from '../../platform/storage/audit/reader.ts';
 import { registerLive } from './live.ts';
 import { registerAuditLogRoutes } from './routes.ts';
 
-export function createAuditLogModule(): ServerModule {
+export function create(): ServerModule {
   return {
     name: 'audit-log',
     register(platform) {

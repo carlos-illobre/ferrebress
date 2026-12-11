@@ -29,7 +29,7 @@ Corregido con la [revisión del diseño](catalog-design-review.md) y la
 - **El catálogo no lee de las listas** (el diseño de 08 dice que `catalog` no conoce a `price-lists`):
   el código del proveedor se guarda en el producto, que lo recibe al crearse; la cuenta del costo para
   «Así se calcula» y el nombre del proveedor los da `price-lists` por una función que conecta
-  `server/modules.ts` (`costSourceOf`), como `administration` recibe al que recalcula.
+  `server/assembly/modules.ts` (`costSourceOf`), como `administration` recibe al que recalcula.
 - **Buscar y listar salen de un índice en la memoria del servidor** ([ADR-022](../adr/ADR-022-catalog-search.md)),
   con los productos que no están dados de baja: el orden, los filtros y los números salen de ahí, y la
   página de 50 sale de la base con una consulta por clave. Los dados de baja, que pueden crecer con los
@@ -270,7 +270,7 @@ El índice ([ADR-022](../adr/ADR-022-catalog-search.md)), en `src/shared/search/
   (T136). Su diseño lo dice en § 2.
 - **`price-lists`:** `apply/apply-in.ts` y `routes/supplier-state.ts` corren `catalog.committed` al
   confirmar. `create` recibe el código del proveedor. La fachada de 08 suma `costSourceOf(productId)`
-  (el proveedor y la cuenta del costo), que conecta `server/modules.ts`. Una lista que pasaría el tope
+  (el proveedor y la cuenta del costo), que conecta `server/assembly/modules.ts`. Una lista que pasaría el tope
   vuelve a esperar con `catalog-full` y por cuántos (`over`, guardado en su resultado; 08 · R7.7).
 - **`users`:** los dos permisos nuevos con su inclusión, y «Ver quién hizo qué» incluye «Ver costos»
   (05 · R3.1). Al arrancar, cada rol recibe lo que incluyen sus permisos, aunque la inclusión sea más

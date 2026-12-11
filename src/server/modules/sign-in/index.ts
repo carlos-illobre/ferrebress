@@ -62,7 +62,7 @@ declare module '../../platform/events.ts' {
 
 const minute = 60_000;
 
-export function createSignInModule(options: SignInOptions) {
+export function create(options: SignInOptions) {
   const { users, googleKeys, wait = sleep, settings } = options;
   const limits = () => {
     const { sessionIdle, sessionMax } = settings();

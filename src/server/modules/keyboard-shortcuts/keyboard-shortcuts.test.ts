@@ -11,7 +11,7 @@ import type { Platform } from '../../platform/modules.ts';
 import { createDevice } from '../../testing/sign-in/sign-in-server.ts';
 import { createRolesKit, type RolesKit } from '../../testing/users/roles-kit.ts';
 import { choicesData, type KeyboardShortcutsTables } from './data.ts';
-import { createKeyboardShortcutsModule } from './index.ts';
+import { create as createKeyboardShortcutsModule } from './index.ts';
 
 type Device = ReturnType<typeof createDevice>;
 

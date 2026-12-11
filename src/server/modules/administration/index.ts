@@ -1,7 +1,7 @@
 // La fachada de Administración (capítulo 06, diseño de 06): la tabla de los ajustes, sus rutas,
 // `settings()`, los valores de ahora, que leen los demás módulos sin esperar y sin mirar quién los ve
 // (06 · R23.4), y los datos del negocio con su logo, que leen los documentos (06 · R16.2). No conoce a
-// quien lo usa: ellos reciben la fachada en server/modules.ts.
+// quien lo usa: ellos reciben la fachada en server/assembly/modules.ts.
 import {
   type Business,
   businessOf,
@@ -27,7 +27,7 @@ export type Administration = {
   };
 };
 
-export function createAdministrationModule(dependencies: AdministrationDependencies) {
+export function create(dependencies: AdministrationDependencies) {
   const memory = createMemory();
   let logos: Parameters<typeof logoOf>[0];
   const module: ServerModule = {
