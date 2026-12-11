@@ -55,7 +55,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.28 | La historia de un dato y «lo que había» | 4 | E1a.19 | Hecho | medio |
 | E1a.29 | Quién hizo qué y la cinta en la 1.5 | 4 | E1a.08 a E1a.10, E1a.19 | Hecho | medio |
 | E1a.30 | Lo cerrado y el Superadministrador | 5 | E1a.21 | En curso | alto |
-| E1a.31 | El armado del servidor | 5 | E1a.18, E1a.21, E1a.22, E1a.24 | Libre | alto |
+| E1a.31 | El armado del servidor | 5 | E1a.18, E1a.21, E1a.22, E1a.24 | En curso | alto |
 | E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | Libre | medio |
 | E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | En curso | medio |
 | E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | En curso | medio |
