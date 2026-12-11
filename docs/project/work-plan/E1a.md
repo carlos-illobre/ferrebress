@@ -67,17 +67,33 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Hecho | medio |
 | E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Hecho | alto |
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
-| E1a.43 | Cierre de la entrega | 9 | Todos los anteriores | Libre | alto |
-| E1a.44 | Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5 | 8 | E1a.32, E1a.34, E1a.35, E1a.39, E1a.47 a E1a.49 | Libre | medio |
+| E1a.43 | Cierre de la entrega | 12 | Todos los anteriores | Libre | alto |
+| E1a.44 | Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5 | 11 | E1a.32, E1a.34, E1a.35, E1a.39, E1a.47 a E1a.49, E1a.54 a E1a.58 | Libre | medio |
 | E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | Hecho | medio |
 | E1a.46 | Quién hizo qué: «Otras N» y las fechas en botones (T182) | 6 | E1a.29 | En curso | medio |
-| E1a.47 | Usuarios en la 1.5: la lista y la tarjeta | 7 | E1a.39 | Libre | alto |
-| E1a.48 | Usuarios en la 1.5: lo que se abre encima | 7 | E1a.39 | Libre | alto |
-| E1a.49 | Roles en la 1.5: la pantalla de un rol | 7 | E1a.39 | Libre | alto |
+| E1a.47 | Usuarios en la 1.5: la lista y la tarjeta | 9 | E1a.39, E1a.52, E1a.53 | Libre | alto |
+| E1a.48 | Usuarios en la 1.5: lo que se abre encima | 9 | E1a.39, E1a.52, E1a.53 | Libre | alto |
+| E1a.49 | Roles en la 1.5: la pantalla de un rol | 9 | E1a.39, E1a.52, E1a.53 | Libre | alto |
+| E1a.50 | La base: el kit común de la maqueta, copiado y cargado en la 1.5 | 7 | E1a.34, E1a.35 | En curso | medio |
+| E1a.51 | El catálogo de los componentes de la 1.5 | 7 | E1a.35 | En curso | alto |
+| E1a.52 | La biblioteca: el marco y lo que se abre encima | 8 | E1a.50, E1a.51 | Libre | alto |
+| E1a.53 | La biblioteca: las piezas de las pantallas | 8 | E1a.50, E1a.51 | Libre | alto |
+| E1a.54 | El marco y Más, armados con la biblioteca | 9 | E1a.37, E1a.52, E1a.53 | Libre | alto |
+| E1a.55 | Quién hizo qué y la cinta, armados con la biblioteca | 9 | E1a.46, E1a.52, E1a.53 | Libre | alto |
+| E1a.56 | Administración, armada con la biblioteca | 9 | E1a.45, E1a.52, E1a.53 | Libre | medio |
+| E1a.57 | Configuración → Atajos de teclado, armada con la biblioteca | 9 | E1a.40, E1a.52, E1a.53 | Libre | medio |
+| E1a.58 | «Sin permiso», el vacío y «Algo salió mal», armados con la biblioteca | 10 | E1a.33, E1a.54, E1a.55 | Libre | medio |
 
-La ruta más larga dentro de la entrega (9 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.47 → E1a.44 → E1a.43.
+La ruta más larga dentro de la entrega (12 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.25 → E1a.35 → E1a.50 → E1a.52 → E1a.54 → E1a.58 → E1a.44 → E1a.43.
 
 **Lo que se mudó:** E1a.42 (el paso `reauth`) llegó de E7.04; el cierre es E1a.43.
+
+**La 1.5 se arma con componentes tomados de la maqueta** (ADR-034). La maqueta no se toca: su HTML y su CSS se
+copian una vez a `src/app/views/v15/` y esa copia es el código. En este orden: la base copiada (E1a.50) y el
+catálogo de lo común (E1a.51); la biblioteca de componentes, que dibuja el HTML de la maqueta con sus reglas
+(E1a.52 y E1a.53); y las pantallas armadas con ella y conectadas al modelo: lo ya programado se rehace así (el
+marco y Más, E1a.54; Quién hizo qué, E1a.55; Administración, E1a.56; Atajos, E1a.57; «Sin permiso», el vacío y
+«Algo salió mal», E1a.58), y Usuarios y Roles (E1a.47 a E1a.49) nacen así.
 
 ---
 
@@ -1308,11 +1324,110 @@ La ruta más larga dentro de la entrega (9 olas): E1a.01 → E1a.07 → E1a.13 �
 
 ## Ola 7
 
+### E1a.50 · La base: el kit común de la maqueta, copiado y cargado en la 1.5
+
+- **Diseño:** ADR-034 («La copia de la base»); arquitectura, «El código de la maqueta, tal cual».
+- **Depende de:** E1a.34 (las hojas de la 1.5 medidas en las cuatro paletas) y E1a.35 (la 1.5 montada con
+  `?view=v15`).
+- **Ola:** 7 (va a la vez que E1a.51).
+- **Código común:** toma `src/app/views/v15/styles/` y `src/app/views/v15/mockup/` (nueva), y los controles
+  de forma (`biome.json`, `.jscpd.json`, `tools/source-code.ts`, `tools/checks/file-sizes.ts`).
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. ADR-034 entero.
+  2. Maqueta: `docs/design/mockups/v15/common/v15.css`, `phone.css`, `palette.css`, `theme-dark.css` y
+     `palettes/` (solo para copiarlos).
+  3. Reutiliza: `src/app/views/v15/styles/index.css` y `styles.test.ts`.
+- **Entrega:** el kit común de la maqueta copiado una vez a `views/v15/mockup/common/` (con la letra), sin la
+  pastilla «Estados», y cargado por la hoja de arranque de la 1.5: `palette.css` y `theme-dark.css` para todos
+  los anchos, `v15.css` desde 900 px, `phone.css` por debajo y las tres paletas. Se borran los tokens, la base,
+  el modo oscuro, los medios de pago, las paletas y la letra reescritos de `styles/`, que la copia reemplaza
+  con los mismos valores; queda lo impreso (`print.css`). `mockup/` queda fuera de los controles de forma
+  mientras se vacía.
+- **Terminado cuando:** la 1.5 carga la copia en la computadora y el celular; las pruebas de `styles/` (lo
+  impreso neutro, la letra local, el peso de la hoja de arranque) miran la copia; la captura de Quién hizo
+  qué antes y después; `pnpm check`.
+- **Ojo:** la maqueta no se toca. El CSS propio de las piezas (`ui/`), del marco y de las pantallas **no se
+  borra acá**, aunque defina las mismas clases que la copia: lo usan pantallas que se rehacen después, y lo
+  borra el paquete que rehace cada una (E1a.52 a E1a.58).
+
+### E1a.51 · El catálogo de los componentes de la 1.5
+
+- **Diseño:** ADR-034 (paso 1, «El catálogo»).
+- **Depende de:** E1a.35.
+- **Ola:** 7 (va a la vez que E1a.50).
+- **Código común:** ninguno: escribe `docs/technical/v15-components.md`.
+- **Esfuerzo:** alto: de él salen la biblioteca y todas las pantallas.
+- **Leer:**
+  1. ADR-034 entero.
+  2. Maqueta: todas las pantallas de `docs/design/mockups/v15/desktop/` y `phone/`, con `common/index.html`,
+     `common/phone.html`, `frame.js`, `phone-frame.js` y `design-notes.md` («Piezas»).
+  3. Arquitectura, «La vista 1.5».
+- **Entrega:** el catálogo de lo que tienen en común las pantallas de la maqueta, en la computadora y en el
+  celular: cada componente con su nombre, las pantallas que lo usan, su HTML (el que queda dibujado), sus
+  clases, sus reglas en `v15.css` o `phone.css` y sus variantes; y cómo se reparte en los paquetes de la
+  biblioteca (E1a.52 y E1a.53), para que cada uno entre en una sesión.
+- **Terminado cuando:** cada pieza de `common/index.html` y `common/phone.html`, y cada HTML que se repite en
+  dos pantallas o más, está en el catálogo o dicho por qué no; `pnpm links`.
+
+## Ola 8
+
+### E1a.52 · La biblioteca: el marco y lo que se abre encima
+
+- **Diseño:** ADR-034 (paso 2, «La biblioteca»); `docs/technical/v15-components.md`; `frame.md` § 7.
+- **Depende de:** E1a.50 (la copia de la base) y E1a.51 (el catálogo).
+- **Ola:** 8 (va a la vez que E1a.53).
+- **Código común:** toma `src/app/views/v15/frame/` y las capas de `ui/` (`dialog/`, `sheet/`, `toast/` y el
+  menú flotante) que el catálogo le da. De `views/v15/mockup/common/` solo saca las reglas que toma, sin
+  tocar las demás (E1a.53 saca otras a la vez).
+- **Esfuerzo:** alto: el marco lo usan todas las pantallas.
+- **Leer:**
+  1. ADR-034 entero; `docs/technical/v15-components.md`, lo del marco y las capas.
+  2. Arquitectura, «El marco»; ADR-019 (la vista sin lógica).
+  3. Maqueta: `common/frame.js` y `common/phone-frame.js` (el HTML que dibujan), `desktop/soon/` y
+     `phone/soon/`.
+  4. Reutiliza: el modelo del marco (`src/app/modules/frame/`), sin cambiarlo.
+- **Entrega:** los componentes del marco que da el catálogo (el menú lateral, la cabecera con sus botones y el
+  «…», la barra de abajo, Más, el menú de la persona, la tarjeta de la conexión, el sol y la luna, la cinta de
+  obra, «Próximamente», «Sin permiso» y «Algo salió mal») y las capas (el diálogo, la hoja, la tostada, el menú
+  flotante), cada uno dibujando el HTML de la maqueta con sus clases y con sus reglas mudadas de la copia a su
+  hoja, en la computadora y en el celular; en la página del kit. No cambia cómo se ve.
+- **Terminado cuando:** una prueba por componente de lo que recibe y avisa; la página del kit con los nuevos;
+  `pnpm check`.
+- **Ojo:** el CSS viejo de `frame/` y de las capas no se borra mientras el marco de hoy lo use: lo borra E1a.54
+  al armar el marco con estos componentes. Si el catálogo es más grande que una sesión, se parte al empezar.
+
+### E1a.53 · La biblioteca: las piezas de las pantallas
+
+- **Diseño:** ADR-034 (paso 2, «La biblioteca»); `docs/technical/v15-components.md`.
+- **Depende de:** E1a.50 (la copia de la base) y E1a.51 (el catálogo).
+- **Ola:** 8 (va a la vez que E1a.52).
+- **Código común:** toma `src/app/views/v15/ui/` (menos las capas de E1a.52) y `src/app/views/v15/kit/`. De
+  `views/v15/mockup/common/` solo saca las reglas que toma, sin tocar las demás (E1a.52 saca otras a la vez).
+- **Esfuerzo:** alto: las piezas las usan todas las pantallas.
+- **Leer:**
+  1. ADR-034 entero; `docs/technical/v15-components.md`, lo de las piezas.
+  2. Arquitectura, «El kit, en piezas»; ADR-019 (la vista sin lógica).
+  3. Maqueta: `common/index.html` y `common/phone.html` (todas las piezas), `design-notes.md` («Piezas»).
+- **Entrega:** los componentes de las piezas que da el catálogo (los botones, las pastillas y los números, los
+  chips y las pestañas segmentadas, los campos y el buscador, la tabla, las tarjetas y los resúmenes, la ayuda
+  «?», el desplegable, el «…», las filas, el vacío, los avisos en el lugar, la tecla, el importe que tapa el
+  ojo, la muestra de colores), cada uno dibujando el HTML de la maqueta con sus clases y con sus reglas mudadas
+  de la copia a su hoja, en la computadora y en el celular; las piezas viejas de `ui/` que el catálogo
+  reemplaza quedan hasta que nadie las usa. No cambia cómo se ve.
+- **Terminado cuando:** una prueba por componente de lo que recibe y avisa; la página del kit muestra la
+  biblioteca y sus capturas de referencia se sacan de nuevo; `pnpm check`.
+- **Ojo:** una pieza vieja que usa una pantalla todavía no rehecha no se borra ni se cambia: la borra el paquete
+  que rehace esa pantalla. Si el catálogo es más grande que una sesión, se parte al empezar.
+
+## Ola 9
+
 ### E1a.47 · Usuarios en la 1.5: la lista y la tarjeta
 
 - **Diseño:** `users.md`, tarea 16 (la pestaña Usuarios) y § 25.7.
-- **Depende de:** E1a.39 (las pestañas de Usuarios en la 1.5 y la lista de roles).
-- **Ola:** 7 (va a la vez que E1a.48 y E1a.49).
+- **Depende de:** E1a.39 (las pestañas de Usuarios en la 1.5 y la lista de roles), E1a.52 y E1a.53 (la
+  biblioteca).
+- **Ola:** 9 (va a la vez que E1a.48, E1a.49 y E1a.54 a E1a.57).
 - **Código común:** toma `src/app/assembly/more.ts` (la pestaña Usuarios recibe su dirección y su
   `import()`). Si la cabecera del marco todavía no recibe los botones de la pantalla (T184), los suma con lo
   mínimo, avisando a quien coordina.
@@ -1322,16 +1437,15 @@ La ruta más larga dentro de la entrega (9 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `users.md` § 20, § 25.6 y § 25.7.
   3. Maqueta: `docs/design/mockups/v15/desktop/users/` y `phone/users/` (la lista y la tarjeta, con
      `people.js`).
-  4. ADR-026 y la constitución, XV («Las pruebas de una pantalla miran lo que pide la regla»).
+  4. ADR-026, ADR-034, `docs/technical/v15-components.md` y la constitución, XV («Las pruebas de una pantalla miran lo que pide la regla»).
   5. Reutiliza: los modelos de `src/app/modules/users/`; lo que dejó E1a.39 en `views/v15/users/`.
-- **Entrega:** con `?view=v15`, la pestaña Usuarios igual a la maqueta: el buscador, Todas · Activas · De
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de `desktop/users/` y `phone/users/`, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Con `?view=v15`, la pestaña Usuarios igual a la maqueta: el buscador, Todas · Activas · De
   baja y «Todos los roles» (solo con «Administrar roles»), la lista por grupos y la tarjeta al costado en la
   computadora y en su lugar en el celular; la tarjeta propia lleva a Configuración («Tus sesiones y
   celulares», 02 · R5.1); sesiones y celulares, solo con «Cortar sesiones y huellas» (E85). «Se perdió un
   celular» y «Autorizar a alguien», en la cabecera en la computadora y abajo en el celular.
 - **Terminado cuando:** 02 · E85 y las pruebas propias de la 1.5 de la lista y la tarjeta (02 · R3, R4,
-  R5.1), con su conductor; capturas lado a lado sin diferencias de forma, en computadora y celular, claro y
-  oscuro; `pnpm check`.
+  R5.1), con su conductor; `pnpm check`.
 - **Ojo:** lo que pide una regla y la maqueta no dibuja (las cuentas «Sin entrar aún», el filtro «Sin
   entrar») se suma plegado o detrás de «?» (constitución XV).
 
@@ -1339,8 +1453,8 @@ La ruta más larga dentro de la entrega (9 olas): E1a.01 → E1a.07 → E1a.13 �
 
 - **Diseño:** `users.md`, tarea 16 (autorizar, «Se perdió un celular», los roles de una persona, cambiar el
   nombre, dar de baja y borrar) y § 25.5.
-- **Depende de:** E1a.39.
-- **Ola:** 7 (va a la vez que E1a.47 y E1a.49).
+- **Depende de:** E1a.39, E1a.52 y E1a.53 (la biblioteca).
+- **Ola:** 9 (va a la vez que E1a.47, E1a.49 y E1a.54 a E1a.57).
 - **Código común:** ninguno fuera de `src/app/views/v15/users/`.
 - **Esfuerzo:** alto.
 - **Leer:**
@@ -1348,20 +1462,20 @@ La ruta más larga dentro de la entrega (9 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `users.md` § 20 y § 25.5.
   3. Maqueta: `docs/design/mockups/v15/desktop/users/` y `phone/users/` (los diálogos y las hojas de
      `users.js`).
-  4. ADR-026 y la constitución, XV.
+  4. ADR-026, ADR-034, `docs/technical/v15-components.md` y la constitución, XV.
   5. Reutiliza: `person-roles-model.ts`, `lost.ts`, `editable.ts`, `actions.ts`; `ui/dialog/` y
      `ui/sheet/`.
-- **Entrega:** con `?view=v15`, autorizar a alguien, «Se perdió un celular», «Cambiar los roles» con «Con
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de `desktop/users/` y `phone/users/`, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Con `?view=v15`, autorizar a alguien, «Se perdió un celular», «Cambiar los roles» con «Con
   este cambio» (lo que suma y lo que pierde), «Cambiar el nombre» con «Guardar» y «Cancelar», dar de baja,
   volver a dar de alta y borrar, iguales a la maqueta; el selector de roles apaga los cerrados (T187).
 - **Terminado cuando:** 02 · E82 y E83 con la 1.5 y las pruebas propias de cada diálogo (02 · R2, R5.4,
-  R5.7, R6, R7.5), con su conductor; capturas lado a lado sin diferencias de forma; `pnpm check`.
+  R5.7, R6, R7.5), con su conductor; `pnpm check`.
 
 ### E1a.49 · Roles en la 1.5: la pantalla de un rol
 
 - **Diseño:** `users.md`, tarea 16 (el rol), § 25.5 y § 25.7.
-- **Depende de:** E1a.39.
-- **Ola:** 7 (va a la vez que E1a.47 y E1a.48).
+- **Depende de:** E1a.39, E1a.52 y E1a.53 (la biblioteca).
+- **Ola:** 9 (va a la vez que E1a.47, E1a.48 y E1a.54 a E1a.57).
 - **Código común:** toma `src/app/views/v15/ui/icon/` (los íconos de los permisos). Necesita los botones de
   la pantalla en la cabecera («Guardar rol» y el «…» con Duplicar y Borrar, T184): si no están, los suma
   con lo mínimo, avisando a quien coordina.
@@ -1370,30 +1484,134 @@ La ruta más larga dentro de la entrega (9 olas): E1a.01 → E1a.07 → E1a.13 �
   1. `docs/chapters/02-users/rules.md` R7.1, R7.3, R7.13 a R7.16, y E87, E96, E104; `screens.md`.
   2. `users.md` § 20 y § 25.5.
   3. Maqueta: `docs/design/mockups/v15/desktop/roles/` y `phone/roles/` (el rol, `?role=<id>`).
-  4. ADR-026 y la constitución, XV.
+  4. ADR-026, ADR-034, `docs/technical/v15-components.md` y la constitución, XV.
   5. Reutiliza: `roles/draft.ts`, `roles/give-search.ts`, `roles/gives.ts`, `roles/role-lines.ts`.
-- **Entrega:** con `?view=v15`, la pantalla de un rol igual a la maqueta: la información del rol, los
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de `desktop/roles/` y `phone/roles/`, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Con `?view=v15`, la pantalla de un rol igual a la maqueta: la información del rol, los
   permisos por grupo con su ícono, quiénes lo tienen y el resumen al costado; «Guardar rol» (o «Crear el
   rol») arriba y Duplicar y Borrar en el «…»; lo cerrado (02 · E96, R7.14 a R7.16).
 - **Terminado cuando:** 02 · E87, E96 y E104 con la 1.5, y una prueba por cada caso de T187; cada permiso y
   cada grupo lleva el ícono de la maqueta (`people.js`; los de `frame/permission-icons.ts`), y Roles de la
   1.5 dibuja todos los de `permission-icons.ts`, también los que llegan solo con otras pantallas
-  (`calculator`, `calendar`, `history` y los demás), con una prueba que lo mira; capturas lado a lado sin
-  diferencias de forma; `pnpm check`.
+  (`calculator`, `calendar`, `history` y los demás), con una prueba que lo mira; `pnpm check`.
 - **Ojo:** la versión corta de la descripción (02 · R7.3) no está en el modelo (T194): sin ella, la pantalla
   no la ofrece.
 
-## Ola 8
+### E1a.54 · El marco y Más, armados con la biblioteca
+
+- **Diseño:** ADR-034 (paso 3, «Las pantallas»); `frame.md` § 7.
+- **Depende de:** E1a.37 (las flechas y «Otras cosas» en la 1.5), E1a.52 y E1a.53 (la biblioteca).
+- **Ola:** 9 (va a la vez que E1a.47 a E1a.49 y E1a.55 a E1a.57).
+- **Código común:** toma `src/app/views/v15/frame/` y `src/app/views/v15/index.tsx`.
+- **Esfuerzo:** alto: lo ven todas las pantallas.
+- **Leer:**
+  1. ADR-034; `docs/technical/v15-components.md`, el marco.
+  2. Arquitectura, «El marco»; `frame.md` § 7.2, § 7.5 y § 7.7.
+  3. Maqueta: `desktop/soon/` y `phone/soon/` (el marco y Más), `common/frame.js` y `common/phone-frame.js`.
+  4. Reutiliza: el modelo del marco (`src/app/modules/frame/`) y los componentes de E1a.52.
+- **Entrega:** el marco de la 1.5 armado con los componentes de E1a.52, en la computadora y en el celular,
+  conectado al modelo del marco: las partes y sus números, la cabecera con los botones de la pantalla y el
+  «…», Más, el menú de la persona, la tarjeta de la conexión, el sol y la luna y la cinta de obra. Se borra el
+  CSS viejo del marco y de las piezas que ya nadie usa.
+- **Terminado cuando:** las pruebas del marco con la 1.5 siguen pasando; las capturas de referencia del marco
+  se sacan de nuevo, con la de antes y la de después en el informe; `pnpm check`.
+- **Ojo:** lo que la maqueta dibuja y una regla no deja (la parte «Pronto» que no se abre, 00 · R1.3;
+  Extensiones en Más) se pregunta a Carlos, no se decide acá. El `actions`/`dots` de `Header` que dejó E1a.39
+  se conserva con el HTML nuevo.
+
+### E1a.55 · Quién hizo qué y la cinta, armados con la biblioteca
+
+- **Diseño:** ADR-034 (paso 3); `audit-log.md` § 14.
+- **Depende de:** E1a.46 (las fechas en botones y «Otras N»), E1a.52 y E1a.53 (la biblioteca).
+- **Ola:** 9 (va a la vez que E1a.47 a E1a.49, E1a.54, E1a.56 y E1a.57).
+- **Código común:** toma `src/app/views/v15/audit-log/` y su conductor de pruebas.
+- **Esfuerzo:** alto.
+- **Leer:**
+  1. ADR-034; `docs/technical/v15-components.md`.
+  2. `audit-log.md` § 14; `docs/chapters/05-audit-log/screens.md`.
+  3. Maqueta: `desktop/audit-log/`, `phone/audit-log/`, `desktop/audit-tape/` y `phone/audit-tape/` (su HTML
+     dibujado y sus hojas).
+  4. Reutiliza: el modelo de `src/app/modules/audit-log/` y la biblioteca.
+- **Entrega:** Quién hizo qué y la cinta armados con la biblioteca siguiendo el HTML de su maqueta, con lo que
+  es solo suyo copiado de su HTML y su CSS (los selectores por id cambiados por clases en la copia), y
+  conectados al modelo. Se borra el CSS viejo de `views/v15/audit-log/`.
+- **Terminado cuando:** las pruebas de los escenarios de 05 con la 1.5 siguen pasando; las capturas de
+  referencia se sacan de nuevo; `pnpm check`.
+- **Ojo:** los ⚠ del inventario de la 1.5 (la fecha «Hoy» por defecto, la nota del navegador, el orden de la
+  cinta) son de Carlos: se preguntan, no se deciden. El vacío lo hace E1a.58.
+
+### E1a.56 · Administración, armada con la biblioteca
+
+- **Diseño:** ADR-034 (paso 3); `administration.md` § 7 y § 13.5.
+- **Depende de:** E1a.45 (lo que miran sus pruebas de hoy), E1a.52 y E1a.53 (la biblioteca).
+- **Ola:** 9 (va a la vez que E1a.47 a E1a.49, E1a.54, E1a.55 y E1a.57).
+- **Código común:** toma `src/app/views/v15/administration/` y su conductor de pruebas.
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. ADR-034; `docs/technical/v15-components.md`.
+  2. `administration.md` § 7 y § 13.5; `docs/chapters/06-administration/screens.md`.
+  3. Maqueta: `desktop/administration/` y `phone/administration/`.
+  4. Reutiliza: el modelo de `src/app/modules/administration/` y la biblioteca.
+- **Entrega:** Administración armada con la biblioteca siguiendo el HTML de su maqueta, con lo que es solo
+  suyo copiado de ella, y conectada al modelo; lo plegado que dejó E1a.45 queda en hojas propias que no pisan
+  la maqueta. Se borra el CSS viejo de `views/v15/administration/`.
+- **Terminado cuando:** las pruebas de E1a.32 y E1a.45 siguen pasando; las capturas de referencia se sacan de
+  nuevo; `pnpm check`.
+- **Ojo:** si la maqueta muestra todos los grupos en una página y la 1.5 uno por vez (Alt + G), se pregunta a
+  Carlos.
+
+### E1a.57 · Configuración → Atajos de teclado, armada con la biblioteca
+
+- **Diseño:** ADR-034 (paso 3); `keyboard-shortcuts.md` § 7.5.
+- **Depende de:** E1a.40 (Atajos en la 1.5), E1a.52 y E1a.53 (la biblioteca).
+- **Ola:** 9 (va a la vez que E1a.47 a E1a.49 y E1a.54 a E1a.56).
+- **Código común:** toma `src/app/views/v15/keyboard-shortcuts/`.
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. ADR-034; `docs/technical/v15-components.md`.
+  2. `keyboard-shortcuts.md` § 7.5.
+  3. Maqueta: `desktop/keyboard-shortcuts/` (no tiene celular).
+  4. Reutiliza: el modelo de `src/app/modules/keyboard-shortcuts/` y la biblioteca.
+- **Entrega:** la sección Atajos de teclado armada con la biblioteca siguiendo el HTML de su maqueta, con lo
+  que es solo suyo copiado de ella, y conectada al modelo. Se borra su CSS viejo.
+- **Terminado cuando:** las pruebas de E1a.40 siguen pasando; las capturas de referencia se sacan de nuevo;
+  `pnpm check`.
+
+## Ola 10
+
+### E1a.58 · «Sin permiso», el vacío y «Algo salió mal», armados con la biblioteca
+
+- **Diseño:** ADR-034 (paso 3); `frame.md` § 7.7; 02 · R7.7 y R7.8; 00 · R9.
+- **Depende de:** E1a.33 («Sin permiso» completo), E1a.54 (el marco armado con la biblioteca) y E1a.55 (Quién
+  hizo qué, donde se ve el vacío).
+- **Ola:** 10.
+- **Código común:** toma `src/app/views/v15/frame/NoPermission/`, `frame/NoLongerAllowed/`, `frame/Notices/`
+  y `ui/empty/`.
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. ADR-034; `docs/technical/v15-components.md`.
+  2. `frame.md` § 7.7; `docs/chapters/02-users/rules.md` R7.7 y R7.8; `docs/chapters/00-app/rules.md` R9.
+  3. Maqueta: `desktop/audit-log/` y `phone/audit-log/` con `persona=seller`, `log=empty` y
+     `notice=something-wrong`.
+  4. Reutiliza: los modelos del marco y de `audit-log`, y la biblioteca.
+- **Entrega:** «Sin permiso», «Ya no tenés permiso», el vacío de una lista y «Algo salió mal» con los
+  componentes de la biblioteca y el HTML de su maqueta, conectados a sus modelos, en la computadora y el
+  celular. Se borra el CSS viejo de esas carpetas.
+- **Terminado cuando:** las pruebas de E1a.26 y E1a.33 siguen pasando; las capturas de referencia se sacan
+  de nuevo; `pnpm check`.
+- **Ojo:** los ⚠ del inventario (el texto de «Algo salió mal», la letra del código, «Te lo da …» para quien no
+  tiene «Ver las personas») son de Carlos: se preguntan.
+
+## Ola 11
 
 ### E1a.44 · Las capturas del marco, de Usuarios, Roles y Quién hizo qué en la 1.5
 
 - **Diseño:** `frame.md`, tarea 7 (las capturas tocando en el navegador de verdad lo que se muestra encima) y
   § 9; `audit-log.md` § 10.
 - **Depende de:** E1a.34 (la medida y el servidor de las capturas con la 1.5), E1a.35 (la 1.5 montada con
-  `?view=v15`), E1a.32 (Administración en la 1.5), E1a.39 y E1a.47 a E1a.49 (Usuarios y Roles en la 1.5).
-- **Ola:** 8.
-- **Código común:** las pruebas de `tests/screens/` y sus capturas; para corregir lo que dice «Ojo», las
-  hojas de `src/app/views/v15/frame/` y `views/v15/audit-log/`.
+  `?view=v15`), E1a.32 (Administración en la 1.5), E1a.39 y E1a.47 a E1a.49 (Usuarios y Roles en la 1.5), y
+  E1a.54 a E1a.58 (lo programado, armado con la biblioteca).
+- **Ola:** 11.
+- **Código común:** las pruebas de `tests/screens/` y sus capturas.
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `frame.md` § 7.2, § 7.5, § 7.7 y § 9 («Abrir una pantalla»).
@@ -1410,20 +1628,19 @@ La ruta más larga dentro de la entrega (9 olas): E1a.01 → E1a.07 → E1a.13 �
   y sin permiso (T188); las de Usuarios y Roles en claro y oscuro, en la computadora y el celular (con la
   tarjeta, autorizar y un rol abierto); cada pantalla del marco y Quién hizo qué por debajo de 40 KB, y Administración por
   debajo de unos 12 KB (administration.md § 9), medidas (meta «Abrir una pantalla»); `pnpm check`.
-- **Ojo:** salió de E1a.34, que no podía abrir la 1.5 porque E1a.35 iba en la misma ola. **Antes de sacar
-  las capturas de referencia,** mirar lo que la revisión de la ola 5 vio en las capturas de E1a.35 y
-  corregirlo si sigue: en Quién hizo qué de la computadora, la fila de filtros pisa el panel de la derecha
-  y los textos secundarios salen con letra con serifa (T181); en el celular, «Pronto» tapa los íconos del
-  menú de abajo y la pestaña dice «Más · Qui…» cortado. Toma lo que haga falta de
-  `src/app/views/v15/frame/` y `views/v15/audit-log/` para eso.
+- **Ojo:** salió de E1a.34, que no podía abrir la 1.5 porque E1a.35 iba en la misma ola. Lo que la revisión
+  de la ola 5 vio en las capturas de E1a.35 (la letra con serifa, la fila de filtros que pisa el panel,
+  «Pronto» encima de los íconos) lo resuelven E1a.54 y E1a.55 al armar el marco y Quién hizo qué con la
+  biblioteca: si algo sigue distinto de la maqueta, no se arregla con CSS propio; vuelve a su paquete o se le
+  pregunta a Carlos (ADR-034).
 
-## Ola 9
+## Ola 12
 
 ### E1a.43 · Cierre de la entrega
 
 - **Diseño:** `frame.md`, tarea 12; `keyboard-shortcuts.md`, tarea 10; constitución, etapas 4b y 4c.
 - **Depende de:** todos los paquetes de E1a.
-- **Ola:** 9.
+- **Ola:** 12.
 - **Código común:** ninguno, salvo lo que pidan arreglar las revisiones (se toma lo que se toque).
 - **Esfuerzo:** alto: el cierre de la entrega, con las revisiones 4b y lo que haya que arreglar.
 - **Leer:**

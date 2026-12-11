@@ -25,33 +25,33 @@ tareas 3, 7 y 8) están en E1a; Anomalías (`anomalies` tareas 1 a 7, sin la fun
 |---|---|---|---|---|---|
 | E1b.01 | Los permisos de lo hecho: catálogo, listas, «Espejo» y «Configuración completa» | 1 | E1a.07, E1a.13 | Libre | medio |
 | E1b.02 | Lo que vende la entrada, desde el armado | 1 | E1a.08, E1a.09, E1a.35 | Libre | medio |
-| E1b.03 | El lector y la foto para la computadora en el marco 1.5 | 1 | E1a.08, E1a.09, E1a.25, E1a.26 | Libre | medio |
+| E1b.03 | El lector y la foto para la computadora en el marco 1.5 | 1 | E1a.08, E1a.09, E1a.25, E1a.26, E1a.52, E1a.53 | Libre | medio |
 | E1b.04 | Las paletas | 1 | E1a.04, E1a.25 | Libre | medio |
 | E1b.05 | Las teclas en el texto del manual | 1 | E1a.38 | Libre | medio |
-| E1b.06 | La entrada en la 1.5, con entrar sin conexión | 2 | E1b.02; E1a.08, E1a.09, E1a.25 | Libre | medio |
+| E1b.06 | La entrada en la 1.5, con entrar sin conexión | 2 | E1b.02; E1a.08, E1a.09, E1a.25, E1a.52, E1a.53 | Libre | medio |
 | E1b.07 | La puerta del espejo | 2 | E1b.01 | Libre | alto |
 | E1b.08 | «Configuración completa»: lo que vale, el recibo y el nombre | 2 | E1b.01, E1b.04 | Libre | medio |
 | E1b.09 | El catálogo: cambiar la unidad avisa y la ficha ofrece su lugar | 2 | E1b.01; E1a.16, E1a.31 | Libre | medio |
 | E1b.10 | Los proveedores: el CUIT, el alta al recibir y los descuentos sin orden | 2 | E1b.01 | Libre | medio |
 | E1b.11 | Un lector sin proveedor, en Lectores | 2 | E1b.01 | Libre | medio |
-| E1b.12 | El manual en la 1.5 | 2 | E1b.05; E1a.17, E1a.25 | Libre | medio |
-| E1b.13 | El indicador del vínculo en la 1.5 | 3 | E1b.07; E1a.17, E1a.26 | Libre | medio |
+| E1b.12 | El manual en la 1.5 | 2 | E1b.05; E1a.17, E1a.25, E1a.52, E1a.53 | Libre | medio |
+| E1b.13 | El indicador del vínculo en la 1.5 | 3 | E1b.07; E1a.17, E1a.26, E1a.52, E1a.53 | Libre | medio |
 | E1b.14 | Las secciones de Configuración y «Trabajar sin conexión» | 3 | E1b.08; E1a.16 | Libre | medio |
 | E1b.15 | La fachada de las listas y el lugar del proveedor | 3 | E1b.10 | Libre | medio |
-| E1b.16 | Productos en la 1.5 | 2 | E1b.01, E1b.03; E1a.08, E1a.09, E1a.25 | Libre | medio |
-| E1b.17 | La ficha del producto en la 1.5 | 3 | E1b.03, E1b.09, E1b.16 | Libre | medio |
-| E1b.18 | Configuración en la 1.5 | 4 | E1b.06, E1b.14; E1a.17, E1a.25, E1a.40 | Libre | medio |
-| E1b.19 | Listas y subir una lista en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.08, E1a.09, E1a.25 | Libre | medio |
-| E1b.20 | Ver qué cambia y aplicar, en la 1.5 | 4 | E1b.10, E1b.11, E1b.15 | Libre | medio |
-| E1b.21 | El proveedor, Archivos de listas y Lectores en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.32 | Libre | medio |
-| E1b.22 | Una sola vista: se borra `views/basic/` | 5 | E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21, E1b.29; E1a.20, E1a.25, E1a.26, E1a.29, E1a.32, E1a.33, E1a.37, E1a.39, E1a.40, E1a.46 | Libre | medio |
+| E1b.16 | Productos en la 1.5 | 2 | E1b.01, E1b.03; E1a.08, E1a.09, E1a.25, E1a.52, E1a.53 | Libre | medio |
+| E1b.17 | La ficha del producto en la 1.5 | 3 | E1b.03, E1b.09, E1b.16, E1a.52, E1a.53 | Libre | medio |
+| E1b.18 | Configuración en la 1.5 | 4 | E1b.06, E1b.14; E1a.17, E1a.25, E1a.40, E1a.52, E1a.53 | Libre | medio |
+| E1b.19 | Listas y subir una lista en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.08, E1a.09, E1a.25, E1a.52, E1a.53 | Libre | medio |
+| E1b.20 | Ver qué cambia y aplicar, en la 1.5 | 4 | E1b.10, E1b.11, E1b.15, E1a.52, E1a.53 | Libre | medio |
+| E1b.21 | El proveedor, Archivos de listas y Lectores en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.32, E1a.52, E1a.53 | Libre | medio |
+| E1b.22 | Una sola vista: se borra `views/basic/` | 5 | E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21, E1b.29; E1a.20, E1a.25, E1a.26, E1a.29, E1a.32, E1a.33, E1a.37, E1a.39, E1a.40, E1a.46, E1a.54 a E1a.58 | Libre | medio |
 | E1b.23 | Los documentos: el registro y el PDF cerrado | 1 | E1a.24, E1a.31 | Libre | alto |
 | E1b.24 | Los documentos en el servidor: el enlace, las rutas y las planillas | 3 | E1b.09, E1b.23; E1a.06, E1a.24, E1a.40 | Libre | alto |
-| E1b.25 | La hoja para mandar por WhatsApp | 4 | E1b.24; E1a.08, E1a.09 | Libre | medio |
+| E1b.25 | La hoja para mandar por WhatsApp | 4 | E1b.24; E1a.08, E1a.09, E1a.52, E1a.53 | Libre | medio |
 | E1b.26 | El registro de los tipos de anomalía | 1 | E1a.10, E1a.21 | Libre | medio |
 | E1b.27 | Anomalías: el servidor | 2 | E1b.26 | Libre | medio |
 | E1b.28 | Anomalías: la aplicación | 3 | E1b.26, E1b.27 | Libre | medio |
-| E1b.29 | Anomalías: la vista 1.5 | 4 | E1b.28; E1a.08, E1a.09, E1a.12, E1a.16, E1a.17 | Libre | medio |
+| E1b.29 | Anomalías: la vista 1.5 | 4 | E1b.28; E1a.08, E1a.09, E1a.12, E1a.16, E1a.17, E1a.52, E1a.53 | Libre | medio |
 | E1b.30 | El cierre de la entrega | 6 | Todos los anteriores | Libre | alto |
 
 La ruta más larga dentro de la entrega (6 olas): E1b.01 → E1b.08 → E1b.14 → E1b.18 → E1b.22 → E1b.30.
@@ -139,7 +139,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   17, en lo que es del catálogo (el lector de corrido y la foto de 5 MB por el servidor); `catalog-photo.md` §
   14, tareas 6 (la foto con caché `immutable`, F5) y 7 (achicarla antes de subir, M10).
 - **Depende de:** de otras entregas, E1a.25 y E1a.26 (la vista del marco 1.5) y E1a.08 y E1a.09 (las piezas
-  del kit).
+  del kit); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 1 (va a la vez que E1b.01, E1b.02, E1b.04, E1b.05, E1b.23 y E1b.26).
 - **Código común:** toma `src/app/views/v15/ui/camera/` y `src/app/views/v15/ui/photo-pick/`, y en
   `views/v15/frame/` los archivos `Scanner.tsx` y `PhotoRequest.tsx`.
@@ -156,7 +156,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
      `desktop/products/` y `phone/products/`.
   7. Reutiliza: `platform/scanner/`, `platform/camera/`, `platform/photo-request/` (su `view.ts`) y
      `platform/images/shrink.ts`; las piezas `sheet/`, `dialog/` y `progress-wait/` del kit.
-- **Entrega:** «Escanear» abre la hoja del lector con la cara nueva, en el celular y en la computadora;
+  8. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). «Escanear» abre la hoja del lector con la cara nueva, en el celular y en la computadora;
   la computadora que pide una foto muestra su franja y el celular la hoja para sacarla o elegirla.
 - **Terminado cuando:** 03 · E61 y E68 en verde sobre la 1.5; las capturas del lector y del pedido de foto en
   la computadora y el celular, en claro y en oscuro; las pruebas de captura de `photo-request` y del lector
@@ -223,7 +224,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `sign-in.md` § 18.5, tareas 12 y 13; `offline.md` § 13, tarea 8, la parte de la entrada
   (los estados sin conexión de la entrada del celular).
-- **Depende de:** E1b.02; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25 (el sol y la luna).
+- **Depende de:** E1b.02; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25 (el sol y la luna); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 2 (va a la vez que E1b.07 a E1b.12, E1b.16 y E1b.27).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -237,7 +238,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
      «Entrando», Google cargando, «Sin conexión, con la huella», «No se pudo confirmar»).
   6. Reutiliza: los modelos de hoy (`useSignIn`, `entrance.ts`, `useOfflineEntry`), las piezas `help/`,
      `sheet/` y `button/` del kit; las capturas de `tests/screens/entrance.spec.ts` y `offline.spec.ts`.
-- **Entrega:** la entrada con la cara nueva en la computadora (el QR, Google, la promesa, la muestra) y
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). La entrada con la cara nueva en la computadora (el QR, Google, la promesa, la muestra) y
   en el celular (Google, la huella, escanear), con sus hojas y «Entrando»; sin internet, el celular
   entra con la huella solo si la persona tiene «Trabajar sin conexión», y si no, dice que hace falta
   internet y entra solo al volver.
@@ -392,7 +394,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `manual.md` § 12.7, tarea 11.
 - **Depende de:** E1b.05; de otras entregas, E1a.25 (Más con la opción `over`) y E1a.17 (los atajos en
-  `keys.ts`).
+  `keys.ts`); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.11, E1b.16 y E1b.27).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -403,7 +405,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
   5. Maqueta: `docs/design/mockups/v15/desktop/manual/` y `phone/manual/`, con sus estados.
   6. Reutiliza: `useManual`, `useManualScreen` y `state.ts` de hoy; `ui/search-top/`, `ui/sheet/`.
-- **Entrega:** Más → Manual abre el manual con la cara nueva, encima del marco, en la computadora y en el
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Más → Manual abre el manual con la cara nueva, encima del marco, en la computadora y en el
   celular.
 - **Terminado cuando:** las capturas de referencia con el manual de prueba, en la computadora y el
   celular, en claro y en oscuro (`tests/screens/manual.spec.ts` con `?view=v15`); las metas de
@@ -415,7 +418,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `device-link.md` § 23.8, tarea 16.
 - **Depende de:** E1b.07; de otras entregas, E1a.26 (la tarjeta de la conexión y el lugar debajo del título en
-  el celular) y E1a.17 (los atajos).
+  el celular) y E1a.17 (los atajos); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 3 (va a la vez que E1b.14, E1b.15, E1b.17, E1b.24 y E1b.28).
 - **Código común:** ninguno (dibuja en `views/v15/device-link/` y se pone por `views/v15/index.tsx`, sin
   tocar el marco).
@@ -430,7 +433,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   6. Reutiliza: `Indicator`, `Detail`, `Code`, `Read` y `Confirm` de la máquina de estados; `wantsCard`.
      Dónde están: `src/app/views/basic/device-link/Indicator/` (`Indicator`); `src/app/modules/device-link/`
      (`Detail`, `Code`, `Read`, `Confirm`, `wantsCard`).
-- **Entrega:** el vínculo se ve y se maneja con la cara nueva: en la tarjeta de la conexión de la
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). El vínculo se ve y se maneja con la cara nueva: en la tarjeta de la conexión de la
   computadora y debajo del título en el celular; sin «Espejo» no ofrece ir a la pantalla del otro.
 - **Terminado cuando:** las capturas del indicador, el código, la lectura y la confirmación en claro y en
   oscuro, en la computadora y el celular; la de punta a punta del vínculo (`device-link.spec.ts`) corre
@@ -492,7 +496,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Diseño:** `catalog-app.md` § 11, «pasar Productos a la 1.5» (la lista, las marcas, la búsqueda y
   «Otras cosas»); `catalog-barcode.md` § 13, el botón «Escanear» en `views/v15/catalog/`.
 - **Depende de:** E1b.01 y E1b.03; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25 (el
-  marco).
+  marco); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.12 y E1b.27).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -506,7 +510,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   6. Reutiliza: `modules/catalog/products/` (el modelo de la lista, `lines.ts`, `brands.ts`);
      `ui/search-top/`, `ui/stat-pill/`, `ui/amount/`, `ui/dots/`, `ui/split/`; `useImage`; `useSeen`
      (`platform/view/page.ts`).
-- **Entrega:** Catálogo → Productos con la cara nueva: la búsqueda grande con «Escanear», cada renglón con
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Catálogo → Productos con la cara nueva: la búsqueda grande con «Escanear», cada renglón con
   el precio y las marcas, los filtros y las miniaturas. En el mapa de atajos de Configuración, «Los
   márgenes rápidos» se ve como en la maqueta `desktop/keyboard-shortcuts/`: «Alt + 1 a 5» y, debajo,
   «Una fila: cuenta como una sola» (el renglón lo dibuja la vista de E1a.40 con el `detail` de la lista).
@@ -523,7 +528,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   las tarjetas del lugar `catalog.product-sheet`; `catalog-barcode.md` § 13, el renglón del código en
   `views/v15/catalog/`; `catalog-photo.md` § 14, primer punto (`Photo.tsx`) y tarea 5 (la vista 1.5 de la
   foto); de `frame.md` § 12, tarea 11, lo de la ficha (00 · E121 y E128).
-- **Depende de:** E1b.03, E1b.09 y E1b.16.
+- **Depende de:** E1b.03, E1b.09 y E1b.16; de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 3 (va a la vez que E1b.13 a E1b.15, E1b.24 y E1b.28).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -539,7 +544,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   6. Reutiliza: `modules/catalog/product/` (`use-product.ts`, `lines.ts`), `photos/`, `scanner/`;
      `ui/group-head/`, `ui/disclosure/`, `ui/amount/`, `ui/help/`; `views/v15/slots/Slot.tsx`;
      `save-choice.ts` (el margen y el IVA); `privateProps()`.
-- **Entrega:** la ficha con la cara nueva: el precio con «Así se calcula» (plegado en el celular), el
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). La ficha con la cara nueva: el precio con «Así se calcula» (plegado en el celular), el
   margen, el código de barras, la foto (también «Sacar con el celular») y el lugar donde otros módulos
   van a poner su tarjeta.
 - **Terminado cuando:** 07 · E160; 00 · E121 y E128; los escenarios de la ficha de `catalog-app.md` § 9
@@ -558,7 +564,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `device-settings.md` § 13.8, tareas 10 y 11; `offline.md` § 13, tarea 9.
 - **Depende de:** E1b.06 y E1b.14; de otras entregas, E1a.25 (el marco), E1a.17 (los atajos) y E1a.40
-  (la sección «Atajos de teclado»).
+  (la sección «Atajos de teclado»); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 4 (va a la vez que E1b.19 a E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -572,7 +578,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
      simplificada, la completa y el aviso para instalar, `?prompt=install`).
   6. Reutiliza: `useSettings`, `useDeviceSettings`, `mine/` e `install-offer.ts`; `ui/setting-row/`,
      `ui/palette-pick/`, `ui/tabs/`, `ui/sheet/`; `views/v15/slots/Slot.tsx`.
-- **Entrega:** Más → Configuración con la cara nueva: la simplificada para todos («Instalar» y «Lo tuyo»,
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Más → Configuración con la cara nueva: la simplificada para todos («Instalar» y «Lo tuyo»,
   con el interruptor «Dispositivos · IA conectadas» cuando haya algo de «Lo tuyo») y la completa con
   «Configuración completa»; el aviso para instalar en el celular. La sección «Atajos de teclado» (E1a.40)
   como en la maqueta: su renglón con «Ver y cambiar» en Configuración y, al abrirla, la cabecera de
@@ -592,7 +599,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `price-lists.md` § 14, tarea 5, parte a: Catálogo → Listas y subir una lista.
 - **Depende de:** E1b.10, E1b.11 y E1b.15; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25
-  (el marco).
+  (el marco); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 4 (va a la vez que E1b.18, E1b.20, E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -605,7 +612,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
      subir).
   6. Reutiliza: `modules/price-lists/suppliers/` y `uploads/`; `ui/search-top/`, `ui/stat-pill/`,
      `ui/go-row/`, `ui/help/`, `ui/progress-wait/`.
-- **Entrega:** Catálogo → Listas con la cara nueva: la búsqueda, los números de arriba, cada proveedor
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Catálogo → Listas con la cara nueva: la búsqueda, los números de arriba, cada proveedor
   como un renglón, y subir una lista con su avance.
 - **Terminado cuando:** 08 · E180; los escenarios de Listas y de subir siguen en verde con los
   conductores nuevos; las capturas en claro y en oscuro, en la computadora y el celular; las metas de
@@ -616,7 +624,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 ### E1b.20 · Ver qué cambia y aplicar, en la 1.5
 
 - **Diseño:** `price-lists.md` § 14, tarea 5, parte b: ver qué cambia y aplicar.
-- **Depende de:** E1b.10, E1b.11 y E1b.15.
+- **Depende de:** E1b.10, E1b.11 y E1b.15; de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 4 (va a la vez que E1b.18, E1b.19, E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -628,7 +636,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   5. Maqueta: `docs/design/mockups/v15/desktop/price-list-review/` y `phone/price-list-review/` (sin el chat
      con la IA, que es de la etapa b).
   6. Reutiliza: `modules/price-lists/review/`; `ui/help/`, `ui/tabs/`, `ui/amount/`, `useSeen`.
-- **Entrega:** ver qué cambia con la cara nueva: el resumen con la «?» de la variación promedio, el
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Ver qué cambia con la cara nueva: el resumen con la «?» de la variación promedio, el
   archivo y quién la subió en una línea apagada, el detalle de a páginas, aplicar y cancelar.
 - **Terminado cuando:** 08 · E182; los escenarios de ver qué cambia siguen en verde con los conductores
   nuevos; las capturas en claro y en oscuro, en la computadora y el celular; las metas de Listas de
@@ -640,7 +649,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Diseño:** `price-lists.md` § 14, tarea 5, parte c (el proveedor, Archivos de listas y Lectores), y
   tarea 1, parte b (las pantallas de Administración en `administration.screens`).
 - **Depende de:** E1b.10, E1b.11 y E1b.15; de otras entregas, E1a.32 (los accesos directos y el lugar
-  `administration.screens`).
+  `administration.screens`); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.20, E1b.25 y E1b.29).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
@@ -654,7 +663,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   5. Maqueta: `docs/design/mockups/v15/desktop/supplier/`, `list-files/` y `readers/`, y sus `phone/`.
   6. Reutiliza: `modules/price-lists/supplier/` y `admin/`; `ui/dots/`, `ui/group-head/`, `ui/setting-row/`;
      `views/v15/slots/Slot.tsx` (el lugar `price-lists.supplier-sheet`, vacío).
-- **Entrega:** el proveedor con la cara nueva («Dar de baja el proveedor» en su «…», el CUIT, los
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). El proveedor con la cara nueva («Dar de baja el proveedor» en su «…», el CUIT, los
   descuentos sin mover), y en Más → Administración los accesos a Archivos de listas y Lectores, cada uno
   con su permiso.
 - **Terminado cuando:** 08 · E181; los escenarios del proveedor, de Archivos de listas y de Lectores
@@ -673,7 +683,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21 y E1b.29 (la vista 1.5 de Anomalías, que hoy vive en
   `views/basic/anomalies/`); de otras entregas, las vistas 1.5 de la base: E1a.25, E1a.26, E1a.29, E1a.32,
   E1a.37, E1a.39, E1a.40 y E1a.46; E1a.20 (toma `src/app/views/` entero: espera a los que tocan `views/v15/ui/`);
-  E1a.33 (lo mismo, por `views/v15/frame/NoPermission/`).
+  E1a.33 (lo mismo, por `views/v15/frame/NoPermission/`); E1a.54 a E1a.58 (lo programado, armado con la biblioteca).
 - **Ola:** 5.
 - **Código común:** toma `src/app/views/`, `src/app/main.ts`, `tests/screens/` y, con la tarea
   «Documentos del proyecto», la constitución («Trabajo en paralelo») y `roadmap.md`; nadie más los toca
@@ -685,7 +695,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   3. `docs/project/constitution.md`, «Trabajo en paralelo» (la lista del código común); `roadmap.md`, T167.
   4. `docs/project/glossary.md`, «La aplicación» a «Más de la aplicación» (cómo se nombra cada palabra).
 - **Entrega:** la aplicación de pruebas abre siempre con la cara nueva, sin `?view=v15`; la de antes ya
-  no existe en el código.
+  no existe en el código. Se borra lo que quede de la copia de la maqueta sin pasar a la biblioteca
+  (`views/v15/mockup/`, ADR-034) si nadie lo usa, y las piezas viejas de `views/v15/ui/` sin uso.
 - **Terminado cuando:** `main.ts` monta solo `views/v15/` y `?view=` ya no se lee; no queda nada de
   `views/basic/` ni de sus capturas y conductores; todas las pruebas de captura y de punta a punta
   pasan sin `?view=v15`; la constitución nombra `src/app/views/v15/ui/` y `views/v15/styles/` como
@@ -764,7 +775,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 ### E1b.25 · La hoja para mandar por WhatsApp
 
 - **Diseño:** `documents.md`, tarea 3.
-- **Depende de:** E1b.24; de otras entregas, E1a.08 y E1a.09 (las piezas `sheet/`, `dialog/` y `help/`).
+- **Depende de:** E1b.24; de otras entregas, E1a.08 y E1a.09 (las piezas `sheet/`, `dialog/` y `help/`); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.21 y E1b.29).
 - **Código común:** toma `src/shared/phone/` y `src/app/platform/whatsapp.ts`.
 - **Esfuerzo:** medio.
@@ -777,7 +788,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   5. ADR-029, ADR-051 (lo privado en la captura).
   6. Reutiliza: `saveFile` (`src/app/platform/view/save-file.ts`), `useMirrored`, las piezas `sheet/`,
      `dialog/` y `help/`.
-- **Entrega:** la hoja para mandar, una sola para toda la aplicación: el teléfono del cliente o uno
+  7. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). La hoja para mandar, una sola para toda la aplicación: el teléfono del cliente o uno
   tipeado, el mensaje como va a salir, «WhatsApp» (crea el enlace y abre WhatsApp) y «Bajar el PDF»; sin
   `kind`, manda solo el mensaje.
 - **Terminado cuando:** 10 · E163, E164 (con y sin código de país), E172 y E332 en verde; las capturas en el
@@ -876,7 +888,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 
 - **Diseño:** `anomalies.md`, tarea 4.
 - **Depende de:** E1b.28; de otras entregas, E1a.08, E1a.09 y E1a.12 (el kit 1.5), E1a.16 (los lugares) y
-  E1a.17 (los atajos).
+  E1a.17 (los atajos); de la biblioteca de la 1.5, E1a.52 y E1a.53.
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.21 y E1b.25).
 - **Código común:** ninguno (usa las piezas del kit sin cambiarlas).
 - **Esfuerzo:** medio.
@@ -889,7 +901,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   6. Maqueta: `docs/design/mockups/v15/desktop/anomalies/` y `phone/anomalies/`.
   7. Reutiliza: `stat-pill/`, `dots/`, `split/`, `sheet/`, `help/`, `amount/` (el «$ •••»), `Slot.tsx` del
      marco (E1a).
-- **Entrega:** Más → Administración → Anomalías en la 1.5, en el celular y en la computadora, con el lugar
+  8. ADR-034 y `docs/technical/v15-components.md` (la biblioteca de la 1.5).
+- **Entrega:** Armada con la biblioteca de la 1.5 siguiendo el HTML de su maqueta, con lo que es solo suyo copiado de su HTML y su CSS, y conectada al modelo (ADR-034). Más → Administración → Anomalías en la 1.5, en el celular y en la computadora, con el lugar
   donde cada módulo pone lo que resuelve su anomalía.
 - **Terminado cuando:** 06 · E45 (en parte: sin el permiso no está), E97 (en parte: el acceso directo)
   y E98 (Alt + M); las pruebas de captura en la computadora y el celular, claro y oscuro, con una anomalía con
