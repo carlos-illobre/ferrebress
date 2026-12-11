@@ -9,6 +9,7 @@ import { fakeServer } from '../../testing/fake-server.ts';
 import { withoutCatalog } from '../../testing/menu.ts';
 import { goneRoles, media, open, person } from '../../views/basic/frame/frame-test-kit.tsx';
 import { Frame } from '../../views/basic/frame/index.ts';
+import { Toasts } from '../../views/basic/ui/toast/Toast.tsx';
 
 const seller: Person = {
   ...person,
@@ -63,6 +64,33 @@ describe('el marco con permisos', () => {
     await act(async () => {
       fireEvent.click(within(main).getByRole('button', { name: /Ir a Configuración/ }));
     });
+    expect(route.get().path).toBe('/device-settings');
+  });
+
+  it('users-E48: le sacan el permiso con Usuarios abierto: lo dice y a los 5 segundos va a la primera opción', async () => {
+    media();
+    vi.useFakeTimers();
+    fakeServer({ '/api/permissions/users.view/holders': { body: holders } });
+    navigate('/users');
+    const frame = (who: Person) => (
+      <div id="app">
+        <Frame person={who} testing={false} onSignOut={() => {}} screens={{ users }} />
+        <Toasts />
+      </div>
+    );
+    const { rerender } = render(frame(person));
+    expect(screen.getByRole('main').textContent).toBe('La pantalla de Usuarios');
+    rerender(frame(seller));
+    await act(async () => {
+      await vi.dynamicImportSettled();
+    });
+    const dialog = screen.getByRole('alertdialog', { name: 'Ya no tenés permiso para Usuarios' });
+    expect(dialog.textContent).toContain('Graciela Benítez te sacó «Administrador» recién.');
+    expect(dialog.textContent).toContain('Te llevo a Configuración');
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    expect(screen.queryByRole('alertdialog')).toBeNull();
     expect(route.get().path).toBe('/device-settings');
   });
 
