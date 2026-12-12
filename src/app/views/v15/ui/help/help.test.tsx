@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/preact';
-import { afterEach, describe, expect, it } from 'vitest';
-import { narrowOnly, stubMedia } from '../../../../testing/media.ts';
-import { Help } from './Help.tsx';
+import { describe, expect, it } from 'vitest';
+import { appForEachTest, asDesk, asPhone, pressEscape } from '../../../../testing/layers.ts';
+import { HelpQ } from './HelpQ.tsx';
 import { Said } from './Said.tsx';
 
 const words = {
@@ -9,40 +9,34 @@ const words = {
   long: 'Lo que se le suma al costo para llegar al precio, antes del redondeo.',
 };
 
-function asPhone(): void {
-  Object.defineProperty(navigator, 'userAgentData', {
-    configurable: true,
-    get: () => ({ mobile: true }),
-  });
-}
-
-describe('la ayuda «?» de la 1.5', () => {
-  afterEach(() => Reflect.deleteProperty(navigator, 'userAgentData'));
+describe('la ayuda «?» de la 1.5 (C2, v15-components.md § 4.2)', () => {
+  appForEachTest();
 
   it('00 · E18: en la computadora, el texto corto, su «?» sin letra fija y el globo con el largo', () => {
+    asDesk();
     render(<Said words={words} ok="Entendido" />);
     const help = screen.getByRole('button', { name: 'Margen' });
-    expect(help.textContent).toBe('?');
+    expect([help.localName, help.className, help.textContent]).toEqual(['button', 'help-q', '?']);
     expect(help.hasAttribute('data-key')).toBe(false);
     fireEvent.click(help);
-    expect(screen.getByRole('tooltip').textContent).toBe(words.long);
+    expect(help.className).toBe('help-q is-open');
+    const tip = screen.getByRole('tooltip');
+    expect(tip.className).toBe('popover');
+    expect(tip.textContent).toBe(words.long);
     fireEvent.click(help);
     expect(screen.queryByRole('tooltip')).toBeNull();
   });
 
   it('00 · E18: en el celular, la misma «?» abre una hoja con el mismo texto largo y «Entendido»', () => {
     asPhone();
-    // La hoja deja inerte la aplicación, que vive en #app.
-    const app = document.body.appendChild(
-      Object.assign(document.createElement('div'), { id: 'app' }),
-    );
-    render(<Said words={words} ok="Entendido" />, { container: app });
+    render(<Said words={words} ok="Entendido" />);
     fireEvent.click(screen.getByRole('button', { name: 'Margen' }));
     const sheet = screen.getByRole('dialog', { name: 'Margen' });
-    expect(within(sheet).getByText(words.long)).toBeTruthy();
-    fireEvent.click(within(sheet).getByRole('button', { name: 'Entendido' }));
+    expect(within(sheet).getByText(words.long).className).toBe('help-body');
+    const ok = within(sheet).getByRole('button', { name: 'Entendido' });
+    expect(ok.className).toBe('btn btn-soft block');
+    fireEvent.click(ok);
     expect(screen.queryByRole('dialog')).toBeNull();
-    app.remove();
   });
 
   it('00 · E19: con la ventana angosta se ve la forma corta y la ayuda dice lo mismo que en la ancha', () => {
@@ -50,38 +44,66 @@ describe('la ayuda «?» de la 1.5', () => {
       const view = render(<Said words={words} ok="Entendido" />);
       const shown = view.container.textContent;
       fireEvent.click(screen.getByRole('button', { name: 'Margen' }));
-      const seen = [shown, screen.getByRole('tooltip').textContent];
+      const long = document.querySelector('.help-body')?.textContent;
       view.unmount();
-      return seen;
+      return [shown, long];
     };
-    stubMedia(() => false);
+    asDesk();
     const wide = said();
-    stubMedia(narrowOnly);
+    asPhone();
     expect(said()).toEqual(wide);
-    expect(wide[0]?.startsWith('Margen')).toBe(true);
-    expect(wide[0]).not.toContain('Lo que se le suma');
+    expect(wide[0]).toBe('Margen ?');
   });
 
   it('00 · E62: lo que se explica solo no lleva «?» ni texto que explique', () => {
     const { container } = render(
       <>
         <Said words={{ short: 'Nombre', long: 'Nombre' }} ok="Entendido" />
-        <Help label="Precio" text={undefined} ok="Entendido" />
+        <HelpQ label="Precio" body={undefined} ok="Entendido" />
       </>,
     );
     expect(screen.queryByRole('button')).toBeNull();
     expect(container.textContent).toBe('Nombre');
   });
 
-  it('tocar afuera cierra el globo', () => {
+  it('HelpQ: el globo con su título y su ícono, de párrafos; tocar afuera y Esc lo cierran', () => {
+    asDesk();
     render(
       <>
         <p>Afuera</p>
-        <Help label="Margen" text={words.long} ok="Entendido" />
+        <HelpQ
+          label="Qué es"
+          title="El total"
+          size="lg"
+          ok="Entendido"
+          body={
+            <>
+              <p>La suma de los renglones.</p>
+              <p>Más el redondeo.</p>
+            </>
+          }
+        />
       </>,
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Margen' }));
+    const help = screen.getByRole('button', { name: 'Qué es' });
+    expect(help.className).toBe('help-q lg');
+    fireEvent.click(help);
+    const pop = screen.getByRole('tooltip').querySelector('.help-pop') as HTMLElement;
+    expect([...pop.children].map((child) => child.className)).toEqual(['help-title', 'help-body']);
+    expect(pop.querySelector('.help-title svg')?.getAttribute('class')).toBe('icon-s');
+    expect(pop.querySelectorAll('.help-body p')).toHaveLength(2);
     fireEvent.click(screen.getByText('Afuera'));
     expect(screen.queryByRole('tooltip')).toBeNull();
+    fireEvent.click(help);
+    pressEscape();
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
+  it('HelpQ en el celular: la hoja lleva el título y el ícono de la ayuda', () => {
+    asPhone();
+    render(<HelpQ label="Qué es" title="El total" size="sm" body="La suma." ok="Entendido" />);
+    fireEvent.click(screen.getByRole('button', { name: 'Qué es' }));
+    const sheet = screen.getByRole('dialog', { name: 'El total' });
+    expect(sheet.querySelector('.head-icon')).toBeTruthy();
   });
 });

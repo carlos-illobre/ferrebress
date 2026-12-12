@@ -10,7 +10,7 @@ import { groupActions } from '../../../modules/frame/model.ts';
 import { useScreen } from '../../../platform/screens.ts';
 import { part, tab } from '../../../testing/menu-registry/menus.ts';
 import { administrator } from '../../../testing/person.ts';
-import { Dots } from '../ui/dots/Dots.tsx';
+import { DotsMenu } from '../ui/dots/DotsMenu.tsx';
 import { FlipCard } from '../ui/dots/FlipCard.tsx';
 import { Sheet } from '../ui/sheet/Sheet.tsx';
 import { frameKit, openFrame, shownText } from './kit.tsx';
@@ -61,7 +61,7 @@ function Rows({ done, grid }: { done: Done; grid: boolean }) {
         // biome-ignore lint/a11y/useKeyWithClickEvents: Enter sobre el renglón lo maneja la navegación del teclado (ADR-019), no la vista.
         <li key={name} aria-label={name} data-mark="" onClick={() => done.opened(name)}>
           {name}
-          {index === 0 && <Dots label="Otras cosas" groups={dots} />}
+          {index === 0 && <DotsMenu label="Otras cosas" groups={dots} />}
         </li>
       ))}
     </ul>
@@ -83,7 +83,7 @@ function Fixture({ done, shape }: { done: Done; shape: Shape }) {
       <button type="button" onClick={() => setSheet(true)}>
         Abrir la hoja
       </button>
-      <Dots
+      <DotsMenu
         label="Otras cosas de la pantalla"
         groups={named('Bajar la planilla', () => done.screenAction())}
       />

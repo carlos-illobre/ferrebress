@@ -6,7 +6,7 @@ import type { ComponentChildren } from 'preact';
 import type { FrameModel } from '../../../../modules/frame/model.ts';
 import { layoutTexts } from '../../../../modules/frame/model.ts';
 import type { NamedActionGroup } from '../../ui/dots/action.ts';
-import { Dots } from '../../ui/dots/Dots.tsx';
+import { DotsMenu } from '../../ui/dots/DotsMenu.tsx';
 import { Eye } from '../Eye/Eye.tsx';
 import { TabStrip } from '../TabStrip/TabStrip.tsx';
 import { ThemeToggle } from '../ThemeToggle/ThemeToggle.tsx';
@@ -27,7 +27,7 @@ function Actions({ actions, dots }: Pick<HeaderProps, 'actions' | 'dots'>) {
   return (
     <>
       {actions}
-      {dots && dots.length > 0 && <Dots label={layoutTexts.screenDots} groups={dots} />}
+      {dots && dots.length > 0 && <DotsMenu label={layoutTexts.screenDots} groups={dots} />}
     </>
   );
 }

@@ -1,8 +1,9 @@
 import { fireEvent, render, screen, within } from '@testing-library/preact';
 import { useState } from 'preact/hooks';
 import { describe, expect, it, vi } from 'vitest';
+import { appForEachTest, asPhone, pressEscape } from '../../../../testing/layers.ts';
 import type { NamedAction, NamedActionGroup } from './action.ts';
-import { Dots } from './Dots.tsx';
+import { DotsMenu } from './DotsMenu.tsx';
 import { DotsShown } from './DotsShown.tsx';
 import { FlipCard } from './FlipCard.tsx';
 
@@ -16,20 +17,22 @@ const action = (id: string, more: Partial<NamedAction> = {}): NamedAction => ({
 // Las opciones en una sola lista, sin título: como las da el modelo con pocas opciones.
 const inOne = (actions: NamedAction[]): NamedActionGroup[] => [{ title: '', actions }];
 
-describe('«Otras cosas» de la 1.5', () => {
+describe('«Otras cosas» de la 1.5 (C2, v15-components.md § 4.3)', () => {
+  appForEachTest();
+
   it('00 · E12g: se abre al lado del renglón, afuera cierra sin hacer nada y una opción hace lo de su botón', () => {
     const remove = action('Borrar');
     render(
       <ul>
         <li aria-label="Tornillo">
-          Tornillo <Dots label="Otras cosas" groups={inOne([remove])} />
+          Tornillo <DotsMenu label="Otras cosas" groups={inOne([remove])} />
         </li>
         <li>Tuerca</li>
       </ul>,
     );
     const row = screen.getByRole('listitem', { name: 'Tornillo' });
     fireEvent.click(within(row).getByRole('button', { name: 'Otras cosas' }));
-    expect(within(row).getByRole('menu', { name: 'Otras cosas' })).toBeTruthy();
+    expect(screen.getByRole('menu', { name: 'Otras cosas' })).toBeTruthy();
     fireEvent.click(screen.getByText('Tuerca'));
     expect(screen.queryByRole('menu')).toBeNull();
     expect(remove.run).not.toHaveBeenCalled();
@@ -51,7 +54,7 @@ describe('«Otras cosas» de la 1.5', () => {
       return (
         <>
           <DotsShown groups={inOne([filter])} />
-          <Dots label="Otras cosas" groups={inOne([filter])} />
+          <DotsMenu label="Otras cosas" groups={inOne([filter])} />
           <p>{late ? 'Atrasados' : 'Todos'}</p>
         </>
       );
@@ -99,7 +102,7 @@ describe('«Otras cosas» de la 1.5', () => {
           Guardar
         </button>
         <DotsShown groups={inOne([newRole, action('Bajar la planilla')])} />
-        <Dots label="Otras cosas" groups={inOne([newRole, action('Bajar la planilla')])} />
+        <DotsMenu label="Otras cosas" groups={inOne([newRole, action('Bajar la planilla')])} />
       </>,
     );
     const shown = screen.getByRole('button', { name: 'Nuevo rol' });
@@ -111,35 +114,93 @@ describe('«Otras cosas» de la 1.5', () => {
     expect(newRole.run).toHaveBeenCalledTimes(2);
   });
 
-  it('dibuja cada grupo que le da el modelo con su título, en su orden', () => {
+  it('DotsMenu: el botón de la cabecera y el menú con su título, cada grupo con su título y en su orden', () => {
     const groups = [
       {
         title: 'Acciones',
         actions: [
-          action('Actualizar', { icon: 'refresh-cw' }),
+          action('Actualizar', { icon: 'refresh-cw', letter: 'A' }),
           action('Dar de alta'),
           action('Borrar', { danger: true, disabled: true }),
         ],
       },
       { title: 'Filtros', actions: [action('Solo con stock', { on: false })] },
     ];
-    render(<Dots label="Otras cosas" groups={groups} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Otras cosas' }));
-    const shown = screen.getAllByRole('group');
-    expect(shown.map((group) => group.getAttribute('aria-label'))).toEqual(['Acciones', 'Filtros']);
+    render(<DotsMenu label="Más de esta pantalla" groups={groups} />);
+    const button = screen.getByRole('button', { name: 'Más de esta pantalla' });
+    expect([button.className, button.dataset.dots]).toEqual([
+      'btn btn-plain btn-icon dots',
+      'screen',
+    ]);
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    const list = screen.getByRole('menu').querySelector('.dots-menu') as HTMLElement;
+    expect(list.className).toBe('menu-list dots-menu');
+    expect([...list.children].map((child) => `${child.className}: ${child.textContent}`)).toEqual([
+      't-label: Más de esta pantalla',
+      'dots-group: Acciones',
+      'menu-item: ActualizarA',
+      'menu-item: Dar de alta',
+      'menu-item danger is-disabled: Borrar',
+      'dots-group: Filtros',
+      'menu-item: Solo con stock',
+    ]);
     expect(
-      within(shown[0] as HTMLElement)
-        .getAllByRole('menuitem')
-        .map((b) => b.textContent),
-    ).toEqual(['Actualizar', 'Dar de alta', 'Borrar']);
-    expect((screen.getByRole('menuitem', { name: 'Borrar' }) as HTMLButtonElement).disabled).toBe(
-      true,
-    );
+      screen
+        .getByRole('menuitem', { name: 'Actualizar' })
+        .querySelector('svg')
+        ?.getAttribute('class'),
+    ).toBe('icon-s');
+    pressEscape();
+    expect(screen.queryByRole('menu')).toBeNull();
+    fireEvent.click(button);
+    fireEvent.click(button);
+    expect(screen.queryByRole('menu')).toBeNull();
   });
 
-  it('el grupo sin título va sin título', () => {
-    render(<Dots label="Otras cosas" groups={inOne([action('A'), action('B')])} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Otras cosas' }));
-    expect(screen.getByRole('group').getAttribute('aria-label')).toBeNull();
+  it('DotsMenu de una ficha: chico, arriba a la derecha', () => {
+    render(<DotsMenu label="Más de la ficha" groups={inOne([action('A')])} corner />);
+    const button = screen.getByRole('button', { name: 'Más de la ficha' });
+    expect([button.className, button.dataset.dots]).toEqual([
+      'btn btn-plain btn-icon sm dots dots-corner',
+      'card',
+    ]);
+  });
+
+  it('DotsMenu en el celular: el menú de acciones en una hoja, con los grupos separados', () => {
+    asPhone();
+    const later = action('Para después');
+    render(
+      <DotsMenu
+        label="Más acciones"
+        groups={[
+          { title: 'Acciones', actions: [later] },
+          { title: 'Filtros', actions: [action('Solo atrasados')] },
+        ]}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Más acciones' }));
+    const sheet = screen.getByRole('dialog', { name: 'Más acciones' });
+    expect(sheet.className).toContain('sheet');
+    const list = within(sheet).getByRole('menu');
+    expect([...list.children].map((child) => child.className)).toEqual([
+      'menu-item',
+      'menu-sep',
+      'menu-item',
+    ]);
+    fireEvent.click(within(list).getByRole('menuitem', { name: 'Para después' }));
+    expect(later.run).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('la ficha con dorso se cierra con Esc', () => {
+    render(
+      <FlipCard label="Otras cosas de la ficha" groups={inOne([action('Ver')])}>
+        <h3>Martillo</h3>
+      </FlipCard>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Otras cosas de la ficha' }));
+    pressEscape();
+    expect(screen.getByRole('heading', { name: 'Martillo' })).toBeTruthy();
   });
 });

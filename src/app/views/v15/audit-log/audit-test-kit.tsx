@@ -48,7 +48,7 @@ const parts = {
   newTick: '.strip-track i[data-new]',
   pageButton: '[data-page]',
   pickDates: '.custom-dates',
-  scrim: '.sheet-backdrop',
+  scrim: '.backdrop',
   tape: '.tape-layer',
   verticalTape: '.tape-layer.vertical',
   tapeClose: '.tape-layer [data-close]',

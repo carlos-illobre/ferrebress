@@ -3,7 +3,7 @@
 // `--<medio>-soft`). Apagado, dice el motivo corto a la vista y la ayuda larga en su «?» (payments.md,
 // R5.7).
 import type { ComponentChildren } from 'preact';
-import { Help } from '../help/Help.tsx';
+import { HelpQ } from '../help/HelpQ.tsx';
 import './payment-method.css';
 
 export type PaymentMethodProps = {
@@ -39,7 +39,7 @@ export function PaymentMethod(props: PaymentMethodProps) {
       {off && (
         <span class="pay-off">
           {off.short}
-          <Help label={off.short} text={off.long} ok={ok} />
+          <HelpQ label={off.short} body={off.long} ok={ok} />
         </span>
       )}
     </div>

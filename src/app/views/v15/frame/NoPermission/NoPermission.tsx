@@ -6,7 +6,7 @@ import type { NoPermission as Model } from '../../../../modules/frame/model.ts';
 import { layoutTexts, noPermissionWords } from '../../../../modules/frame/model.ts';
 import { Button } from '../../ui/button/Button.tsx';
 import { Disclosure } from '../../ui/disclosure/Disclosure.tsx';
-import { Help } from '../../ui/help/Help.tsx';
+import { HelpQ } from '../../ui/help/HelpQ.tsx';
 import { Icon } from '../../ui/icon/Icon.tsx';
 import './no-permission.css';
 
@@ -20,7 +20,7 @@ export function NoPermission({ blocked }: { blocked: Model }) {
         <h2>{blocked.title}</h2>
         <p>
           {blocked.missing}{' '}
-          <Help label={layoutTexts.why} text={blocked.why} ok={layoutTexts.understood} />
+          <HelpQ label={layoutTexts.why} body={blocked.why} ok={layoutTexts.understood} />
         </p>
         <div class="np-acts">
           {blocked.goTo && (

@@ -3,6 +3,7 @@
 import type { ComponentChildren } from 'preact';
 import { Button } from '../ui/button/Button.tsx';
 import { Dialog } from '../ui/dialog/Dialog.tsx';
+import { LayerRoot } from '../ui/layer/LayerRoot.tsx';
 import { Sheet } from '../ui/sheet/Sheet.tsx';
 import { Toast } from '../ui/toast/Toast.tsx';
 import { none } from './sample.ts';
@@ -13,7 +14,7 @@ export const layers: Record<KitLayer, () => ComponentChildren> = {
   sheet: () => (
     <Sheet
       title="Cobrar"
-      line="Juan Pérez"
+      subtitle="Juan Pérez"
       onClose={none}
       foot={
         <Button doing="Cobrando" onPress={none} look="primary">
@@ -27,8 +28,8 @@ export const layers: Record<KitLayer, () => ComponentChildren> = {
   dialog: () => (
     <Dialog
       title="¿Borrar el producto?"
-      line="No se deshace"
-      size="small"
+      subtitle="No se deshace"
+      size="sm"
       foot={
         <Button doing="Borrando" onPress={none} look="danger-strong">
           Borrar
@@ -39,13 +40,10 @@ export const layers: Record<KitLayer, () => ComponentChildren> = {
     </Dialog>
   ),
   toast: () => (
-    <Toast
-      notice={{
-        words: { long: 'Se guardó el aviso para mandarlo', short: 'Aviso guardado' },
-        icon: 'check',
-        action: { label: 'Deshacer', run: none },
-      }}
-      onAct={none}
+    <LayerRoot
+      toasts={
+        <Toast text="Aviso guardado" icon="check" actions={[{ label: 'Deshacer', run: none }]} />
+      }
     />
   ),
 };

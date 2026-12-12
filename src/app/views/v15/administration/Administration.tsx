@@ -15,7 +15,7 @@ import {
 } from '../../../modules/administration/model.ts';
 import { isPhone } from '../../../platform/view/device.ts';
 import { GoRow } from '../ui/go-row/GoRow.tsx';
-import { Help } from '../ui/help/Help.tsx';
+import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { Key } from '../ui/key/Key.tsx';
 import { Business, Zone } from './Business.tsx';
@@ -56,9 +56,9 @@ function Intro({ model }: Props) {
       <p class="notice">
         <Icon name="lock" size="s" />
         {groupTexts.readOnly}
-        <Help
+        <HelpQ
           label={groupTexts.readOnly}
-          text={texts.noPermission(model.holders)}
+          body={texts.noPermission(model.holders)}
           ok={groupTexts.ok}
         />
       </p>
@@ -67,7 +67,7 @@ function Intro({ model }: Props) {
   return (
     <p class="admin-note">
       {isPhone() ? forAll.short : [<Icon key="icon" name="users" size="s" />, forAll.long]}
-      <Help label={forAll.long} text={forAll.help} ok={groupTexts.ok} />
+      <HelpQ label={forAll.long} body={forAll.help} ok={groupTexts.ok} />
     </p>
   );
 }

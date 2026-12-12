@@ -15,7 +15,7 @@ import { useNotice } from '../../../../platform/view/notify.ts';
 import { formatTime } from '../../../../platform/view/time.ts';
 import { Button } from '../../ui/button/Button.tsx';
 import { Dialog } from '../../ui/dialog/Dialog.tsx';
-import { Help } from '../../ui/help/Help.tsx';
+import { HelpQ } from '../../ui/help/HelpQ.tsx';
 import { Icon } from '../../ui/icon/Icon.tsx';
 import { ProgressWait } from '../../ui/progress-wait/ProgressWait.tsx';
 import { Toast } from '../../ui/toast/Toast.tsx';
@@ -54,12 +54,12 @@ function UpdateBlock() {
   if (!required) return null;
   const t = texts.update;
   return (
-    <Dialog title={t.requiredTitle} size="small">
+    <Dialog title={t.requiredTitle} size="sm">
       <div class="update-block">
         <span class="head-icon">
           <Icon name="refresh-cw" size="l" />
         </span>
-        <Help label={t.requiredTitle} text={t.requiredDetail.long} ok={layoutTexts.understood} />
+        <HelpQ label={t.requiredTitle} body={t.requiredDetail.long} ok={layoutTexts.understood} />
         <Button doing={t.updating} size="lg" look="primary" onPress={update}>
           {t.now}
         </Button>
@@ -75,10 +75,10 @@ function CrashDialog() {
   return (
     <Dialog
       title={t.title}
-      size="small"
+      size="sm"
       foot={
         <>
-          <Help label={t.contents} text={t.privacy.long} ok={layoutTexts.understood} />
+          <HelpQ label={t.contents} body={t.privacy.long} ok={layoutTexts.understood} />
           <span class="spacer" />
           <Button doing={t.goOn} look="plain" closes onPress={close}>
             {t.goOn}
@@ -96,15 +96,24 @@ function CrashDialog() {
 }
 
 export function Notices() {
-  const { notice, act } = useNotice();
   return (
     <>
       <WaitNotice />
       <VersionNotice />
       <UpdateBlock />
       <CrashDialog />
-      <Toast notice={notice} onAct={act} />
     </>
+  );
+}
+
+// El aviso al pie que pidió la lógica (platform/view/notify.ts), en su forma corta, con su botón si trae
+// uno: va en las tostadas de `LayerRoot`.
+export function NoticeToast() {
+  const { notice, act } = useNotice();
+  if (!notice) return null;
+  const { words, icon, action } = notice;
+  return (
+    <Toast text={words.short} icon={icon} actions={action && [{ label: action.label, run: act }]} />
   );
 }
 

@@ -4,7 +4,6 @@
 import type { FrameModel } from '../../../../modules/frame/model.ts';
 import { layoutTexts, texts } from '../../../../modules/frame/model.ts';
 import { Icon } from '../../ui/icon/Icon.tsx';
-import '../../ui/dots/dots.css';
 import './person-menu.css';
 
 export function Avatar({ initials, large }: { initials: string; large?: boolean }) {

@@ -112,6 +112,24 @@ describe('la página de muestra de la biblioteca de la 1.5 (diseño de los compo
     }
   });
 
+  it('E1a.61: las secciones de las capas tienen su muestra, abierta en su recuadro, en los dos anchos', () => {
+    for (const answer of [() => false, narrowOnly]) {
+      stubMedia(answer);
+      const { unmount } = render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} />);
+      const layers = sections.filter((piece) => piece.pack === 'C2 (E1a.61)');
+      expect(layers).toHaveLength(11);
+      for (const piece of layers) {
+        const section = within(screen.getByRole('region', { name: piece.name }));
+        expect(section.queryByText(/^Todavía no está/)).toBeNull();
+      }
+      const dialogs = within(screen.getByRole('region', { name: 'Dialog' }));
+      expect(dialogs.getAllByRole('dialog').length).toBeGreaterThan(0);
+      unmount();
+    }
+    const phoneOnly = within(screen.queryByRole('region', { name: 'Page' }) ?? document.body);
+    expect(phoneOnly.queryByRole('dialog')).toBeNull();
+  });
+
   it('E1a.59: el modo cambia en los dos lados a la vez', () => {
     stubMedia(() => false);
     const onLook = vi.fn();

@@ -1,63 +1,59 @@
-// La hoja de la 1.5: sube desde abajo sobre un fondo velado y es otra pantalla, con su título y su
-// acción principal (00 · R1.12); el modelo la anuncia con su nombre (platform/screens.ts). Es una
-// capa nueva para el teclado: mientras está abierta solo vale lo de adentro, y lo de atrás queda inerte,
-// como con el diálogo. Se dibuja arriba de todo, no adentro de quien la abre (una ficha que se da vuelta
-// la dejaría girada). Tocar afuera, deslizarla hacia abajo o un botón con `closes` la cierran; trabada
-// (`locked`) no se cierra de esas formas.
+// La hoja que sube, del celular (v15-components.md § 4.3; maqueta, phone-frame.js `FB.sheet`): otra
+// pantalla encima, con su título y su acción principal (00 · R1.12), que el modelo anuncia con su nombre
+// (platform/screens.ts). `section.sheet` con la manija, la cabecera, el cuerpo y el pie; detrás, el fondo
+// velado. Lo de atrás queda inerte. Con `onClose` se cierra con la cruz, Esc, tocando el fondo o bajándola
+// de la manija o la cabecera; sin él, la cierran sus botones. Nunca pone el cursor en una caja (00 · R2.12).
 import type { ComponentChildren } from 'preact';
 import { createPortal } from 'preact/compat';
 import { useRef } from 'preact/hooks';
-import { pageTop, useModal } from '../../../../platform/view/page.ts';
-import './sheet.css';
+import { Backdrop } from '../layer/Backdrop.tsx';
+import { type HeadProps, LayerHead } from '../layer/LayerHead.tsx';
+import { layerClass, pointerInside, useLayer } from '../layer/useLayer.ts';
+import { useDragDown } from './useDragDown.ts';
 
-const swipeDownPx = 60;
-
-export type SheetProps = {
-  title: string;
-  onClose: () => void;
+export type SheetProps = HeadProps & {
   children: ComponentChildren;
-  // La línea chica debajo del título.
-  line?: string;
-  // Los botones de abajo, con la acción principal.
+  // `tall` y `full`, más alta; sin tamaño, lo que ocupa lo de adentro.
+  size?: 'tall' | 'full' | undefined;
+  // Los botones de abajo, con la acción principal; `stack`, uno debajo del otro.
   foot?: ComponentChildren;
-  locked?: boolean;
+  stackFoot?: boolean;
+  // Por qué la acción de abajo está apagada, debajo del botón.
+  footWhy?: string | undefined;
+  // Cuando el dedo entra a la hoja (true) y cuando sale (false).
+  onPointerInside?: ((inside: boolean) => void) | undefined;
 };
 
-export function Sheet({ title, onClose, children, line, foot, locked }: SheetProps) {
-  const start = useRef(Number.POSITIVE_INFINITY); // vista: dónde empezó a deslizar el dedo
+export function Sheet(props: SheetProps) {
+  const { children, size, foot, stackFoot, footWhy, onClose, onPointerInside, ...head } = props;
   const box = useRef<HTMLElement>(null); // vista: la hoja, para dejar inerte lo de atrás
-  useModal(box);
-  const close = () => {
-    if (!locked) onClose();
-  };
-  const slid = (y: number) => y - start.current > swipeDownPx;
+  const { top, entered } = useLayer(box);
+  const drag = useDragDown(onClose);
+  const classes = layerClass(['sheet', size, drag.drop !== undefined && 'is-dragging'], entered);
   return createPortal(
     <>
-      <div class="sheet-backdrop" onClick={close} aria-hidden="true" />
+      <Backdrop shown={entered} onTap={onClose} />
       <section
         ref={box}
-        class="sheet"
+        class={classes}
+        style={drag.drop ? { transform: `translateY(${drag.drop}px)` } : undefined}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-label={head.title}
         data-layer=""
-        onPointerDown={({ clientY }) => {
-          start.current = clientY;
-        }}
-        onPointerUp={({ clientY }) => {
-          if (slid(clientY)) close();
-          start.current = Number.POSITIVE_INFINITY;
-        }}
+        {...pointerInside(box, onPointerInside)}
       >
-        <div class="sheet-grabber" aria-hidden="true" />
-        <header class="sheet-head">
-          <h2>{title}</h2>
-          {line && <p>{line}</p>}
-        </header>
+        <div class="grabber" aria-hidden="true" {...drag.handlers} />
+        <LayerHead kind="sheet" {...head} onClose={onClose} grab={drag.handlers} />
         <div class="sheet-body">{children}</div>
-        {foot && <footer class="sheet-foot">{foot}</footer>}
+        {foot && (
+          <div class={stackFoot ? 'sheet-foot stack-foot' : 'sheet-foot'}>
+            {foot}
+            {footWhy && <div class="foot-why">{footWhy}</div>}
+          </div>
+        )}
       </section>
     </>,
-    pageTop(),
+    top,
   );
 }

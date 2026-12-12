@@ -2,7 +2,8 @@
 // § 3 y § 7), con el paquete que la llena y dónde está la misma pieza en la maqueta, en la computadora y
 // en el celular: la vitrina del kit (`common/index.html`, `common/phone.html`) o la pantalla donde
 // aparece. Cada paquete de la biblioteca le pone a su sección la muestra (`sample`) y ajusta el lugar.
-import type { ComponentChildren } from 'preact';
+import { layerSections } from './layer-sections.ts';
+import { desktop, kit, phone, phoneKit, type ShowcasePiece } from './places.ts';
 import { ButtonSample, IconSample, KeySample } from './samples/buttons.tsx';
 import { CheckSample, FieldSample } from './samples/fields.tsx';
 import { ChipSample, PickButtonSample, SearchSample, SegmentedSample } from './samples/filters.tsx';
@@ -14,35 +15,7 @@ import {
   PillSample,
 } from './samples/pieces.tsx';
 
-// Una página de la maqueta (relativa a su carpeta), la pieza que se compara (un selector de su HTML) y,
-// si hay que abrirla, lo que la abre, que es adonde se corre el marco.
-export type Place = { page: string; piece?: string | undefined; near?: string | undefined };
-
-export type ShowcasePiece = {
-  name: string;
-  pack: string;
-  desktop?: Place;
-  phone?: Place;
-  sample?: (() => ComponentChildren) | undefined;
-};
-
-const kit = (piece: string, near?: string): Place => ({ page: 'common/index.html', piece, near });
-const phoneKit = (piece: string, near?: string): Place => ({
-  page: 'common/phone.html',
-  piece,
-  near,
-});
-const desktop = (screen: string, piece?: string): Place => ({
-  page: `desktop/${screen}/index.html`,
-  piece,
-});
-const phone = (screen: string, piece?: string): Place => ({
-  page: `phone/${screen}/index.html`,
-  piece,
-});
-
 const c1 = 'C1 (E1a.60)';
-const c2 = 'C2 (E1a.61)';
 const c3 = 'C3 (E1a.62)';
 const c4 = 'C4 (E1a.63)';
 const c5 = 'C5 (E1a.64)';
@@ -51,6 +24,8 @@ const c7 = 'C7 (E1a.66)';
 const c8 = 'C8 (E1a.67)';
 const c9a = 'C9a (E1a.68)';
 const c9b = 'C9b (E1a.69)';
+
+export type { Place, ShowcasePiece } from './places.ts';
 
 export const sections: readonly ShowcasePiece[] = [
   {
@@ -103,36 +78,7 @@ export const sections: readonly ShowcasePiece[] = [
     phone: phone('sale', '.num:has(> .peso)'),
     sample: MoneySample,
   },
-  { name: 'HelpQ', pack: c2, desktop: kit('.help-q'), phone: phoneKit('.help-q') },
-  {
-    name: 'LayerRoot',
-    pack: c2,
-    desktop: desktop('sale', '.layer-root'),
-    phone: phone('sale', '.layer-root'),
-  },
-  { name: 'Dialog', pack: c2, desktop: kit('.dialog', '#g-dialog') },
-  { name: 'Drawer', pack: c2, desktop: kit('.drawer', '#g-drawer') },
-  { name: 'Popover, MenuList', pack: c2, desktop: kit('.popover', '#g-pop') },
-  { name: 'DotsMenu', pack: c2, desktop: desktop('sale', '.dots'), phone: phone('sale', '.dots') },
-  {
-    name: 'Toast',
-    pack: c2,
-    desktop: kit('.toast', '#g-toast'),
-    phone: phoneKit('.toast', '[data-demo="toast"]'),
-  },
-  {
-    name: 'Explain, Calc',
-    pack: c2,
-    desktop: kit('.explain'),
-    phone: phoneKit('.explain', '[data-demo="explain"]'),
-  },
-  { name: 'Sheet', pack: c2, phone: phoneKit('.sheet', '[data-demo="sheet"]') },
-  {
-    name: 'MenuSheet, PickFrom, Choose, AskQty',
-    pack: c2,
-    phone: phoneKit('.sheet', '[data-demo="menu"]'),
-  },
-  { name: 'Page', pack: c2, phone: phoneKit('.page', '[data-demo="page"]') },
+  ...layerSections,
   { name: 'AppFrame', pack: c3, desktop: desktop('sale', '.app') },
   { name: 'NoPermission', pack: `${c3} y ${c4}`, desktop: kit('.no-permission') },
   { name: 'Soon', pack: c3, desktop: desktop('soon', '.soon-page') },

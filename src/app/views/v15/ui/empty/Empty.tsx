@@ -2,7 +2,7 @@
 // está vacía o cómo se llena va en su «?», no a la vista. Un capítulo puede pedir además una línea corta.
 import type { ComponentChildren } from 'preact';
 import type { IconName } from '../../../../platform/view/icon-name.ts';
-import { Help } from '../help/Help.tsx';
+import { HelpQ } from '../help/HelpQ.tsx';
 import { Icon } from '../icon/Icon.tsx';
 import './empty.css';
 
@@ -25,7 +25,7 @@ export function Empty({ title, icon, why, ok, action, line }: EmptyProps) {
       </span>
       <h2 class="empty-title">
         {title}
-        <Help label={title} text={why} ok={ok} />
+        <HelpQ label={title} body={why} ok={ok} />
       </h2>
       {line && <p class="empty-line">{line}</p>}
       {action}

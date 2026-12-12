@@ -398,6 +398,35 @@ celular), detrás de `div.backdrop.is-in`; las tostadas, en `div.toast-stack`. E
 - **Dónde:** `count`, `products`, `purchase-order`, `receive-goods`, `sale`, `stock`, en los dos. Es del
   marco (03 · R2): va en el paquete del marco.
 
+#### Lo que precisó el código de las capas
+
+- **`LayerRoot`:** lo pone el marco (`frame/Frame`), con las tostadas (`NoticeToast`, el aviso al pie del modelo)
+  y el nombre de la cruz (`closeLabel`, de los textos del marco); cada capa lo lee de su contexto. Sin
+  `LayerRoot`, las capas van al final de `body` y la cruz dice «Cerrar». `inPlace` lo deja en su lugar y quieto
+  (la página de muestra): ni deja inerte lo de atrás ni se lleva el cursor.
+- **Se cierra o no:** lo dice `onClose`. Sin él, no hay cruz, el fondo no lo cierra y la hoja no se baja; no
+  hay un `dismissable` aparte.
+- **Entrar y salir:** entra con `.is-in` dos cuadros después de dibujarse (`useEntered`, en
+  `platform/view/motion.ts`). La salida (`.is-out`) no se dibuja: cuando el modelo cierra la capa, la vista la
+  saca.
+- **Computadora o celular:** `Dialog`, `Drawer`, `HelpQ`, `Explain` y `DotsMenu` eligen por el ancho
+  (`useNarrow`, 900 px): globo o menú flotante en la computadora, hoja en el celular; `Drawer` en el celular es
+  una `Page`.
+- **`Popover`:** se mide contra el `div.layer-root` (o la ventana) y no se sale de ella; tocar afuera lo cierra,
+  pero no el toque que lo abrió. Es una capa con sus letras (`data-letters`) y un `data-close` escondido,
+  para que Esc lo cierre como a las demás.
+- **`Sheet`:** se baja con el dedo desde la manija o la cabecera, no desde un botón ni una caja: se cierra si
+  bajó más de 110 px o si se la tiró rápido (los de la maqueta).
+- **`Explain`:** el número que se toca es un `button.explain` (la maqueta usa `span`), así llega con Tab y
+  Enter; lleva la clase que le pasa la pantalla (`num`, `t-total`).
+- **`Page`:** el botón del tema (`theme-btn`) y la pantalla que se corre (`ph-app.is-behind`) son del marco
+  del celular (C4): llegan por `right` y no los dibuja la página.
+- **`PickFrom`:** el buscador lo maneja el modelo (`search`: lo escrito y lo encontrado); «el de ahora» es una
+  `Pill` y la hoja es alta desde 7 opciones. **`AskQty`:** en el celular no se lleva el cursor (00 · R2.12) y
+  se confirma con el botón.
+- **`DotsMenu`:** el título del menú es su `label`; en el celular, los grupos van separados por una raya.
+  `FlipCard` y `DotsShown` quedan como estaban hasta que Carlos decida (la maqueta no los dibuja).
+
 ### 4.4 El marco de la computadora (`AppFrame`)
 
 `div.app[.is-collapsed] > nav.sidebar + div.main`, y aparte `div.layer-root`, `div.toast-stack`, `div.tip`.
@@ -819,15 +848,15 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/icon/Icon` | `svg.icon`, `svg.icon-s|l|xl` | igual | **Hecho** (C1) |
 | `ui/button/Button` | `btn`, `btn-dark`, `sm`, `lg`, el texto suelto, `spinner`, `span.key`, `span.hint` | igual | **Hecho** (C1): se quedó con `useWaiting` y la tecla |
 | `ui/key/Key`, `Hint`, `ShortcutKey` | `span.key[data-scope]`, `span.hint` | igual (Configuración → Atajos dibuja su `.kcap`) | **Hecho** (C1) |
-| `ui/help/Help` | `span.help > button.help-q` + `span.help-pop` | `button.help-q` + `div.popover > div.help-pop > div.help-title + div.help-body` (c) o `Sheet` (p) | **Se ajusta** (la capa va en `LayerRoot`) |
+| `ui/help/HelpQ` | `button.help-q` + `div.popover > div.help-pop > div.help-title + div.help-body` (c) o `Sheet` (p) | igual | **Hecho** (C2) |
 | `ui/help/Said` | la forma corta con su «?» | — | **Se queda** (no dibuja clases propias) |
 | `ui/disclosure/Disclosure` | `details.disclosure[.in-card]` | igual | **Se queda** (suma `className`) |
 | `ui/empty/Empty` | `section.empty > span.empty-badge + h2.empty-title + p.empty-line` | `div.empty > div.badge + div.t-section + p` | **Se ajusta** |
-| `ui/dialog/Dialog` | `dialog-backdrop`, `dialog dialog-sm`, `header.dialog-head`, `footer.dialog-foot` | `backdrop`, `dialog sm`, `div.dialog-head > div.head-icon + div.titles + button.close-x` | **Se ajusta** |
-| `ui/sheet/Sheet` | `sheet-backdrop`, `sheet-grabber`, `header.sheet-head`, `footer.sheet-foot` | `backdrop`, `grabber`, `div.sheet-head`, `div.sheet-foot` | **Se ajusta** |
-| `ui/toast/Toast` | `span.toast-words`, `button.toast-action` | `span` y `button.btn.sm` | **Se ajusta** |
-| `ui/dots/Dots` | `span.dots > button.dots-btn` + `div.dots-menu` | `button.btn.btn-plain.btn-icon.dots` + `div.popover > div.dots-menu.menu-list` | **Se ajusta** |
-| `ui/dots/MenuItems` | `dots-group-title` | `div.t-label`, `div.dots-group` | **Se ajusta** |
+| `ui/dialog/Dialog`, `Drawer` | `backdrop`, `dialog sm`, `div.dialog-head > div.head-icon + div.titles + button.close-x`; `aside.drawer` | igual | **Hecho** (C2) |
+| `ui/sheet/Sheet`, `Page`, `MenuSheet`, `PickFrom`, `Choose`, `AskQty` | `backdrop`, `grabber`, `div.sheet-head`, `div.sheet-foot`; `section.page` | igual | **Hecho** (C2) |
+| `ui/toast/Toast` | `div.toast > span` y `button.btn.sm` | igual | **Hecho** (C2) |
+| `ui/dots/DotsMenu` | `button.btn.btn-plain.btn-icon.dots` + `div.popover > div.dots-menu.menu-list` | igual | **Hecho** (C2) |
+| `ui/dots/MenuItems` | `div.dots-group`, `div.t-label` | igual | **Hecho** (C2) |
 | `ui/dots/FlipCard`, `ui/dots/DotsShown` | la ficha que se da vuelta; lo del «…» a la vista | la maqueta no da vuelta la ficha: abre el «…» de la ficha (`dots-corner`) | **Se pregunta** antes de seguir: la maqueta no lo dibuja |
 | `ui/tabs/Tabs` | `div.tabs > button.tab > span.tab-count` | `nav.tabs > a.tab > span.count` (c), `nav.ph-tabs > div.strip > a.ph-tab` (p) | **Se ajusta** (lo usa el marco: pasa a `frame/`) |
 | `ui/stat-pill/StatPills` | `fieldset.stat-pills` | ninguna pantalla lo usa (I1) | **Se borra** |

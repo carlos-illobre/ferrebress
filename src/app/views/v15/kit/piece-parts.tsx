@@ -3,11 +3,11 @@
 // esperas y los íconos. Cada una es la que saca su captura en claro y oscuro (T172).
 import { Button } from '../ui/button/Button.tsx';
 import { Disclosure } from '../ui/disclosure/Disclosure.tsx';
-import { Dots } from '../ui/dots/Dots.tsx';
+import { DotsMenu } from '../ui/dots/DotsMenu.tsx';
 import { Empty } from '../ui/empty/Empty.tsx';
 import { GoRow } from '../ui/go-row/GoRow.tsx';
 import { GroupHead } from '../ui/group-head/GroupHead.tsx';
-import { Help } from '../ui/help/Help.tsx';
+import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { Hero } from '../ui/hero/Hero.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
 import { Hint } from '../ui/key/Hint.tsx';
@@ -63,7 +63,7 @@ export function ButtonsPart() {
         <RowAction index={1} doing="Abriendo" onPress={none} icon="eye">
           Abrir
         </RowAction>
-        <Dots label="Otras cosas" groups={dotsGroups} />
+        <DotsMenu label="Otras cosas" groups={dotsGroups} />
       </div>
     </Part>
   );
@@ -73,7 +73,7 @@ export function HelpPart() {
   return (
     <Part name="Ayuda y desplegable">
       <p class="kit-row">
-        Qué es el margen <Help label="Por qué" text="Lo que se le suma al costo." ok={ok} />
+        Qué es el margen <HelpQ label="Por qué" body="Lo que se le suma al costo." ok={ok} />
       </p>
       <Disclosure summary="Más datos" value="3 cambios" open>
         Lo que se puede consultar pero no es la tarea.

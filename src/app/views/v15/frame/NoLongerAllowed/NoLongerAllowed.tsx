@@ -13,7 +13,7 @@ export function NoLongerAllowed({ lost }: { lost: Model }) {
   return (
     <Dialog
       title={lost.title}
-      size="small"
+      size="sm"
       onPointerInside={lost.hold}
       foot={
         <>

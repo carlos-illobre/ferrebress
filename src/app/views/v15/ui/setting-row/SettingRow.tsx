@@ -1,7 +1,7 @@
 // La fila de un ajuste de la 1.5 (Configuración, Administración): el nombre con su «?», el rango corto que
 // puede tomar y el control a la derecha, que da la pantalla.
 import type { ComponentChildren } from 'preact';
-import { Help } from '../help/Help.tsx';
+import { HelpQ } from '../help/HelpQ.tsx';
 import './setting-row.css';
 
 export type SettingRowProps = {
@@ -19,7 +19,7 @@ export function SettingRow({ name, help, ok, range, children }: SettingRowProps)
     <div class="setting">
       <span class="s-name">
         {name}
-        <Help label={name} text={help} ok={ok} />
+        <HelpQ label={name} body={help} ok={ok} />
       </span>
       {range && <span class="s-range">{range}</span>}
       <span class="s-ctl">{children}</span>

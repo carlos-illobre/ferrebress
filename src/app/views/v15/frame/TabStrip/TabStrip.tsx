@@ -85,7 +85,7 @@ export function TabStrip({ frame, phone }: { frame: FrameModel; phone: boolean }
       {listOpen && phone && (
         <Sheet
           title={layoutTexts.tabsMore}
-          line={layoutTexts.tabsMoreLine(frame.partName(phone))}
+          subtitle={layoutTexts.tabsMoreLine(frame.partName(phone))}
           onClose={() => setListOpen(false)}
         >
           {list}

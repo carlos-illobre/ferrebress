@@ -34,7 +34,7 @@
   margin: 2px 0;
   background: var(--border);
 }
-/* Cada opción es la `.menu-item` de la pieza dots/ (dots.css); acá, lo que suma el menú del marco. */
+/* Cada opción es la `.menu-item` del kit (v15.css, «Menú flotante»); acá, lo que suma el menú del marco. */
 .menu-list {
   display: grid;
   gap: 2px;

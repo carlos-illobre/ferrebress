@@ -4,7 +4,8 @@
 // está dice «Próximamente». Sin conexión, lo que la necesita se pone gris, se lee y no se toca, y vuelve
 // solo con la conexión (R4.4 a R4.6). Una dirección de una pestaña que la persona no ve dice «Sin
 // permiso»; si se lo sacan con la pantalla abierta, «Ya no tenés permiso» (02 · R7.7, R7.8). Abajo
-// van los avisos y, en el ambiente de pruebas, su marco (00 · R5, R9, R10).
+// van los avisos y, en el ambiente de pruebas, su marco (00 · R5, R9, R10); lo que se abre encima y las
+// tostadas, en `LayerRoot`.
 import type { ComponentChildren, ComponentType } from 'preact';
 import {
   type Area,
@@ -22,12 +23,13 @@ import {
 import { useLazy } from '../../../../platform/view/lazy.ts';
 import { useNarrow } from '../../../../platform/view/space/narrow.ts';
 import { Icon } from '../../ui/icon/Icon.tsx';
+import { LayerRoot } from '../../ui/layer/LayerRoot.tsx';
 import { BottomBar } from '../BottomBar/BottomBar.tsx';
 import { ConnectionCard, Light } from '../ConnectionCard/ConnectionCard.tsx';
 import { Header } from '../Header/Header.tsx';
 import { NoLongerAllowed } from '../NoLongerAllowed/NoLongerAllowed.tsx';
 import { NoPermission } from '../NoPermission/NoPermission.tsx';
-import { Notices } from '../Notices/Notices.tsx';
+import { Notices, NoticeToast } from '../Notices/Notices.tsx';
 import { PhoneStatus } from '../PhoneStatus/PhoneStatus.tsx';
 import { Side } from '../Side/Side.tsx';
 import { Soon } from '../Soon/Soon.tsx';
@@ -125,11 +127,11 @@ export function Frame(props: FrameProps) {
   const blocked = useNoPermissionHere(props.person);
   const lost = useNoLongerAllowed(props.person);
   return (
-    <>
+    <LayerRoot closeLabel={texts.close} toasts={<NoticeToast />}>
       <Layout frame={frame} connection={connection} blocked={blocked} link={props.link} />
       {lost && <NoLongerAllowed lost={lost} />}
       <Notices />
       {props.testing && <TestRibbon />}
-    </>
+    </LayerRoot>
   );
 }

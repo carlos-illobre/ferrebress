@@ -15,7 +15,7 @@ export function Confirm({ model }: { model: AdministrationGroups }) {
   return (
     <Dialog
       title={lines.title}
-      line={t.confirmDetail}
+      subtitle={t.confirmDetail}
       foot={
         <>
           <Button

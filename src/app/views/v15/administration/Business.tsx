@@ -11,7 +11,7 @@ import { groupTexts } from '../../../modules/administration/model.ts';
 import { Field } from '../ui/field/Field.tsx';
 import { Input } from '../ui/field/Input.tsx';
 import { Select } from '../ui/field/Select.tsx';
-import { Help } from '../ui/help/Help.tsx';
+import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
 import { SettingRow } from '../ui/setting-row/SettingRow.tsx';
 
@@ -54,7 +54,7 @@ export function Business({ model, row: name }: { model: AdministrationGroups; ro
         <Icon name="store" size="s" />
         {name.name}
         {business.missing && <span class="missing">{words.missing}</span>}
-        <Help label={name.name} text={name.help} ok={groupTexts.ok} />
+        <HelpQ label={name.name} body={name.help} ok={groupTexts.ok} />
       </div>
       <div class="biz-grid">
         <Fields business={business} editable={editable} />

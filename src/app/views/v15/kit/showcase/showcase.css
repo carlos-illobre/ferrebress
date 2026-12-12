@@ -91,3 +91,16 @@ body {
 .kit-showcase-row > :is(.input, .select, .input-group) {
   width: 220px;
 }
+
+/* El recuadro donde se abren las capas de una muestra: con `transform`, lo que la maqueta pone fijo en la
+   ventana (el fondo, el diálogo, el menú, la tostada) queda fijo en el recuadro, y se ve abierto en su
+   sección sin tapar la página. */
+.kit-showcase-stage {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: var(--s4);
+  background: var(--background);
+}

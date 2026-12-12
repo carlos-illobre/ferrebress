@@ -6,7 +6,7 @@ import { listTexts, useKeyboardShortcuts } from '../../../modules/keyboard-short
 import { Button } from '../ui/button/Button.tsx';
 import { Empty } from '../ui/empty/Empty.tsx';
 import { GroupHead } from '../ui/group-head/GroupHead.tsx';
-import { Help } from '../ui/help/Help.tsx';
+import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { deviceSettingsShapes } from '../ui/icon/device-settings-shapes.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { peopleShapes } from '../ui/icon/people-shapes.tsx';
@@ -31,7 +31,7 @@ export function KeyboardShortcuts() {
       )}
       <div class="ks-top">
         <Search label={listTexts.search} value={list.term} onInput={list.search} />
-        <Help label={listTexts.helpTitle} text={listTexts.help} ok={listTexts.ok} />
+        <HelpQ label={listTexts.helpTitle} body={listTexts.help} ok={listTexts.ok} />
         <span class="grow" />
         {list.anyChanged && !list.offline && (
           <Button

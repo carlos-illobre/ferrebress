@@ -1,56 +1,55 @@
-// El diálogo de la 1.5: otra pantalla encima, con su título y su acción principal (00 · R1.12); el
-// modelo lo anuncia con su nombre (platform/screens.ts). Lo de atrás queda inerte mientras está abierto,
-// y en la computadora el cursor arranca en su caja principal o en su botón principal. Tocar afuera no lo
-// cierra: lo cierran sus botones, que el modelo da.
-import type { ComponentChildren, RefObject } from 'preact';
+// El diálogo de la computadora (v15-components.md § 4.3; maqueta, frame.js `FB.dialog`): otra pantalla
+// encima, con su título y su acción principal (00 · R1.12), que el modelo anuncia con su nombre
+// (platform/screens.ts). `div.dialog` al centro, con la cabecera, el cuerpo y el pie, sobre el fondo
+// velado; lo de atrás queda inerte y el cursor arranca en su caja o su botón principal. Con `onClose` se
+// cierra con la cruz, Esc o tocando el fondo; sin él, lo cierran sus botones. En el celular no hay
+// diálogo: es una hoja, y los grandes ocupan la pantalla.
+import type { ComponentChildren } from 'preact';
 import { createPortal } from 'preact/compat';
 import { useRef } from 'preact/hooks';
-import { pageTop, useModal } from '../../../../platform/view/page.ts';
-import './dialog.css';
+import { useNarrow } from '../../../../platform/view/space/narrow.ts';
+import { Backdrop } from '../layer/Backdrop.tsx';
+import { type HeadProps, LayerHead } from '../layer/LayerHead.tsx';
+import { layerClass, pointerInside, useLayer } from '../layer/useLayer.ts';
+import { Sheet } from '../sheet/Sheet.tsx';
 
-export type DialogProps = {
-  title: string;
+export type DialogProps = HeadProps & {
   children: ComponentChildren;
-  line?: string;
-  // Los botones de abajo, con la acción principal.
+  // Sin tamaño, el de siempre (520 px).
+  size?: 'sm' | 'lg' | 'xl' | undefined;
+  // El pie: casi siempre `span.spacer` y después los botones, con la acción principal.
   foot?: ComponentChildren;
-  size?: 'small' | 'large';
   // Cuando el mouse o el dedo entra a la tarjeta (true) y cuando sale (false).
-  onPointerInside?: (inside: boolean) => void;
+  onPointerInside?: ((inside: boolean) => void) | undefined;
 };
 
-// En la captura, para enterarse también de lo que entra o sale de una parte de adentro; pasar a otra
-// parte de la misma tarjeta no es salir.
-const pointerInside = (box: RefObject<HTMLElement | null>, report: (inside: boolean) => void) => ({
-  onPointerEnterCapture: () => report(true),
-  onPointerLeaveCapture: (event: PointerEvent) => {
-    if (!(box.current as HTMLElement).contains(event.relatedTarget as Node | null)) report(false);
-  },
-});
-
-export function Dialog({ title, children, line, foot, size, onPointerInside }: DialogProps) {
-  const box = useRef<HTMLElement>(null); // vista: la tarjeta, para dejar inerte lo de atrás
-  useModal(box);
+function DeskDialog(props: DialogProps) {
+  const { children, size, foot, onPointerInside, ...head } = props;
+  const box = useRef<HTMLDivElement>(null); // vista: la tarjeta, para dejar inerte lo de atrás
+  const { top, entered } = useLayer(box);
   return createPortal(
     <>
-      <div class="dialog-backdrop" aria-hidden="true" />
-      <section
+      <Backdrop shown={entered} onTap={head.onClose} />
+      <div
         ref={box}
-        class={size ? `dialog dialog-${size}` : 'dialog'}
+        class={layerClass(['dialog', size], entered)}
         role="dialog"
         aria-modal="true"
-        aria-label={title}
+        aria-label={head.title}
         data-layer=""
-        {...(onPointerInside && pointerInside(box, onPointerInside))}
+        {...pointerInside(box, onPointerInside)}
       >
-        <header class="dialog-head">
-          <h2>{title}</h2>
-          {line && <p>{line}</p>}
-        </header>
+        <LayerHead kind="dialog" {...head} />
         <div class="dialog-body">{children}</div>
-        {foot && <footer class="dialog-foot">{foot}</footer>}
-      </section>
+        {foot && <div class="dialog-foot">{foot}</div>}
+      </div>
     </>,
-    pageTop(),
+    top,
   );
+}
+
+export function Dialog(props: DialogProps) {
+  const { size, ...sheet } = props;
+  if (!useNarrow()) return <DeskDialog {...props} />;
+  return <Sheet {...sheet} size={size === 'lg' || size === 'xl' ? 'full' : undefined} />;
 }

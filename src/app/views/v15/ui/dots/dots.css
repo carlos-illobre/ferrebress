@@ -1,11 +1,6 @@
-/* «Otras cosas» (maqueta, v15.css «El «…»», «Menú flotante» y «El «…» con grupos»): el botón redondo
-   suave, el menú flotante al lado de lo que lo abrió, los grupos con su título chico, lo que además se ve
-   a la vista (un botón suave y un interruptor) y la ficha que se da vuelta. */
-.dots {
-  position: relative;
-  display: inline-flex;
-  flex: none;
-}
+/* Lo de «Otras cosas» que la maqueta no dibuja (v15-components.md § 6, «Se pregunta»): lo que además se ve
+   a la vista (un botón suave y un interruptor, `DotsShown`) y la ficha que se da vuelta (`FlipCard`). El
+   «…» y su menú usan las reglas copiadas de la maqueta (v15.css «El «…»» y «Menú flotante»). */
 .dots-btn {
   display: inline-grid;
   place-items: center;
@@ -19,60 +14,6 @@
 }
 .dots-btn:hover {
   background: var(--sunken-2);
-}
-.dots-menu {
-  position: absolute;
-  z-index: 400;
-  top: calc(100% + 6px);
-  right: 0;
-  width: 280px;
-  padding: var(--s2);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: var(--shadow-3);
-  transform-origin: top right;
-  animation: dots-in var(--time) var(--ease);
-}
-.dots-group-title {
-  padding: 10px 12px 4px;
-  font: 700 12px / 16px var(--font);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-3);
-}
-.menu-item {
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  width: 100%;
-  min-height: 40px;
-  padding: 0 var(--s3);
-  border: 0;
-  border-radius: 12px;
-  background: none;
-  color: var(--ink);
-  font: 650 15px / 1.2 var(--font);
-  text-align: left;
-  cursor: pointer;
-}
-.menu-item:hover {
-  background: var(--sunken);
-}
-.menu-item .icon {
-  color: var(--text-2);
-}
-.menu-item .grow {
-  flex: 1;
-}
-.menu-item:disabled {
-  color: var(--text-3);
-  cursor: default;
-  background: none;
-}
-.menu-item.danger,
-.menu-item.danger .icon {
-  color: var(--error-text);
 }
 .shown-action {
   min-height: 40px;
@@ -132,26 +73,14 @@
   padding: var(--s2);
   animation: flip-in var(--time) var(--ease);
 }
-@keyframes dots-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px) scale(0.98);
-  }
-}
 @keyframes flip-in {
   from {
     opacity: 0;
     transform: perspective(800px) rotateY(-90deg);
   }
 }
-html[data-motion="off"] :is(.dots-menu, .flip-back),
+html[data-motion="off"] .flip-back,
 html[data-motion="off"] .shown-filter .shown-switch::after {
   animation: none;
   transition: none;
-}
-fieldset.dots-group {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
 }

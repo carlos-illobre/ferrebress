@@ -6,6 +6,7 @@ import { forgetCounts, watchCounts } from '../../../modules/frame/registry/count
 import { registeredMenu } from '../../../modules/frame/registry/registry.ts';
 import { navigate } from '../../../platform/router.ts';
 import { forgetFields, readFields } from '../../../platform/server/fields.ts';
+import { notify } from '../../../platform/view/notify.ts';
 import { option, part, tab } from '../../../testing/menu-registry/menus.ts';
 import { administrator } from '../../../testing/person.ts';
 import { Header } from './Header/Header.tsx';
@@ -118,9 +119,11 @@ describe('el marco de la 1.5: Más, la barra de abajo, la tira y «Próximamente
     kit.tapTab(/^Más/);
     expect(screen.getByText('Las pestañas de Vender que no entran')).toBeTruthy();
     expect(kit.tabsInMore()).toContain('Presupuestos');
-    const sheet = screen.getByRole('dialog', { name: 'Más' });
-    fireEvent.pointerDown(sheet, { clientY: 0 });
-    fireEvent.pointerUp(sheet, { clientY: 400 });
+    const head = within(screen.getByRole('dialog', { name: 'Más' })).getByRole('heading', {
+      name: 'Más',
+    });
+    fireEvent.pointerDown(head, { clientY: 0 });
+    fireEvent.pointerUp(head, { clientY: 400 });
     expect(screen.queryByRole('menu', { name: 'Más' })).toBeNull();
   });
 
@@ -182,5 +185,16 @@ describe('el marco de la 1.5: Más, la barra de abajo, la tira y «Próximamente
     expect(screen.queryByText('Vínculo')).toBeNull();
     rerender(<Shown phone />);
     expect(screen.getByText('Vínculo')).toBeTruthy();
+  });
+
+  it('el aviso al pie va en las tostadas del marco, con su botón si trae uno', () => {
+    openFrame({ who: admin });
+    act(() => notify('Aviso guardado', 'check'));
+    expect(screen.getByRole('status').textContent).toBe('Aviso guardado');
+    const unlink = vi.fn();
+    act(() => notify('Vinculado', 'link', { label: 'Desvincular', run: unlink }));
+    fireEvent.click(screen.getByRole('button', { name: 'Desvincular' }));
+    expect(unlink).toHaveBeenCalledOnce();
+    expect(screen.queryByText('Vinculado')).toBeNull();
   });
 });
