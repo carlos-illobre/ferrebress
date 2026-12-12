@@ -1,5 +1,5 @@
 // Los íconos de las pantallas: entrar, avisos, estados de la conexión y del dispositivo, y los de los
-// campos (el error en el lugar, buscar con una foto).
+// campos (el error en el lugar, buscar con una foto) y la baja de un número contra otro período.
 // Lucide 0.460 (licencia ISC), salvo los dos de la entrada oscura del celular. Uno nuevo se copia de
 // docs/design/common/icons/, solo cuando una pantalla lo usa.
 export const shapes = {
@@ -186,6 +186,12 @@ export const shapes = {
     <>
       <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
       <path d="M12 18h.01" />
+    </>
+  ),
+  'trending-down': (
+    <>
+      <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+      <polyline points="16 17 22 17 22 11" />
     </>
   ),
   'triangle-alert': (

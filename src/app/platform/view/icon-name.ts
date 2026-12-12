@@ -131,6 +131,7 @@ export type IconName =
   | 'timer'
   | 'timer-off'
   | 'trash-2'
+  | 'trending-down'
   | 'trending-up'
   | 'triangle-alert'
   | 'truck'

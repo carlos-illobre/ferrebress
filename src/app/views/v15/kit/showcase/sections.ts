@@ -4,6 +4,7 @@
 // aparece. Cada paquete de la biblioteca le pone a su sección la muestra (`sample`) y ajusta el lugar.
 import { cardSections } from './card-sections.ts';
 import { layerSections } from './layer-sections.ts';
+import { numberSections } from './number-sections.ts';
 import { desktop, kit, phone, phoneKit, type ShowcasePiece } from './places.ts';
 import { ButtonSample, IconSample, KeySample } from './samples/buttons.tsx';
 import { CheckSample, FieldSample } from './samples/fields.tsx';
@@ -20,7 +21,6 @@ const c1 = 'C1 (E1a.60)';
 const c3 = 'C3 (E1a.62)';
 const c4 = 'C4 (E1a.63)';
 const c5 = 'C5 (E1a.64)';
-const c7 = 'C7 (E1a.66)';
 const c8 = 'C8 (E1a.67)';
 const c9a = 'C9a (E1a.68)';
 const c9b = 'C9b (E1a.69)';
@@ -132,19 +132,7 @@ export const sections: readonly ShowcasePiece[] = [
     sample: PickButtonSample,
   },
   ...cardSections,
-  { name: 'TopFilters', pack: c7, desktop: kit('.stat'), phone: phoneKit('.stat-pills') },
-  {
-    name: 'Kpis, Kpi, PeriodBar',
-    pack: c7,
-    desktop: desktop('overview', '.kpis'),
-    phone: phoneKit('.kpis'),
-  },
-  {
-    name: 'Steps, Track',
-    pack: c7,
-    desktop: desktop('close-register', '.steps'),
-    phone: phoneKit('.steps'),
-  },
+  ...numberSections,
   { name: 'ListTopBar', pack: c8, desktop: desktop('customers') },
   { name: 'Split, DetailPane', pack: c8, desktop: desktop('customers', '.split') },
   { name: 'SettingRow, Settings', pack: c8, desktop: desktop('administration', '.settings') },

@@ -12,37 +12,9 @@ import {
 } from '../../../modules/audit-log/model.ts';
 import { formatHourOfDay } from '../../../platform/view/time.ts';
 import { placeOn } from '../../../platform/view/touch/pointer.ts';
-import { Icon, type IconName } from '../ui/icon/Icon.tsx';
+import { Icon } from '../ui/icon/Icon.tsx';
+import { Stat } from '../ui/stat/Stat.tsx';
 import './summary.css';
-
-type StatProps = {
-  look: string;
-  icon: IconName;
-  label: string;
-  value: number;
-  pressed?: boolean;
-  onPress: () => void;
-};
-
-function Stat({ look, icon, label, value, pressed, onPress }: StatProps) {
-  return (
-    <button
-      type="button"
-      class={`stat ${look}${pressed ? ' is-selected' : ''}`}
-      aria-pressed={pressed}
-      data-mark=""
-      onClick={onPress}
-    >
-      <span class="ico" aria-hidden="true">
-        <Icon name={icon} />
-      </span>
-      <span>
-        <span class="label">{label}</span>
-        <span class="value num">{value}</span>
-      </span>
-    </button>
-  );
-}
 
 function Strip({ strip, today }: { strip: StripMark[]; today: string }) {
   const log = useAuditLogContext();
@@ -88,26 +60,26 @@ export function Summary({ today }: { today: string }) {
   return (
     <div class="summary">
       <Stat
-        look="stat-total"
+        className="stat-total"
         icon="history"
         label={log.period}
         value={summary.total}
         onPress={() => log.byTone(undefined)}
       />
       <Stat
-        look="urgent"
+        tone="urgent"
         icon="shield-alert"
         label={texts.refused}
         value={summary.amber}
-        pressed={log.toneOn('amber')}
+        selected={log.toneOn('amber')}
         onPress={() => log.byTone('amber')}
       />
       <Stat
-        look="error"
+        tone="error"
         icon="trash-2"
         label={texts.removed}
         value={summary.red}
-        pressed={log.toneOn('red')}
+        selected={log.toneOn('red')}
         onPress={() => log.byTone('red')}
       />
       {log.wide && strip && <Strip strip={strip} today={today} />}

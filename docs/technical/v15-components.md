@@ -717,6 +717,37 @@ Los números de arriba que filtran una lista. Hay seis formas (§ 5, I2); la del
 - **Dónde:** `Steps` en `close-register`, `ticket`, `today-sales` y la entrada (c), `customer` y la entrada
   (p); `Track` en `manual` y `receive-goods` (p). Cuatro formas (§ 5, I9).
 
+#### Lo que precisó el código de los números
+
+- **`Stats` y `Stat`:** `Stats` recibe los `Stat` adentro (no una lista), con `compact` y la clase de la
+  pantalla (`au-stats`, `sc-stats`). `Stat` elige su dibujo por el ancho (`useNarrow`): la tarjeta con el
+  ícono en la computadora, el rótulo y el número solos en el celular, con lo de abajo (`sub`) en `small`. Con
+  acción es un botón con `data-mark` (la capa de la navegación lo recorre) y `aria-pressed` si filtra; sin
+  acción, `div.stat`. Los tonos son los del kit (`success`, `urgent`, `error`): `amber` y `red` de
+  `phone/audit-log` pasan a ellos.
+- **`StatPill`:** siempre botón, con `aria-pressed` (la maqueta de la computadora no lo pone) y `data-mark`.
+- **`Kpi`:** la comparación (`Compare`) trae el texto del cambio, si subió o bajó (la flecha) y si es bueno,
+  malo o «sin datos» (`none`); contra qué llega escrito. El número es un `Explain`: en la computadora,
+  `button.explain.num` dentro de `span.k-value`; en el celular, `button.explain.k-value.num` con
+  `span.explain` adentro (la clase `explain` del botón no tiene reglas en `phone.css`). Sin cuenta, el número
+  no se toca: `span.num` o `span.k-value.num`. En la computadora, la tarjeta que lleva a otra pestaña es un
+  `button.kpi` con el `Explain` adentro, como en la maqueta: tocar el número abre la cuenta y no lleva. La
+  comparación con el año pasado que la computadora esconde en la tarjeta (`div.cmp-year`) no se dibuja: la
+  da el modelo en la nota de la cuenta. `wide` solo existe en el celular; `Kpis` con `columns` pone las
+  columnas en línea, como `overview`.
+- **`PeriodBar`:** solo del celular. Los períodos son un `Segmented` (`block period-seg`), sin el
+  `role="radiogroup"` de la maqueta, como en C5.
+- **`Steps`:** el de ahora lleva `aria-current="step"`. En la computadora `v15.css` no tiene reglas de
+  `.steps`: las da la hoja de Ventas y Clientes o la de cada pantalla, que se ajusta al rehacerla.
+- **`Track`:** los dos dibujos de la maqueta. Con una acción, el del kit (`button.track`, que abre los
+  pasos, `receive-goods`); con una acción por paso, el de `manual` (`div.track > button.seg`), cuyas reglas
+  son de `manual.css`. I9 no unifica `Track`.
+- **El ícono que baja:** `trending-down` entra al contrato de los íconos y a la base de las dos vistas;
+  `trending-up` y `calendar` los suma cada componente que los usa.
+- **Las hojas de familia:** `compact`, `pl-stat`, el `Kpi` de la computadora (`business.css`) y los pasos de
+  la computadora llegan con su familia o su pantalla (C9a, C9b); hasta entonces la página de muestra los
+  dibuja sin ellas.
+
 ### 4.10 Cómo se arma una pantalla de lista (computadora)
 
 #### `ListTopBar`
