@@ -87,24 +87,9 @@
   margin-right: 16px;
 }
 
-/* La lista de los grupos (maqueta phone/administration, «.ad-group»): una tarjeta con una fila por grupo,
-   el ícono en su baldosa y la línea de una sola renglón. */
-.settings-page .panel .go-row {
-  border-radius: 0;
-  background: transparent;
-  padding: 10px 14px;
-}
-.settings-page .panel .go-row + .go-row {
-  border-top: 1px solid var(--border);
-}
-.settings-page .panel .go-row > .icon:first-child {
-  box-sizing: content-box;
-  padding: 10px;
-  border-radius: 12px;
-  background: var(--pine-soft);
-  color: var(--pine-text);
-}
-.settings-page .panel .go-row small {
+/* La lista de los grupos (maqueta phone/administration/admin.css, «.ad-group»): la línea, de un solo
+   renglón. */
+.ad-group .t-detail {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

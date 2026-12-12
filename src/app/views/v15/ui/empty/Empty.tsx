@@ -16,11 +16,13 @@ export type EmptyProps = {
   line?: string | undefined;
   // La acción que la llena (un botón de ui/button).
   action?: ComponentChildren;
+  // Llena el alto de lo que la tiene, como el detalle al costado sin nada elegido (`DetailPane`).
+  fill?: boolean;
 };
 
-export function Empty({ title, icon, help, line, action }: EmptyProps) {
+export function Empty({ title, icon, help, line, action, fill }: EmptyProps) {
   return (
-    <div class="empty">
+    <div class="empty" style={fill ? 'height:100%' : undefined}>
       <div class="badge">
         <Icon name={icon} size="xl" />
       </div>

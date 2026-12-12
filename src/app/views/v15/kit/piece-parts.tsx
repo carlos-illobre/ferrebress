@@ -1,26 +1,29 @@
 // Las partes de la página del kit con las demás piezas de la 1.5 (E1a.08 y E1a.09), con datos de
-// muestra: botones y teclas, la ayuda y el desplegable, pestañas y elecciones, filas, el buscador, las
-// esperas y los íconos. Cada una es la que saca su captura en claro y oscuro (T172).
+// muestra: botones y teclas, la ayuda y el desplegable, pestañas y elecciones, filas, la barra de una lista
+// con el detalle al lado, las esperas y los íconos. Cada una es la que saca su captura en claro y oscuro (T172).
 import { Button } from '../ui/button/Button.tsx';
+import { Chip, Chips } from '../ui/chip/Chip.tsx';
 import { Disclosure } from '../ui/disclosure/Disclosure.tsx';
 import { DotsMenu } from '../ui/dots/DotsMenu.tsx';
 import { Empty } from '../ui/empty/Empty.tsx';
-import { GoRow } from '../ui/go-row/GoRow.tsx';
+import { InputGroup } from '../ui/field/InputGroup.tsx';
 import { HelpQ } from '../ui/help/HelpQ.tsx';
-import { Hero } from '../ui/hero/Hero.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
 import { Hint } from '../ui/key/Hint.tsx';
+import { ListTopBar } from '../ui/list-top-bar/ListTopBar.tsx';
 import { PalettePick } from '../ui/palette-pick/PalettePick.tsx';
 import { ProgressWait } from '../ui/progress-wait/ProgressWait.tsx';
 import { RowAction } from '../ui/row-action/RowAction.tsx';
-import { SearchTop } from '../ui/search-top/SearchTop.tsx';
+import { Search } from '../ui/search/Search.tsx';
 import { SectionHead } from '../ui/section-head/SectionHead.tsx';
-import { SettingRow } from '../ui/setting-row/SettingRow.tsx';
+import { SettingRow } from '../ui/settings/SettingRow.tsx';
+import { DetailPane } from '../ui/split/DetailPane.tsx';
 import { Split } from '../ui/split/Split.tsx';
 import { Tabs } from '../ui/tabs/Tabs.tsx';
 import { everyIcon } from './every-icon.ts';
 import { Part } from './Part.tsx';
 import { none, ok } from './sample.ts';
+import '../mockup/common/block.css';
 
 const dotsGroups = [
   {
@@ -115,20 +118,13 @@ export function RowsPart() {
   return (
     <Part name="Filas">
       <SectionHead look="group">Caja</SectionHead>
-      <SettingRow name="Días" help="Cuántos días se guarda" ok={ok} range="de 1 a 30">
-        <input aria-label="Días" value="7" />
+      <SettingRow
+        name="Días"
+        help={<HelpQ label="Días" body="Cuántos días se guarda" ok={ok} />}
+        range="de 1 a 30"
+      >
+        <InputGroup label="Días" numeric value="7" affixEnd="días" />
       </SettingRow>
-      <GoRow icon="settings" title="Lectores" line="3 configurados" onGo={none} />
-      <div class="kit-row">
-        <Hero
-          label="Se debe"
-          help="Lo que deben los clientes"
-          ok={ok}
-          value="$ 1.234"
-          line="12 clientes"
-        />
-        <Hero label="Caja" ok={ok} value="$ 9" small />
-      </div>
       <Empty
         title="Todavía no hay ventas"
         icon="receipt"
@@ -142,18 +138,22 @@ export function RowsPart() {
 export function SearchPart() {
   return (
     <Part name="Buscar y dividir">
-      <SearchTop
-        label="Buscá un producto"
-        query="clavo"
-        onInput={none}
-        scan={{ label: 'Escanear', onScan: none }}
-      />
-      <Split
-        list={<p>Clavos de 2 pulgadas</p>}
-        card={undefined}
-        none="Elegí un producto"
-        cardLabel="Ficha"
-      />
+      <ListTopBar look="filters" end={<span class="quiet">Al 12:45</span>}>
+        <Search label="Buscá un producto" value="clavo" onInput={none} />
+        <Chips>
+          <Chip onPress={none} selected>
+            Con deuda
+          </Chip>
+          <Chip onPress={none}>Atrasados</Chip>
+        </Chips>
+      </ListTopBar>
+      <Split list={<p>Clavos de 2 pulgadas</p>}>
+        <DetailPane
+          look="pane"
+          label="Ficha"
+          empty={{ icon: 'mouse-pointer-2', text: 'Elegí un producto' }}
+        />
+      </Split>
     </Part>
   );
 }

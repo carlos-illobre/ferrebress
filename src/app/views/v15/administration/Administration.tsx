@@ -14,14 +14,16 @@ import {
   useAdministrationGroups,
 } from '../../../modules/administration/model.ts';
 import { isPhone } from '../../../platform/view/device.ts';
-import { GoRow } from '../ui/go-row/GoRow.tsx';
+import { Tile } from '../ui/figure/Tile.tsx';
 import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { Key } from '../ui/key/Key.tsx';
+import { PhoneItem, PhoneList } from '../ui/phone-list/PhoneList.tsx';
 import { Business, Zone } from './Business.tsx';
 import { Confirm } from './Confirm.tsx';
 import { SettingRows } from './Rows.tsx';
 import { groupIcon, groupShapes } from './shapes.tsx';
+import '../mockup/common/block.css';
 import './administration.css';
 import './controls.css';
 // Lo del celular, después de todo lo demás: lo pisa.
@@ -159,17 +161,19 @@ function Phone({ model }: Props) {
         {groupTexts.settings}
         <Intro model={model} />
       </h2>
-      <div class="panel">
+      <PhoneList>
         {model.groups.map((group) => (
-          <GoRow
+          <PhoneItem
             key={group.id}
-            icon={groupIcon(group.id)}
+            className="ad-group"
+            lead={<Tile icon={groupIcon(group.id)} iconSize="s" />}
             title={group.name}
-            line={group.line}
-            onGo={() => model.choose(group.id)}
+            detail={group.line}
+            chevron
+            onOpen={() => model.choose(group.id)}
           />
         ))}
-      </div>
+      </PhoneList>
     </div>
   );
 }

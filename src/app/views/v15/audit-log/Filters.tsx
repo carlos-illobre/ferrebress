@@ -19,6 +19,7 @@ import { Field } from '../ui/field/Field.tsx';
 import { Input } from '../ui/field/Input.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
 import { ShortcutKey } from '../ui/key/ShortcutKey.tsx';
+import { ListTopBar } from '../ui/list-top-bar/ListTopBar.tsx';
 import './filters.css';
 
 // Los días a mano, desde y hasta, que viajan al aplicarlos.
@@ -123,7 +124,7 @@ function Filter({ which }: { which: Which }) {
 export function Filters() {
   const log = useAuditLogContext();
   return (
-    <div class="filters">
+    <ListTopBar look="filters">
       <Filter which="by" />
       <Filter which="to" />
       <Filter which="dates" />
@@ -153,6 +154,6 @@ export function Filters() {
           {texts.clearFilters}
         </Button>
       )}
-    </div>
+    </ListTopBar>
   );
 }

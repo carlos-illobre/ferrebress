@@ -6,7 +6,7 @@ import { Amount } from '../ui/amount/Amount.tsx';
 import { Button } from '../ui/button/Button.tsx';
 import { PaymentMethod } from '../ui/payment-method/PaymentMethod.tsx';
 import { Pill } from '../ui/pill/Pill.tsx';
-import { StatPills } from '../ui/stat-pill/StatPills.tsx';
+import { Stat, Stats } from '../ui/stat/Stat.tsx';
 import { Part } from './Part.tsx';
 import { none, ok } from './sample.ts';
 
@@ -63,17 +63,12 @@ export function ChargePart() {
 export function SignalsPart() {
   return (
     <Part name="Señales">
-      <StatPills
-        label="Estados"
-        filters={[
-          { id: 'all', label: 'Todos', count: 12 },
-          { id: 'urgent', label: 'Urgentes', count: 3, tone: 'urgent', icon: 'clock' },
-          { id: 'error', label: 'Con error', count: 1, tone: 'error' },
-          { id: 'success', label: 'Listos', count: 8, tone: 'success' },
-        ]}
-        selected="all"
-        onPick={none}
-      />
+      <Stats>
+        <Stat label="Todos" value="12" icon="list" selected onPress={none} />
+        <Stat label="Urgentes" value="3" tone="urgent" icon="clock" onPress={none} />
+        <Stat label="Con error" value="1" tone="error" icon="circle-alert" onPress={none} />
+        <Stat label="Listos" value="8" tone="success" icon="check" onPress={none} />
+      </Stats>
       <div class="kit-row">
         <Pill tone="outline" icon="cloud-off" className="unsent">
           Sin mandar

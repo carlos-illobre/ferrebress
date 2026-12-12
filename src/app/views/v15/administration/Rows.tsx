@@ -13,9 +13,10 @@ import { groupTexts, texts } from '../../../modules/administration/model.ts';
 import { isPhone } from '../../../platform/view/device.ts';
 import { InputGroup } from '../ui/field/InputGroup.tsx';
 import { Select } from '../ui/field/Select.tsx';
+import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { PickButton } from '../ui/pick-button/PickButton.tsx';
 import { Segmented } from '../ui/segmented/Segmented.tsx';
-import { SettingRow } from '../ui/setting-row/SettingRow.tsx';
+import { SettingRow } from '../ui/settings/SettingRow.tsx';
 import { Choose } from '../ui/sheet/Choose.tsx';
 import { RowPreview } from './Previews.tsx';
 
@@ -144,9 +145,11 @@ export function SettingRows({ model, rows }: { model: AdministrationGroups; rows
         const Control = controlOf(row);
         return (
           <div class="admin-row" data-mark="" key={row.key}>
-            {/* El rango va al lado del control, como en la maqueta. */}
-            <SettingRow name={row.name} help={row.help} ok={groupTexts.ok}>
-              {row.range && <span class="s-range">{row.range}</span>}
+            <SettingRow
+              name={row.name}
+              help={<HelpQ label={row.name} body={row.help} ok={groupTexts.ok} />}
+              range={row.range}
+            >
               <Control model={model} row={row} />
             </SettingRow>
             {row.said && <p class="s-msg">{row.said}</p>}

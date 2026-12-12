@@ -143,9 +143,6 @@
   padding: 12px var(--s5);
   border-bottom: 0;
 }
-.admin-row .setting .s-ctl {
-  grid-row: 1;
-}
 .admin-row .setting .s-name {
   font-size: 15px;
   gap: 8px;

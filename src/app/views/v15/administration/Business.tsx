@@ -13,14 +13,17 @@ import { Input } from '../ui/field/Input.tsx';
 import { Select } from '../ui/field/Select.tsx';
 import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
-import { SettingRow } from '../ui/setting-row/SettingRow.tsx';
+import { SettingRow } from '../ui/settings/SettingRow.tsx';
 
 const words = groupTexts.business;
 
 export function Zone({ zone }: { zone: ZoneRow }) {
   return (
     <div class="panel">
-      <SettingRow name={zone.name} help={zone.help} ok={groupTexts.ok}>
+      <SettingRow
+        name={zone.name}
+        help={<HelpQ label={zone.name} body={zone.help} ok={groupTexts.ok} />}
+      >
         <span class="static">
           {zone.place} · <span class="num">{zone.clock}</span>
         </span>

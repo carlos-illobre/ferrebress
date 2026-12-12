@@ -18,6 +18,7 @@ import { catalogShapes } from '../ui/icon/catalog-shapes.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { priceListsShapes } from '../ui/icon/price-lists-shapes.tsx';
 import { Sheet } from '../ui/sheet/Sheet.tsx';
+import { Split } from '../ui/split/Split.tsx';
 import { DetailBody } from './Detail.tsx';
 import { Filters } from './Filters.tsx';
 import { Ledger, Pager } from './Ledger.tsx';
@@ -101,18 +102,22 @@ function Body() {
   const log = useAuditLogContext();
   if (!log.page) return <Waiting />;
   return (
-    <div class="split audit-split">
-      <div class="list-col">
-        <Summary today={log.page.today} />
-        <Filters />
-        <div class="log-card">
-          <NewOnes />
-          {log.page.total === 0 ? <Nothing /> : <Ledger />}
-        </div>
-        <Pager />
-      </div>
+    <Split
+      className="audit-split"
+      list={
+        <>
+          <Summary today={log.page.today} />
+          <Filters />
+          <div class="log-card">
+            <NewOnes />
+            {log.page.total === 0 ? <Nothing /> : <Ledger />}
+          </div>
+          <Pager />
+        </>
+      }
+    >
       <Detail />
-    </div>
+    </Split>
   );
 }
 

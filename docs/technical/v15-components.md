@@ -847,6 +847,30 @@ La lista con el detalle al lado. Tres formas (§ 5, I4):
 - **Dónde:** `administration`, `ai-settings`. En el celular `administration` la arma como lista de grupos
   (`button.item.ad-group`) y una `Page` por grupo.
 
+#### Lo que precisó el código de cómo se arma una lista
+
+- **`ListTopBar`:** `look` es la clase de la familia; lo de la derecha (`end`) va después de un `span.spacer`.
+  `cash-list-head` de `register-closings` llega en `className`, al lado de `filters`.
+- **`Split` y `DetailPane`:** `Split` dibuja lo mismo en las dos formas (`div.split > div.list-col` y el
+  detalle): el ancho lo da la hoja que carga la pantalla (I11). La forma es de `DetailPane` (`look`: `pane` o
+  `card`), que recibe lo elegido (`shown`: el título, su línea, lo de la derecha, el ícono del tipo en `pane`, lo
+  demás de la cabecera en `card`, el cuerpo y el pie) y, sin nada elegido, el ícono y el texto del vacío: en
+  `pane`, el `Empty` a todo el alto (`fill`, el `height:100%` de la maqueta); en `card`, `div.detail-empty`. Al
+  cambiar de elegido, la cabecera y el cuerpo vuelven a entrar: `dp-swap` en `pane` desde el primer cambio
+  (la maqueta no anima el primero), `enter` en `card` siempre. Lleva el `aria-live` de la maqueta.
+- **`SettingRow`:** dos formas: la de Administración (`s-what`, aunque esté vacío, y el rango antes del
+  control) y `stacked`, la de IA (sin `s-what`, el control debajo del nombre y el rango después). El error
+  va en `s-msg` como `div.error-text` con `circle-alert`; `readOnly` es `is-readonly` y `saved`, `saved-flash`.
+  La «?» llega armada. Es una pieza de la computadora: ninguna pantalla del celular la dibuja (Administración
+  del celular usa sus `.set`), y en el celular dibuja el mismo HTML con las medidas de `phone.css`.
+- **`Settings`:** la lista de los grupos es una región con letras propias (`data-letters`, cada grupo con su
+  `data-key` y su `Key` de alcance `groups`), y el elegido lleva `aria-current`. `SettingsGroup` es la
+  `section.settings-group` con su título.
+- **Las pantallas hechas:** Quién hizo qué usa `Split` y `ListTopBar` (`filters`) con su HTML de antes;
+  Administración, `SettingRow` y, en el celular, la lista de grupos como `PhoneItem` (`ad-group`), y carga
+  `block.css`. Su lista de grupos de la computadora sigue siendo la suya (casillas que eligen con su letra):
+  sus pruebas la buscan así, y pasa a `Settings` cuando se rehace la pantalla (E1a.56).
+
 ### 4.11 Lo que sale del kit y queda en una pantalla
 
 No son de la biblioteca: los usa una sola pantalla o su par del celular. Se copian con la pantalla y se
@@ -983,13 +1007,13 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/dots/MenuItems` | `div.dots-group`, `div.t-label` | igual | **Hecho** (C2) |
 | `ui/dots/FlipCard`, `ui/dots/DotsShown` | la ficha que se da vuelta; lo del «…» a la vista | la maqueta no da vuelta la ficha: abre el «…» de la ficha (`dots-corner`) | **Se pregunta** antes de seguir: la maqueta no lo dibuja |
 | `ui/tabs/Tabs` | `div.tabs > button.tab > span.tab-count` | `nav.tabs > a.tab > span.count` (c), `nav.ph-tabs > div.strip > a.ph-tab` (p) | **Hecho** en la computadora (C3): el marco usa `frame/Tabs`, y la píldora (`ui/tabs/ink.ts`) es de los dos; `ui/tabs` queda solo para la página del kit |
-| `ui/stat-pill/StatPills` | `fieldset.stat-pills` | ninguna pantalla lo usa (I1) | **Se borra** |
-| `ui/search-top/SearchTop` | `search-top > label.search-box`, `scan-btn` | ninguna pantalla lo usa (I1) | **Se borra**; `Search` lo reemplaza |
-| `ui/go-row/GoRow` | `button.go-row > span.grow > span.go-title` | ninguna pantalla lo usa (I1) | **Se borra** |
-| `ui/hero/Hero` | `div.hero > span.hero-label, span.hero-n, span.hero-line` | ninguna pantalla lo usa (I1); la pieza real es `dp-hero-n` | **Se borra**; va a la familia del depósito |
+| `ui/stat-pill/StatPills` | `fieldset.stat-pills` | ninguna pantalla lo usa (I1) | **Borrado** (C8) |
+| `ui/search-top/SearchTop` | `search-top > label.search-box`, `scan-btn` | ninguna pantalla lo usa (I1) | **Borrado** (C8); `Search` lo reemplaza |
+| `ui/go-row/GoRow` | `button.go-row > span.grow > span.go-title` | ninguna pantalla lo usa (I1) | **Borrado** (C8); Administración del celular usa `PhoneItem` |
+| `ui/hero/Hero` | `div.hero > span.hero-label, span.hero-n, span.hero-line` | ninguna pantalla lo usa (I1); la pieza real es `dp-hero-n` | **Borrado** (C8); va a la familia del depósito |
 | `ui/group-head/GroupHead` | `div.group-head` | igual | **Hecho** (C6): es `SectionHead` |
-| `ui/setting-row/SettingRow` | `div.setting > span.s-name, span.s-range, span.s-ctl` | `div.setting > div.s-name, div.s-what, div.s-ctl > span.s-range + control, div.s-msg` | **Se ajusta** |
-| `ui/split/Split` | `div.split > div.split-list + aside.split-card` | `div.split > div.list-col + aside.detail-pane` o `aside.card.detail` (I4) | **Se ajusta** |
+| `ui/setting-row/SettingRow` | `div.setting > span.s-name, span.s-range, span.s-ctl` | `div.setting > div.s-name, div.s-what, div.s-ctl > span.s-range + control, div.s-msg` | **Hecho** (C8): `ui/settings/`, con `Settings` |
+| `ui/split/Split` | `div.split > div.split-list + aside.split-card` | `div.split > div.list-col + aside.detail-pane` o `aside.card.detail` (I4) | **Hecho** (C8), con `DetailPane` |
 | `ui/amount/Amount`, `ui/hidden/Hidden` | `span.amount` con `amount-value` y `amount-mask` | la maqueta cambia el texto | **Se quedan**: es lo que la regla pide (R1.13) y la maqueta resuelve con JS |
 | `ui/payment-method/PaymentMethod` | `div.pay-method > button.pay-pick > pay-dot, pay-name, pay-amount` | los medios de `charge.css` | **Se reemplaza** por la pieza de la familia Cobrar |
 | `ui/progress-wait/ProgressWait` | sin medida, `ProgressNote`; con medida, `div.progress-wait > progress` | `span.progress-note > span.spinner` (la maqueta no dibuja la barra de avance) | **Hecho** (C1); la barra con avance y «Listo» van en su hoja (R7.3) |

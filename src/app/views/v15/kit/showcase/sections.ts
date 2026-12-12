@@ -5,6 +5,7 @@
 import { cardSections } from './card-sections.ts';
 import { frameSections } from './frame-sections.ts';
 import { layerSections } from './layer-sections.ts';
+import { listLayoutSections } from './list-layout-sections.ts';
 import { numberSections } from './number-sections.ts';
 import { phoneFrameSections } from './phone-frame-sections.ts';
 import { desktop, kit, phone, phoneKit, type ShowcasePiece } from './places.ts';
@@ -22,7 +23,6 @@ import {
 const c1 = 'C1 (E1a.60)';
 const c4 = 'C4 (E1a.63)';
 const c5 = 'C5 (E1a.64)';
-const c8 = 'C8 (E1a.67)';
 const c9a = 'C9a (E1a.68)';
 const c9b = 'C9b (E1a.69)';
 
@@ -125,9 +125,7 @@ export const sections: readonly ShowcasePiece[] = [
   },
   ...cardSections,
   ...numberSections,
-  { name: 'ListTopBar', pack: c8, desktop: desktop('customers') },
-  { name: 'Split, DetailPane', pack: c8, desktop: desktop('customers', '.split') },
-  { name: 'SettingRow, Settings', pack: c8, desktop: desktop('administration', '.settings') },
+  ...listLayoutSections,
   { name: 'Familia del depósito', pack: c9a, desktop: desktop('stock'), phone: phone('stock') },
   { name: 'Familia de Negocio', pack: c9a, desktop: desktop('overview'), phone: phone('overview') },
   {

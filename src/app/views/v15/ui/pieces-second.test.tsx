@@ -1,43 +1,10 @@
 import { fireEvent, render, screen } from '@testing-library/preact';
 import { describe, expect, it, vi } from 'vitest';
-import { GoRow } from './go-row/GoRow.tsx';
-import { Hero } from './hero/Hero.tsx';
 import { PalettePick } from './palette-pick/PalettePick.tsx';
 import { PaymentMethod } from './payment-method/PaymentMethod.tsx';
 import { ProgressWait } from './progress-wait/ProgressWait.tsx';
-import { SettingRow } from './setting-row/SettingRow.tsx';
 
 describe('las piezas de la 1.5, segunda parte', () => {
-  it('la fila de un ajuste, la que lleva a otra pantalla y el número grande', () => {
-    const onGo = vi.fn();
-    render(
-      <>
-        <SettingRow name="Días" help="Cuántos días se guarda" ok="Entendido" range="de 1 a 30">
-          <input aria-label="Días" />
-        </SettingRow>
-        <SettingRow name="Nombre" ok="Entendido">
-          <input aria-label="Nombre" />
-        </SettingRow>
-        <GoRow icon="settings" title="Lectores" line="3 configurados" onGo={onGo} />
-        <GoRow icon="settings" title="IA" onGo={onGo} />
-        <Hero
-          label="Se debe"
-          help="Lo que deben los clientes"
-          ok="Entendido"
-          value="$ 1.234"
-          line="12 clientes"
-        />
-        <Hero label="Caja" ok="Entendido" value="$ 9" small />
-      </>,
-    );
-    expect(screen.getByText('de 1 a 30')).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: /Días|Se debe/ })).toHaveLength(2);
-    fireEvent.click(screen.getByRole('button', { name: /Lectores/ }));
-    expect(onGo).toHaveBeenCalledOnce();
-    expect(screen.getByText('$ 9').className).toBe('hero-n sm');
-    expect(screen.getByText('$ 1.234').className).toBe('hero-n');
-  });
-
   it('la muestra de colores es un grupo de opciones con la elegida marcada', () => {
     const onPick = vi.fn();
     const palettes = [

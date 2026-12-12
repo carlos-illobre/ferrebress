@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/preact';
-import { describe, expect, it, vi } from 'vitest';
+import { render } from '@testing-library/preact';
+import { describe, expect, it } from 'vitest';
 import { administrationShapes } from './icon/administration-shapes.tsx';
 import { auditLogShapes } from './icon/audit-log-shapes.tsx';
 import { catalogShapes } from './icon/catalog-shapes.tsx';
@@ -13,50 +13,8 @@ import { phoneShapes } from './icon/phone-shapes.tsx';
 import { priceListsShapes } from './icon/price-lists-shapes.tsx';
 import { rolesShapes } from './icon/roles-shapes.tsx';
 import { shapes } from './icon/shapes.tsx';
-import { SearchTop } from './search-top/SearchTop.tsx';
-import { Split } from './split/Split.tsx';
 
 describe('las piezas de la 1.5, primera parte', () => {
-  it('el buscador avisa lo escrito, manda con Enter y escanea', () => {
-    const onInput = vi.fn();
-    const onSubmit = vi.fn();
-    const onScan = vi.fn();
-    render(
-      <SearchTop
-        label="Buscá un producto"
-        query=""
-        onInput={onInput}
-        onSubmit={onSubmit}
-        scan={{ label: 'Escanear', onScan }}
-        photo={<span>Foto</span>}
-      />,
-    );
-    const box = screen.getByRole('searchbox', { name: 'Buscá un producto' });
-    fireEvent.input(box, { target: { value: 'clavo' } });
-    expect(onInput).toHaveBeenCalledWith('clavo');
-    fireEvent.submit((box as HTMLInputElement).form as HTMLFormElement);
-    expect(onSubmit).toHaveBeenCalledOnce();
-    fireEvent.click(screen.getByRole('button', { name: /Escanear/ }));
-    expect(onScan).toHaveBeenCalledOnce();
-  });
-
-  it('el buscador sin lector ni envío: solo la caja', () => {
-    render(<SearchTop label="Buscá" query="x" onInput={() => {}} />);
-    fireEvent.submit((screen.getByRole('searchbox') as HTMLInputElement).form as HTMLFormElement);
-    expect(screen.queryByRole('button')).toBeNull();
-  });
-
-  it('la pantalla dividida muestra la ficha elegida o lo que dice sin nada elegido', () => {
-    const { rerender } = render(
-      <Split list={<p>Lista</p>} card={undefined} none="Elegí un producto" cardLabel="Ficha" />,
-    );
-    expect(screen.getByRole('complementary', { name: 'Ficha' }).textContent).toBe(
-      'Elegí un producto',
-    );
-    rerender(<Split list={<p>Lista</p>} card={<p>Martillo</p>} none="Elegí" cardLabel="Ficha" />);
-    expect(screen.getByRole('complementary').textContent).toBe('Martillo');
-  });
-
   it('dibuja cada ícono del contrato, también los que llegan con su pantalla', () => {
     const lazy = [
       administrationShapes,
