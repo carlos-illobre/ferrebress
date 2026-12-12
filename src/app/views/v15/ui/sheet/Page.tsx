@@ -1,12 +1,17 @@
 // La página que entra de costado, del celular (v15-components.md § 4.3; maqueta, phone-frame.js
 // `FB.page`): la ficha de algo, a pantalla completa, con «‹ Atrás» que vuelve a donde se estaba (y Esc).
-// `section.page` con la cabecera (atrás, el título y, a la derecha, lo que le pone quien la abre: el sol y
-// la luna del marco, 00 · R11.2, y sus botones), el cuerpo y el pie, que sin nada no se ve.
+// `section.page` con la cabecera (atrás, el título y, a la derecha, el sol y la luna que pone el marco del
+// celular, 00 · R11.2, y los botones de quien la abre), el cuerpo y el pie, que sin nada no se ve. Al
+// abrirse se lo avisa al marco, que corre la pantalla de atrás (`page-cover.ts`).
 import type { ComponentChildren } from 'preact';
 import { createPortal } from 'preact/compat';
 import { useRef } from 'preact/hooks';
-import { Icon } from '../icon/Icon.tsx';
+import { addShapes, Icon } from '../icon/Icon.tsx';
+import { peopleShapes } from '../icon/people-shapes.tsx';
 import { layerClass, useLayer } from '../layer/useLayer.ts';
+import { usePageCover } from './page-cover.ts';
+
+addShapes({ 'chevron-left': peopleShapes['chevron-left'] });
 
 export type PageProps = {
   title: string;
@@ -22,6 +27,7 @@ export type PageProps = {
 export function Page({ title, back, onBack, right, children, foot }: PageProps) {
   const box = useRef<HTMLElement>(null); // vista: la página, para dejar inerte lo de atrás
   const { top, entered } = useLayer(box);
+  const frameRight = usePageCover();
   return createPortal(
     <section
       ref={box}
@@ -39,7 +45,10 @@ export function Page({ title, back, onBack, right, children, foot }: PageProps) 
           </button>
         </div>
         <div class="ttl">{title}</div>
-        <div class="side r">{right}</div>
+        <div class="side r">
+          {frameRight}
+          {right}
+        </div>
       </div>
       <div class="page-body">{children}</div>
       <div class="page-foot">{foot}</div>

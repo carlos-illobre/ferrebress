@@ -125,6 +125,49 @@ describe('el marco de la 1.5: Más, la barra de abajo, la tira y «Próximamente
     fireEvent.pointerDown(head, { clientY: 0 });
     fireEvent.pointerUp(head, { clientY: 400 });
     expect(screen.queryByRole('menu', { name: 'Más' })).toBeNull();
+    kit.tapTab(/^Más/);
+    fireEvent.click(
+      within(screen.getByRole('menu', { name: 'Más' })).getByRole('menuitem', {
+        name: 'Presupuestos',
+      }),
+    );
+    expect(kit.title()).toBe('Presupuestos');
+    kit.tapTab(/^Más/);
+    const sheet = within(screen.getByRole('menu', { name: 'Más' }));
+    expect(kit.tabsInMore()).toContain('PresupuestosAbierta');
+    fireEvent.click(sheet.getByRole('menuitem', { name: /^Presupuestos/ }));
+    expect(kit.title()).toBe('Presupuestos');
+    kit.tapTab('Caja');
+    expect(kit.title()).toBe('Caja');
+  });
+
+  it('la tira, en el celular: el número de la pestaña que no entra llega a la hoja', async () => {
+    narrowStrip(150);
+    openFrame({
+      who: admin,
+      phone: true,
+      path: '/products',
+      parts: [
+        part('catalog', 'Catálogo', [
+          tab('products', 'Productos'),
+          tab('duplicates', 'Duplicados', { count: { field: 'd' } }),
+        ]),
+      ],
+    });
+    const stop = watchCounts(registeredMenu());
+    await act(() => readFields({ d: '3' }));
+    kit.tapTab(/^Más/);
+    expect(kit.tabsInMore()).toEqual(['ProductosAbierta', 'Duplicados3']);
+    stop();
+  });
+
+  it('la tira, en el celular: una parte con una sola pestaña no la muestra', () => {
+    openFrame({
+      who: admin,
+      phone: true,
+      parts: [part('catalog', 'Catálogo', [tab('products', 'Productos')])],
+    });
+    expect(screen.queryByRole('tablist')).toBeNull();
   });
 
   it('«Próximamente»: lo que no está todavía, y sin nada para abrir', () => {

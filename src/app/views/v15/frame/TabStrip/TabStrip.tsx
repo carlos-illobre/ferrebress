@@ -1,4 +1,5 @@
-// La tira de pestañas de la parte abierta (00 · R1.2, R1.11; frame.md § 7.2), con la pieza
+// La tira de pestañas de la parte abierta en la computadora (00 · R1.2, R1.11; frame.md § 7.2; la del
+// celular es `phone/PhoneTabs`), con la pieza
 // `tabs/`: mide cuánto entra (una fila escondida con cada pestaña y «Más» al final, `useFit`) y el modelo
 // decide qué se ve, qué va a «Más», cómo se llama y su número, cuál va marcada y si hay tira
 // (`frame.strip`); la fija nunca va a «Más». Para el teclado son las pestañas de la parte (data-tabs):
@@ -8,7 +9,6 @@ import type { FrameModel, ShownTab } from '../../../../modules/frame/model.ts';
 import { layoutTexts } from '../../../../modules/frame/model.ts';
 import { useOutside } from '../../../../platform/view/page.ts';
 import { useFit } from '../../../../platform/view/space/fit.ts';
-import { Sheet } from '../../ui/sheet/Sheet.tsx';
 import { Tabs } from '../../ui/tabs/Tabs.tsx';
 import { Marks } from '../Side/Marks.tsx';
 import './tab-strip.css';
@@ -44,11 +44,11 @@ function MoreList({
   );
 }
 
-export function TabStrip({ frame, phone }: { frame: FrameModel; phone: boolean }) {
-  const tabs = frame.tabs(phone);
+export function TabStrip({ frame }: { frame: FrameModel }) {
+  const tabs = frame.tabs(false);
   const measure = useFit<HTMLDivElement>([tabs.map((tab) => tab.id).join()]);
   const [listOpen, setListOpen] = useState(false); // vista: lo que no entra depende del ancho de este dispositivo (03 · R6.2)
-  useOutside(listOpen && !phone, '[data-tab-strip]', () => setListOpen(false));
+  useOutside(listOpen, '[data-tab-strip]', () => setListOpen(false));
   const strip = frame.strip(tabs, measure);
   if (!strip) return null;
   const pick = (tab: ShownTab | undefined) => {
@@ -63,7 +63,7 @@ export function TabStrip({ frame, phone }: { frame: FrameModel; phone: boolean }
     />
   );
   return (
-    <div class={phone ? 'tab-strip is-phone' : 'tab-strip'} data-tab-strip="" data-tabs="">
+    <div class="tab-strip" data-tab-strip="" data-tabs="">
       <div class="tabs tab-measure" ref={measure.ref} aria-hidden="true">
         {tabs.map((tab) => (
           <span key={tab.id} class="tab">
@@ -74,23 +74,14 @@ export function TabStrip({ frame, phone }: { frame: FrameModel; phone: boolean }
         <span class="tab">{layoutTexts.tabsMore}</span>
       </div>
       <Tabs
-        label={frame.partName(phone)}
+        label={frame.partName(false)}
         tabs={strip.more ? [...strip.shown, strip.more] : strip.shown}
         selected={strip.selected}
         onPick={(id) =>
           id === strip.more?.id ? setListOpen(!listOpen) : pick(tabs.find((tab) => tab.id === id))
         }
       />
-      {listOpen && !phone && <div class="side-pop tab-more-pop">{list}</div>}
-      {listOpen && phone && (
-        <Sheet
-          title={layoutTexts.tabsMore}
-          subtitle={layoutTexts.tabsMoreLine(frame.partName(phone))}
-          onClose={() => setListOpen(false)}
-        >
-          {list}
-        </Sheet>
-      )}
+      {listOpen && <div class="side-pop tab-more-pop">{list}</div>}
     </div>
   );
 }

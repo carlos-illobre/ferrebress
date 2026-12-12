@@ -9,6 +9,7 @@ import { linkShapes } from '../ui/icon/link-shapes.tsx';
 import { menuShapes } from '../ui/icon/menu-shapes.tsx';
 import { peopleShapes } from '../ui/icon/people-shapes.tsx';
 import { permissionShapes } from '../ui/icon/permission-shapes.tsx';
+import { phoneShapes } from '../ui/icon/phone-shapes.tsx';
 import { priceListsShapes } from '../ui/icon/price-lists-shapes.tsx';
 import { rolesShapes } from '../ui/icon/roles-shapes.tsx';
 import { shapes } from '../ui/icon/shapes.tsx';
@@ -21,6 +22,7 @@ const later = [
   linkShapes,
   peopleShapes,
   permissionShapes,
+  phoneShapes,
   priceListsShapes,
   rolesShapes,
 ];

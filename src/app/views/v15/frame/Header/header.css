@@ -1,4 +1,4 @@
-/* La cabecera (maqueta: v15.css «.header» en la computadora; phone.css «.ph-head» en el celular). */
+/* La cabecera de la computadora (maqueta, v15.css «.header»); la del celular la dan las hojas copiadas. */
 .t-title {
   margin: 0;
   color: var(--ink);
@@ -19,38 +19,4 @@
   align-items: center;
   gap: var(--s2);
   margin-left: auto;
-}
-.ph-head {
-  display: grid;
-  gap: 6px;
-  padding: 14px 16px 10px;
-}
-.ph-title-row {
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-  min-height: 40px;
-}
-.ph-title-row h1 {
-  font-size: 30px;
-  line-height: 36px;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.ph-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--s2);
-}
-.ph-actions:empty {
-  display: none;
-}
-.ph-status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px;
 }

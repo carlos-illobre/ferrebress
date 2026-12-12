@@ -104,3 +104,8 @@ body {
   padding: var(--s4);
   background: var(--background);
 }
+
+/* El marco del celular en su recuadro: el aparato ocupa el alto de la pantalla, y acá, el del recuadro. */
+.kit-showcase-stage .ph-device {
+  height: 680px;
+}

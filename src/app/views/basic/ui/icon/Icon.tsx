@@ -10,6 +10,7 @@ import type { linkShapes } from './link-shapes.tsx';
 import { menuShapes } from './menu-shapes.tsx';
 import type { peopleShapes } from './people-shapes.tsx';
 import type { permissionShapes } from './permission-shapes.tsx';
+import type { phoneShapes } from './phone-shapes.tsx';
 import type { priceListsShapes } from './price-lists-shapes.tsx';
 import type { rolesShapes } from './roles-shapes.tsx';
 import { shapes } from './shapes.tsx';
@@ -32,7 +33,8 @@ type Drawn =
   | keyof typeof deviceSettingsShapes
   | keyof typeof administrationShapes
   | keyof typeof catalogShapes
-  | keyof typeof permissionShapes;
+  | keyof typeof permissionShapes
+  | keyof typeof phoneShapes;
 export const drawsEveryIcon: [IconName] extends [Drawn]
   ? [Drawn] extends [IconName]
     ? true

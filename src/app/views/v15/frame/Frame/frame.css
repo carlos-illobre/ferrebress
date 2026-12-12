@@ -1,6 +1,6 @@
-/* El marco (maqueta, v15.css «El marco» y phone.css «.ph-app»): la grilla del menú y lo principal en la
-   computadora, que se achica al minimizar (a 72 px, `--sidebar-collapsed` de la maqueta); la columna con
-   la barra de abajo en el celular. Sin conexión, lo que no anda se ve gris (00 · R4.4). Minimizar no se
+/* El marco (maqueta, v15.css «El marco»): la grilla del menú y lo principal en la computadora, que se
+   achica al minimizar (a 72 px, `--sidebar-collapsed` de la maqueta); en el celular, la pantalla vuelve a
+   la medida de phone.css (el marco del celular lo dan las hojas copiadas). Sin conexión, lo que no anda se ve gris (00 · R4.4). Minimizar no se
    anima: la maqueta animaba el ancho de la grilla, y solo se anima transformar y la transparencia
    (constitución, XII, «La batería»). */
 .app {
@@ -27,24 +27,9 @@
   overflow: auto;
   padding: var(--s5) var(--s8);
 }
-.ph-app {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  background: var(--background);
-}
-.ph-scroll {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
 .ph-app .screen {
   overflow: visible;
-  padding: var(--s4) 16px;
+  padding: var(--s3) var(--pad) var(--s6);
 }
 .offline-banner {
   display: flex;

@@ -5,6 +5,7 @@
 import { cardSections } from './card-sections.ts';
 import { layerSections } from './layer-sections.ts';
 import { numberSections } from './number-sections.ts';
+import { phoneFrameSections } from './phone-frame-sections.ts';
 import { desktop, kit, phone, phoneKit, type ShowcasePiece } from './places.ts';
 import { ButtonSample, IconSample, KeySample } from './samples/buttons.tsx';
 import { CheckSample, FieldSample } from './samples/fields.tsx';
@@ -88,8 +89,7 @@ export const sections: readonly ShowcasePiece[] = [
     desktop: kit('.cam', '#g-scan'),
     phone: phoneKit('.cam', '[data-demo="scan"]'),
   },
-  { name: 'PhoneFrame', pack: c4, phone: phone('sale', '.ph-app') },
-  { name: 'ActionBar, BarRow', pack: c4, phone: phoneKit('.bar-row') },
+  ...phoneFrameSections,
   {
     name: 'Field, Input, Select, Textarea, InputGroup',
     pack: c5,

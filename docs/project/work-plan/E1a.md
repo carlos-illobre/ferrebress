@@ -85,7 +85,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.60 | La biblioteca C1: la base | 9 | E1a.59 | Hecho | alto |
 | E1a.61 | La biblioteca C2: las capas | 10 | E1a.60 | Hecho | alto |
 | E1a.62 | La biblioteca C3: el marco de la computadora | 11 | E1a.60, E1a.61 | En curso | alto |
-| E1a.63 | La biblioteca C4: el marco del celular | 11 | E1a.60, E1a.61 | En curso | alto |
+| E1a.63 | La biblioteca C4: el marco del celular | 11 | E1a.60, E1a.61 | Hecho | alto |
 | E1a.64 | La biblioteca C5: los campos y los filtros | 10 | E1a.60 | Hecho | alto |
 | E1a.65 | La biblioteca C6: tarjetas, listas y avisos | 11 | E1a.60, E1a.64 | Hecho | alto |
 | E1a.66 | La biblioteca C7: los números | 12 | E1a.65 | Hecho | alto |
@@ -1655,8 +1655,10 @@ Roles (E1a.47 a E1a.49) nacen así.
   4. Reutiliza: el modelo del marco (`src/app/modules/frame/`) y los componentes de E1a.62 y E1a.63.
 - **Entrega:** el marco de la 1.5 armado con los componentes de E1a.62 y E1a.63, en la computadora y en el celular,
   conectado al modelo del marco: las partes y sus números, la cabecera con los botones de la pantalla y el
-  «…», Más, el menú de la persona, la tarjeta de la conexión, el sol y la luna y la cinta de obra. Se borra el
-  CSS viejo del marco y de las piezas que ya nadie usa.
+  «…», Más, el menú de la persona, la tarjeta de la conexión, el sol y la luna y la cinta de obra; en el
+  celular, la hoja de la foto que pide la computadora (`PhotoAsk`) y la cámara del lector (`Camera`), que
+  E1a.63 dejó solo dibujadas, conectadas como en la vista de hoy (`frame/photo-request`, `frame/scanner`).
+  Se borra el CSS viejo del marco y de las piezas que ya nadie usa.
 - **Terminado cuando:** las pruebas del marco con la 1.5 siguen pasando; las capturas de referencia del marco
   se sacan de nuevo, con la de antes y la de después en el informe; `pnpm check`.
 - **Ojo:** lo que la maqueta dibuja y una regla no deja (la parte «Pronto» que no se abre, 00 · R1.3;

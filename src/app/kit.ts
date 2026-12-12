@@ -3,6 +3,9 @@
 // lo que se abre encima (`layer`). En el servidor de desarrollo es la página de muestra de la biblioteca,
 // con la maqueta al lado (diseño de los componentes, § 8); armada, es la página de prueba del kit que
 // miden las pruebas de captura (frame.md § 7.10), sin nada de la maqueta. La aplicación no la usa.
+// Primero, lo que lo genérico recibe del armado: el marco del celular de la página de muestra lee el modelo
+// del marco, que lo necesita al cargarse (assembly.md § 6).
+import './assembly/provide.ts';
 import { h, render } from 'preact';
 import { KitPage } from './views/v15/kit/KitPage.tsx';
 import type { KitLayer } from './views/v15/kit/layers.tsx';

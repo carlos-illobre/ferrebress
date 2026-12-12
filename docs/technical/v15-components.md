@@ -419,8 +419,9 @@ celular), detrás de `div.backdrop.is-in`; las tostadas, en `div.toast-stack`. E
   bajó más de 110 px o si se la tiró rápido (los de la maqueta).
 - **`Explain`:** el número que se toca es un `button.explain` (la maqueta usa `span`), así llega con Tab y
   Enter; lleva la clase que le pasa la pantalla (`num`, `t-total`).
-- **`Page`:** el botón del tema (`theme-btn`) y la pantalla que se corre (`ph-app.is-behind`) son del marco
-  del celular (C4): llegan por `right` y no los dibuja la página.
+- **`Page`:** el botón del tema (`theme-btn.sm`) y la pantalla que se corre (`ph-app.is-behind`) son del
+  marco del celular (C4): los da `PhoneFrame` por un contexto (`ui/sheet/page-cover.ts`), que la página lee;
+  `right` queda para lo de la pantalla. Fuera del marco (la página de muestra), la página va sin el tema.
 - **`PickFrom`:** el buscador lo maneja el modelo (`search`: lo escrito y lo encontrado); «el de ahora» es una
   `Pill` y la hoja es alta desde 7 opciones. **`AskQty`:** en el celular no se lleva el cursor (00 · R2.12) y
   se confirma con el botón.
@@ -484,6 +485,38 @@ nav.ph-nav`, y `div.layer-root`, `div.toast-stack`.
   pantalla completa) y la entrada; `PhNav` y `ActionBar` tampoco en `manual`.
 - **Compu y celu:** el sol y la luna van en la cabecera (no en el menú); la luz solo cuando hay algo; no hay
   teclas ni marca.
+
+#### Lo que precisó el código del marco del celular
+
+- **Dónde vive:** en `frame/phone/`, presentacional, salvo `PhoneTabs` (la tira con el modelo del marco). `Frame`
+  arma el celular con `PhoneFrame`, `Header` con `PhHead` y `PhoneTabs`, `BottomBar` con `PhNav` y
+  `PhoneStatus` con `StatusPill`; sus hojas propias (`bottom-bar.css`, `phone-status.css` y las reglas del
+  celular de `header.css`, `frame.css` y `tab-strip.css`) se fueron: vale `phone.css` de la maqueta.
+- **Las páginas encima:** `PhoneFrame` cuenta las páginas abiertas (`page-cover.ts`): con alguna, `is-behind`; al
+  cerrarse la última, `is-back`, que queda hasta la próxima (la animación corre una vez y no hace falta
+  sacarla con un reloj).
+- **La barra chica:** aparece al bajar más de 44 px (el alto del título grande); mientras no se ve, no se la
+  alcanza ni la lee el lector de pantalla (`inert`, `aria-hidden`), porque la maqueta solo la vuelve
+  transparente y su sol y luna repetirían el de la cabecera.
+- **Las pestañas:** `ph-tab` es un `button[role=tab]` dentro de `div.strip[role=tablist]` (la maqueta usa `a`;
+  la pestaña cambia de pantalla con el modelo, no con un enlace). Lo que entra lo mide una fila escondida con
+  las mismas clases (`useFit`) y lo decide el modelo (`frame.strip`); lo que no entra va a una `MenuSheet`
+  «Más» con la abierta marcada. La raya (`span.ink`) se mide y se corre con la elegida.
+- **La luz:** `StatusPill` es un botón si hace algo y, si no, un `span[role=status]`; adelante va el dibujo del
+  vínculo, el punto o la ruedita (`LightLead`, con la medida que la maqueta le pone en línea).
+- **`div.home-indicator`:** se dibuja como en la maqueta, aunque el celular de verdad tiene el suyo.
+- **`NoPermission` del celular:** `PhoneNoPermission`, elegido por el ancho; el desplegable de quién lo da se
+  dibuja como `details.disclosure.np-who`, porque `Disclosure` no recibe clase.
+- **La cámara (`Camera`) y la foto (`PhotoAsk`):** solo dibujan; lo leído, lo escrito, los permisos y lo que se
+  manda los pone quien los abre. `cam-bottom` es un `form`, así Enter en la caja manda el código; las formas
+  de escanear son botones con `aria-pressed`. La foto elige con un `input[type=file]` escondido
+  (`capture=environment` para la cámara). Todavía nadie los abre en la 1.5: los conecta el paquete de las
+  pantallas que escanean y el del vínculo.
+- **Los íconos:** los del marco del celular (`camera-off`, `circle-check`, `clipboard-copy`, `flashlight`,
+  `images`, `keyboard`, `vibrate`) están en `ui/icon/phone-shapes.tsx` y se suman donde se usan.
+- **Administración en el celular:** el redondeo y las horas sin conexión se eligen con `PickButton` y `Choose`
+  (con «Ahora» en la de hoy), no con el `select` nativo; la hoja todavía no lleva subtítulo, porque el modelo
+  no trae un texto para eso.
 
 ### 4.6 Los campos y los filtros
 
@@ -936,7 +969,7 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `frame/Side`, `frame/Side/Marks` | `sidebar`, `brand`, `collapse`, `sidebar-foot`, `foot-row`, `person` | igual, más `nav-part > span.label + span.count + span.key` y `conn-light` | **Se ajusta** |
 | `frame/Header` | `header.header > div.titles + div.actions`; `ph-head`, `ph-title-row`, `ph-actions`, `ph-status` | igual | **Se queda**, con las piezas nuevas adentro |
 | `frame/TabStrip` | `tabs`, `tab-count`, `tab-measure`, `tab-more-pop` | `nav.tabs > a.tab > span.count`, `span.tab-ink`; en el celular `ph-tab-more` | **Se ajusta** |
-| `frame/BottomBar` | `nav.ph-nav > … span.pip` | igual | **Se queda** |
+| `frame/BottomBar` | `nav.ph-nav > … span.pip` | igual | **Se queda**, con `PhNav` adentro |
 | `frame/ConnectionCard`, `frame/PhoneStatus` | `status-card`, `status-line`, `conn-spinner`; `st-pill` | igual, más `svg.can-phone` y `small.meter-kb` | **Se ajustan** |
 | `frame/Eye`, `frame/ThemeToggle` | `eye-btn`; `theme-btn` | `button.eye-btn.btn.btn-plain.btn-icon`; `theme-btn > span.theme-ico.sun|moon` | **Se ajustan** |
 | `frame/NoPermission` | `card no-permission > door, np-body, np-acts, np-who` | igual (c); la forma plana en el celular | **Se ajusta** (suma el dibujo del celular) |

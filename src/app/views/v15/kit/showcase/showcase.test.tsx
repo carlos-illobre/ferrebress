@@ -1,5 +1,5 @@
 import nodeConsole from 'node:console';
-import { fireEvent, render, screen, within } from '@testing-library/preact';
+import { act, fireEvent, render, screen, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { narrowOnly, stubMedia } from '../../../../testing/media.ts';
 import { type Look, Showcase } from './Showcase.tsx';
@@ -128,6 +128,26 @@ describe('la página de muestra de la biblioteca de la 1.5 (diseño de los compo
     }
     const phoneOnly = within(screen.queryByRole('region', { name: 'Page' }) ?? document.body);
     expect(phoneOnly.queryByRole('dialog')).toBeNull();
+  });
+
+  it('E1a.63: las secciones del marco del celular tienen su muestra en el celular, y en la computadora dicen que es del celular', async () => {
+    const phonePieces = sections.filter((piece) => piece.pack === 'C4 (E1a.63)');
+    expect(phonePieces).toHaveLength(5);
+    stubMedia(narrowOnly);
+    const { unmount } = render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} />);
+    for (const piece of phonePieces) {
+      const section = within(screen.getByRole('region', { name: piece.name }));
+      expect(section.queryByText(/^(Todavía no está|Es del celular)/)).toBeNull();
+    }
+    const camera = within(screen.getByRole('region', { name: 'Camera' }));
+    expect(camera.getAllByRole('dialog', { name: 'Escanear' })).toHaveLength(2);
+    const door = within(screen.getByRole('region', { name: 'PhoneNoPermission' }));
+    await act(() => door.getByRole('button', { name: /^Copiar/ }).click());
+    unmount();
+    stubMedia(() => false);
+    render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} />);
+    const wide = within(screen.getByRole('region', { name: 'PhotoAsk' }));
+    expect(wide.getByText(/^Es del celular/)).toBeTruthy();
   });
 
   it('E1a.59: el modo cambia en los dos lados a la vez', () => {

@@ -9,6 +9,7 @@ import { linkShapes } from './icon/link-shapes.tsx';
 import { menuShapes } from './icon/menu-shapes.tsx';
 import { peopleShapes } from './icon/people-shapes.tsx';
 import { permissionShapes } from './icon/permission-shapes.tsx';
+import { phoneShapes } from './icon/phone-shapes.tsx';
 import { priceListsShapes } from './icon/price-lists-shapes.tsx';
 import { rolesShapes } from './icon/roles-shapes.tsx';
 import { shapes } from './icon/shapes.tsx';
@@ -65,6 +66,7 @@ describe('las piezas de la 1.5, primera parte', () => {
       linkShapes,
       peopleShapes,
       permissionShapes,
+      phoneShapes,
       priceListsShapes,
       rolesShapes,
     ];

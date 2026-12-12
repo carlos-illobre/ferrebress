@@ -7,10 +7,6 @@
   min-width: 0;
   margin: 14px var(--s8) 0;
 }
-.tab-strip.is-phone {
-  margin: 0;
-  padding: 4px 16px 6px;
-}
 .tab-measure {
   position: absolute;
   inset: 0 auto auto 0;
