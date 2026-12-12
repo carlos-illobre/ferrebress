@@ -2,6 +2,7 @@
 // § 3 y § 7), con el paquete que la llena y dónde está la misma pieza en la maqueta, en la computadora y
 // en el celular: la vitrina del kit (`common/index.html`, `common/phone.html`) o la pantalla donde
 // aparece. Cada paquete de la biblioteca le pone a su sección la muestra (`sample`) y ajusta el lugar.
+import { cardSections } from './card-sections.ts';
 import { layerSections } from './layer-sections.ts';
 import { desktop, kit, phone, phoneKit, type ShowcasePiece } from './places.ts';
 import { ButtonSample, IconSample, KeySample } from './samples/buttons.tsx';
@@ -19,7 +20,6 @@ const c1 = 'C1 (E1a.60)';
 const c3 = 'C3 (E1a.62)';
 const c4 = 'C4 (E1a.63)';
 const c5 = 'C5 (E1a.64)';
-const c6 = 'C6 (E1a.65)';
 const c7 = 'C7 (E1a.66)';
 const c8 = 'C8 (E1a.67)';
 const c9a = 'C9a (E1a.68)';
@@ -131,20 +131,7 @@ export const sections: readonly ShowcasePiece[] = [
     phone: phoneKit('.pick-btn'),
     sample: PickButtonSample,
   },
-  { name: 'Card', pack: c6, desktop: kit('.card'), phone: phoneKit('.card') },
-  { name: 'SectionHead', pack: c6, desktop: kit('.group-head'), phone: phone('customer') },
-  { name: 'Facts', pack: c6, desktop: kit('.facts'), phone: phone('sale', '.facts') },
-  { name: 'Disclosure', pack: c6, desktop: kit('.disclosure'), phone: phoneKit('.disclosure') },
-  { name: 'Notice', pack: c6, desktop: kit('.notice'), phone: phoneKit('.notice') },
-  { name: 'Empty', pack: c6, desktop: kit('.empty'), phone: phoneKit('.empty') },
-  { name: 'Table', pack: c6, desktop: kit('.table-wrap') },
-  { name: 'PhoneList, PhoneItem', pack: c6, phone: phoneKit('.list') },
-  {
-    name: 'ListFoot, Pager',
-    pack: c6,
-    desktop: desktop('customers', '.list-foot'),
-    phone: phone('customers', '.list-foot'),
-  },
+  ...cardSections,
   { name: 'TopFilters', pack: c7, desktop: kit('.stat'), phone: phoneKit('.stat-pills') },
   {
     name: 'Kpis, Kpi, PeriodBar',

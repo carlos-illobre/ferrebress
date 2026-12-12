@@ -1,6 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/preact';
 import { describe, expect, it, vi } from 'vitest';
-import { Disclosure } from './disclosure/Disclosure.tsx';
 import { administrationShapes } from './icon/administration-shapes.tsx';
 import { auditLogShapes } from './icon/audit-log-shapes.tsx';
 import { catalogShapes } from './icon/catalog-shapes.tsx';
@@ -17,25 +16,6 @@ import { SearchTop } from './search-top/SearchTop.tsx';
 import { Split } from './split/Split.tsx';
 
 describe('las piezas de la 1.5, primera parte', () => {
-  it('el desplegable muestra su resumen con el valor y arranca abierto solo si se pide', () => {
-    const { rerender } = render(
-      <Disclosure summary="Más datos" value="3 cambios" inCard>
-        Adentro
-      </Disclosure>,
-    );
-    const details = screen.getByText('Más datos').parentElement as HTMLDetailsElement;
-    expect(details.open).toBe(false);
-    expect(details.className).toBe('disclosure in-card');
-    expect(screen.getByText('3 cambios')).toBeTruthy();
-    rerender(
-      <Disclosure summary="Más datos" open>
-        Adentro
-      </Disclosure>,
-    );
-    expect(details.open).toBe(true);
-    expect(details.className).toBe('disclosure');
-  });
-
   it('el buscador avisa lo escrito, manda con Enter y escanea', () => {
     const onInput = vi.fn();
     const onSubmit = vi.fn();

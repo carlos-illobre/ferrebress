@@ -5,12 +5,12 @@
 import { listTexts, useKeyboardShortcuts } from '../../../modules/keyboard-shortcuts/model.ts';
 import { Button } from '../ui/button/Button.tsx';
 import { Empty } from '../ui/empty/Empty.tsx';
-import { GroupHead } from '../ui/group-head/GroupHead.tsx';
 import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { deviceSettingsShapes } from '../ui/icon/device-settings-shapes.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { peopleShapes } from '../ui/icon/people-shapes.tsx';
 import { Search } from '../ui/search/Search.tsx';
+import { SectionHead } from '../ui/section-head/SectionHead.tsx';
 import { Row } from './Row.tsx';
 import './keyboard-shortcuts.css';
 
@@ -45,10 +45,10 @@ export function KeyboardShortcuts() {
         )}
       </div>
       <div class="ks-list">
-        {list.empty && <Empty title={list.empty} icon="search-x" ok={listTexts.ok} />}
+        {list.empty && <Empty title={list.empty} icon="search-x" />}
         {list.groups.map((group) => (
           <section key={group.title} class="ks-group">
-            <GroupHead>{group.title}</GroupHead>
+            <SectionHead look="group">{group.title}</SectionHead>
             {group.rows.map((row) => (
               <Row key={row.command} row={row} actions={list} />
             ))}

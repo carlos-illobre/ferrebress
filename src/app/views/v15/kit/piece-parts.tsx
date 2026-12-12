@@ -6,7 +6,6 @@ import { Disclosure } from '../ui/disclosure/Disclosure.tsx';
 import { DotsMenu } from '../ui/dots/DotsMenu.tsx';
 import { Empty } from '../ui/empty/Empty.tsx';
 import { GoRow } from '../ui/go-row/GoRow.tsx';
-import { GroupHead } from '../ui/group-head/GroupHead.tsx';
 import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { Hero } from '../ui/hero/Hero.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
@@ -15,6 +14,7 @@ import { PalettePick } from '../ui/palette-pick/PalettePick.tsx';
 import { ProgressWait } from '../ui/progress-wait/ProgressWait.tsx';
 import { RowAction } from '../ui/row-action/RowAction.tsx';
 import { SearchTop } from '../ui/search-top/SearchTop.tsx';
+import { SectionHead } from '../ui/section-head/SectionHead.tsx';
 import { SettingRow } from '../ui/setting-row/SettingRow.tsx';
 import { Split } from '../ui/split/Split.tsx';
 import { Tabs } from '../ui/tabs/Tabs.tsx';
@@ -114,7 +114,7 @@ export function ChoicesPart() {
 export function RowsPart() {
   return (
     <Part name="Filas">
-      <GroupHead>Caja</GroupHead>
+      <SectionHead look="group">Caja</SectionHead>
       <SettingRow name="Días" help="Cuántos días se guarda" ok={ok} range="de 1 a 30">
         <input aria-label="Días" value="7" />
       </SettingRow>
@@ -132,8 +132,7 @@ export function RowsPart() {
       <Empty
         title="Todavía no hay ventas"
         icon="receipt"
-        why="Las ventas del día aparecen acá."
-        ok={ok}
+        help={<HelpQ label="Por qué está vacía" body="Las ventas del día aparecen acá." ok={ok} />}
         line="Cuando cobres la primera, la vas a ver."
       />
     </Part>

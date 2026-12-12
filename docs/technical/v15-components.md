@@ -654,6 +654,36 @@ el celular `roles`), `div.section-title` (del celular: 13 pantallas; en la compu
   `to-remember`, `today-sales`; `Pager` en `audit-log`, `audit-tape` (y `audit-log` del celular). Las demás
   pantallas dicen la cuenta con su propia clase (§ 5, I8).
 
+#### Lo que precisó el código de las tarjetas, las listas y los avisos
+
+- **`Card`:** `head` con texto es el `h2.t-section` de la cabecera; con otra cosa (un `span.tile` y dos
+  renglones), eso va en `div.card-head`, y `headEnd` es lo de la derecha. `bare` pone el contenido directo
+  adentro, sin `card-body`. `label` nombra la `section` o el `aside`.
+- **`SectionHead`, el vacío:** el título de un grupo y el del vacío son títulos para el lector de pantalla,
+  pero la maqueta los dibuja con un `div`: el `div` lleva `role="heading"` (un `h3` les sumaría el margen
+  del navegador). `look="card"` es el `h3` sin clase, que la cabecera de su pantalla acomoda
+  (`cash-list-head`). Lo de la derecha (`end`) va después de un `span.spacer`, y en `sec` el título va en un
+  `span.grow`.
+- **`Empty`:** la «?» llega armada (`help`), como en `Notice`, `ListFoot` y `SectionHead`: el componente no
+  conoce la capa de la ayuda. La vitrina de la computadora todavía dibuja la forma vieja (`span.badge` con
+  `icon-l`): la página de muestra la compara así, y la del celular ya es la unificada (I5).
+- **`Notice`:** con `title` es `div.grow > b + div`, la forma del celular; con acciones, `div.grow` con
+  `div.actions` al final; si no, `span.grow`. `role` es `status` o `alert` según lo pida la pantalla.
+- **`Facts`:** recibe los pares (rótulo y valor); `look="who"` envuelve cada par en un `div`, y
+  `privateData` le pone la marca de lo privado.
+- **`Table`:** el renglón que se abre lleva `data-mark` (la capa de la navegación lo recorre, lo marca con
+  `.marked` y Enter hace lo que el toque) y el elegido, `is-selected` con `aria-selected`. La marca del
+  teclado no es una propiedad: la pone la capa (`.marked`, la `.is-marked` de la maqueta). Los demás estados de la familia (`is-dim`,
+  `tone-*`, `is-new`) llegan en la clase del renglón.
+- **`PhoneItem`:** sin acción es `div.item`. La clase `item-tap` (I10) está en la copia de `phone.css`, al
+  lado de `.item`, con las reglas de `cn-tap`; la de Caja (`cr-tap`) alinea arriba, y lo dice su hoja cuando
+  se copie.
+- **`Pager`:** es `nav.pager` (la maqueta, `div.pager`) para que el lector de pantalla lo encuentre; los dos
+  botones llevan `data-page`, así RePág y AvPág los tocan. En el celular dibuja la forma de
+  `phone/audit-log`, sin teclas.
+- **Las hojas de familia:** `list-foot`, `sec-title` y las cuentas de `ListFoot` son de hojas de familia que
+  se copian con su familia (C9a y C9b); hasta entonces la página de muestra las dibuja sin ellas.
+
 ### 4.9 Los números de arriba y los resúmenes
 
 #### `TopFilters` (`Stats` y `Stat`)
@@ -850,8 +880,8 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/key/Key`, `Hint`, `ShortcutKey` | `span.key[data-scope]`, `span.hint` | igual (Configuración → Atajos dibuja su `.kcap`) | **Hecho** (C1) |
 | `ui/help/HelpQ` | `button.help-q` + `div.popover > div.help-pop > div.help-title + div.help-body` (c) o `Sheet` (p) | igual | **Hecho** (C2) |
 | `ui/help/Said` | la forma corta con su «?» | — | **Se queda** (no dibuja clases propias) |
-| `ui/disclosure/Disclosure` | `details.disclosure[.in-card]` | igual | **Se queda** (suma `className`) |
-| `ui/empty/Empty` | `section.empty > span.empty-badge + h2.empty-title + p.empty-line` | `div.empty > div.badge + div.t-section + p` | **Se ajusta** |
+| `ui/disclosure/Disclosure` | `details.disclosure[.in-card]` | igual | **Hecho** (C6): suma `className`; su hoja solo apaga el movimiento |
+| `ui/empty/Empty` | `section.empty > span.empty-badge + h2.empty-title + p.empty-line` | `div.empty > div.badge + div.t-section + p` | **Hecho** (C6) |
 | `ui/dialog/Dialog`, `Drawer` | `backdrop`, `dialog sm`, `div.dialog-head > div.head-icon + div.titles + button.close-x`; `aside.drawer` | igual | **Hecho** (C2) |
 | `ui/sheet/Sheet`, `Page`, `MenuSheet`, `PickFrom`, `Choose`, `AskQty` | `backdrop`, `grabber`, `div.sheet-head`, `div.sheet-foot`; `section.page` | igual | **Hecho** (C2) |
 | `ui/toast/Toast` | `div.toast > span` y `button.btn.sm` | igual | **Hecho** (C2) |
@@ -863,7 +893,7 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/search-top/SearchTop` | `search-top > label.search-box`, `scan-btn` | ninguna pantalla lo usa (I1) | **Se borra**; `Search` lo reemplaza |
 | `ui/go-row/GoRow` | `button.go-row > span.grow > span.go-title` | ninguna pantalla lo usa (I1) | **Se borra** |
 | `ui/hero/Hero` | `div.hero > span.hero-label, span.hero-n, span.hero-line` | ninguna pantalla lo usa (I1); la pieza real es `dp-hero-n` | **Se borra**; va a la familia del depósito |
-| `ui/group-head/GroupHead` | `div.group-head` | igual | **Se reemplaza** por `SectionHead` |
+| `ui/group-head/GroupHead` | `div.group-head` | igual | **Hecho** (C6): es `SectionHead` |
 | `ui/setting-row/SettingRow` | `div.setting > span.s-name, span.s-range, span.s-ctl` | `div.setting > div.s-name, div.s-what, div.s-ctl > span.s-range + control, div.s-msg` | **Se ajusta** |
 | `ui/split/Split` | `div.split > div.split-list + aside.split-card` | `div.split > div.list-col + aside.detail-pane` o `aside.card.detail` (I4) | **Se ajusta** |
 | `ui/amount/Amount`, `ui/hidden/Hidden` | `span.amount` con `amount-value` y `amount-mask` | la maqueta cambia el texto | **Se quedan**: es lo que la regla pide (R1.13) y la maqueta resuelve con JS |

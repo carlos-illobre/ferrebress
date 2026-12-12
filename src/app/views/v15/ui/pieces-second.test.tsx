@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/preact';
 import { describe, expect, it, vi } from 'vitest';
 import { GoRow } from './go-row/GoRow.tsx';
-import { GroupHead } from './group-head/GroupHead.tsx';
 import { Hero } from './hero/Hero.tsx';
 import { PalettePick } from './palette-pick/PalettePick.tsx';
 import { PaymentMethod } from './payment-method/PaymentMethod.tsx';
@@ -9,11 +8,10 @@ import { ProgressWait } from './progress-wait/ProgressWait.tsx';
 import { SettingRow } from './setting-row/SettingRow.tsx';
 
 describe('las piezas de la 1.5, segunda parte', () => {
-  it('la fila de un ajuste, la que lleva a otra pantalla, el número grande y el encabezado', () => {
+  it('la fila de un ajuste, la que lleva a otra pantalla y el número grande', () => {
     const onGo = vi.fn();
     render(
       <>
-        <GroupHead>Caja</GroupHead>
         <SettingRow name="Días" help="Cuántos días se guarda" ok="Entendido" range="de 1 a 30">
           <input aria-label="Días" />
         </SettingRow>
@@ -32,7 +30,6 @@ describe('las piezas de la 1.5, segunda parte', () => {
         <Hero label="Caja" ok="Entendido" value="$ 9" small />
       </>,
     );
-    expect(screen.getByRole('heading', { name: 'Caja' })).toBeTruthy();
     expect(screen.getByText('de 1 a 30')).toBeTruthy();
     expect(screen.getAllByRole('button', { name: /Días|Se debe/ })).toHaveLength(2);
     fireEvent.click(screen.getByRole('button', { name: /Lectores/ }));

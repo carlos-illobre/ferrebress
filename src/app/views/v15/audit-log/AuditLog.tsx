@@ -35,12 +35,11 @@ addShapes(catalogShapes);
 function Nothing() {
   const log = useAuditLogContext();
   if (!hasFilters(log.filters))
-    return <Empty title={texts.empty} icon="history" ok={texts.close} line={texts.emptyDetail} />;
+    return <Empty title={texts.empty} icon="history" line={texts.emptyDetail} />;
   return (
     <Empty
       title={texts.noMatch}
       icon="search"
-      ok={texts.close}
       action={
         <Button icon="x" doing={texts.clearFilters} onPress={log.clear}>
           {texts.clearFilters}

@@ -283,6 +283,8 @@ img { display: block; max-width: 100%; }
 .item .end { display: grid; justify-items: end; gap: 2px; text-align: right; flex: none; }
 .item .chev { color: var(--text-3); flex: none; margin-right: -4px; }
 .item .t-row { overflow-wrap: anywhere; }
+/* El renglón con una segunda acción: lo que abre (I10; en la maqueta, .cr-tap de Caja y .cn-tap de Conteo) */
+.item-tap { display: flex; align-items: center; gap: var(--s3); flex: 1; min-width: 0; text-align: left; }
 .facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0; font-size: 15px; }
 .facts dt { color: var(--text-2); font-weight: 600; }
 .facts dd { margin: 0; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
