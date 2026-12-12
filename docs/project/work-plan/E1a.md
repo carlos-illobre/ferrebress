@@ -89,7 +89,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.64 | La biblioteca C5: los campos y los filtros | 10 | E1a.60 | Hecho | alto |
 | E1a.65 | La biblioteca C6: tarjetas, listas y avisos | 11 | E1a.60, E1a.64 | Hecho | alto |
 | E1a.66 | La biblioteca C7: los números | 12 | E1a.65 | Hecho | alto |
-| E1a.67 | La biblioteca C8: cómo se arma una lista | 13 | E1a.64, E1a.65, E1a.66 | Libre | alto |
+| E1a.67 | La biblioteca C8: cómo se arma una lista | 13 | E1a.64, E1a.65, E1a.66 | En curso | alto |
 | E1a.68 | La biblioteca C9a: las familias del depósito y del negocio | 14 | E1a.65, E1a.66, E1a.67 | Libre | alto |
 | E1a.69 | La biblioteca C9b: las familias de ventas, cobrar, listas y mejoras | 14 | E1a.65, E1a.66, E1a.67 | Libre | alto |
 
