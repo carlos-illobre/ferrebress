@@ -1,7 +1,8 @@
 // Los avisos del marco de la 1.5 (maqueta, common/frame.js, «La versión nueva», «Algo salió mal»;
-// 00 · R5, R7.3, R9; frame.md § 7.7), con los modelos de hoy: la espera con su avance, «Hay una versión
-// nueva» con «Actualizar» y la cruz, el bloqueo de «Hay que actualizar», «Algo salió mal» con lo que se
-// manda en su «?», las tostadas y el aviso de «Sin conexión» en cada paso de lo que se abre encima.
+// 00 · R5, R9; frame.md § 7.7), con los modelos de hoy: «Hay una versión nueva» con «Actualizar» y la
+// cruz, el bloqueo de «Hay que actualizar» (`Blocker`), «Algo salió mal» con lo que se manda en su «?», las
+// tostadas y el aviso de «Sin conexión» en cada paso de lo que se abre encima. La espera de más de un
+// segundo la dice cada botón, al lado (00 · R7.3).
 import {
   layoutTexts,
   texts,
@@ -9,7 +10,6 @@ import {
   useOffline,
   useUpdateRequired,
   useVersionNotice,
-  useWaitNotice,
 } from '../../../../modules/frame/model.ts';
 import { useNotice } from '../../../../platform/view/notify.ts';
 import { formatTime } from '../../../../platform/view/time.ts';
@@ -17,19 +17,9 @@ import { Button } from '../../ui/button/Button.tsx';
 import { Dialog } from '../../ui/dialog/Dialog.tsx';
 import { HelpQ } from '../../ui/help/HelpQ.tsx';
 import { Icon } from '../../ui/icon/Icon.tsx';
-import { ProgressWait } from '../../ui/progress-wait/ProgressWait.tsx';
 import { Toast } from '../../ui/toast/Toast.tsx';
+import { Blocker } from '../Blocker/Blocker.tsx';
 import './notices.css';
-
-function WaitNotice() {
-  const shown = useWaitNotice();
-  if (!shown) return null;
-  return (
-    <div class="wait-float">
-      <ProgressWait doing={shown.doing} done={shown.done ? texts.wait.done : undefined} />
-    </div>
-  );
-}
 
 function VersionNotice() {
   const notice = useVersionNotice();
@@ -54,17 +44,17 @@ function UpdateBlock() {
   if (!required) return null;
   const t = texts.update;
   return (
-    <Dialog title={t.requiredTitle} size="sm">
-      <div class="update-block">
-        <span class="head-icon">
-          <Icon name="refresh-cw" size="l" />
-        </span>
+    <Blocker
+      title={t.requiredTitle}
+      icon="refresh-cw"
+      help={
         <HelpQ label={t.requiredTitle} body={t.requiredDetail.long} ok={layoutTexts.understood} />
-        <Button doing={t.updating} size="lg" look="primary" onPress={update}>
-          {t.now}
-        </Button>
-      </div>
-    </Dialog>
+      }
+    >
+      <Button doing={t.updating} size="lg" look="primary" onPress={update}>
+        {t.now}
+      </Button>
+    </Blocker>
   );
 }
 
@@ -98,7 +88,6 @@ function CrashDialog() {
 export function Notices() {
   return (
     <>
-      <WaitNotice />
       <VersionNotice />
       <UpdateBlock />
       <CrashDialog />

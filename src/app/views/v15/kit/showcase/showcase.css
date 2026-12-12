@@ -109,3 +109,18 @@ body {
 .kit-showcase-stage .ph-device {
   height: 680px;
 }
+
+/* El marco de la computadora en su recuadro (C3): ocupa el alto del recuadro y no el de la ventana, y lo que
+   la maqueta fija a la ventana (la cinta, el bloqueo, el globo) queda adentro. */
+.kit-showcase-app {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.kit-showcase-app .app,
+.kit-showcase-app .main {
+  height: 100%;
+  min-width: 0;
+}

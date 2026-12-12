@@ -193,6 +193,24 @@ describe('el registro del menú y qué ve cada persona (00 · R1)', () => {
     expect(tabAt(menu, '/manual')).toBeUndefined();
   });
 
+  it('una dirección que está dentro de dos pestañas es de la más larga: /users/roles es de Roles', () => {
+    for (const tabs of [
+      [
+        tab('users', 'Usuarios', { path: '/users' }),
+        tab('roles', 'Roles', { path: '/users/roles' }),
+      ],
+      [
+        tab('roles', 'Roles', { path: '/users/roles' }),
+        tab('users', 'Usuarios', { path: '/users' }),
+      ],
+    ]) {
+      const menu: Menu = { parts: [part('people', 'Personas', tabs)], more: [] };
+      expect(tabAt(menu, '/users/roles/new')?.id).toBe('roles');
+      expect(tabAt(menu, '/users/roles')?.id).toBe('roles');
+      expect(tabAt(menu, '/users')?.id).toBe('users');
+    }
+  });
+
   it('Más ordena las opciones de los genéricos aunque se registren en otro orden', () => {
     provideMenu([], [...genericMore].reverse());
     expect(ids(registeredMenu().more)).toEqual([

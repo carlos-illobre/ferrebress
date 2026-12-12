@@ -1,6 +1,7 @@
 // Que las pruebas busquen como la persona (ADR-019): por rol, nombre y texto, nunca por clase ni por
 // selectores de CSS. Solo los conductores de cada pantalla (los kits, en la carpeta de su vista)
-// saben cómo está armado el HTML; las pruebas de las piezas de ui/ de cada vista sí miran sus clases. `pending`
+// saben cómo está armado el HTML; las pruebas de las piezas de ui/ y del marco (frame/) de cada vista, la
+// biblioteca que copia la maqueta (ADR-034), sí miran sus clases. `pending`
 // dice qué pruebas todavía buscan por el HTML: esas no fallan, y si una ya quedó limpia hay que
 // sacarla de la lista, así solo se achica.
 import { existsSync } from 'node:fs';
@@ -14,7 +15,7 @@ export function findHtmlInTests(root: string, pending: readonly string[]): strin
   const folder = 'src/app';
   if (!existsSync(join(root, folder))) return [];
   const tests = listFiles(root, folder, ['.ts', '.tsx']).filter(
-    (path) => /\.test\.tsx?$/.test(path) && !/\/views\/[^/]+\/ui\//.test(path),
+    (path) => /\.test\.tsx?$/.test(path) && !/\/views\/[^/]+\/(ui|frame)\//.test(path),
   );
   const dirty = tests.filter((path) => byHtml.test(readText(root, path)));
   return [

@@ -1,8 +1,10 @@
 // El ojo que tapa los importes (00 · R1.13 a R1.15; frame.md § 7.4): uno solo, arriba, en la
-// computadora y en el celular. Sigue a quien entró (le engancha la sesión de `sign-in`, que `frame` no
+// computadora y en el celular; en la computadora, el botón liso de solo el ícono de la maqueta
+// (`eyeButton`). Sigue a quien entró (le engancha la sesión de `sign-in`, que `frame` no
 // conoce) y su nombre dice qué hace. Sin sesión no hay ojo; con sesión está siempre (00 · R1.15).
 import { useEye } from '../../../../modules/frame/model.ts';
 import { person } from '../../../../modules/sign-in/model.ts';
+import { useNarrow } from '../../../../platform/view/space/narrow.ts';
 import './eye.css';
 
 // Los dibujos de la maqueta: el ojo abierto y el tachado.
@@ -23,11 +25,12 @@ const closed = (
 
 export function Eye() {
   const eye = useEye(person);
+  const phone = useNarrow();
   if (!eye) return null;
   return (
     <button
       type="button"
-      class="eye-btn"
+      class={phone ? 'eye-btn' : 'eye-btn btn btn-plain btn-icon'}
       aria-pressed={eye.hidden}
       aria-label={eye.label}
       title={eye.label}

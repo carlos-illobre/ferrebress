@@ -52,6 +52,7 @@ export function ThemeToggle({ letter, size }: { letter?: string; size?: 'sm' }) 
       aria-pressed={theme.dark}
       aria-label={theme.label}
       title={theme.label}
+      data-tip={theme.label}
       {...(letter && { 'data-mark': '', 'data-key': letter })}
       onClick={theme.toggle}
     >

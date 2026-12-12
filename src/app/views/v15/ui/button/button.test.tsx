@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/preact';
+import { act, fireEvent, render, screen } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { shortcutHints } from '../../../../platform/view/shortcut-hints.ts';
 import { later } from '../../../../testing/later.ts';
@@ -109,6 +109,32 @@ describe('el botón y las teclas de la 1.5 (C1, v15-components.md § 4.1)', () =
     expect(onPress).toHaveBeenCalledOnce();
     expect(classOf(button('Mandar'))).toBe('btn');
     expect(button('Mandar').querySelector('.spinner')).toBeNull();
+  });
+  it('Button, 00 · R7.3, E42: pasado un segundo dice al lado qué hace y, al terminar, «Listo» un instante', async () => {
+    vi.useFakeTimers();
+    let finish = () => {};
+    const { container } = render(
+      <Button doing="Mandando" onPress={() => new Promise<void>((resolve) => (finish = resolve))}>
+        Mandar
+      </Button>,
+    );
+    fireEvent.click(button('Mandar'));
+    await later(999);
+    expect(screen.queryByRole('status')).toBeNull();
+    await later(1);
+    const note = button('Mandar').nextElementSibling;
+    expect([classOf(note), note?.getAttribute('role'), note?.textContent]).toEqual([
+      'progress-note fade-in',
+      'status',
+      'Mandando',
+    ]);
+    expect(classOf(note?.firstElementChild)).toBe('spinner');
+    await act(async () => finish());
+    await later(0);
+    expect(screen.getByRole('status').textContent).toBe('Listo');
+    expect(classOf(screen.getByRole('status').firstElementChild)).toBe('icon-s');
+    await later(700);
+    expect(container.querySelector('.progress-note')).toBeNull();
   });
   it('Button: la letra del atajo, solo si la capa de los atajos la puso, y la tecla que se ve siempre', () => {
     const shortcut = { screen: 'stock', command: 'adjust' };

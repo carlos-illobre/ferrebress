@@ -15,7 +15,6 @@
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   height: 36px;
   padding: 0 16px;
   border: 0;
@@ -64,10 +63,14 @@ html[data-theme="dark"] .tab-ink {
 html[data-motion="off"] .tab-ink {
   transition: none;
 }
+/* En la computadora, el espacio del número lo da la maqueta (v15.css «.tab», 7 px). */
 @media (max-width: 899px) {
   .tabs {
     display: flex;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+  .tab {
+    gap: 6px;
   }
 }

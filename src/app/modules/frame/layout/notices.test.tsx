@@ -6,10 +6,12 @@ import { route } from '../../../platform/router.ts';
 import { newVersion, online, updateRequired } from '../../../platform/server/api.ts';
 import { createStore } from '../../../platform/store.ts';
 import { waitBar } from '../../../platform/waiting.ts';
+import { later } from '../../../testing/later.ts';
 import { option, part, tab } from '../../../testing/menu-registry/menus.ts';
 import { administrator } from '../../../testing/person.ts';
 import { OfflineStep } from '../../../views/v15/frame/index.ts';
 import { frameKit as kit, openFrame } from '../../../views/v15/frame/kit.tsx';
+import { Button } from '../../../views/v15/ui/button/Button.tsx';
 import { crash, reportCrash } from '../notices/crash/crash.ts';
 import { dismissed } from '../notices/update/update.ts';
 import { providePending } from './connection.ts';
@@ -40,7 +42,7 @@ const _guarded = [
   ]),
 ];
 const pending = createStore(0);
-const _card = () => screen.queryByRole('region', { name: /^La conexión/ });
+const _card = () => screen.queryByRole('group', { name: /^La conexión/ });
 const _light = () => screen.getByRole('button', { name: /^La conexión/ });
 const reload = () => vi.spyOn(location, 'reload').mockImplementation(() => {});
 
@@ -89,24 +91,42 @@ describe('el marco de la 1.5: los avisos y el ambiente de pruebas', () => {
     const reloaded = reload();
     openFrame({ who: admin, parts: counter });
     act(() => updateRequired.set(true));
-    const block = screen.getByRole('dialog', { name: 'Hay que actualizar para seguir' });
+    const block = screen.getByRole('alertdialog', { name: 'Hay que actualizar para seguir' });
     expect((document.getElementById('app') as HTMLElement).inert).toBe(true);
     fireEvent.click(within(block).getByRole('button', { name: /^Actualizar/ }));
     await waitFor(() => expect(reloaded).toHaveBeenCalledOnce());
   });
 
-  it('00 · E42, E56: lo que tarda dice qué hace y, al terminar, «Listo»; la espera de entrar no se ve', () => {
+  it('00 · E42, E56: lo que tarda dice al lado qué hace y, al terminar, «Listo»; la espera de entrar no se ve', async () => {
     act(() => waitBar.set('Entrando'));
     const { unmount } = openFrame({ who: admin, parts: counter });
     expect(screen.queryByText('Entrando')).toBeNull();
     act(() => waitBar.set(undefined));
     expect(screen.queryByText('Listo')).toBeNull();
     unmount();
-    openFrame({ who: admin, parts: counter });
-    act(() => waitBar.set('Guardando los cambios'));
-    expect(screen.getByText('Guardando los cambios')).toBeTruthy();
-    act(() => waitBar.set(undefined));
-    expect(screen.getByText('Listo')).toBeTruthy();
+    vi.useFakeTimers();
+    let finish = () => {};
+    function Saving() {
+      return (
+        <Button
+          doing="Guardando los cambios"
+          onPress={() => new Promise<void>((done) => (finish = done))}
+        >
+          Guardar
+        </Button>
+      );
+    }
+    openFrame({
+      who: admin,
+      parts: [part('sell', 'Vender', [{ ...tab('sell', 'Vender'), lazy: async () => Saving }])],
+    });
+    await later(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Guardar' }));
+    await later(1000);
+    expect(within(kit.workArea()).getByRole('status').textContent).toBe('Guardando los cambios');
+    await act(async () => finish());
+    await later(0);
+    expect(within(kit.workArea()).getByRole('status').textContent).toBe('Listo');
   });
 
   it('00 · E49, E50: «Algo salió mal» dice qué hacer y deja avisar; «Avisar y seguir» lo guarda y vuelve', async () => {

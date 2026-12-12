@@ -1,40 +1,44 @@
 /* El ojo (maqueta: v15.css, la cabecera; phone.css «El ojo»): en la computadora, un botón liso de 40 px; en
    el celular, redondo de 44 como el sol y la luna. Cerrado, con el fondo suave. */
-.eye-btn {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--text-2);
-  cursor: pointer;
-  transition: transform var(--time-micro) var(--ease);
-}
-.eye-btn:hover {
-  background: var(--sunken);
-  color: var(--ink);
-}
-.eye-btn[aria-pressed="true"] {
-  background: var(--pine-soft);
-  color: var(--pine-text);
-}
+/* Solo el celular, donde el marco del celular todavía usa esta pieza; en la computadora lo dibuja la maqueta
+   (v15.css). La borra E1a.54. */
 @media (max-width: 899px) {
   .eye-btn {
-    width: 44px;
-    height: 44px;
-    border-color: var(--border);
-    border-radius: 50%;
-    background: var(--surface);
-    color: var(--pine);
-    box-shadow: var(--shadow-press);
+    width: 40px;
+    height: 40px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: transform var(--time-micro) var(--ease);
   }
-  .eye-btn:active {
-    transform: scale(0.92);
+  .eye-btn:hover {
+    background: var(--sunken);
+    color: var(--ink);
   }
   .eye-btn[aria-pressed="true"] {
     background: var(--pine-soft);
+    color: var(--pine-text);
+  }
+  @media (max-width: 899px) {
+    .eye-btn {
+      width: 44px;
+      height: 44px;
+      border-color: var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--pine);
+      box-shadow: var(--shadow-press);
+    }
+    .eye-btn:active {
+      transform: scale(0.92);
+    }
+    .eye-btn[aria-pressed="true"] {
+      background: var(--pine-soft);
+    }
   }
 }

@@ -184,7 +184,7 @@ tira del celular: se abren desde su pantalla, que es de su dueño (G6). La regla
 - **Dónde vive:** en `src/app/modules/frame/registry/`, una carpeta propia y genérica: la forma
   (`types.ts`, que `registry.ts` reexporta), `provideMenu` y `registeredMenu` (`registry.ts`), el orden de
   Más (`more-order.ts`), el control (`check.ts`), qué ve cada persona (`visible.ts`: `menuFor`, `isSoon`,
-  `firstTab` y `tabAt`), `phoneParts` (`phone.ts`) y `fitTabs` (`fit-tabs.ts`). El `menu.ts` de hoy queda
+  `firstTab` y `tabAt`, que da la pestaña más larga que contiene la dirección: `/users/roles` es de Roles), `phoneParts` (`phone.ts`) y `fitTabs` (`fit-tabs.ts`). El `menu.ts` de hoy queda
   para la vista `basic` hasta que se borre con ella (ADR-026).
 - **`need` es obligatorio** en cada pestaña: un permiso, una condición o `'session'`.
 - **El control** es `checkMenu(menu, catalog?)`: `provideMenu` lo corre sin el catálogo (los `id` de las
@@ -210,14 +210,14 @@ componentes; ADR-026). Cada pieza dibuja lo que le da el modelo del marco (`useF
 |---|---|---|
 | `Side/` | La computadora: el menú de 232 px, con la marca, el sol y la luna, las partes con su número y, abajo, la persona y la luz | `parts`, `open`, `minimized` y `minimize()`; minimizado, de 72 px como la maqueta, cada ícono dice su nombre al pasar el mouse o con Tab (R1.6, E03b). Minimizar no se anima: la maqueta anima el ancho de la grilla, y solo se anima transformar y la transparencia (constitución, XII) |
 | `BottomBar/` | El celular: las cinco partes, con Más al final | `phoneParts` |
-| `Header/` | Arriba de cada pantalla: el título, la tira, los botones de la pantalla, el ojo y el «…»; en el celular, el sol y la luna y, debajo, el indicador del vínculo y la luz | Lo de la pantalla abierta (`Screen`) y `eye` |
+| `Header/` | Arriba de cada pantalla: el título, la tira, los botones de la pantalla, el ojo y el «…»; en el celular, el sol y la luna y, debajo, el indicador del vínculo y la luz | Lo de la pantalla abierta (`Screen`) y `eye`; los botones de la pantalla llegan por `ScreenActions` (`Header/ScreenActions.tsx`): la pantalla los dibuja ahí, el marco los lleva a su lugar después del ojo con un portal (`HeaderSpot`) y se van con ella |
 | `TabStrip/` | La tira de pestañas segmentadas con la píldora | `tabs` (con su número y su nombre con la marca, `label`); mide cuántas entran con `useFit(changes)` (`platform/view/space/fit.ts`: el lugar `room` del elemento y el ancho `widths` de cada hijo, al día con el ancho y con `changes`) y le pide al modelo `strip(tabs, medida)` (`layout/strip.ts`, con `fitTabs`), que devuelve las que se ven, las de «Más», la pestaña «Más» con la suma de sus números y, si la abierta es de las suyas, su nombre («Más · Cierres»), cuál va marcada, y nada con una sola pestaña (00 · R1.11, E57, E58, E61); la pestaña fija nunca va a «Más» |
 | `More/` | Más: menú flotante en la computadora; hoja en el celular, con el menú de la persona («Avisar» y «Salir», R1.10) | `more` con sus números; la persona y sus roles |
 | `PersonMenu/` | La computadora: el menú de la persona, al tocar su nombre | La persona, sus roles, «Avisar» (sin permiso, E01d) y «Salir» |
 | `ConnectionCard/`, `PhoneStatus/` | § 7.5 | `connection` y el vínculo |
 | `NoPermission/`, `NoLongerAllowed/` | En el lugar de la pantalla | § 7.7 |
 | `Notices/` | La versión nueva, «Hay que actualizar», «Algo salió mal» | Los modelos de hoy (`notices-model.ts`) |
-| `TestRibbon/` | La cinta y el cartel del ambiente de pruebas | `environment` (R10) |
+| `TestFrame/` | La cinta y el cartel del ambiente de pruebas | `environment` (R10) |
 | `ThemeToggle/`, `Eye/` | El sol y la luna; el ojo | § 7.10; § 7.4 |
 
 - **Las vistas de una parte** (00 · R1.2, E63) son pestañas en la 1.5. Si otro diseño las pone
@@ -366,7 +366,7 @@ llevan adentro, para que todas las pantallas las cumplan igual:
   cuenta, que se detiene mientras el mouse o el dedo están sobre el aviso (02 · E77). `Notices/`
   dibuja la espera, la versión nueva (con la cruz «Ahora no»), el bloqueo, «Algo salió mal» (lo que se
   manda, en su «?») y las tostadas, y exporta `OfflineStep`, el aviso de «Sin conexión» que pone cada
-  paso de lo que se abre encima (14 · E148). El marco pone `TestRibbon/` con `testing`.
+  paso de lo que se abre encima (14 · E148). El marco pone `TestFrame/` con `testing`.
 
 ### 7.8. Los formatos (00 · R8)
 
@@ -568,7 +568,7 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
 6. **Los lugares con nombre** (`slots.ts`, `Slot.tsx`, `names.ts`, el control). Depende de 2.
 7. **La vista del marco 1.5** (`views/v15/frame/`: `Side`, `BottomBar`, `Header`, `TabStrip`, `More`,
    `PersonMenu`, `ConnectionCard`, `PhoneStatus`, `NoPermission`, `NoLongerAllowed`, `Notices`,
-   `TestRibbon`, `ThemeToggle`, `Eye`, el logo), con sus pruebas de captura en claro y oscuro, en el
+   `TestFrame`, `ThemeToggle`, `Eye`, el logo), con sus pruebas de captura en claro y oscuro, en el
    celular y la computadora, y tocando en el navegador de verdad lo que se muestra encima (Más, la
    tarjeta, el «…»). Pruebas: 00 · E01d, E03b, E12g, E18, E19, E20, E62, E64, E65, E67, E68,
    E71, E78, E79, E80, E89; 00 · E127. Depende de 2, 3, 4, 15 y 16.

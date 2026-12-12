@@ -235,9 +235,10 @@ a § 5.
   `look`, el `btn` de siempre. Sin texto es `btn-icon` y `label` es su nombre. La letra con Alt llega como
   `shortcut` (la pantalla y el comando) y la pone la capa de los atajos (`ShortcutKey`), no como una letra
   fija. El ícono es `icon-s` en la computadora, `icon` si es solo el ícono o en el celular, `icon-s` en uno
-  `sm`; `iconSize` lo cambia donde la maqueta pide otro. Con espera dibuja la ruedita adentro a los 300 ms; lo
-  que se está haciendo, pasado el segundo, lo sigue mostrando el marco (la espera de `frame/Notices`), no un
-  `span.progress-note` al lado del botón como `FB.busy`. El `<a class="btn">` lo suma la pantalla que lo dibuja
+  `sm`; `iconSize` lo cambia donde la maqueta pide otro. Con espera dibuja la ruedita adentro a los 300 ms; pasado
+  el segundo, `ProgressNote` dice al lado lo que hace, como `FB.busy`, y al terminar bien dice «Listo» con
+  `circle-check` por 700 ms (`settings.waiting.doneMs`; `useWaiting().done`, el texto es `doneLabel` de
+  `LayerRoot`). La espera de la entrada no dice «Listo» (00 · R7.3). El `<a class="btn">` lo suma la pantalla que lo dibuja
   (`faulty`).
 - **`Key` y `Hint`:** llevan `aria-hidden`: no son parte del nombre de lo que marcan, que es su texto (ADR-019,
   contrato 5). `Key` tiene tres alcances: `screen`, `menu` y `groups` (la lista de grupos de Administración,
@@ -457,6 +458,35 @@ celular), detrás de `div.backdrop.is-in`; las tostadas, en `div.toast-stack`. E
 - **Dónde:** las 61 pantallas con marco de la computadora (todas menos `ai-authorize`, `manual`, `sign-in`,
   `sign-in-landing`); `NoPermission` se vio en `accountant`, `business-purchases`, `business-sales`,
   `close-register`, `expenses`, `inventory`, `overview`, `register-closings`, `roles`, `sale` y `users`.
+
+#### Lo que precisó el código del marco
+
+- **Las piezas y el marco:** las piezas de `frame/` (`AppFrame`, `Sidebar`, `NavPart`, `PersonButton`,
+  `StatusCard`, `StatusLine`, `CanPhone`, `ConnLight`, `Tabs`, `ScreenArea`, `OfflineBanner`, `TestFrame`,
+  `Blocker`, `Soon`, `Scanner`) solo dibujan: lo que muestran y lo que avisan llega por sus props. Las que
+  conocen el modelo (`Frame`, `Side`, `ConnectionCard`, `Header`, `TabStrip`, `Notices`, `NoPermission`) las
+  usan; de `Header` y `NoPermission`, el dibujo está aparte (`HeaderBar`, `NoPermissionCard`), porque el
+  modelo del marco lee los ajustes al cargarse y la página de muestra no los tiene. Como piezas de la biblioteca, sus pruebas pueden buscar por clase (ADR-034; `test-selectors` exime
+  `views/*/frame/` como a `ui/`).
+- **Lo que cambia de la maqueta, por accesibilidad:** `ScreenArea` es `main` (la maqueta usa `section`): es el
+  lugar de la pantalla y lo buscan las pruebas. `Tabs` es `div.tabs[role=tablist]`: un `nav` no puede ser una
+  lista de pestañas. `StatusCard` es un `section` con su nombre. `Blocker` es una capa (`alertdialog`, lo de
+  atrás inerte). Con el menú minimizado, cada botón lleva su nombre en `aria-label` y el globo (`div.tip`) lo
+  pone el menú, medido al lado del botón.
+- **Los botones de la pantalla en la cabecera (T184):** la pantalla los pone dentro de `ScreenActions`, que
+  los lleva a la cabecera (`HeaderSpot`), después del ojo y antes del «…»; se van con la pantalla. Sin marco
+  quedan donde la pantalla los pone.
+- **La pestaña de una dirección:** si una dirección está dentro de dos pestañas, es de la más larga
+  (`/users/roles` es de Roles, no de Usuarios).
+- **El menú minimizado:** al lado del ícono va solo el número, arriba como en la maqueta; «Pronto» y «Sin
+  conexión» no entran en 44 px y el globo ya dice el nombre (`Side/Marks`).
+- **El lector de códigos:** la raya de «leyendo» queda quieta (la maqueta la anima con su propio
+  `@keyframes`, que no está en la hoja copiada).
+- **La tarjeta de la conexión:** la línea de la conexión no abre nada todavía: no hay modelo para lo que falta
+  enviar.
+- **Las hojas viejas:** las de `frame/` que el celular todavía usa (el ojo, el sol y la luna, «Sin
+  permiso», «Próximamente») quedan solo debajo de 900 px; `frame/Frame/frame.css` deja que la
+  pantalla haga scroll hasta que cada pantalla se rehaga. Las borra E1a.54.
 
 ### 4.5 El marco del celular (`PhoneFrame`)
 
@@ -952,7 +982,7 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/dots/DotsMenu` | `button.btn.btn-plain.btn-icon.dots` + `div.popover > div.dots-menu.menu-list` | igual | **Hecho** (C2) |
 | `ui/dots/MenuItems` | `div.dots-group`, `div.t-label` | igual | **Hecho** (C2) |
 | `ui/dots/FlipCard`, `ui/dots/DotsShown` | la ficha que se da vuelta; lo del «…» a la vista | la maqueta no da vuelta la ficha: abre el «…» de la ficha (`dots-corner`) | **Se pregunta** antes de seguir: la maqueta no lo dibuja |
-| `ui/tabs/Tabs` | `div.tabs > button.tab > span.tab-count` | `nav.tabs > a.tab > span.count` (c), `nav.ph-tabs > div.strip > a.ph-tab` (p) | **Se ajusta** (lo usa el marco: pasa a `frame/`) |
+| `ui/tabs/Tabs` | `div.tabs > button.tab > span.tab-count` | `nav.tabs > a.tab > span.count` (c), `nav.ph-tabs > div.strip > a.ph-tab` (p) | **Hecho** en la computadora (C3): el marco usa `frame/Tabs`, y la píldora (`ui/tabs/ink.ts`) es de los dos; `ui/tabs` queda solo para la página del kit |
 | `ui/stat-pill/StatPills` | `fieldset.stat-pills` | ninguna pantalla lo usa (I1) | **Se borra** |
 | `ui/search-top/SearchTop` | `search-top > label.search-box`, `scan-btn` | ninguna pantalla lo usa (I1) | **Se borra**; `Search` lo reemplaza |
 | `ui/go-row/GoRow` | `button.go-row > span.grow > span.go-title` | ninguna pantalla lo usa (I1) | **Se borra** |
@@ -965,18 +995,18 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/progress-wait/ProgressWait` | sin medida, `ProgressNote`; con medida, `div.progress-wait > progress` | `span.progress-note > span.spinner` (la maqueta no dibuja la barra de avance) | **Hecho** (C1); la barra con avance y «Listo» van en su hoja (R7.3) |
 | `ui/palette-pick/PalettePick` | `palette-pick`, `pal-*` | igual | **Se queda** |
 | `ui/row-action/RowAction` | un `Button` | — | **Se queda** |
-| `frame/Frame` | `main`, `ph-app`, `ph-scroll`, `offline-banner` | `div.app > nav.sidebar + div.main`; `div.ph-device > div.ph-app …` | **Se ajusta** |
-| `frame/Side`, `frame/Side/Marks` | `sidebar`, `brand`, `collapse`, `sidebar-foot`, `foot-row`, `person` | igual, más `nav-part > span.label + span.count + span.key` y `conn-light` | **Se ajusta** |
-| `frame/Header` | `header.header > div.titles + div.actions`; `ph-head`, `ph-title-row`, `ph-actions`, `ph-status` | igual | **Se queda**, con las piezas nuevas adentro |
-| `frame/TabStrip` | `tabs`, `tab-count`, `tab-measure`, `tab-more-pop` | `nav.tabs > a.tab > span.count`, `span.tab-ink`; en el celular `ph-tab-more` | **Se ajusta** |
+| `frame/Frame` | `main`, `ph-app`, `ph-scroll`, `offline-banner` | `div.app > nav.sidebar + div.main`; `div.ph-device > div.ph-app …` | **Hecho** (C3 en la computadora, con `AppFrame` y `ScreenArea`; C4 en el celular, con `PhoneFrame`) |
+| `frame/Side`, `frame/Side/Marks` | `sidebar`, `brand`, `collapse`, `sidebar-foot`, `foot-row`, `person` | igual, más `nav-part > span.label + span.count + span.key` y `conn-light` | **Hecho** (C3): dibuja `Sidebar`, `NavPart` y `PersonButton` |
+| `frame/Header` | `header.header > div.titles + div.actions`; `ph-head`, `ph-title-row`, `ph-actions`, `ph-status` | igual | **Hecho** en la computadora (C3): `h1.t-title`, `crumb` y los botones de la pantalla (`ScreenActions`) |
+| `frame/TabStrip` | `tabs`, `tab-count`, `tab-measure`, `tab-more-pop` | `nav.tabs > a.tab > span.count`, `span.tab-ink`; en el celular `ph-tab-more` | **Hecho** en la computadora (C3); el celular es `phone/PhoneTabs` (C4) |
 | `frame/BottomBar` | `nav.ph-nav > … span.pip` | igual | **Se queda**, con `PhNav` adentro |
-| `frame/ConnectionCard`, `frame/PhoneStatus` | `status-card`, `status-line`, `conn-spinner`; `st-pill` | igual, más `svg.can-phone` y `small.meter-kb` | **Se ajustan** |
-| `frame/Eye`, `frame/ThemeToggle` | `eye-btn`; `theme-btn` | `button.eye-btn.btn.btn-plain.btn-icon`; `theme-btn > span.theme-ico.sun|moon` | **Se ajustan** |
-| `frame/NoPermission` | `card no-permission > door, np-body, np-acts, np-who` | igual (c); la forma plana en el celular | **Se ajusta** (suma el dibujo del celular) |
+| `frame/ConnectionCard`, `frame/PhoneStatus` | `status-card`, `status-line`, `conn-spinner`; `st-pill` | igual, más `svg.can-phone` y `small.meter-kb` | **Hecho** `ConnectionCard` (C3, sobre `StatusCard` y `ConnLight`, sin `conn-spinner`); `PhoneStatus`, C4 |
+| `frame/Eye`, `frame/ThemeToggle` | `eye-btn`; `theme-btn` | `button.eye-btn.btn.btn-plain.btn-icon`; `theme-btn > span.theme-ico.sun|moon` | **Hecho** en la computadora (C3) |
+| `frame/NoPermission` | `card no-permission > door, np-body, np-acts, np-who` | igual (c); la forma plana en el celular | **Hecho** (C3 en la computadora, `NoPermissionCard`; C4 en el celular, `PhoneNoPermission`) |
 | `frame/NoLongerAllowed` | `lost-*` | la maqueta no lo dibuja | **Se queda**, con hoja propia (02 · R7.8) |
-| `frame/Notices` | `version-notice`, `update-block`, `crash-detail`, `wait-float` | `Toast` (versión nueva), `div.blocker > div.card.raised` (actualizar), `Dialog` «Algo salió mal» | **Se ajusta** sobre las piezas comunes |
+| `frame/Notices` | `version-notice`, `update-block`, `crash-detail`, `wait-float` | `Toast` (versión nueva), `div.blocker > div.card.raised` (actualizar), `Dialog` «Algo salió mal» | **Hecho** el bloqueo (C3, `Blocker`); la espera del marco se borró: la dice el botón (`ProgressNote`) |
 | `frame/More`, `frame/PersonMenu` | `more-pop`, `side-pop`, `person-pop`, `menu-list` | `Popover` + `MenuList` (c), `MenuSheet` (p) | **Se ajustan** sobre las piezas comunes |
-| `frame/Soon`, `frame/TestRibbon`, `frame/brand/Logo` | `soon-page`, `test-frame` con `test-sign`/`test-tape`, el logo | `soon-page`, `div.test-frame > span`, `img.logo…` | **Se ajustan** |
+| `frame/Soon`, `frame/TestRibbon`, `frame/brand/Logo` | `soon-page`, `test-frame` con `test-sign`/`test-tape`, el logo | `soon-page`, `div.test-frame > span`, `img.logo…` | **Hecho** (C3): `Soon` y `TestFrame`; `TestRibbon` se borró |
 
 Las hojas propias de `ui/` y `frame/` (unas 3.700 líneas, contando `styles/`) se borran a medida que cada
 componente dibuja la clase de la maqueta; quedan solo las que dibujan lo que la maqueta no tiene (`amount.css`,

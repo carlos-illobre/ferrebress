@@ -16,12 +16,13 @@ function project(files: Record<string, string>): string {
 }
 
 describe('findHtmlInTests', () => {
-  it('avisa una prueba que busca por el HTML, salvo las de ui/ y los kits', () => {
+  it('avisa una prueba que busca por el HTML, salvo las de ui/, las del marco y los kits', () => {
     const root = project({
       'src/app/modules/a/a.test.tsx': "document.querySelector('.x');",
       'src/app/modules/a/b.test.tsx': "screen.getByRole('button');",
       'src/app/views/basic/ui/x/x.test.tsx': "el.classList.contains('on');",
       'src/app/views/v15/ui/base.test.tsx': "container.querySelector('.thumb');",
+      'src/app/views/v15/frame/library.test.tsx': "container.querySelector('.tip');",
       'src/app/views/basic/a/kit.tsx': "document.querySelector('.x');",
     });
     expect(findHtmlInTests(root, [])).toEqual([

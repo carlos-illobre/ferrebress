@@ -1,9 +1,10 @@
 // El botón de la 1.5 (maqueta, v15.css y phone.css «Botones»; v15-components.md § 4.1): `button.btn` con
 // el ícono, el texto suelto y, al final, la letra con Alt o la tecla que se ve siempre. `primary` es la
 // acción principal de la pantalla, la única que se destaca así (00 · R1.12), y lo que toca Enter en un
-// diálogo. Maneja su espera (R7.1, R7.2): pasados 300 ms muestra la ruedita y no se puede volver a tocar
-// hasta que termina; lo que dice a partir del segundo lo muestra el marco. En el celular no lleva teclas
-// (00 · R2) y el ícono es más grande, como en phone.css.
+// diálogo. Maneja su espera (R7.1 a R7.3), como `FB.busy` de la maqueta: pasados 300 ms muestra la
+// ruedita y no se puede volver a tocar hasta que termina; pasado un segundo, al lado, qué está haciendo,
+// y al terminar «Listo» un instante. En el celular no lleva teclas (00 · R2) y el ícono es más grande,
+// como en phone.css.
 import type { ComponentChildren } from 'preact';
 import type { IconName } from '../../../../platform/view/icon-name.ts';
 import { useNarrow } from '../../../../platform/view/space/narrow.ts';
@@ -11,6 +12,8 @@ import { useWaiting } from '../../../../platform/view/waiting.ts';
 import { Icon, type IconSize } from '../icon/Icon.tsx';
 import { Hint } from '../key/Hint.tsx';
 import { type Shortcut, ShortcutKey } from '../key/ShortcutKey.tsx';
+import { useLayers } from '../layer/LayerRoot.tsx';
+import { ProgressNote } from '../loading/ProgressNote.tsx';
 import { Spinner } from '../loading/Spinner.tsx';
 
 export type ButtonLook = 'primary' | 'dark' | 'soft' | 'plain' | 'danger' | 'danger-strong';
@@ -73,9 +76,28 @@ const classOf = (props: ButtonProps, waiting: boolean) =>
     .join(' ');
 
 export function Button(props: ButtonProps) {
-  const { phase, busy, run } = useWaiting();
+  const { phase, busy, done, run } = useWaiting();
   const phone = useNarrow();
+  const { doneLabel } = useLayers();
   const waiting = phase === 'mark' || phase === 'bar';
+  return (
+    <>
+      <Pressable props={props} waiting={waiting} busy={busy} phone={phone} run={run} />
+      {phase === 'bar' && <ProgressNote>{props.doing}</ProgressNote>}
+      {done && <ProgressNote done>{doneLabel}</ProgressNote>}
+    </>
+  );
+}
+
+type PressableProps = {
+  props: ButtonProps;
+  waiting: boolean;
+  busy: boolean;
+  phone: boolean;
+  run: ReturnType<typeof useWaiting>['run'];
+};
+
+function Pressable({ props, waiting, busy, phone, run }: PressableProps) {
   return (
     <button
       type="button"

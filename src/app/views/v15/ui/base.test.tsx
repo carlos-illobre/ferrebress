@@ -139,7 +139,7 @@ describe('la base de la biblioteca de la 1.5 (C1, v15-components.md § 4.1)', ()
     expect([classOf(spinner), spinner?.style.width]).toEqual(['spinner', '']);
     const note = screen.getByRole('status');
     expect(note.textContent).toBe('Buscando en el padrón…');
-    expect(classOf(note)).toBe('progress-note');
+    expect(classOf(note)).toBe('progress-note fade-in');
     expect((note.querySelector('.spinner') as HTMLElement).style.width).toBe('14px');
   });
   it('Money: las cifras, el «$» chico en los grandes, y lo sensible y lo privado como Amount', () => {

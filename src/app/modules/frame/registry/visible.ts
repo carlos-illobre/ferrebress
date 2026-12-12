@@ -37,11 +37,15 @@ export const firstTab = (menu: Menu): MenuTab | undefined =>
   openable(menu.more.filter((option) => !option.over)) ??
   menu.more.find((option) => option.id === 'deviceSettings')?.tabs[0];
 
-// La pestaña de una dirección: la que la tiene como suya, también con algo más adentro. Lo que se abre
+// La pestaña de una dirección: la que la tiene como suya, también con algo más adentro; si varias la
+// contienen, la de la dirección más larga (/users/roles es de Roles, no de Usuarios). Lo que se abre
 // encima (el manual) no cuenta: la pantalla de abajo sigue. Una dirección que no es de ninguna da
 // `undefined` y el marco abre la primera opción, nunca algo armado con ella.
 const under = (path: string, own: string) => path === own || path.startsWith(`${own}/`);
+const longest = (one: MenuTab | undefined, other: MenuTab) =>
+  one && (one.path as string).length >= (other.path as string).length ? one : other;
 export const tabAt = (menu: Menu, path: string): MenuTab | undefined =>
   [...menu.parts, ...menu.more.filter((option) => !option.over)]
     .flatMap((group) => group.tabs)
-    .find((tab) => tab.path !== undefined && under(path, tab.path));
+    .filter((tab) => tab.path !== undefined && under(path, tab.path))
+    .reduce<MenuTab | undefined>(longest, undefined);

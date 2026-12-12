@@ -1,6 +1,6 @@
 // La tira de pestañas de la parte abierta en la computadora (00 · R1.2, R1.11; frame.md § 7.2; la del
-// celular es `phone/PhoneTabs`), con la pieza
-// `tabs/`: mide cuánto entra (una fila escondida con cada pestaña y «Más» al final, `useFit`) y el modelo
+// celular es `phone/PhoneTabs`), con las pestañas del marco (`Tabs/`): mide cuánto entra (una fila
+// escondida con cada pestaña y «Más» al final, `useFit`) y el modelo
 // decide qué se ve, qué va a «Más», cómo se llama y su número, cuál va marcada y si hay tira
 // (`frame.strip`); la fija nunca va a «Más». Para el teclado son las pestañas de la parte (data-tabs):
 // ← y → las recorren y, desde la primera, llegan al menú (21 · R2.2).
@@ -9,8 +9,8 @@ import type { FrameModel, ShownTab } from '../../../../modules/frame/model.ts';
 import { layoutTexts } from '../../../../modules/frame/model.ts';
 import { useOutside } from '../../../../platform/view/page.ts';
 import { useFit } from '../../../../platform/view/space/fit.ts';
-import { Tabs } from '../../ui/tabs/Tabs.tsx';
 import { Marks } from '../Side/Marks.tsx';
+import { Tabs } from '../Tabs/Tabs.tsx';
 import './tab-strip.css';
 
 function MoreList({
@@ -62,25 +62,21 @@ export function TabStrip({ frame }: { frame: FrameModel }) {
       pick={pick}
     />
   );
+  const shown = strip.more ? [...strip.shown, strip.more] : strip.shown;
+  const onPick = (id: string) =>
+    id === strip.more?.id ? setListOpen(!listOpen) : pick(tabs.find((tab) => tab.id === id));
   return (
     <div class="tab-strip" data-tab-strip="" data-tabs="">
-      <div class="tabs tab-measure" ref={measure.ref} aria-hidden="true">
+      <div class="tab-measure" ref={measure.ref} aria-hidden="true">
         {tabs.map((tab) => (
           <span key={tab.id} class="tab">
             {tab.label}
-            {tab.number && <span class="tab-count">{tab.number}</span>}
+            {tab.number && <span class="count">{tab.number}</span>}
           </span>
         ))}
         <span class="tab">{layoutTexts.tabsMore}</span>
       </div>
-      <Tabs
-        label={frame.partName(false)}
-        tabs={strip.more ? [...strip.shown, strip.more] : strip.shown}
-        selected={strip.selected}
-        onPick={(id) =>
-          id === strip.more?.id ? setListOpen(!listOpen) : pick(tabs.find((tab) => tab.id === id))
-        }
-      />
+      <Tabs label={frame.partName(false)} tabs={shown} selected={strip.selected} onPick={onPick} />
       {listOpen && <div class="side-pop tab-more-pop">{list}</div>}
     </div>
   );

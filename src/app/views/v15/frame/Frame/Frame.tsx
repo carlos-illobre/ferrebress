@@ -5,14 +5,17 @@
 // solo con la conexión (R4.4 a R4.6). Una dirección de una pestaña que la persona no ve dice «Sin
 // permiso»; si se lo sacan con la pantalla abierta, «Ya no tenés permiso» (02 · R7.7, R7.8). Abajo
 // van los avisos y, en el ambiente de pruebas, su marco (00 · R5, R9, R10); lo que se abre encima y las
-// tostadas, en `LayerRoot`.
+// tostadas, en `LayerRoot`. La computadora se arma con la biblioteca del marco (`AppFrame`, `ScreenArea`,
+// `OfflineBanner`, `TestFrame`), y la pantalla abierta pone sus botones en la cabecera (`ScreenActions`).
 import type { ComponentChildren, ComponentType } from 'preact';
+import { useState } from 'preact/hooks';
 import {
   type Area,
   type NoPermission as Blocked,
   type Connection,
   type FrameInput,
   type FrameModel,
+  layoutTexts,
   type ShownTab,
   texts,
   useConnection,
@@ -22,19 +25,22 @@ import {
 } from '../../../../modules/frame/model.ts';
 import { useLazy } from '../../../../platform/view/lazy.ts';
 import { useNarrow } from '../../../../platform/view/space/narrow.ts';
-import { Icon } from '../../ui/icon/Icon.tsx';
 import { LayerRoot } from '../../ui/layer/LayerRoot.tsx';
+import { AppFrame } from '../AppFrame/AppFrame.tsx';
 import { BottomBar } from '../BottomBar/BottomBar.tsx';
 import { ConnectionCard, Light } from '../ConnectionCard/ConnectionCard.tsx';
 import { Header } from '../Header/Header.tsx';
+import { HeaderSpot } from '../Header/ScreenActions.tsx';
 import { NoLongerAllowed } from '../NoLongerAllowed/NoLongerAllowed.tsx';
 import { NoPermission } from '../NoPermission/NoPermission.tsx';
 import { Notices, NoticeToast } from '../Notices/Notices.tsx';
+import { OfflineBanner } from '../OfflineBanner/OfflineBanner.tsx';
 import { PhoneStatus } from '../PhoneStatus/PhoneStatus.tsx';
 import { PhoneFrame } from '../phone/PhoneFrame.tsx';
+import { ScreenArea } from '../ScreenArea/ScreenArea.tsx';
 import { Side } from '../Side/Side.tsx';
 import { Soon } from '../Soon/Soon.tsx';
-import { TestRibbon } from '../TestRibbon/TestRibbon.tsx';
+import { TestFrame } from '../TestFrame/TestFrame.tsx';
 import './frame.css';
 
 // `testing`: el ambiente de pruebas. `link`: el indicador del vínculo, que pone el armado, en la tarjeta
@@ -44,9 +50,19 @@ export type FrameProps = FrameInput & {
   link?: { wantsCard: boolean; desk: ComponentChildren; phone: ComponentChildren };
 };
 
+function SoonHere({ frame }: { frame: FrameModel }) {
+  const exits = frame.exits.map((part) => ({
+    id: part.id,
+    icon: part.icon,
+    label: part.name.short,
+    go: () => frame.openPart(part),
+  }));
+  return <Soon title={layoutTexts.soonTitle} line={layoutTexts.soonLine} exits={exits} />;
+}
+
 function Loaded({ tab, frame }: { tab: ShownTab; frame: FrameModel }) {
   const Screen = useLazy<ComponentType>(tab.lazy);
-  if (Screen === 'offline') return <Soon frame={frame} />;
+  if (Screen === 'offline') return <SoonHere frame={frame} />;
   return Screen ? <Screen /> : null;
 }
 
@@ -54,26 +70,20 @@ function Loaded({ tab, frame }: { tab: ShownTab; frame: FrameModel }) {
 function Shown({ area, frame }: { area: Area; frame: FrameModel }) {
   if (area.show === 'no-permission') return <NoPermission blocked={area.blocked} />;
   if (area.show === 'screen') return <Loaded key={area.tab.id} tab={area.tab} frame={frame} />;
-  return <Soon frame={frame} />;
+  return <SoonHere frame={frame} />;
 }
+
+// La pantalla entra con su animación cada vez que cambia lo que se ve.
+const areaKey = (area: Area) => (area.show === 'screen' ? area.tab.id : area.show);
 
 function Work({ frame, area }: { frame: FrameModel; area: Area }) {
   const { off } = area;
   return (
     <>
-      {off && (
-        <div class="offline-banner" role="status" aria-label={texts.offlineOption}>
-          <Icon name="wifi-off" />
-          {texts.offlineOption}
-        </div>
-      )}
-      <main
-        class={off ? 'screen is-offline-dim' : 'screen'}
-        aria-label={texts.workArea}
-        inert={off}
-      >
+      {off && <OfflineBanner text={texts.offlineOption} />}
+      <ScreenArea key={areaKey(area)} label={texts.workArea} dim={off}>
         <Shown area={area} frame={frame} />
-      </main>
+      </ScreenArea>
     </>
   );
 }
@@ -90,8 +100,15 @@ function Layout({
   link: FrameProps['link'];
 }) {
   const phone = useNarrow();
+  // vista: el lugar de la cabecera donde la pantalla abierta pone sus botones (ScreenActions.tsx).
+  const [spot, setSpot] = useState<HTMLElement | null>(null);
   const area = frame.area(blocked);
   const { title } = area;
+  const work = (
+    <HeaderSpot.Provider value={spot}>
+      <Work frame={frame} area={area} />
+    </HeaderSpot.Provider>
+  );
   if (phone)
     return (
       <PhoneFrame title={title} nav={<BottomBar frame={frame} />}>
@@ -99,23 +116,26 @@ function Layout({
           frame={frame}
           phone
           title={title}
+          spot={setSpot}
           status={<PhoneStatus connection={connection} link={link?.phone} />}
         />
-        <Work frame={frame} area={area} />
+        {work}
       </PhoneFrame>
     );
   return (
-    <div class={frame.minimized ? 'app is-collapsed' : 'app'} data-layer="">
-      <Side
-        frame={frame}
-        card={<ConnectionCard connection={connection} link={link?.desk} />}
-        light={<Light connection={connection} letter={frame.letters.light} />}
-      />
-      <div class="main">
-        <Header frame={frame} phone={false} title={title} />
-        <Work frame={frame} area={area} />
-      </div>
-    </div>
+    <AppFrame
+      collapsed={frame.minimized}
+      sidebar={
+        <Side
+          frame={frame}
+          card={<ConnectionCard connection={connection} link={link?.desk} />}
+          light={<Light connection={connection} letter={frame.letters.light} />}
+        />
+      }
+    >
+      <Header frame={frame} phone={false} title={title} spot={setSpot} />
+      {work}
+    </AppFrame>
   );
 }
 
@@ -125,11 +145,11 @@ export function Frame(props: FrameProps) {
   const blocked = useNoPermissionHere(props.person);
   const lost = useNoLongerAllowed(props.person);
   return (
-    <LayerRoot closeLabel={texts.close} toasts={<NoticeToast />}>
+    <LayerRoot closeLabel={texts.close} doneLabel={texts.wait.done} toasts={<NoticeToast />}>
       <Layout frame={frame} connection={connection} blocked={blocked} link={props.link} />
       {lost && <NoLongerAllowed lost={lost} />}
       <Notices />
-      {props.testing && <TestRibbon />}
+      {props.testing && <TestFrame text={layoutTexts.testing} />}
     </LayerRoot>
   );
 }

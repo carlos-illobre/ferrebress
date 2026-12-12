@@ -5,7 +5,11 @@ export type TipProps = { text: string | undefined; at?: { left: number; top: num
 
 export function Tip({ text, at }: TipProps) {
   return (
-    <div class={text ? 'tip is-in' : 'tip'} style={at} aria-hidden="true">
+    <div
+      class={text ? 'tip is-in' : 'tip'}
+      style={at && { left: `${at.left}px`, top: `${at.top}px` }}
+      aria-hidden="true"
+    >
       {text}
     </div>
   );

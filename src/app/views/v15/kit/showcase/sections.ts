@@ -3,6 +3,7 @@
 // en el celular: la vitrina del kit (`common/index.html`, `common/phone.html`) o la pantalla donde
 // aparece. Cada paquete de la biblioteca le pone a su sección la muestra (`sample`) y ajusta el lugar.
 import { cardSections } from './card-sections.ts';
+import { frameSections } from './frame-sections.ts';
 import { layerSections } from './layer-sections.ts';
 import { numberSections } from './number-sections.ts';
 import { phoneFrameSections } from './phone-frame-sections.ts';
@@ -19,7 +20,6 @@ import {
 } from './samples/pieces.tsx';
 
 const c1 = 'C1 (E1a.60)';
-const c3 = 'C3 (E1a.62)';
 const c4 = 'C4 (E1a.63)';
 const c5 = 'C5 (E1a.64)';
 const c8 = 'C8 (E1a.67)';
@@ -80,15 +80,7 @@ export const sections: readonly ShowcasePiece[] = [
     sample: MoneySample,
   },
   ...layerSections,
-  { name: 'AppFrame', pack: c3, desktop: desktop('sale', '.app') },
-  { name: 'NoPermission', pack: `${c3} y ${c4}`, desktop: kit('.no-permission') },
-  { name: 'Soon', pack: c3, desktop: desktop('soon', '.soon-page') },
-  {
-    name: 'Scanner',
-    pack: `${c3} y ${c4}`,
-    desktop: kit('.cam', '#g-scan'),
-    phone: phoneKit('.cam', '[data-demo="scan"]'),
-  },
+  ...frameSections,
   ...phoneFrameSections,
   {
     name: 'Field, Input, Select, Textarea, InputGroup',

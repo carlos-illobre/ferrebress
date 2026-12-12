@@ -344,11 +344,10 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   no se borra ninguno de los tres fijos. Los catálogos son de E1a.23 (`src/shared/audit-log/`) y de las
   pantallas de Usuarios (E1a.30, E1a.39). E1a.30 ya cambió `system-role`, en Quién hizo qué y en Usuarios;
   falta `role.permissions-added`.
-- [ ] T184 [agente] Los botones de la pantalla en la cabecera de la 1.5 (frame.md § 7.2): `Header/` ya
-  recibe `actions` y `dots`, pero `Frame/` no se los pasa y ningún diseño dice cómo una pantalla le da al
-  marco sus botones y lo que va a su «…» (la arquitectura muestra un `<Screen title actions>` que no
-  existe). Hay que fijarlo en frame.md antes de la primera pantalla de la 1.5 que los ponga arriba (hoy
-  Quién hizo qué dibuja «Actualizar solo» en su cuerpo). Lo dejó anotado E1a.35.
+- [ ] T184 [agente] Lo que va al «…» de la cabecera de la 1.5 (frame.md § 7.2): los botones de la
+  pantalla ya llegan a la cabecera por `ScreenActions` (E1a.62), pero falta fijar cómo una pantalla manda
+  opciones a su «…» (la maqueta las marca `hidden data-dots-item`). Hay que fijarlo en frame.md antes de la
+  primera pantalla de la 1.5 que lo use.
 - [x] T185 [agente] El único Superadministrador activo y sus propias sesiones (02 · R7.11, E105):
   decidido, «tampoco él mismo» vale para cerrar sus sesiones y quitarse la huella desde la tarjeta de
   Usuarios, no para «Se perdió un celular» (un celular robado siempre se corta). El servidor lo rechaza

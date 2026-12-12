@@ -5,13 +5,14 @@ import { useStore } from './store.ts';
 import { useWaiting, waitBar } from './waiting.ts';
 
 function Save({ task }: { task: () => Promise<unknown> }) {
-  const { phase, run } = useWaiting();
+  const { phase, done, run } = useWaiting();
   const bar = useStore(waitBar);
   return (
     <>
       <button
         type="button"
         data-phase={phase}
+        data-done={done}
         onClick={() => run('Guardando', task).catch(() => {})}
       >
         Guardar
@@ -72,5 +73,28 @@ describe('las esperas', () => {
     expect(button().dataset.phase).toBe('idle');
     expect(waitBar.get()).toBe('Otra cosa');
     waitBar.set(undefined);
+  });
+
+  it('app-E42: si dijo qué hacía y salió bien, dice «Listo» un instante; rápido o con error, no', async () => {
+    let finish = () => {};
+    render(<Save task={() => new Promise<void>((resolve) => (finish = resolve))} />);
+    fireEvent.click(button());
+    await later(1000);
+    await act(async () => finish());
+    expect(button().dataset.done).toBe('true');
+    await later(700);
+    expect(button().dataset.done).toBe('false');
+  });
+
+  it('lo que falla, aunque haya dicho qué hacía, no dice «Listo»', async () => {
+    render(
+      <Save
+        task={() => new Promise((_, reject) => setTimeout(() => reject(new Error('x')), 1500))}
+      />,
+    );
+    fireEvent.click(button());
+    await later(1500);
+    expect(button().dataset.phase).toBe('idle');
+    expect(button().dataset.done).toBe('false');
   });
 });
