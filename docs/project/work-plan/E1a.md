@@ -85,7 +85,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.60 | La biblioteca C1: la base | 9 | E1a.59 | Hecho | alto |
 | E1a.61 | La biblioteca C2: las capas | 10 | E1a.60 | Hecho | alto |
 | E1a.62 | La biblioteca C3: el marco de la computadora | 11 | E1a.60, E1a.61 | Libre | alto |
-| E1a.63 | La biblioteca C4: el marco del celular | 11 | E1a.60, E1a.61 | Libre | alto |
+| E1a.63 | La biblioteca C4: el marco del celular | 11 | E1a.60, E1a.61 | En curso | alto |
 | E1a.64 | La biblioteca C5: los campos y los filtros | 10 | E1a.60 | Hecho | alto |
 | E1a.65 | La biblioteca C6: tarjetas, listas y avisos | 11 | E1a.60, E1a.64 | En curso | alto |
 | E1a.66 | La biblioteca C7: los números | 12 | E1a.65 | Libre | alto |
