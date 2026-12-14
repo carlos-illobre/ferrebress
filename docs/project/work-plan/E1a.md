@@ -76,7 +76,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.49 | Roles en la 1.5: la pantalla de un rol | 12 | E1a.39, E1a.62, E1a.63, E1a.65 | Libre | alto |
 | E1a.50 | La base: el kit común de la maqueta, copiado y cargado en la 1.5 | 7 | E1a.34, E1a.35 | Hecho | medio |
 | E1a.51 | El catálogo de los componentes de la 1.5 | 7 | E1a.35 | Hecho (69d2c63) | alto |
-| E1a.54 | El marco y Más, armados con la biblioteca | 12 | E1a.37, E1a.62, E1a.63 | Libre | alto |
+| E1a.54 | El marco y Más, armados con la biblioteca | 12 | E1a.37, E1a.62, E1a.63 | En curso | alto |
 | E1a.55 | Quién hizo qué y la cinta, armados con la biblioteca | 14 | E1a.46, E1a.62, E1a.63, E1a.67 | Libre | alto |
 | E1a.56 | Administración, armada con la biblioteca | 14 | E1a.45, E1a.62, E1a.63, E1a.67 | Libre | medio |
 | E1a.57 | Configuración → Atajos de teclado, armada con la biblioteca | 12 | E1a.40, E1a.62, E1a.64, E1a.65 | En curso | medio |
