@@ -1,5 +1,6 @@
 // Los filtros de la lista (R4.5): hecho por, hecho a, fecha y tipo, que se combinan; cada uno abre su
-// lista encima, con su tecla en la computadora. «Vía IA», aparte y solo con la parte de conectar una
+// lista encima, con su tecla en la computadora. La fecha va en botones juntos: a la vista en la
+// computadora y, en el celular, en la hoja de su botón. «Vía IA», aparte y solo con la parte de conectar una
 // IA, se prende y se apaga (R7.4). «Sacar los filtros» vuelve a mostrar todo.
 import type { AuditPage } from '@ferrebress/shared/contracts/audit-log';
 import type { ComponentChildren } from 'preact';
@@ -20,7 +21,7 @@ import './Filters.css';
 import { privateProps } from '../../../platform/view/private.ts';
 
 // Elegir los días a mano: desde y hasta.
-function PickDates({ close }: { close: () => void }) {
+function PickDates() {
   const log = useAuditLogContext();
   // Los filtros se ven con la lista ya traída.
   const today = (log.page as AuditPage).today;
@@ -33,8 +34,7 @@ function PickDates({ close }: { close: () => void }) {
       class="audit-pick-dates"
       onSubmit={(event) => {
         event.preventDefault();
-        close();
-        void log.filter({ dates: { from, until } });
+        log.pickDays({ from, until });
       }}
     >
       <label>
@@ -62,9 +62,34 @@ function PickDates({ close }: { close: () => void }) {
   );
 }
 
+// Hoy, Ayer, Esta semana, Este mes y Elegir, que abre el desde y el hasta.
+function DateButtons() {
+  const log = useAuditLogContext();
+  const keys = useShortcutHints('audit-log');
+  return (
+    <>
+      <div class="audit-dates">
+        {log.dateButtons.map((button) => (
+          <button
+            key={button.value}
+            type="button"
+            class={button.selected ? 'audit-chip on' : 'audit-chip'}
+            aria-pressed={button.selected}
+            data-mark=""
+            onClick={() => log.chooseDates(button.value)}
+          >
+            {button.label}
+            {button.value === 'pick' && keys.dates && <kbd>{keys.dates}</kbd>}
+          </button>
+        ))}
+      </div>
+      {log.pickingDates && <PickDates />}
+    </>
+  );
+}
+
 function Pop({ which, close }: { which: Which; close: () => void }) {
   const log = useAuditLogContext();
-  const options = optionsOf(which, log.filters, log.people);
   return (
     <>
       <div class="audit-pop-scrim" onClick={close} aria-hidden="true" />
@@ -73,26 +98,29 @@ function Pop({ which, close }: { which: Which; close: () => void }) {
           <Icon name="x" size="small" />
           {texts.close}
         </button>
-        <div class="audit-pop-list" {...privateProps()}>
-          {options.map((option) => (
-            <button
-              key={option.label}
-              type="button"
-              role="option"
-              aria-selected={option.chosen}
-              class={option.inner ? 'audit-option inner' : 'audit-option'}
-              data-mark=""
-              onClick={() => {
-                close();
-                void log.filter(option.change);
-              }}
-            >
-              <span>{option.label}</span>
-              {option.detail && <small>{option.detail}</small>}
-            </button>
-          ))}
-        </div>
-        {which === 'dates' && <PickDates close={close} />}
+        {which === 'dates' ? (
+          <DateButtons />
+        ) : (
+          <div class="audit-pop-list" {...privateProps()}>
+            {optionsOf(which, log.filters, log.people).map((option) => (
+              <button
+                key={option.label}
+                type="button"
+                role="option"
+                aria-selected={option.chosen}
+                class={option.inner ? 'audit-option inner' : 'audit-option'}
+                data-mark=""
+                onClick={() => {
+                  close();
+                  void log.filter(option.change);
+                }}
+              >
+                <span>{option.label}</span>
+                {option.detail && <small>{option.detail}</small>}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </>
   );
@@ -128,7 +156,7 @@ export function Filters() {
     <div class="audit-filters">
       <Chip which="by">{texts.by}</Chip>
       <Chip which="to">{texts.to}</Chip>
-      <Chip which="dates">{texts.dates}</Chip>
+      {log.wide ? <DateButtons /> : <Chip which="dates">{texts.dates}</Chip>}
       <Chip which="kind">{texts.kind}</Chip>
       {log.viaAi && (
         <button

@@ -44,6 +44,7 @@ export const texts = {
   deleted: '(borrada)',
   ranges: { today: 'Hoy', yesterday: 'Ayer', week: 'Esta semana', month: 'Este mes' },
   pickDates: 'Elegir los días',
+  pick: 'Elegir',
   from: 'Desde',
   until: 'Hasta',
   apply: 'Aplicar',
@@ -98,6 +99,7 @@ export const texts = {
   previousAction: 'Acción anterior',
   nextAction: 'Acción siguiente',
   isolate: (name: string) => `Ver solo a ${name}`,
+  others: (n: number) => `Otras ${n}`,
   tooMany: (n: number) =>
     `Ese día tiene ${n.toLocaleString('es-AR')} acciones: son demasiadas para verlas así. Usá la lista con filtros.`,
   noActions: 'Ese día no hubo acciones.',

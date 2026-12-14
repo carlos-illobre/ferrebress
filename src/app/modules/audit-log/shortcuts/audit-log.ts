@@ -15,7 +15,8 @@ const filter = (which: Which) => ({
 export const shortcuts = defineShortcuts<AuditLogState>('audit-log', {
   by: filter('by'),
   to: filter('to'),
-  dates: filter('dates'),
+  // La fecha va en botones: la tecla abre el desde y el hasta (R4.5).
+  dates: { run: (log) => !!log.page && log.chooseDates('pick'), name: texts.dates },
   kind: filter('kind'),
   viaAi: { run: (log) => !!log.page && !!log.viaAi && log.viaAi.toggle(), name: texts.viaAi },
   clearFilters: {

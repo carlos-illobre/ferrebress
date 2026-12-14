@@ -512,14 +512,14 @@ Las piezas, sobre la maqueta final `mockups/users-who-did-what/final/`:
 | Pieza | Qué hace |
 |---|---|
 | `Summary` | Los tres números (total, rechazos, lo que borró o sacó). Tocar rechazos o lo rojo pone la fecha en el período del resumen, saca el grupo y el tipo y pone `tone`; tocarlo de nuevo o tocar el total saca `tone` (R4.9, E35c). En la computadora, la tira, en el tramo de horas que tiene acciones: toda la tira es un botón: tocarla abre la cinta en la acción más cercana a donde se tocó, y con el teclado en la más nueva (R4.11) |
-| `Filters` | Hecho por, hecho a (con las personas de `/people`, las dadas de baja y borradas marcadas), fecha (Hoy, Ayer, Esta semana, Este mes, y desde/hasta) y tipo; Alt + P, A, F y T en la computadora |
+| `Filters` | Hecho por, hecho a (con las personas de `/people`, las dadas de baja y borradas marcadas) y tipo, cada uno con su lista; la fecha en botones juntos (`date-buttons.ts`): Hoy, Ayer, Esta semana, Este mes y Elegir, que abre el desde y el hasta. Al abrir ninguno va elegido (R4.2) y tocar el elegido saca la fecha. En la computadora están a la vista; en el celular, en la hoja de «Fecha», que se cierra al elegir. Alt + P, A y T abren su lista y Alt + F el desde y el hasta, en la computadora |
 | `Ledger` | La lista agrupada por día, con la cantidad del día en la cabecera (`days`); cada acción con el ícono del tipo a la izquierda (R4.10), la hora (y la fecha si no es de `today`), quién, el texto, a quién y el dispositivo, con su color (R4.4) |
 | `Detail` | En la computadora, fijo a la derecha, con la acción elegida (al abrir, la primera; ↑ ↓ la cambian, E35d). En el celular, una hoja que sube al tocar. Muestra todo, con las dos horas de una entrada no confirmada |
 | `Live` | El selector, en el lugar que tenía «Actualizar» (el renglón de arriba de la pestaña; la maqueta lo muestra al lado del título de Usuarios, que es de otro módulo): el ícono de actualizar (dos flechas en círculo, `refresh-cw`) y la llave, `role="switch"` con `aria-label` y `title` «Actualizar solo» (R4.6); solo con `withToday`. Debajo, en letra chica, los KB por minuto del tema `audit-log.new` en el medidor (R4.12) |
 | `NewOnes` | «3 nuevas» arriba de la lista, con la flecha hacia arriba (R4.6, E51) |
 | `Pager` | «página n de m», anterior y siguiente; RePág y AvPág, que el teclado de la plataforma (`data-page`) da a cualquier lista por páginas |
 | `Empty` | Sin acciones (E20) o sin coincidencias, con «Sacar los filtros» (E29) |
-| `Tape` | La cinta a pantalla completa, sobre la maqueta `variant-3-tape/` (R4.11). En la computadora, horizontal; en el celular, vertical. Las filas, los puntos y las líneas de quién a quién en un SVG; los días de arriba; el subtítulo con los mismos trozos que `Detail`; la × |
+| `Tape` | La cinta a pantalla completa, sobre la maqueta `variant-3-tape/` (R4.11). En la computadora, horizontal; en el celular, vertical, con las seis personas con más acciones (hechas y recibidas) y «Otras N», que junta al resto y se abre y se vuelve a juntar (`foldLanes`, E63); la columna de cada acción la da `seatOf`. Las filas, los puntos y las líneas de quién a quién en un SVG; los días de arriba; el subtítulo con los mismos trozos que `Detail`; la × |
 | `Playhead` | El cabezal: arrastrar sobre la pista (se pega a la más cercana de las que se ven), ← → y los botones; en el celular, también deslizar de lado (más largo que alto, 48 px o más); ↑ ↓ eligen la fila y Enter la aísla; con alguien aislado, Escape primero lo suelta (su fila es lo que cierra la capa) y después cierra; Alt+R reproduce (en su capa, con su tecla, como todo botón). «Reproducir» es un paso por acción con un temporizador de la pantalla (14 s el día entero en la computadora, 1 s por acción en el celular), que se corta con cualquier toque, al ocultarse la aplicación o al llegar a la última. Se mueve con `transform` y `opacity`; con «reducir movimiento», salta |
 
 - **El texto** de cada acción lo arma el catálogo con trozos, no con HTML: `says(e)` devuelve
@@ -861,10 +861,7 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   cada día de la semana de la cinta (`week`) y si los días elegidos a mano valen (`datesChosen`).
 - **Las pruebas:** los escenarios de `modules/audit-log/` corren con las dos vistas (arquitectura, «Pasar
   un módulo hecho a la 1.5»); los datos y el montaje, en `scenario-kit.tsx`.
-- **Lo que no tiene la 1.5 todavía** (E1a.46, T182): los filtros de fecha siguen siendo una lista que se
-  abre (la maqueta pone las fechas como botones juntos), y la cinta del celular muestra todas las
-  personas, sin las seis con más acciones y «Otras N», que pide la regla (05 · R4.11, E63). Los
-  números del resumen dicen «Rechazos», la palabra de la regla (05 · E35c), y «Borró o sacó algo»,
+- **Los números del resumen** dicen «Rechazos», la palabra de la regla (05 · E35c), y «Borró o sacó algo»,
   como la maqueta.
 
 ### 14.6 Seguridad

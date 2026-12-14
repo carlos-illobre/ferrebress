@@ -1,6 +1,7 @@
-// Los filtros (R4.5; maqueta 1.5, desktop/audit-log «filters»): hecho por, hecho a, fecha y tipo, cada
-// uno con su rótulo arriba y su caja con lo elegido, que abre la lista encima; con su tecla en la
-// computadora. «Vía IA», aparte y solo con la parte de conectar una IA, se prende y se apaga (R7.4).
+// Los filtros (R4.5; maqueta 1.5, desktop/audit-log «filters»): hecho por, hecho a y tipo, cada uno con
+// su rótulo arriba y su caja con lo elegido, que abre la lista encima; con su tecla en la computadora. La
+// fecha, en botones juntos («segmented period»): a la vista en la computadora y, en el celular, en la hoja
+// de su caja. «Vía IA», aparte y solo con la parte de conectar una IA, se prende y se apaga (R7.4).
 // «Sacar los filtros» vuelve a mostrar todo.
 import type { AuditPage } from '@ferrebress/shared/contracts/audit-log';
 import { useState } from 'preact/hooks';
@@ -20,10 +21,11 @@ import { Input } from '../ui/field/Input.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
 import { ShortcutKey } from '../ui/key/ShortcutKey.tsx';
 import { ListTopBar } from '../ui/list-top-bar/ListTopBar.tsx';
+import { Segmented } from '../ui/segmented/Segmented.tsx';
 import './filters.css';
 
 // Los días a mano, desde y hasta, que viajan al aplicarlos.
-function Days({ done }: { done: () => void }) {
+function Days() {
   const log = useAuditLogContext();
   const today = (log.page as AuditPage).today;
   // vista: los dos días a medio elegir.
@@ -44,8 +46,7 @@ function Days({ done }: { done: () => void }) {
       class="custom-dates"
       onSubmit={(e) => {
         e.preventDefault();
-        done();
-        void log.filter({ dates: days });
+        log.pickDays(days);
       }}
     >
       {day('from')}
@@ -57,14 +58,46 @@ function Days({ done }: { done: () => void }) {
   );
 }
 
-function Choices({ which }: { which: Which }) {
+// Hoy, Ayer, Esta semana, Este mes y Elegir, que abre el desde y el hasta (Days).
+function DateButtons() {
   const log = useAuditLogContext();
   return (
+    <Segmented
+      className="period"
+      options={log.dateButtons.map((button) =>
+        button.value === 'pick'
+          ? {
+              ...button,
+              icon: 'calendar',
+              shortcut: { screen: 'audit-log', command: 'dates' },
+            }
+          : button,
+      )}
+      onChoose={log.chooseDates}
+    />
+  );
+}
+
+// La hoja de un filtro: su lista o, la de la fecha, los botones (en el celular).
+function Choices({ which }: { which: Which }) {
+  const log = useAuditLogContext();
+  const close = (
+    <button type="button" class="f-pop-close" data-close="" onClick={log.closeFilter}>
+      <Icon name="x" size="s" />
+      {texts.close}
+    </button>
+  );
+  if (which === 'dates')
+    return (
+      <div class="f-pop card" data-layer="" role="dialog" aria-label={texts.dates}>
+        {close}
+        <DateButtons />
+        {log.pickingDates && <Days />}
+      </div>
+    );
+  return (
     <div class="f-pop card" data-layer="" role="listbox" aria-label={texts[which]}>
-      <button type="button" class="f-pop-close" data-close="" onClick={log.closeFilter}>
-        <Icon name="x" size="s" />
-        {texts.close}
-      </button>
+      {close}
       <div class="f-pop-list" {...privateProps()}>
         {optionsOf(which, log.filters, log.people).map((option) => (
           <button
@@ -84,7 +117,6 @@ function Choices({ which }: { which: Which }) {
           </button>
         ))}
       </div>
-      {which === 'dates' && <Days done={log.closeFilter} />}
     </div>
   );
 }
@@ -127,7 +159,17 @@ export function Filters() {
     <ListTopBar look="filters">
       <Filter which="by" />
       <Filter which="to" />
-      <Filter which="dates" />
+      {log.wide ? (
+        <>
+          <div class="field f-dates">
+            <span class="label">{texts.dates}</span>
+            <DateButtons />
+          </div>
+          {log.pickingDates && <Days />}
+        </>
+      ) : (
+        <Filter which="dates" />
+      )}
       <Filter which="kind" />
       {log.viaAi && (
         <button

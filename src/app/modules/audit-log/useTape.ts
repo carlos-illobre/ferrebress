@@ -67,6 +67,8 @@ function useTape(wide: boolean, first: { date: string; at?: string }) {
   const { day, at, setAt, load } = useDay(first);
   // local: lo resaltado al pasar el dedo o el mouse.
   const [isolated, setIsolated] = useState<string>();
+  // local: «Otras N» abierta en la cinta del celular (R4.11).
+  const [othersOpen, setOthersOpen] = useState(false);
   const events = useMemo(() => day?.events ?? [], [day]);
   const steps = useMemo(() => visibleOf(events, isolated), [events, isolated]);
   const play = usePlay(steps, at, setAt, wide);
@@ -81,6 +83,8 @@ function useTape(wide: boolean, first: { date: string; at?: string }) {
     play,
     index,
     isolated,
+    othersOpen,
+    toggleOthers: () => setOthersOpen(!othersOpen),
     current: events.find((event) => event.id === at),
     // Lo que se dice de la que está en el cabezal, resuelto.
     currentDetail: currentOf(events, at, day?.today),

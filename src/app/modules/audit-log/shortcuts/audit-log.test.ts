@@ -18,6 +18,7 @@ function model({
     page: page ? {} : undefined,
     filters: filtered ? { by: 'u1' } : {},
     toggleFilter: (which: string) => calls.push(which),
+    chooseDates: () => calls.push('dates'),
     clear: () => calls.push('clear'),
     live: { shown, on, toggle: () => calls.push('live') },
     online,

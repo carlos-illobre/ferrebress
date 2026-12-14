@@ -3,8 +3,9 @@
 // que la contiene. Las vistas cambian la forma; esto no.
 import type { AuditView, TargetView } from '@ferrebress/shared/contracts/audit-log';
 import type { Live } from './live.ts';
+import { initials } from './logic.ts';
 import { useTapeSwipe } from './screen-hooks.ts';
-import { type Lane, lanesFor, lanesOf } from './tape.ts';
+import { foldLanes, type Lane, lanesFor, lanesOf } from './tape.ts';
 import { texts } from './texts.ts';
 import type { TapeState } from './useTape.ts';
 
@@ -38,6 +39,8 @@ export type TapeBoardProps = {
   isolated: string | undefined;
   move: (id: string) => void;
   isolate: (id: string) => void;
+  // Abre o junta «Otras N» (solo en el celular).
+  toggleOthers: () => void;
   vertical: boolean;
 };
 
@@ -49,14 +52,39 @@ export function tapeShows(tape: TapeState, wide: boolean): string | TapeBoardPro
   if (!day || events.length === 0) return undefined;
   return {
     events,
-    lanes: lanesOf(events),
+    lanes: wide ? lanesOf(events) : foldLanes(lanesOf(events), tape.othersOpen),
     current: tape.current,
     isolated: tape.isolated,
     move: tape.move,
     isolate: tape.isolate,
+    toggleOthers: tape.toggleOthers,
     vertical: !wide,
   };
 }
+
+// El nombre de una fila de la cinta, que se toca: aísla a la persona (R4.11); «Otras N», en cambio, se
+// abre y se vuelve a juntar (E63). Con alguien aislado, Escape primero lo suelta.
+export function laneProps(lane: Lane, board: TapeBoardProps) {
+  if (lane.members)
+    return {
+      'aria-label': lane.name,
+      'aria-expanded': !!lane.open,
+      'data-mark': '',
+      onClick: board.toggleOthers,
+    };
+  const on = board.isolated === lane.id;
+  return {
+    'aria-label': texts.isolate(lane.name),
+    'aria-pressed': on,
+    'data-close': on ? '' : undefined,
+    'data-mark': '',
+    onClick: () => board.isolate(lane.id),
+  };
+}
+
+// Lo que va en el redondel de una fila: sus iniciales o, en «Otras N», cuántas junta («+4»).
+export const laneBadge = (lane: Lane) =>
+  lane.members ? `+${lane.members.length}` : initials(lane.name);
 
 // Las líneas de quién a quién: una por cada persona a la que le hicieron algo.
 export const tapeLinks = (events: AuditView[]) =>

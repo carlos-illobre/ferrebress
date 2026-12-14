@@ -8,6 +8,9 @@ import { all, one, openAuditLog, page, rows } from '../../views/basic/audit-log/
 import { keyShown } from '../../views/basic/kit.ts';
 
 const chip = (name: RegExp) => screen.getByRole('button', { name }) as HTMLElement;
+// Un botón de la fecha (R4.5: Hoy, Ayer, Esta semana, Este mes y Elegir) y si está elegido.
+const dateOn = (name: string | RegExp) =>
+  chip(typeof name === 'string' ? new RegExp(`^${name}$`) : name).getAttribute('aria-pressed');
 
 describe('los filtros de Quién hizo qué', () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -67,13 +70,17 @@ describe('los filtros de Quién hizo qué', () => {
     for (const [letter, name] of [
       ['P', /Hecho por/],
       ['A', /Hecho a/],
-      ['F', /Fecha/],
       ['T', /Tipo/],
     ] as const) {
       expect(keyShown(chip(name))).toBe(letter);
       fireEvent.keyDown(window, { key: letter.toLowerCase(), code: `Key${letter}`, altKey: true });
       expect(chip(name).getAttribute('aria-expanded')).toBe('true');
     }
+    // La fecha va en botones: Alt + F abre el desde y el hasta.
+    expect(keyShown(chip(/Elegir/))).toBe('F');
+    fireEvent.keyDown(window, { key: 'f', code: 'KeyF', altKey: true });
+    expect(dateOn(/Elegir/)).toBe('true');
+    expect(one('pickDates')).toBeTruthy();
     stop();
     const pages = all('pageButton').map((one) => one.dataset.page);
     expect(pages.sort()).toEqual(['next', 'previous']);
@@ -113,7 +120,7 @@ describe('los filtros de Quién hizo qué', () => {
     await screen.findByText('2 acciones');
     expect(refused.getAttribute('aria-pressed')).toBe('true');
     expect(chip(/Tipo/).textContent).toContain('Rechazos y sin confirmar');
-    expect(chip(/Fecha/).textContent).toContain('Hoy');
+    expect(dateOn('Hoy')).toBe('true');
     fireEvent.click(refused);
     await screen.findByText('4 acciones');
     fireEvent.click(screen.getByRole('button', { name: /Borró o sacó algo/ }));
@@ -135,9 +142,8 @@ describe('los filtros de Quién hizo qué', () => {
       '/api/audit-log?page=1&size=20&summary=1&strip=1': { body: page() },
     });
     await screen.findByText('25 acciones');
-    fireEvent.click(chip(/Fecha/));
-    fireEvent.click(screen.getByRole('option', { name: 'Ayer' }));
-    await waitFor(() => expect(chip(/Fecha/).textContent).toContain('Ayer'));
+    fireEvent.click(chip(/^Ayer$/));
+    await waitFor(() => expect(dateOn('Ayer')).toBe('true'));
     expect(server.sent.at(-1)?.path).toBe(yesterday);
     fireEvent.click(chip(/Tipo/));
     fireEvent.click(screen.getByRole('option', { name: 'Roles' }));
@@ -159,7 +165,7 @@ describe('los filtros de Quién hizo qué', () => {
     );
   });
 
-  it('las opciones de cada filtro: todos, el sistema, alguien sin entrar, los atajos y los días a mano', async () => {
+  it('las opciones de cada filtro: todos, el sistema, alguien sin entrar y los días a mano', async () => {
     const days =
       '/api/audit-log?page=1&size=20&from=2026-10-20&until=2026-10-28&tone=red&summary=1&strip=1';
     const server = openAuditLog({
@@ -182,18 +188,17 @@ describe('los filtros de Quién hizo qué', () => {
       expect(server.sent.at(-1)?.path).toBe(path);
     }
     expect(chip(/Hecho por/).textContent).toContain('Todos');
-    fireEvent.click(chip(/Fecha/));
+    fireEvent.click(chip(/Elegir/));
     const form = one('pickDates') as HTMLFormElement;
     const [from, until] = within(form).getAllByDisplayValue('2026-10-28');
     fireEvent.input(from as HTMLElement, { target: { value: '2026-10-20' } });
     fireEvent.input(until as HTMLElement, { target: { value: '2026-10-28' } });
     fireEvent.submit(form);
-    await waitFor(() => expect(chip(/Fecha/).textContent).toContain('2026-10-20 – 2026-10-28'));
-    expect(server.sent.at(-1)?.path).toBe(days);
-    // Con días elegidos a mano, ningún atajo está elegido.
-    fireEvent.click(chip(/Fecha/));
-    expect(screen.getByRole('option', { name: 'Hoy' }).getAttribute('aria-selected')).toBe('false');
-    fireEvent.click(chip(/Fecha/));
+    await waitFor(() => expect(server.sent.at(-1)?.path).toBe(days));
+    expect(one('pickDates')).toBeNull();
+    // Con días elegidos a mano, «Elegir» va elegido y ningún atajo.
+    expect(dateOn(/Elegir/)).toBe('true');
+    expect(dateOn('Hoy')).toBe('false');
     // Cerrar sin elegir.
     fireEvent.click(chip(/Hecho a/));
     fireEvent.click(screen.getByRole('button', { name: /Cerrar/ }));

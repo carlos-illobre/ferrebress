@@ -1,6 +1,6 @@
 // Lo que ofrece cada filtro de Quién hizo qué (R4.5) y lo que dice cuando está puesto: las personas
-// (también las dadas de baja y las borradas, E30), el sistema y alguien sin entrar, los atajos de
-// fecha, y los colores, los grupos y los tipos del catálogo. «Vía IA» va aparte (R7.4).
+// (también las dadas de baja y las borradas, E30), el sistema y alguien sin entrar, y los colores, los
+// grupos y los tipos del catálogo. La fecha va en botones (date-buttons.ts); «Vía IA», aparte (R7.4).
 import { catalog, type Group, groups } from '@ferrebress/shared/audit-log/index';
 import type { AuditPerson } from '@ferrebress/shared/contracts/audit-log';
 import { type Filters as Chosen, sortedPeople } from './logic.ts';
@@ -59,15 +59,6 @@ function peopleOptions(which: 'by' | 'to', chosen: Chosen, people: AuditPerson[]
   ];
 }
 
-const dateOptions = (chosen: Chosen): Option[] => [
-  { label: texts.allDates, chosen: !chosen.dates, change: { dates: undefined } },
-  ...(['today', 'yesterday', 'week', 'month'] as const).map((range) => ({
-    label: texts.ranges[range],
-    chosen: JSON.stringify(chosen.dates) === JSON.stringify({ range }),
-    change: { dates: { range } },
-  })),
-];
-
 function kindOptions(chosen: Chosen): Option[] {
   const option = (label: string, kind: Chosen['kind'], inner = false): Option => ({
     label,
@@ -89,7 +80,10 @@ function kindOptions(chosen: Chosen): Option[] {
   ];
 }
 
-export function optionsOf(which: Which, chosen: Chosen, people: AuditPerson[]): Option[] {
-  if (which === 'by' || which === 'to') return peopleOptions(which, chosen, people);
-  return which === 'dates' ? dateOptions(chosen) : kindOptions(chosen);
+export function optionsOf(
+  which: Exclude<Which, 'dates'>,
+  chosen: Chosen,
+  people: AuditPerson[],
+): Option[] {
+  return which === 'kind' ? kindOptions(chosen) : peopleOptions(which, chosen, people);
 }

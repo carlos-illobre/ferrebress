@@ -3,7 +3,17 @@
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import { describe, expect, it } from 'vitest';
 import { events } from '../../views/basic/audit-log/audit-test-kit.tsx';
-import { lanesOf, nearest, stepMs, swipeOf, timeline, visibleOf } from './tape.ts';
+import {
+  foldLanes,
+  type Lane,
+  lanesOf,
+  nearest,
+  seatOf,
+  stepMs,
+  swipeOf,
+  timeline,
+  visibleOf,
+} from './tape.ts';
 
 const today = events.slice(0, 4).toReversed();
 
@@ -50,5 +60,18 @@ describe('las reglas de la cinta', () => {
     expect(stepMs(1, true)).toBe(14_000);
     expect(stepMs(10_000, true)).toBe(40);
     expect(stepMs(5, false)).toBe(1_000);
+  });
+
+  it('en el celular, con seis o menos no hay «Otras»; juntada, la columna de cada una es «Otras N»', () => {
+    const lane = (id: string, made: number): Lane => ({ id, name: id, made, got: 0 });
+    const six = ['a', 'b', 'c', 'd', 'e', 'f'].map((id, n) => lane(id, n));
+    expect(foldLanes(six, false).map((one) => one.id)).toEqual(['f', 'e', 'd', 'c', 'b', 'a']);
+    const eight = [...six, lane('g', 0), lane('h', 9)];
+    const folded = foldLanes(eight, false);
+    expect(folded.map((one) => one.id)).toEqual(['h', 'f', 'e', 'd', 'c', 'b', 'others']);
+    expect(folded.at(-1)).toMatchObject({ name: 'Otras 2', made: 0, members: ['a', 'g'] });
+    expect(seatOf(folded, 'g')).toBe(6);
+    const open = foldLanes(eight, true);
+    expect(seatOf(open, 'g')).toBe(8);
   });
 });

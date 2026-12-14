@@ -10,6 +10,15 @@
   .audit-chip-wrap {
     position: relative;
   }
+  /* La fecha: los botones juntos (Hoy, Ayer, Esta semana, Este mes y Elegir). */
+  .audit-dates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .audit-pop .audit-dates {
+    padding: var(--s2);
+  }
   .audit-chip {
     display: inline-flex;
     align-items: center;

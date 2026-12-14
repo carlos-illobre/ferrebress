@@ -4,7 +4,8 @@
 // y el cabezal. En el celular el tiempo va hacia abajo: las filas son columnas.
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import {
-  initials,
+  laneBadge,
+  laneProps,
   lanesFor,
   type TapeBoardProps,
   tapeDragging,
@@ -19,23 +20,19 @@ import './board.css';
 
 type Props = TapeBoardProps;
 
-function Names({ lanes, isolated, isolate }: Pick<Props, 'lanes' | 'isolated' | 'isolate'>) {
+// Cada fila aísla a su persona; en el celular, «Otras N» se abre y se junta (R4.11).
+function Names(props: Props) {
   return (
     <div class="lanes-names">
-      {lanes.map((lane) => (
+      {props.lanes.map((lane) => (
         <button
           key={lane.id}
           type="button"
-          class={`lane-name${isolated === lane.id ? ' is-iso' : ''}`}
-          aria-label={texts.isolate(lane.name)}
-          aria-pressed={isolated === lane.id}
-          // Con alguien aislado, Escape primero lo suelta (R4.11).
-          data-close={isolated === lane.id ? '' : undefined}
-          data-mark=""
+          class={`lane-name${props.isolated === lane.id ? ' is-iso' : ''}`}
+          {...laneProps(lane, props)}
           {...privateProps()}
-          onClick={() => isolate(lane.id)}
         >
-          <span class="avatar">{initials(lane.name)}</span>
+          <span class="avatar">{laneBadge(lane)}</span>
           <span class="ln-txt">
             <b>{lane.name}</b>
             <small>{texts.actions(lane.made)}</small>
@@ -62,7 +59,7 @@ export function TapeBoard(props: Props) {
       class={`tape-main${props.isolated ? ' is-isolated' : ''}`}
       style={{ '--lanes': lanes.length }}
     >
-      <Names lanes={lanes} isolated={props.isolated} isolate={props.isolate} />
+      <Names {...props} />
       <div class="lanes" {...tapeDragging(props, where)}>
         {lanes.map((one) => (
           <span key={one.id} class="lane" aria-hidden="true" />

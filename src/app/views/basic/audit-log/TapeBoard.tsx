@@ -2,13 +2,13 @@
 // acción, que lleva el cabezal ahí; y las líneas de quién a quién, la del cabezal resaltada. En el
 // celular el tiempo va hacia abajo: se dan vuelta los ejes.
 import {
-  initials,
+  laneBadge,
+  laneProps,
   lanesFor,
   type TapeBoardProps,
   tapeDragging,
   tapeGeometry,
   tapeLinks,
-  texts,
   timeOf,
   visibleOf,
 } from '../../../modules/audit-log/model.ts';
@@ -16,23 +16,19 @@ import { privateProps } from '../../../platform/view/private.ts';
 
 type Props = TapeBoardProps;
 
-function Lanes({ lanes, isolated, isolate }: Pick<Props, 'lanes' | 'isolated' | 'isolate'>) {
+// Cada fila aísla a su persona; en el celular, «Otras N» se abre y se junta (R4.11).
+function Lanes(props: Props) {
   return (
     <div class="tape-lanes">
-      {lanes.map((lane) => (
+      {props.lanes.map((lane) => (
         <button
           key={lane.id}
           type="button"
           class="tape-lane"
-          data-mark=""
+          {...laneProps(lane, props)}
           {...privateProps()}
-          aria-pressed={isolated === lane.id}
-          // Con alguien aislado, Escape primero lo suelta (R4.11).
-          data-close={isolated === lane.id ? '' : undefined}
-          aria-label={texts.isolate(lane.name)}
-          onClick={() => isolate(lane.id)}
         >
-          <span class="tape-avatar">{initials(lane.name)}</span>
+          <span class="tape-avatar">{laneBadge(lane)}</span>
           <span class="tape-lane-name">
             {lane.name}
             <small>{`${lane.made} · ${lane.got}`}</small>
@@ -62,7 +58,7 @@ export function TapeBoard(props: Props) {
   const shown = new Set(visibleOf(events, props.isolated).map((event) => event.id));
   return (
     <div class="tape-board" style={{ '--lanes': lanes.length }}>
-      <Lanes lanes={lanes} isolated={props.isolated} isolate={props.isolate} />
+      <Lanes {...props} />
       <div class="tape-track" {...tapeDragging(props, where)}>
         <svg
           class="tape-lines"

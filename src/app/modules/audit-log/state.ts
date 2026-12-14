@@ -19,6 +19,7 @@ import { useScreen } from '../../platform/screens.ts';
 import { online as onlineStore } from '../../platform/server/api.ts';
 import { useStore } from '../../platform/store.ts';
 import { auditApi } from './api.ts';
+import { useDateButtons } from './date-buttons.ts';
 import { detailLines } from './detail-lines.ts';
 import type { Which } from './filter-options.ts';
 import { useLive } from './live.ts';
@@ -222,16 +223,19 @@ function useAuditLogModel() {
   });
   const online = useStore(onlineStore);
   const chosen = useChosen(page, loaded.selected);
+  const open = useOpenFilter();
+  const actions = useFilterActions(filters, ask);
   return {
     ...loaded,
     ...shownOf(page, chosen),
-    ...useOpenFilter(),
+    ...open,
     live,
     wide,
     people,
     online,
     tape: tape ? { date: tape.date, ...(tape.at && { at: tape.at }) } : undefined,
-    ...useFilterActions(filters, ask),
+    ...actions,
+    ...useDateButtons(filters, actions.filter, open.closeFilter),
     openTape: (date: string, at?: string) => setTape({ date, at: at ?? null }),
     closeTape: () => setTape(null),
   };

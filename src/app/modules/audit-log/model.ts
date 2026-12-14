@@ -26,6 +26,8 @@ export {
   useTapeSwipe,
 } from './screen-hooks.ts';
 export {
+  laneBadge,
+  laneProps,
   liveSwitchProps,
   newOnesWaiting,
   personLabel,

@@ -5,7 +5,15 @@ import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import { auditLogSettings } from './settings.ts';
 import { texts } from './texts.ts';
 
-export type Lane = { id: string; name: string; made: number; got: number };
+// `members`: la columna «Otras N» del celular, con quiénes junta y si está abierta.
+export type Lane = {
+  id: string;
+  name: string;
+  made: number;
+  got: number;
+  members?: string[];
+  open?: boolean;
+};
 
 const laneOf = (event: AuditView): string =>
   event.actor.kind === 'person' ? event.actor.id : event.actor.kind;
@@ -33,6 +41,31 @@ export function lanesOf(events: AuditView[]): Lane[] {
   const order = (lane: Lane) => (lane.id === 'outsider' ? 0 : lane.id === 'system' ? 2 : 1);
   return [...lanes.values()].sort((a, b) => order(a) - order(b));
 }
+
+// En el celular (R4.11, E63): las seis con más acciones (hechas y recibidas), de la que más a la que menos,
+// y «Otras N» con el resto; abierta, cada una de esas sigue a «Otras N» en su propia columna. Con seis o
+// menos, no hay «Otras».
+export function foldLanes(lanes: Lane[], open: boolean): Lane[] {
+  const busy = (lane: Lane) => lane.made + lane.got;
+  const ranked = lanes.toSorted((a, b) => busy(b) - busy(a));
+  const kept = auditLogSettings.phoneLanes;
+  if (ranked.length <= kept) return ranked;
+  const rest = ranked.slice(kept);
+  const sum = (count: (lane: Lane) => number) => rest.reduce((all, lane) => all + count(lane), 0);
+  const others: Lane = {
+    id: 'others',
+    name: texts.others(rest.length),
+    made: sum((lane) => lane.made),
+    got: sum((lane) => lane.got),
+    members: rest.map((lane) => lane.id),
+    open,
+  };
+  return [...ranked.slice(0, kept), others, ...(open ? rest : [])];
+}
+
+// La columna de alguien: la suya o, si está juntada, «Otras N».
+export const seatOf = (lanes: Lane[], id: string) =>
+  lanes.findIndex((lane) => lane.id === id || (!lane.open && lane.members?.includes(id)));
 
 // Lo que se recorre: todo el día, o lo que hizo y recibió la persona aislada.
 export const visibleOf = (events: AuditView[], isolated: string | undefined) =>

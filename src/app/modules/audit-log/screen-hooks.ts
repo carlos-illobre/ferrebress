@@ -8,7 +8,7 @@ import { useScrollChain } from '../../platform/view/touch/scroll-chain.ts';
 import { ledgerScroll } from './loading.ts';
 import { nearestMark, stripScale } from './logic.ts';
 import { auditLogSettings } from './settings.ts';
-import { type Lane, nearest, swipeOf, timeline, visibleOf } from './tape.ts';
+import { type Lane, nearest, seatOf, swipeOf, timeline, visibleOf } from './tape.ts';
 
 // La lista y todo lo que la contiene (en Usuarios se desplaza todo su contenido): le dice a la lógica
 // si está arriba de todo y cómo volver (R4.6).
@@ -27,7 +27,7 @@ export function stripPick(strip: StripMark[], at: number | undefined): StripMark
 // Dónde va cada cosa en la cinta: el tiempo de 0 a 1 y la fila de 0 a 1.
 export function tapeGeometry(events: AuditView[], lanes: Lane[]) {
   const where = timeline(events);
-  const lane = (id: string) => (lanes.findIndex((one) => one.id === id) + 0.5) / lanes.length;
+  const lane = (id: string) => (seatOf(lanes, id) + 0.5) / lanes.length;
   return { where, lane };
 }
 
