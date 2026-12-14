@@ -90,11 +90,14 @@ function groupsOf(model: ReturnType<typeof useModel>, panels: Placed['panels'], 
     panels,
   }).map((one) => ({
     ...one,
-    rows: one.rows.map((row) => ({
-      ...row,
-      ...(said?.key === row.key && { said: said.text }),
-      effect: lines?.effect(row.key),
-      preview: previewOf[row.key],
+    blocks: one.blocks.map((block) => ({
+      ...block,
+      rows: block.rows.map((row) => ({
+        ...row,
+        ...(said?.key === row.key && { said: said.text }),
+        effect: lines?.effect(row.key),
+        preview: previewOf[row.key],
+      })),
     })),
   }));
 }

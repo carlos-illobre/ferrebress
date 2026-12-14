@@ -1,130 +1,106 @@
 // Más → Administración en la 1.5 (06 · pantalla 1; maqueta desktop/administration y phone/administration;
-// administration.md § 13.5). Arriba, los accesos directos a las pantallas que ponen otros módulos, cada
-// uno solo con su permiso, y desde cualquiera de ellas se vuelve a los ajustes (R1.10). En la computadora,
-// la lista de los grupos a la izquierda, con su letra (Alt + G la marca y la letra sola elige, R1.8), y los
-// ajustes del elegido al lado; en el celular, la lista de los grupos y una página por grupo con «‹ Atrás»
-// (R1.9), sin letras. Se baja al abrirla, con sus íconos.
-import { useEffect, useRef } from 'preact/hooks';
+// administration.md § 13.5), armada con la biblioteca. Arriba, los accesos directos a las pantallas que
+// ponen otros módulos, cada uno solo con su permiso, y desde cualquiera de ellas se vuelve a los ajustes
+// (R1.10). En la computadora, como `Settings`: la lista de los grupos a la izquierda, con su letra (Alt + G
+// lleva a la lista y la letra sola elige, R1.8), y los ajustes del elegido al lado; en el celular, la lista
+// de los grupos y una página por grupo con «‹ Atrás» (R1.9), sin letras. Se baja al abrirla, con sus
+// íconos y sus hojas.
 import {
   type AdministrationGroups,
   groupTexts,
-  type Jump,
+  type SettingBlock,
   type SettingGroup,
   texts,
   useAdministrationGroups,
 } from '../../../modules/administration/model.ts';
-import { isPhone } from '../../../platform/view/device.ts';
+import { useNarrow } from '../../../platform/view/space/narrow.ts';
+import { Button } from '../ui/button/Button.tsx';
 import { Tile } from '../ui/figure/Tile.tsx';
 import { HelpQ } from '../ui/help/HelpQ.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
-import { Key } from '../ui/key/Key.tsx';
+import { Notice } from '../ui/notice/Notice.tsx';
 import { PhoneItem, PhoneList } from '../ui/phone-list/PhoneList.tsx';
+import { SectionHead } from '../ui/section-head/SectionHead.tsx';
+import { SettingsGroup } from '../ui/settings/Settings.tsx';
+import { Page } from '../ui/sheet/Page.tsx';
 import { Business, Zone } from './Business.tsx';
 import { Confirm } from './Confirm.tsx';
+import { GroupNav } from './GroupNav.tsx';
+import { Doors, JumpBar } from './Jumps.tsx';
 import { SettingRows } from './Rows.tsx';
-import { groupIcon, groupShapes } from './shapes.tsx';
+import { blockIcon, groupIcon, groupShapes } from './shapes.tsx';
 import '../mockup/common/block.css';
 import './administration.css';
-import './controls.css';
-// Lo del celular, después de todo lo demás: lo pisa.
-import './phone.css';
 
 addShapes(groupShapes);
 
 type Props = { model: AdministrationGroups };
 
-function Jumps({ model }: Props) {
-  const phone = isPhone();
+// Sin el permiso, que solo se mira y quién lo tiene (R1.2).
+function ReadOnly({ model }: Props) {
+  const ask = groupTexts.readOnlyHelp;
   return (
-    <nav class="door-cards" aria-label={groupTexts.jumps}>
-      {model.jumps.map((jump: Jump) => (
-        <button type="button" class="door-card" key={jump.id} onClick={() => model.go(jump.id)}>
-          <b>{phone ? jump.title.short : jump.title.long}</b>
-          {jump.count > 0 ? (
-            <span class="count">{jump.count}</span>
-          ) : (
-            <Icon name="chevron-right" size="s" />
-          )}
-        </button>
-      ))}
-    </nav>
-  );
-}
-
-// Lo que dice arriba: que vale para todos o, sin el permiso, que solo se mira y quién lo tiene (R1.2).
-function Intro({ model }: Props) {
-  if (!model.canChange)
-    return (
-      <p class="notice">
-        <Icon name="lock" size="s" />
-        {groupTexts.readOnly}
+    <Notice
+      tone="urgent"
+      icon="lock"
+      help={
         <HelpQ
-          label={groupTexts.readOnly}
+          label={ask.ask}
+          title={ask.title}
           body={texts.noPermission(model.holders)}
           ok={groupTexts.ok}
         />
-      </p>
-    );
-  const { forAll } = groupTexts;
-  return (
-    <p class="admin-note">
-      {isPhone() ? forAll.short : [<Icon key="icon" name="users" size="s" />, forAll.long]}
-      <HelpQ label={forAll.long} body={forAll.help} ok={groupTexts.ok} />
-    </p>
+      }
+    >
+      {groupTexts.readOnly}
+    </Notice>
   );
 }
 
-function Group({ model, group }: Props & { group: SettingGroup }) {
+// Lo que dice arriba: que vale para todos o, sin el permiso, que solo se mira.
+function Intro({ model }: Props) {
+  if (!model.canChange) return <ReadOnly model={model} />;
+  const { forAll } = groupTexts;
   return (
-    <section class="settings-group" aria-label={group.name}>
-      <h2>
-        <Icon name={groupIcon(group.id)} />
-        {group.name}
-      </h2>
+    <div class="admin-note quiet">
+      <Icon name="users" size="s" />
+      <span>{forAll.long}</span>
+      <HelpQ label={forAll.ask} title={forAll.title} body={forAll.help} ok={groupTexts.ok} />
+    </div>
+  );
+}
+
+// Un panel de ajustes; los que llevan título, con su ícono (en el celular, la tarjeta).
+function Block({ model, block }: Props & { block: SettingBlock }) {
+  const phone = useNarrow();
+  const title = block.id && (
+    <div class={phone ? 'card-title' : 'panel-title'}>
+      {!phone && <Icon name={blockIcon(block.id)} size="s" />}
+      {block.title}
+    </div>
+  );
+  return (
+    <div class={phone ? 'card' : 'panel'}>
+      {title}
+      <SettingRows model={model} rows={block.rows} />
+    </div>
+  );
+}
+
+// Lo de adentro de un grupo: la zona, sus paneles, los datos del negocio y los paneles de otros.
+function GroupBody({ model, group }: Props & { group: SettingGroup }) {
+  return (
+    <>
       {group.zone && <Zone zone={group.zone} />}
-      {group.rows.length > 0 && (
-        <div class="panel">
-          <SettingRows model={model} rows={group.rows} />
-        </div>
-      )}
+      {group.blocks.map((block) => (
+        <Block key={block.id ?? 'main'} model={model} block={block} />
+      ))}
       {group.business && <Business model={model} row={group.business} />}
       {group.panels.map((id) => {
         const Panel = model.panelOf(id);
         return Panel && <Panel key={id} />;
       })}
-    </section>
-  );
-}
-
-// La lista de los grupos en la computadora: una casilla por grupo, con su letra (data-key) en una región
-// con letras propias, así la letra sola lo elige. Alt + G lleva el cursor a la elegida.
-function GroupList({ model, shown }: Props & { shown: SettingGroup }) {
-  const current = useRef<HTMLInputElement>(null); // vista: la casilla elegida, para llevarle el cursor
-  useEffect(() => {
-    if (model.toGroups > 0) current.current?.focus();
-  }, [model.toGroups]);
-  return (
-    <fieldset class="group-nav" data-letters="">
-      <legend>
-        <Icon name="list" size="s" />
-        {groupTexts.groups}
-      </legend>
-      {model.groups.map((group) => (
-        <label key={group.id} class={group.id === shown.id ? 'is-current' : ''}>
-          <input
-            type="radio"
-            name="admin-group"
-            {...(group.id === shown.id && { ref: current })}
-            data-key={group.letter.toLowerCase()}
-            checked={group.id === shown.id}
-            onClick={() => model.choose(group.id)}
-          />
-          <Icon name={groupIcon(group.id)} size="s" />
-          <span class="grow">{group.name}</span>
-          <Key letter={group.letter} scope="groups" />
-        </label>
-      ))}
-    </fieldset>
+    </>
   );
 }
 
@@ -132,35 +108,50 @@ function Desktop({ model }: Props) {
   const shown = model.shownGroup;
   return (
     <div class="settings">
-      {shown && <GroupList model={model} shown={shown} />}
+      <GroupNav model={model} shown={shown} />
       <div class="settings-body">
-        <Intro model={model} />
-        <Jumps model={model} />
-        {shown && <Group model={model} group={shown} />}
+        <div class="admin-intro">
+          <Intro model={model} />
+          <Doors model={model} />
+        </div>
+        {shown && (
+          <SettingsGroup name={shown.name} icon={groupIcon(shown.id)}>
+            <GroupBody model={model} group={shown} />
+          </SettingsGroup>
+        )}
       </div>
     </div>
   );
 }
 
-function Phone({ model }: Props) {
-  const page = model.group;
-  if (page)
-    return (
-      <div class="settings-page">
-        <button type="button" class="admin-back" onClick={model.back}>
-          <Icon name="chevron-left" size="s" />
-          {groupTexts.back}
-        </button>
-        <Group model={model} group={page} />
-      </div>
-    );
+// La página de un grupo, en el celular.
+function GroupPage({ model, group }: Props & { group: SettingGroup }) {
   return (
-    <div class="settings-page">
-      <Jumps model={model} />
-      <h2 class="admin-list-head">
+    <Page title="" label={group.name} back={groupTexts.back} onBack={model.back}>
+      <div class="stack-lg ad-page" style="padding-bottom:16px">
+        <div class="grp-head">
+          <Tile icon={groupIcon(group.id)} iconSize="s" />
+          <h2>{group.name}</h2>
+        </div>
+        {!model.canChange && <ReadOnly model={model} />}
+        <GroupBody model={model} group={group} />
+      </div>
+    </Page>
+  );
+}
+
+function Phone({ model }: Props) {
+  if (model.group) return <GroupPage model={model} group={model.group} />;
+  const zone = model.groups.find((group) => group.zone)?.zone;
+  return (
+    <>
+      <div>
+        {!model.canChange && <ReadOnly model={model} />}
+        <Doors model={model} />
+      </div>
+      <SectionHead look="section" end={<span class="t-detail">{groupTexts.forAll.short}</span>}>
         {groupTexts.settings}
-        <Intro model={model} />
-      </h2>
+      </SectionHead>
       <PhoneList>
         {model.groups.map((group) => (
           <PhoneItem
@@ -174,7 +165,12 @@ function Phone({ model }: Props) {
           />
         ))}
       </PhoneList>
-    </div>
+      {zone && (
+        <p class="t-detail" style="margin:14px 4px 0;text-align:center">
+          {zone.name}: {zone.place} · <span class="num clock">{zone.clock}</span>
+        </p>
+      )}
+    </>
   );
 }
 
@@ -184,20 +180,25 @@ function Waiting({ model }: Props) {
     <div class="admin-wait">
       <p>{model.waiting}</p>
       {model.failed && (
-        <button type="button" class="btn" onClick={model.retry}>
+        <Button doing={texts.retry} onPress={model.retry}>
           {texts.retry}
-        </button>
+        </Button>
       )}
     </div>
   );
 }
 
-function Settings({ model }: Props) {
+function Ready({ model }: Props) {
+  const phone = useNarrow();
   if (!model.data) return <Waiting model={model} />;
   return (
     <div class={model.stale ? 'admin is-stale' : 'admin'}>
-      {model.stale && <p class="notice">{texts.offline(model.seenAtShown).long}</p>}
-      {isPhone() ? <Phone model={model} /> : <Desktop model={model} />}
+      {model.stale && (
+        <Notice icon="wifi-off" role="status">
+          {texts.offline(model.seenAtShown).long}
+        </Notice>
+      )}
+      {phone ? <Phone model={model} /> : <Desktop model={model} />}
       {model.asked && <Confirm model={model} />}
     </div>
   );
@@ -206,10 +207,10 @@ function Settings({ model }: Props) {
 export function Administration() {
   const model = useAdministrationGroups();
   const Other = model.opened?.screen;
-  if (!Other) return <Settings model={model} />;
+  if (!Other) return <Ready model={model} />;
   return (
     <div class="admin">
-      <Jumps model={model} />
+      <JumpBar model={model} />
       <Other />
     </div>
   );

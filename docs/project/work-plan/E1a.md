@@ -78,7 +78,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.51 | El catálogo de los componentes de la 1.5 | 7 | E1a.35 | Hecho (69d2c63) | alto |
 | E1a.54 | El marco y Más, armados con la biblioteca | 12 | E1a.37, E1a.62, E1a.63 | Hecho | alto |
 | E1a.55 | Quién hizo qué y la cinta, armados con la biblioteca | 14 | E1a.46, E1a.62, E1a.63, E1a.67 | En curso | alto |
-| E1a.56 | Administración, armada con la biblioteca | 14 | E1a.45, E1a.62, E1a.63, E1a.67 | En curso | medio |
+| E1a.56 | Administración, armada con la biblioteca | 14 | E1a.45, E1a.62, E1a.63, E1a.67 | Hecho | medio |
 | E1a.57 | Configuración → Atajos de teclado, armada con la biblioteca | 12 | E1a.40, E1a.62, E1a.64, E1a.65 | Hecho | medio |
 | E1a.58 | «Sin permiso», el vacío y «Algo salió mal», armados con la biblioteca | 15 | E1a.33, E1a.54, E1a.55, E1a.65 | Libre | medio |
 | E1a.59 | La biblioteca C0: la página de muestra | 8 | E1a.50, E1a.51 | Hecho | alto |
@@ -1820,6 +1820,8 @@ Roles (E1a.47 a E1a.49) nacen así.
   2. `administration.md` § 7 y § 13.5; `docs/chapters/06-administration/screens.md`.
   3. Maqueta: `desktop/administration/` y `phone/administration/`.
   4. Reutiliza: el modelo de `src/app/modules/administration/` y la biblioteca.
+  5. `packages/keyboard/src/navigation/navigation.ts`, `lettersHere` (cuándo la letra sola toca el botón de
+     una región con letras propias).
 - **Entrega:** Administración armada con la biblioteca siguiendo el HTML de su maqueta, con lo que es solo
   suyo copiado de ella, y conectada al modelo; lo plegado que dejó E1a.45 queda en hojas propias que no pisan
   la maqueta. Se borra el CSS viejo de `views/v15/administration/`.

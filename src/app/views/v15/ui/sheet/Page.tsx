@@ -15,6 +15,9 @@ addShapes({ 'chevron-left': peopleShapes['chevron-left'] });
 
 export type PageProps = {
   title: string;
+  // El nombre para el lector de pantalla, si la cabecera va sin título porque la página lo dice adentro
+  // (la de un grupo de Administración).
+  label?: string | undefined;
   // El texto de «‹ Atrás» y qué hace.
   back: string;
   onBack: () => void;
@@ -24,7 +27,7 @@ export type PageProps = {
   foot?: ComponentChildren;
 };
 
-export function Page({ title, back, onBack, right, children, foot }: PageProps) {
+export function Page({ title, label, back, onBack, right, children, foot }: PageProps) {
   const box = useRef<HTMLElement>(null); // vista: la página, para dejar inerte lo de atrás
   const { top, entered } = useLayer(box);
   const frameRight = usePageCover();
@@ -34,7 +37,7 @@ export function Page({ title, back, onBack, right, children, foot }: PageProps) 
       class={layerClass(['page'], entered)}
       role="dialog"
       aria-modal="true"
-      aria-label={title}
+      aria-label={label ?? title}
       data-layer=""
     >
       <div class="page-head">

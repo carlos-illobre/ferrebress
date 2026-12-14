@@ -889,8 +889,15 @@ La lista con el detalle al lado. Tres formas (§ 5, I4):
   `section.settings-group` con su título.
 - **Las pantallas hechas:** Quién hizo qué usa `Split` y `ListTopBar` (`filters`) con su HTML de antes;
   Administración, `SettingRow` y, en el celular, la lista de grupos como `PhoneItem` (`ad-group`), y carga
-  `block.css`. Su lista de grupos de la computadora sigue siendo la suya (casillas que eligen con su letra):
-  sus pruebas la buscan así, y pasa a `Settings` cuando se rehace la pantalla (E1a.56).
+  `block.css`. Rehecha con la biblioteca (E1a.56), su lista de grupos de la computadora sigue siendo la suya
+  (`GroupNav`, el HTML de `Settings` con una casilla por grupo en lugar de un botón): la navegación del
+  teclado toca la letra sola de una región con letras propias solo con la marca adentro o con el cursor en
+  una casilla, y Alt + G lleva el cursor; con botones, la letra sola no elegiría el grupo. Se ve como la
+  maqueta con las medidas de `.group-nav button` copiadas a la hoja de la pantalla. Las filas de la
+  computadora son `SettingRow` con `mark` (las recorren ↑ ↓) y lo plegado en `below`; las del celular, las
+  `div.set` de su hoja. Las hojas copiadas de la pantalla (`mockup/administration/`) van dentro de
+  `@scope (.admin, .ad-page)`: `.ad-page` es el cuerpo de la `Page` de un grupo, que se abre fuera de la
+  pantalla; para ella, `Page` recibe `label`, el nombre cuando la cabecera va sin título.
 
 ### 4.11 Lo que sale del kit y queda en una pantalla
 

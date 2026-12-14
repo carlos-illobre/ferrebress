@@ -6,7 +6,7 @@ import { serverNow } from '../../platform/server/clock.ts';
 import { expiresOn } from './logic.ts';
 
 export type { BusinessPanel } from './business.ts';
-export type { SettingGroup, SettingRow, ZoneRow } from './groups.ts';
+export type { SettingBlock, SettingGroup, SettingRow, ZoneRow } from './groups.ts';
 export {
   counterDay,
   entryAttempts,

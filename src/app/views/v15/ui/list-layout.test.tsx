@@ -211,4 +211,19 @@ describe('cómo se arma una lista de la 1.5 (C8, v15-components.md § 4.10)', ()
     expect(only?.hasAttribute('data-key')).toBe(false);
     expect(kids(only)).toEqual(['icon-s', 'grow']);
   });
+
+  it('SettingRow: con `mark`, la recorren ↑ ↓; sin él, no', () => {
+    const { container, rerender } = render(
+      <SettingRow name="Redondeo" mark>
+        <span />
+      </SettingRow>,
+    );
+    expect(container.firstElementChild?.hasAttribute('data-mark')).toBe(true);
+    rerender(
+      <SettingRow name="Redondeo">
+        <span />
+      </SettingRow>,
+    );
+    expect(container.firstElementChild?.hasAttribute('data-mark')).toBe(false);
+  });
 });

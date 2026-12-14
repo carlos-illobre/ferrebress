@@ -122,12 +122,16 @@ const rowOf = <K extends SettingKey>(key: K, value: Settings[K] | undefined): Se
 // La zona del negocio no es un ajuste: la ve cualquiera, en «El negocio», y no se toca (06 · R5).
 export type ZoneRow = { name: string; help: string; place: string; clock: string };
 
+// Los ajustes de un grupo, en paneles como la maqueta: el primero sin título y, después, los que llevan
+// uno («Las fotos de los productos», «La entrada»), cada uno con su identificador.
+export type SettingBlock = { id?: Block; title?: string; rows: SettingRow[] };
+
 export type SettingGroup = {
   id: string;
   name: string;
   letter: string;
-  // Los ajustes que van en filas; el del negocio no: va en su panel (`business`).
-  rows: SettingRow[];
+  // Los ajustes que van en filas, por panel; el del negocio no: va en su panel (`business`).
+  blocks: SettingBlock[];
   // Lo que dice el grupo en la lista del celular: el valor de sus primeros ajustes.
   line: string;
   zone?: ZoneRow;
@@ -135,6 +139,32 @@ export type SettingGroup = {
   business?: SettingRow;
   // Los paneles que ponen otros módulos en este grupo, por su identificador.
   panels: string[];
+};
+
+// El panel con título de cada ajuste que va en uno, como la maqueta (desktop/administration, GROUPS);
+// los demás van en el primero, sin título (06 · pantalla 1: «en un panel «La entrada»»).
+type Block = keyof typeof groupTexts.blocks;
+const blockOf: Partial<Record<SettingKey, Block>> = {
+  photoMaxMb: 'photos',
+  maxFileMb: 'files',
+  confirmRows: 'files',
+  filesMb: 'files',
+  unappliedFileDays: 'files',
+  offlineHours: 'entry',
+  googleAttempts: 'entry',
+  passkeyAttempts: 'entry',
+  failedAttempts: 'entry',
+};
+const blocksOf = (rows: SettingRow[]): SettingBlock[] => {
+  const blocks = new Map<Block | undefined, SettingBlock>();
+  for (const row of rows) {
+    const id = blockOf[row.key];
+    const block =
+      blocks.get(id) ?? (id ? { id, title: groupTexts.blocks[id], rows: [] } : { rows: [] });
+    block.rows.push(row);
+    blocks.set(id, block);
+  }
+  return [...blocks.values()];
 };
 
 type Seen = {
@@ -188,7 +218,7 @@ export const settingGroups = ({ values, zone, clock, panels }: Seen): SettingGro
         id: group.id,
         name: group.name,
         letter: group.letter,
-        rows: all.filter((row) => row.kind !== 'business'),
+        blocks: blocksOf(all.filter((row) => row.kind !== 'business')),
         line: lineOf(group.id, values, zone),
         ...(hasZone && { zone: { ...groupTexts.zone, place: zonePlace(zone), clock } }),
         ...(business && { business }),

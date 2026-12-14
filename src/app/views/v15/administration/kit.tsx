@@ -11,6 +11,7 @@ import { navigate } from '../../../platform/router.ts';
 import { online } from '../../../platform/server/api.ts';
 import { syncServerTime } from '../../../platform/server/clock.ts';
 import { fakeServer, type Reply } from '../../../testing/fake-server.ts';
+import * as media from '../../../testing/media.ts';
 import { administrator } from '../../../testing/person.ts';
 import { Administration } from './Administration.tsx';
 
@@ -59,6 +60,8 @@ export function openAdministration({
   phone?: boolean;
 } = {}) {
   vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(phone ? 'Android' : 'Windows');
+  // El celular es lo angosto (ADR-034): la pantalla elige con el ancho.
+  media.stubMedia((query) => query.includes('max-width') && phone);
   syncServerTime(now);
   online.set(true);
   // Cada vez otra persona: lo último que se vio es de cada una (sin conexión, R1.6).
@@ -83,15 +86,17 @@ export const forgetSamples = () => {
   cleanup();
   forgetSlots();
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 };
 
 // Las partes de Administración que las pruebas miran (ADR-019).
 const parts = {
-  letters: '.group-nav .key',
+  // Las letras de los grupos, sin la de «Grupos» (Alt + G).
+  letters: '.group-nav label .key',
   marked: '.marked',
   focused: ':focus',
   // Lo que haría cada opción, plegado (Previews.tsx): el desplegable, sus semanas y la tira del día.
-  preview: '.admin-row details',
+  preview: '.setting details',
   weeks: '.weeks i',
   strip: '.day-strip',
 } as const;

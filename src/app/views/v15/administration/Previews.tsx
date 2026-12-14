@@ -9,7 +9,7 @@ import {
   type SettingRow as Row,
   texts,
 } from '../../../modules/administration/model.ts';
-import { isPhone } from '../../../platform/view/device.ts';
+import { useNarrow } from '../../../platform/view/space/narrow.ts';
 import { Disclosure } from '../ui/disclosure/Disclosure.tsx';
 import './previews.css';
 
@@ -79,7 +79,7 @@ function Day({ lines }: Props) {
 // Hasta cuándo dura, con el deslizador (se guarda al soltarlo) y el calendario de semanas.
 function Pairing({ model, row, lines }: Props) {
   const pairing = lines.pairing;
-  const weeks = isPhone() ? pairing.weeks.narrow : pairing.weeks.wide;
+  const weeks = useNarrow() ? pairing.weeks.narrow : pairing.weeks.wide;
   return (
     <Disclosure summary={lines.titles.pairing} value={pairing.expires}>
       <p class="preview-head">

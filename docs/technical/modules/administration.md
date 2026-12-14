@@ -454,7 +454,9 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 
   Lo resuelve el modelo (`previews.ts`, puro): la línea de cada fila, qué desplegable lleva y lo que
   muestra cada uno; la opción que se mira es local, como en la vista básica.
-- **Como la maqueta:** cada grupo con su ícono (en la lista, en su título y, en el celular, en una
+- **Como la maqueta:** los ajustes de un grupo van en paneles, el primero sin título y después los que lo
+  llevan («Las fotos de los productos», «Los archivos de las listas», «La entrada»; `blocks` en `groups.ts`);
+  cada grupo con su ícono (en la lista, en su título y, en el celular, en una
   baldosa); las letras de los grupos se ven solo con el cursor del teclado en la lista (Alt + G); el rango
   corto va al lado del control (en el celular, debajo); las unidades cortas («por min») y las horas sin
   conexión con su unidad aparte («24» y «horas»; en el celular, de una lista desplegable, «24 horas»); en
@@ -475,8 +477,8 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   El grupo elegido es un valor con nombre (`administration.group`); en el celular, sin elegir, se ve la
   lista. La pantalla de otro se abre en `/administration/<id>`, con los accesos arriba.
 - **Las letras de los grupos:** la lista es una región con letras propias (`data-letters`) de casillas, cada
-  una con su `data-key`; Alt + G (`administration-groups.groups`) lleva el cursor a la elegida y la letra
-  sola elige otra. La 1.5 se anuncia como `administration-groups`, con sus propias teclas, en lugar de
+  una con su `data-key`, con el aspecto de los botones de la maqueta; Alt + G (`administration-groups.groups`,
+  también «Grupos» arriba de la lista) lleva el cursor a la elegida y la letra sola elige otra. La 1.5 se anuncia como `administration-groups`, con sus propias teclas, en lugar de
   `administration` (las de cada ajuste son de la vista básica).
 - **Los datos del negocio** se escriben en un borrador del modelo (`business.ts`) y se guardan cuando el
   objeto entero vale (con el logo ya subido); mientras el ajuste no tiene valor, el panel dice «Falta

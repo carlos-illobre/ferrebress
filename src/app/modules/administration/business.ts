@@ -40,6 +40,8 @@ export function useBusiness({ saved, save }: Deps) {
     vat: {
       ...words.vatCondition,
       value: String(now.vatCondition ?? ''),
+      // La elegida, como se lee; sin elegir, nada.
+      shown: vatConditions[now.vatCondition as keyof typeof vatConditions] ?? '',
       options: Object.entries(vatConditions).map(([value, label]) => ({ value, label })),
     },
     hasLogo: now.logo !== undefined,

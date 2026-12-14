@@ -6,6 +6,7 @@
 // - `stacked`, la de IA: sin `s-what`, con el control debajo del nombre y el rango después.
 // Lo de abajo de todo (`below`: los recargos, las cuotas) ocupa el ancho. La «?» llega armada. En el
 // celular, la misma fila con las medidas de phone.css. Avisa lo que avisa su control, que da la pantalla.
+// Con `mark`, la recorren ↑ ↓.
 import type { ComponentChildren } from 'preact';
 import { classes } from '../classes.ts';
 import { Icon } from '../icon/Icon.tsx';
@@ -24,6 +25,8 @@ export type SettingRowProps = {
   // Recién guardado: la fila se ilumina una vez.
   saved?: boolean;
   below?: ComponentChildren;
+  // La recorren ↑ ↓ (la navegación del teclado, `data-mark`).
+  mark?: boolean;
 };
 
 function Range({ range }: { range: string | undefined }) {
@@ -33,7 +36,10 @@ function Range({ range }: { range: string | undefined }) {
 export function SettingRow(props: SettingRowProps) {
   const { stacked, range } = props;
   return (
-    <div class={classes('setting', props.readOnly && 'is-readonly', props.saved && 'saved-flash')}>
+    <div
+      class={classes('setting', props.readOnly && 'is-readonly', props.saved && 'saved-flash')}
+      data-mark={props.mark ? '' : undefined}
+    >
       <div class="s-name">
         {props.name}
         {props.help}

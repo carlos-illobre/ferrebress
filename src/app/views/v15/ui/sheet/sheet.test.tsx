@@ -113,4 +113,14 @@ describe('la hoja y la página del celular (C2, v15-components.md § 4.3)', () =
     pressEscape();
     expect(onBack).toHaveBeenCalledTimes(2);
   });
+
+  it('Page: sin título en la cabecera, se llama por `label`', () => {
+    render(
+      <Page title="" label="Precios" back="Atrás" onBack={vi.fn()}>
+        Adentro
+      </Page>,
+    );
+    const page = screen.getByRole('dialog', { name: 'Precios' });
+    expect(page.firstElementChild?.children[1]?.textContent).toBe('');
+  });
 });

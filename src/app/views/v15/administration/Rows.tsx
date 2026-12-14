@@ -1,19 +1,22 @@
-// Los ajustes de un grupo en la 1.5 (maqueta desktop/administration): cada uno en su fila, con su «?», su
-// rango corto y su control: la lista del redondeo, las opciones de los tiempos, la caja de un número o
-// los cinco márgenes rápidos; en el celular, lo que se elige de una lista es «elegí» (`PickButton`). Lo que no vale, el cambio de otro o un error, debajo, en el lugar (R2.2);
-// mientras se mira una opción, lo que haría, y el desplegable de los que lo llevan (Previews.tsx).
-// Cada fila la recorren ↑ ↓ (data-mark). Lo escrito se manda al salir de la caja o con Enter, que
-// sale de la caja (data-commit, la navegación del teclado).
+// Los ajustes de un grupo en la 1.5, cada uno en su fila con su «?», su rango corto y su control: la lista
+// del redondeo, las opciones de los tiempos, la caja de un número o los cinco márgenes rápidos. En la
+// computadora es la fila de la biblioteca (`SettingRow`, maqueta desktop/administration), que recorren ↑ ↓;
+// en el celular, la `div.set` de phone/administration, con el rango debajo y lo que se elige de una lista
+// con «elegí» (`PickButton`). Lo que no vale, el cambio de otro o un error, debajo, en el lugar (R2.2);
+// mientras se mira una opción, lo que haría, y el desplegable de los que lo llevan (Previews.tsx). Lo
+// escrito se manda al salir de la caja o con Enter, que sale de la caja (la navegación del teclado).
+import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import type {
   AdministrationGroups,
   SettingRow as Row,
 } from '../../../modules/administration/model.ts';
 import { groupTexts, texts } from '../../../modules/administration/model.ts';
-import { isPhone } from '../../../platform/view/device.ts';
+import { useNarrow } from '../../../platform/view/space/narrow.ts';
 import { InputGroup } from '../ui/field/InputGroup.tsx';
 import { Select } from '../ui/field/Select.tsx';
 import { HelpQ } from '../ui/help/HelpQ.tsx';
+import { Icon } from '../ui/icon/Icon.tsx';
 import { PickButton } from '../ui/pick-button/PickButton.tsx';
 import { Segmented } from '../ui/segmented/Segmented.tsx';
 import { SettingRow } from '../ui/settings/SettingRow.tsx';
@@ -79,24 +82,34 @@ function Rounding({ model, row }: Props) {
   );
 }
 
-function Margins({ model, row }: Props) {
+type Margin = NonNullable<Row['margins']>[number];
+
+// La caja de un margen.
+const marginBox = (model: AdministrationGroups, margin: Margin) => ({
+  label: margin.label,
+  numeric: true,
+  value: margin.value,
+  affixEnd: '%',
+  readOnly: !model.editable,
+  commit: true,
+  onBlur: (text: string) => model.typeMargin(margin.index, text),
+});
+
+// Los cinco, cada uno con su tecla debajo; en el celular, solas las cajas.
+function Margins({ model, row, phone }: Props & { phone?: boolean }) {
   return (
-    <span class="margins">
-      {row.margins?.map((margin) => (
-        <label class="m" key={`${margin.index}-${margin.value}`}>
-          <InputGroup
-            label={margin.label}
-            numeric
-            value={margin.value}
-            affixEnd="%"
-            readOnly={!model.editable}
-            commit
-            onBlur={(text) => model.typeMargin(margin.index, text)}
-          />
-          <small>{margin.key}</small>
-        </label>
-      ))}
-    </span>
+    <div class="margins">
+      {row.margins?.map((margin) =>
+        phone ? (
+          <InputGroup key={`${margin.index}-${margin.value}`} {...marginBox(model, margin)} />
+        ) : (
+          <label class="m" key={`${margin.index}-${margin.value}`}>
+            <InputGroup {...marginBox(model, margin)} />
+            <small>{margin.key}</small>
+          </label>
+        ),
+      )}
+    </div>
   );
 }
 
@@ -135,29 +148,91 @@ function Pick({ model, row }: Props) {
 
 const controls = { number: NumberBox, choice: Choice, select: Rounding, margins: Margins };
 const picked = (row: Row) => row.pick || row.kind === 'select';
-const controlOf = (row: Row) =>
-  picked(row) && isPhone() ? Pick : controls[row.kind as keyof typeof controls];
+const controlOf = (row: Row, phone: boolean) =>
+  picked(row) && phone ? Pick : controls[row.kind as keyof typeof controls];
 
-export function SettingRows({ model, rows }: { model: AdministrationGroups; rows: Row[] }) {
+const help = (row: Row) => <HelpQ label={row.name} body={row.help} ok={groupTexts.ok} />;
+
+// Lo de debajo de la fila: lo que haría la opción que se mira y el desplegable.
+function Below({ model, row }: Props) {
   return (
     <>
-      {rows.map((row) => {
-        const Control = controlOf(row);
-        return (
-          <div class="admin-row" data-mark="" key={row.key}>
-            <SettingRow
-              name={row.name}
-              help={<HelpQ label={row.name} body={row.help} ok={groupTexts.ok} />}
-              range={row.range}
-            >
-              <Control model={model} row={row} />
-            </SettingRow>
-            {row.said && <p class="s-msg">{row.said}</p>}
-            {row.effect && <p class="s-effect">{row.effect}</p>}
-            <RowPreview model={model} row={row} />
+      {row.effect && <p class="s-effect">{row.effect}</p>}
+      <RowPreview model={model} row={row} />
+    </>
+  );
+}
+
+function DesktopRow({ model, row }: Props) {
+  const Control = controlOf(row, false);
+  return (
+    <SettingRow
+      name={row.name}
+      help={help(row)}
+      range={row.range}
+      error={row.said}
+      readOnly={!model.editable}
+      mark
+      {...((row.effect || row.preview) && {
+        below: (
+          <div class="s-below">
+            <Below model={model} row={row} />
           </div>
-        );
+        ),
       })}
+    >
+      <Control model={model} row={row} />
+    </SettingRow>
+  );
+}
+
+function PhoneSet({ model, row, children }: Props & { children: ComponentChildren }) {
+  return (
+    <div class={model.editable ? 'set' : 'set is-readonly'}>
+      <div class="nm">
+        {row.name} {help(row)}
+      </div>
+      {children}
+      <div class="msg">
+        {row.said && (
+          <div class="error-text">
+            <Icon name="circle-alert" size="s" />
+            {row.said}
+          </div>
+        )}
+      </div>
+      <Below model={model} row={row} />
+    </div>
+  );
+}
+
+function PhoneRow({ model, row }: Props) {
+  const range = row.range && <span class="rng">{row.range}</span>;
+  if (row.kind === 'margins')
+    return (
+      <PhoneSet model={model} row={row}>
+        <Margins model={model} row={row} phone />
+        {range}
+      </PhoneSet>
+    );
+  const Control = controlOf(row, true);
+  return (
+    <PhoneSet model={model} row={row}>
+      <div class="ctl">
+        <Control model={model} row={row} />
+        {range}
+      </div>
+    </PhoneSet>
+  );
+}
+
+export function SettingRows({ model, rows }: { model: AdministrationGroups; rows: Row[] }) {
+  const Row = useNarrow() ? PhoneRow : DesktopRow;
+  return (
+    <>
+      {rows.map((row) => (
+        <Row key={row.key} model={model} row={row} />
+      ))}
     </>
   );
 }
