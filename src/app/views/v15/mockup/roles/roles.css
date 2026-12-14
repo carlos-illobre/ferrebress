@@ -1,0 +1,26 @@
+/* Copia de docs/design/mockups/v15/desktop/roles/roles.css, tomada una vez y tal cual (ADR-034): por ahora
+   la lista (R7.12). Es código de la aplicación, que carga la pestaña Roles desde 900 px. La parte del rol
+   (R7.13) la copia la pantalla de un rol (E1a.49): sus clases (.group, .group-head, .step, .changes) son
+   genéricas y una hoja cargada queda para toda la aplicación. */
+/* Roles (02 · pantalla 2): la lista y el rol. Usa el kit y ../users/users.css; acá, solo lo propio. */
+
+/* ---------------- La lista (R7.12) ---------------- */
+.roles-list { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.roles-top { display: flex; gap: 12px; align-items: center; }
+.roles-top .search { flex: 1; max-width: 560px; }
+.roles-top .t-detail { margin-left: auto; }
+.roles-table { flex: 1; min-height: 0; overflow: auto; padding: 6px; }
+.roles-head, .role-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 130px 130px 150px 24px; gap: 16px; align-items: center; }
+.roles-head { padding: 8px 14px 10px; font-size: 13px; font-weight: 750; color: var(--text-2); border-bottom: 1px solid var(--border); margin: 0 -6px 4px; padding-left: 20px; padding-right: 20px; }
+.role-row { padding: 12px 14px; border-radius: 14px; cursor: pointer; transition: background-color var(--time-micro); }
+.role-row:hover { background: var(--surface-hover); }
+.role-row .nm { font-weight: 750; font-size: 16px; line-height: 22px; display: flex; gap: 8px; align-items: center; }
+.role-row .ds { font-size: 14px; color: var(--text-2); line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.role-row .ds.none { color: var(--text-3); font-style: italic; }
+.role-row .why { font-size: 13px; color: var(--pine-text); font-weight: 700; margin-top: 2px; }
+.role-row .n { font-weight: 800; font-size: 18px; line-height: 22px; }
+.role-row .n small { display: block; font-size: 13px; color: var(--text-2); font-weight: 600; }
+.role-row .chev { color: var(--text-3); }
+.role-row.is-marked { background: var(--pine-soft); outline-offset: -2px; }
+.roles-empty { display: grid; justify-items: center; gap: 10px; padding: 48px 16px; text-align: center; color: var(--text-2); }
+

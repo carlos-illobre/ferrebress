@@ -1,7 +1,7 @@
 import type { RoleRow } from '@ferrebress/shared/contracts/roles';
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
 import { describe, expect, it } from 'vitest';
-import { filterRoles, searchIndex } from './search.ts';
+import { filterRoles, searchIndex, whyOf } from './search.ts';
 
 const role = (
   id: string,
@@ -44,5 +44,16 @@ describe('buscar un rol (02 · R7.12)', () => {
   it('users-E61: vacío, todos; algo que nadie tiene, ninguno', () => {
     expect(names('  ')).toEqual(['Encargado', 'Cajero']);
     expect(names('zapatos')).toEqual([]);
+  });
+});
+
+describe('por qué coincidió un rol (02 · R7.12; la 1.5)', () => {
+  const why = (query: string) => searchIndex(roles, people).map((one) => whyOf(one, query));
+
+  it('users-E61: por el nombre o la descripción no hace falta decirlo; por un permiso o una persona, sí', () => {
+    expect(why('local')).toEqual([undefined, undefined]);
+    expect(why('cortar')).toEqual(['Da «Cortar sesiones y huellas»', undefined]);
+    expect(why('MARTIN@')).toEqual([undefined, 'Lo tiene Martín Sosa']);
+    expect(why('beatriz')).toEqual([undefined, undefined]);
   });
 });

@@ -14,7 +14,7 @@ import { useUsersContext } from '../state.ts';
 import { duplicateOf, emptyDraft, fromRole } from './draft.ts';
 import { roleRowLines } from './lines.ts';
 import { activeHolders, ids, listPath, type NewState, newPath, rolePath } from './paths.ts';
-import { filterRoles, searchIndex } from './search.ts';
+import { matchingRoles, searchIndex, whyOf } from './search.ts';
 import { rolesTexts as t } from './texts.ts';
 
 // Qué se ve en la pestaña: cargando, la lista o un rol, según la dirección.
@@ -29,6 +29,7 @@ export function useRolesTab() {
     failed: users.rolesFailed && !users.roleRows,
     retry: users.loadRoles,
     opened,
+    back: () => navigate(listPath),
     // Cada pedido de un rol nuevo (vacío, con nombre o copia) arranca de cero.
     newKey: JSON.stringify(state),
   };
@@ -67,14 +68,17 @@ export function useRoleList() {
   const people = users.people as PersonRow[];
   const roles = users.roleRows as RoleRow[];
   const index = useMemo(() => searchIndex(roles, people), [roles, people]);
-  const shown = filterRoles(index, query);
+  const matching = matchingRoles(index, query);
+  const shown = matching.map((one) => one.role);
   const model = {
     query,
     setQuery,
     people,
     online: users.online,
     shown,
-    rows: shown.map((role) => roleRowLines(role, people)),
+    // Con por qué coincidió lo buscado, que dice la 1.5.
+    rows: matching.map((one) => ({ ...roleRowLines(one.role, people), why: whyOf(one, query) })),
+    total: t.total(shown.length, roles.length),
     wanted: query.trim(),
     arriving: (useStore(route).state as { arriving?: string } | null)?.arriving,
     openNew: (state: NewState = {}) => navigate(newPath, { state }),

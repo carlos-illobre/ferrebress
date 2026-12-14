@@ -1,7 +1,8 @@
 // Las opciones de Más (00 · R1.2; frame.md § 7.1), con el permiso y el texto de hoy
-// (`modules/frame/menu.ts`). Una pestaña sin pantalla en la 1.5 va sin dirección («Pronto»: Usuarios y
-// Roles hasta E1a.39, Configuración hasta E1b); la que ya la tiene lleva su dirección y su `import()`, y
-// se baja al abrirla: Quién hizo qué (audit-log.md § 10) y Administración (E1a.32). El marco las ordena.
+// (`modules/frame/menu.ts`). Una pestaña sin pantalla en la 1.5 va sin dirección («Pronto»: Usuarios
+// hasta E1a.47, Configuración hasta E1b); la que ya la tiene lleva su dirección y su `import()`, y se baja
+// al abrirla: Roles (users.md § 22), Quién hizo qué (audit-log.md § 10) y Administración (E1a.32). El
+// marco las ordena.
 import type { MenuTab, MoreOption } from '../modules/frame/registry/registry.ts';
 import { soon } from './menu.ts';
 
@@ -37,6 +38,17 @@ const administration: MenuTab = {
     ),
 };
 
+// Sus pantallas: la lista (`users-roles`) y la de un rol (`role`, con su «¿Descartar…?»).
+const roles: MenuTab = {
+  id: 'roles',
+  name: { short: 'Roles', long: 'Roles' },
+  path: '/users/roles',
+  need: 'roles.manage',
+  screens: ['users-roles', 'role'],
+  offline: 'needs-internet',
+  lazy: () => import('../views/v15/users/roles/Roles.tsx').then((loaded) => loaded.Roles),
+};
+
 const auditLog: MenuTab = {
   id: 'auditLog',
   name: { short: 'Quién hizo qué', long: 'Quién hizo qué' },
@@ -57,7 +69,7 @@ export const more: MoreOption[] = [
   ]),
   option('users', 'Usuarios', 'users', 'Quién entra y desde dónde', [
     soon('users', 'Usuarios', { need: 'users.view' }),
-    soon('roles', 'Roles', { need: 'roles.manage', screens: ['role'] }),
+    roles,
     auditLog,
   ]),
   option('deviceSettings', 'Configuración', 'settings', 'Lo tuyo, en este dispositivo', [

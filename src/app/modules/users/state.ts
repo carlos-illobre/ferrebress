@@ -185,7 +185,8 @@ function useOverlay(people: PersonRow[] | undefined) {
 }
 
 // En la computadora, la tarjeta nunca queda vacía: sin nadie elegido, el primero de la lista (la
-// propia). En lo angosto la tarjeta tapa la lista, así que no se abre sola.
+// propia). En lo angosto la tarjeta tapa la lista, así que no se abre sola; en otra pestaña tampoco: no
+// se ve, y no se pide lo suyo.
 function useFirstOnWide(first: string | undefined, card: ReturnType<typeof useCard>) {
   useEffect(() => {
     if (first && !card.selected && isWide()) card.select(first, true);
@@ -203,7 +204,7 @@ export function useUsers() {
   const view = useView(may.roles);
   useTabClosing(view.tab, may);
   const shown = list.people ? visible(list.people, view.filter, view.search, view.role) : [];
-  useFirstOnWide(shown[0]?.id, card);
+  useFirstOnWide(view.tab === 'people' ? shown[0]?.id : undefined, card);
   const person = list.people?.find((one) => one.id === card.selected);
   const model = {
     ...list,

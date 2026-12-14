@@ -1,0 +1,36 @@
+/* Copia de docs/design/mockups/v15/phone/roles/roles.css, tomada una vez y tal cual (ADR-034): por ahora
+   la lista (R7.12). Es código de la aplicación, que carga la pestaña Roles por debajo de 900 px. La parte
+   del rol (R7.13) la copia la pantalla de un rol (E1a.49), como en la computadora. */
+/* Roles en el celular (02 · pantalla 2). Usa ../users/users.css y el kit. */
+
+/* La fila fija de arriba: el buscador y «Nuevo rol»; en el rol, «Borrar», «Duplicar» y «Guardar» */
+.ro-bar { position: sticky; top: 44px; z-index: 4; display: flex; gap: 8px; align-items: center; margin: -12px calc(var(--pad) * -1) 0; padding: 10px var(--pad); background: var(--background); transition: box-shadow var(--time) var(--ease); }
+.ph-scroll.has-compact .ro-bar { top: 92px; }
+body.ro-edit .ro-bar { top: 0; }
+body.ro-edit .ph-scroll.has-compact .ro-bar { top: 48px; }
+body.ro-edit .ph-tabs { display: none; }
+.ro-bar.is-stuck { box-shadow: 0 1px 0 var(--border), 0 8px 16px -14px rgba(26,29,27,.4); }
+.ro-bar .search { flex: 1; min-width: 0; min-height: 48px; }
+.ro-bar .search input { min-width: 0; }
+.ro-bar .search input { height: 46px; }
+.ro-bar .btn { min-height: 48px; flex: none; padding: 0 14px; }
+.ro-bar .btn.grow { flex: 1 1 0; }
+.ro-total { margin: 10px 4px 10px; font-size: 14px; font-weight: 650; color: var(--text-2); }
+
+/* Cada rol de la lista: sus dos números en grande, en recuadros */
+.ro-card { display: grid; gap: 12px; padding: 14px 16px; width: 100%; text-align: left; transition: transform var(--time-micro) var(--ease); }
+.ro-card:active { transform: scale(.985); }
+.ro-card + .ro-card { margin-top: 10px; }
+.ro-card .top { display: flex; gap: 12px; align-items: flex-start; }
+.ro-card .top .main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ro-card .nm { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 17px; font-weight: 800; line-height: 22px; }
+.ro-card .ds { font-size: 14px; line-height: 19px; color: var(--text-2); font-weight: 600; }
+.ro-card .ds.none { color: var(--text-3); font-style: italic; }
+.ro-card .why { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; font-weight: 750; color: var(--action-text); background: var(--action-soft); border-radius: 8px; padding: 2px 8px; justify-self: start; margin-top: 4px; }
+.ro-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ro-num { display: grid; gap: 0; padding: 10px 12px; border-radius: 12px; background: var(--background); border: 1px solid var(--border); }
+.ro-num b { font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -.02em; }
+.ro-num span { font-size: 13px; font-weight: 650; color: var(--text-2); }
+.ro-num .avatars { margin-top: 6px; }
+.ro-num .avatars .avatar { width: 26px; height: 26px; font-size: 10px; }
+

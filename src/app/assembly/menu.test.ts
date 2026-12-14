@@ -39,8 +39,8 @@ describe('el menú registrado de la ferretería (00 · R1 y R12)', () => {
       'Presupuestos',
       'Pedidos de clientes',
     ]);
-    // Las partes de la ferretería todavía dicen «Pronto»: la primera que existe es Quién hizo qué.
-    expect(firstTab(menu)?.id).toBe('auditLog');
+    // Las partes de la ferretería todavía dicen «Pronto»: la primera que existe es Roles, en Usuarios.
+    expect(firstTab(menu)?.id).toBe('roles');
   });
 
   it('00 · E01b: con todo, las pestañas de Vender y de Depósito en el orden de R1.2', () => {
@@ -128,5 +128,16 @@ describe('el menú registrado de la ferretería (00 · R1 y R12)', () => {
     expect(soon.length).toBe(25);
     for (const tab of soon) expect(tab.need).toBeTruthy();
     await expect(soon[0]?.lazy()).rejects.toThrow(/todavía no tiene pantalla/);
+  });
+
+  it('02 · E81: con «Ver las personas» y sin «Administrar roles», Más → Usuarios tiene Usuarios y Quién hizo qué, sin Roles; con él, Roles', () => {
+    const tabs = (person: { permissions: readonly string[] }) =>
+      names(menuOf(person).more.find((one) => one.id === 'users')?.tabs ?? []);
+    expect(tabs(withPermissions('users.view', 'audit-log.view'))).toEqual([
+      'Usuarios',
+      'Quién hizo qué',
+    ]);
+    expect(tabs(withPermissions('users.view'))).toEqual(['Usuarios']);
+    expect(tabs(withPermissions('roles.manage'))).toEqual(['Usuarios', 'Roles']);
   });
 });

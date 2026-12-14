@@ -21,6 +21,23 @@ export const rolesTexts = {
   loadFailed: 'No se pudieron traer los roles.',
   retry: 'Reintentar',
   open: (name: string) => `Abrir «${name}»`,
+  // La lista de la 1.5 (maqueta v15 desktop/roles y phone/roles).
+  searchWide: 'Buscá por nombre, descripción, permiso o persona',
+  searchNarrow: 'Nombre, permiso o persona',
+  clearSearch: 'Borrar',
+  total: (shown: number, all: number) =>
+    shown === all ? plural(all, 'rol', 'roles') : `${shown} de ${all} roles`,
+  columns: { role: 'Rol', permissions: 'Permisos', people: 'Personas', who: 'Quiénes' },
+  ofAll: (n: number) => `de ${n} permisos`,
+  offHolders: (n: number) => `${n} de baja`,
+  noOne: 'Nadie',
+  kept: 'No se borra',
+  noDescription: 'Sin descripción',
+  noneMatch: (query: string) => `Ningún rol coincide con «${query}»`,
+  searchedIn:
+    'Se busca en el nombre y la descripción de cada rol, en sus permisos y en quiénes lo tienen.',
+  gives: (permission: string) => `Da «${permission}»`,
+  heldBy: (name: string) => `Lo tiene ${name}`,
 
   // La pantalla del rol (R7.13).
   back: 'Roles',

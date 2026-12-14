@@ -403,6 +403,12 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   salvo el Superadministrador. Hasta que decida, la 1.5 dibuja el escudo en el Superadministrador y la
   persona en los demás (lo de un rol nuevo en la maqueta). Recomiendo la (a): no suma un paso al armar un
   rol y los fijos se reconocen de un vistazo.
+- [ ] T196 [agente] El buscador de la 1.5 (`ui/search/Search.tsx`) no deja marcar su caja: lo buscado como
+  privado (`privateProps`, users.md § 20: el buscador de la lista de roles) ni las marcas de la navegación
+  (`data-autofocus`, `data-slash`, `data-clear`; 21 · R2, users.md § 20: en la lista de roles el cursor
+  arranca en el buscador, / lleva a él y Esc lo vacía). La lista de roles de la 1.5 (E1a.39) ya pone
+  `data-default` en el primer rol, así Enter lo abre; lo demás espera a que `Search` reciba esas marcas,
+  en el paquete que lo tome.
 
 ## Tareas futuras
 

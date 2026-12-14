@@ -20,6 +20,13 @@ vi.mock('../views/v15/administration/Administration.tsx', () => {
   return { Administration: () => null };
 });
 
+// La de Roles, igual (users.md § 22).
+const rolesLoaded = vi.hoisted(() => vi.fn());
+vi.mock('../views/v15/users/roles/Roles.tsx', () => {
+  rolesLoaded();
+  return { Roles: () => null };
+});
+
 const card = () => null;
 
 describe('el armado de la aplicación (assembly.md § 3.3 y § 4)', () => {
@@ -89,5 +96,16 @@ describe('el armado de la aplicación (assembly.md § 3.3 y § 4)', () => {
     expect(adminLoaded).not.toHaveBeenCalled();
     expect(typeof (await tab?.lazy())).toBe('function');
     expect(adminLoaded).toHaveBeenCalledOnce();
+  });
+
+  it('E1a.39: Roles de la 1.5 se abre desde Más → Usuarios, en /users/roles, y se baja recién al abrirla', async () => {
+    assembleApp();
+    const tab = registeredMenu()
+      .more.flatMap((one) => one.tabs)
+      .find((one) => one.id === 'roles');
+    expect(tab?.path).toBe('/users/roles');
+    expect(rolesLoaded).not.toHaveBeenCalled();
+    expect(typeof (await tab?.lazy())).toBe('function');
+    expect(rolesLoaded).toHaveBeenCalledOnce();
   });
 });

@@ -965,6 +965,15 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
   `docs/design/mockups/v15/desktop|phone/users/` y `…/roles/`, desde las piezas del kit (`ui/`). Lo que
   la tarjeta muestra según el permiso (sesiones y celulares solo con `users.cut`, E85; el filtro por rol
   solo con `roles.manage`) lo decide el modelo con `can()`; la vista solo dibuja.
+- **La lista de roles** (`views/v15/users/roles/`, maqueta `…/roles/`): el modelo suma a cada renglón lo
+  que dibuja la 1.5 (`roles/lines.ts`): cuántos permisos da de cuántos tiene el catálogo, cuántas personas
+  lo tienen y cuántas dadas de baja lo conservan («personas · 1 de baja», E60), las primeras iniciales
+  (cuatro en la computadora, cinco en el celular, y «+N»), «No se borra» en los roles fijos (`system`; el
+  Superadministrador, con el candado) y el ícono (T195). `roles/search.ts` dice por qué coincidió un rol
+  cuando no fue por su nombre ni su descripción («Da «…»», «Lo tiene …»), con el mismo índice de la
+  búsqueda: una persona dada de baja no hace coincidir su rol (E60), aunque la maqueta la muestre. La
+  pestaña de una dirección es la más larga que la contiene (`/users/roles` es de Roles). Hasta la
+  pantalla de un rol de la 1.5, `/users/roles/<id>` dice «Próximamente» y vuelve a la lista.
 - **El teclado** de las dos pestañas (§ 20) pasa a `modules/users/shortcuts/keys.ts`
   (keyboard-shortcuts.md § 7.3), con el nombre de cada acción; la O sigue siendo del modo.
 - **Los textos** que nombran permisos usan el nombre del catálogo, nunca uno escrito a mano.

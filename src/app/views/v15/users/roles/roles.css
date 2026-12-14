@@ -1,0 +1,24 @@
+/* La hoja de la pestaña Roles de la 1.5: las copias de la maqueta en el orden de su página (lo que comparten
+   Usuarios y Roles, y lo de Roles), cada una en su ancho, como v15.css y phone.css. Después, lo propio: la
+   marca del teclado sobre un rol de la lista es la `.is-marked` de la maqueta, que la aplicación pone como
+   `.marked` (v15-components.md § 4.8). */
+@import "../../mockup/users/users.css" (min-width: 900px);
+@import "../../mockup/users/users-phone.css" (max-width: 899px);
+@import "../../mockup/roles/roles.css" (min-width: 900px);
+@import "../../mockup/roles/roles-phone.css" (max-width: 899px);
+
+.role-row.marked {
+  background: var(--pine-soft);
+  outline-offset: -2px;
+}
+
+/* La hoja vieja del marco (frame/Frame/frame.css) le da a todo `.main` el alto y el fondo de lo principal de
+   la computadora, también en el celular; la tarjeta de un rol usa `.main` como la maqueta. Se va cuando
+   E1a.54 borra esa hoja. */
+@media (max-width: 899px) {
+  .ro-card .top .main {
+    height: auto;
+    overflow: visible;
+    background: none;
+  }
+}
