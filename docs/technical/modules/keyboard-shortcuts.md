@@ -281,8 +281,13 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
   las escrituras del espejo que cualquier pedido.
 - **Imprimir el mapa** (R6.1): `documents` arma el PDF con la lista resuelta, en claro (ADR-029); el
   modelo le pasa las filas.
-- **La vista:** `views/v15/keyboard-shortcuts/`, según la maqueta (la tira de búsqueda, los grupos
-  «Parte · Pantalla», la tecla como `ui/key/`, «Sin tecla» en gris, «Volver a como viene» arriba).
+- **La vista:** `views/v15/keyboard-shortcuts/`, armada con la biblioteca sobre el HTML de la maqueta
+  (ADR-034): `Search`, `HelpQ`, `Button`, `Notice` (sin conexión), `Card` con `SectionHead` por grupo y
+  `Empty`; lo que es solo suyo (el renglón `div.ks-row` y la tecla `span.kcap`) con la hoja copiada tal cual
+  en `views/v15/mockup/keyboard-shortcuts/shortcuts.css`. El renglón es, como en la maqueta, un `div` con
+  rol de botón (Enter y Espacio esperan la tecla) que lleva adentro «Volver a como viene» y el aviso;
+  tocar el aviso no vuelve a esperar. La única hoja propia apaga el latido con las animaciones apagadas
+  (04 · R1.9).
 
 ### 7.6. Las acciones sin permiso y el espejo
 
