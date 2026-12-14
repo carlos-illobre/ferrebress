@@ -91,7 +91,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.66 | La biblioteca C7: los números | 12 | E1a.65 | Hecho | alto |
 | E1a.67 | La biblioteca C8: cómo se arma una lista | 13 | E1a.64, E1a.65, E1a.66 | Hecho | alto |
 | E1a.68 | La biblioteca C9a: las familias del depósito y del negocio | 14 | E1a.65, E1a.66, E1a.67 | En curso | alto |
-| E1a.69 | La biblioteca C9b: las familias de ventas, cobrar, listas y mejoras | 14 | E1a.65, E1a.66, E1a.67 | Libre | alto |
+| E1a.69 | La biblioteca C9b: las familias de ventas, cobrar, listas y mejoras | 14 | E1a.65, E1a.66, E1a.67 | En curso | alto |
 
 La ruta más larga dentro de la entrega (16 pasos, en 17 olas): E1a.01 → E1a.11 → E1a.15 → E1a.25 → E1a.34 → E1a.50 → E1a.59 → E1a.60 → E1a.64 → E1a.65 → E1a.66 → E1a.67 → E1a.55 → E1a.58 → E1a.44 → E1a.43.
 
