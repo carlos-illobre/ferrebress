@@ -1,0 +1,17 @@
+/* La hoja de lo que se abre encima de Usuarios en la 1.5: las copias de la maqueta de Usuarios, cada una en
+   su ancho, como las carga la pestaña Roles (las comparten). Después, lo propio: el marco donde Google dibuja
+   su botón en «Confirmá que sos vos», que la maqueta dibuja como un botón suelto, y los roles arriba cuando
+   son pocos y «Con este cambio» es más alto (la maqueta tiene ocho roles y no llega a estirarlos). */
+@import "../../mockup/users/users.css" (min-width: 900px);
+@import "../../mockup/users/users-phone.css" (max-width: 899px);
+
+.us-google {
+  width: 100%;
+  height: 44px;
+  border: 0;
+  color-scheme: normal;
+}
+
+.role-opts {
+  align-content: start;
+}

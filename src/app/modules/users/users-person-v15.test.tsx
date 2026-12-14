@@ -151,8 +151,12 @@ describe('la tarjeta de Usuarios de la 1.5 en el celular', () => {
     await waitFor(() =>
       expect(server.bodies('/api/users/marcos/sessions/s1/close')).toHaveLength(1),
     );
-    fireEvent.click(page().getByRole('button', { name: /^Cerrar todas/ }));
     fireEvent.click(page().getAllByRole('button', { name: 'Quitar' })[0] as HTMLElement);
+    // «Cerrar todas» pregunta encima de su página (E1a.48); «Cancelar» vuelve a la página.
+    fireEvent.click(page().getByRole('button', { name: /^Cerrar todas/ }));
+    const ask = await screen.findByRole('dialog', { name: /^¿Cerrar las/ });
+    fireEvent.click(within(ask).getByRole('button', { name: /Cancelar/ }));
+    await waitFor(() => expect(screen.getAllByRole('dialog')).toHaveLength(1));
     fireEvent.click(page().getByRole('button', { name: /Usuarios/ }));
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });

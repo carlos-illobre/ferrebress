@@ -72,7 +72,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.45 | Administración de la 1.5 con lo que miran sus pruebas de hoy (T189) | 6 | E1a.32, E1a.35 | Hecho | medio |
 | E1a.46 | Quién hizo qué: «Otras N» y las fechas en botones (T182) | 6 | E1a.29 | Hecho | medio |
 | E1a.47 | Usuarios en la 1.5: la lista y la tarjeta | 13 | E1a.39, E1a.62, E1a.63, E1a.66 | Hecho | alto |
-| E1a.48 | Usuarios en la 1.5: lo que se abre encima | 12 | E1a.39, E1a.61, E1a.64, E1a.65 | En curso | alto |
+| E1a.48 | Usuarios en la 1.5: lo que se abre encima | 12 | E1a.39, E1a.61, E1a.64, E1a.65 | Hecho | alto |
 | E1a.49 | Roles en la 1.5: la pantalla de un rol | 12 | E1a.39, E1a.62, E1a.63, E1a.65 | En curso | alto |
 | E1a.50 | La base: el kit común de la maqueta, copiado y cargado en la 1.5 | 7 | E1a.34, E1a.35 | Hecho | medio |
 | E1a.51 | El catálogo de los componentes de la 1.5 | 7 | E1a.35 | Hecho (69d2c63) | alto |

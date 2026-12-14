@@ -63,15 +63,15 @@ export function useAuthorize() {
   const users = useUsersContext();
   const [name, setName] = useMirrored('users.authorize.name', '', text);
   const [email, setEmail] = useMirrored('users.authorize.email', '', text);
-  const [error, setError] = useState<string>(); // local: lo que contestó a este dispositivo
+  // local: lo que contestó a este dispositivo (el rechazo, como lo dice el servidor).
+  const [problem, setProblem] = useState<string>();
   const [roles, setRoles] = useMirrored<string[]>('users.authorize.roles', [], ids);
   const [noRoles, setNoRoles] = useState(false); // local: el aviso de este dispositivo
   const locked = closedRoles(users.roleRows, users.may.has);
   const send = async (): Promise<unknown> => {
-    if (!looksLikeEmail(email)) return setError(refusalTexts['bad-request']);
+    if (!looksLikeEmail(email)) return setProblem('bad-request');
     if (roles.length === 0) return setNoRoles(true);
-    const refused = await authorize(users, { name, email, roles }, send);
-    if (refused) setError(refusalTexts[refused]);
+    setProblem(await authorize(users, { name, email, roles }, send));
     return undefined;
   };
   return {
@@ -79,7 +79,9 @@ export function useAuthorize() {
     email,
     // Los largos del contrato.
     limits: personLimits,
-    error,
+    error: problem && refusalTexts[problem],
+    // El rechazo del correo, para que la 1.5 diga de quién es el que ya está cargado.
+    problem,
     roles,
     noRoles,
     send,
@@ -87,11 +89,16 @@ export function useAuthorize() {
     typeName: setName,
     typeEmail(value: string) {
       setEmail(value);
-      setError(undefined);
+      setProblem(undefined);
     },
     picks: picksOf(users.roles, roles, locked),
     toggleRole(id: string) {
       setRoles(toggled(roles, id, locked));
+      setNoRoles(false);
+    },
+    // «Igual que alguien», en la 1.5: los roles de otra persona, de una.
+    pickRoles(ids: string[]) {
+      setRoles(ids);
       setNoRoles(false);
     },
   };

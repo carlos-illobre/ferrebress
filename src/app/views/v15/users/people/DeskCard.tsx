@@ -2,11 +2,13 @@
 // desktop/users `person-card`): su círculo, su nombre con «Vos» y si está activa, su correo y cuándo entró,
 // lo que se le puede hacer, los avisos, sus roles con «Cambiar los roles» y, abajo, lo suyo: la propia
 // lleva a Configuración; con «Cortar sesiones y huellas», sus sesiones y celulares (DeskAccess.tsx).
+// «Cambiar el nombre» pone la caja en lugar del nombre (sheets/Change.tsx).
 import {
   type CardView,
   type PeopleModel,
   personTexts as t,
   texts,
+  useUsersContext,
 } from '../../../../modules/users/model.ts';
 import { privateProps } from '../../../../platform/view/private.ts';
 import { Empty } from '../../ui/empty/Empty.tsx';
@@ -15,12 +17,16 @@ import { Tile } from '../../ui/figure/Tile.tsx';
 import { Icon } from '../../ui/icon/Icon.tsx';
 import { Pill } from '../../ui/pill/Pill.tsx';
 import { SectionHead } from '../../ui/section-head/SectionHead.tsx';
+import { NameEdit } from '../sheets/Sheets.tsx';
 import { DeskAccess } from './DeskAccess.tsx';
 import { ActButton, MineLink, Notes } from './parts.tsx';
 
 type Props = { card: CardView; people: PeopleModel };
 
 function Head({ card, people }: Props) {
+  // «Cambiar el nombre», en la computadora, va en lugar del nombre (lo demás se abre encima).
+  const open = useUsersContext().overlay;
+  const renaming = open?.kind === 'rename' && open.person;
   return (
     <div class="pc-head">
       <Avatar
@@ -30,16 +36,20 @@ function Head({ card, people }: Props) {
         name={card.name}
       />
       <div style="min-width:0" {...privateProps()}>
-        <h2>
-          <span>{card.name}</span>
-          {card.self && <Pill tone="outline">{texts.you}</Pill>}
-          <Pill
-            {...(!card.off && { tone: 'success' as const })}
-            icon={card.off ? 'user-x' : 'circle-check'}
-          >
-            {card.status}
-          </Pill>
-        </h2>
+        {renaming ? (
+          <NameEdit person={renaming} />
+        ) : (
+          <h2>
+            <span>{card.name}</span>
+            {card.self && <Pill tone="outline">{texts.you}</Pill>}
+            <Pill
+              {...(!card.off && { tone: 'success' as const })}
+              icon={card.off ? 'user-x' : 'circle-check'}
+            >
+              {card.status}
+            </Pill>
+          </h2>
+        )}
         <div class="meta">
           <span>
             <Icon name="mail" size="s" />

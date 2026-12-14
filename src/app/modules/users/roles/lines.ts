@@ -30,7 +30,8 @@ export function firstFaces(people: readonly PersonRow[], shown: number) {
 
 // El ícono propio de cada rol no está en el modelo (T195): hasta que se decida, el escudo es del
 // Superadministrador y la persona, de los demás (lo de un rol nuevo en la maqueta).
-const iconOf = (role: RoleRow): IconName => (role.superadmin ? 'shield-check' : 'user-round');
+export const iconOf = (role: RoleRow): IconName =>
+  role.superadmin ? 'shield-check' : 'user-round';
 
 // Cuántas personas lo tienen y, si hay, cuántas dadas de baja lo conservan: «personas · 1 de baja».
 function peopleOf(people: PersonRow[], role: RoleRow, active: number) {

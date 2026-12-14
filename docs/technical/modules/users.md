@@ -988,6 +988,16 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
   «Se perdió un celular» y «Autorizar a alguien» van en la cabecera (`ScreenActions`); en el celular,
   «Autorizar a alguien» va en la barra de abajo (`ScreenBar`) y «Se perdió un celular», en su fila arriba
   de la lista. El buscador es privado y lleva las marcas del teclado (§ 20).
+- **Lo que se abre encima** (`views/v15/users/sheets/`, maquetas `…/users/`): autorizar, los roles de una
+  persona con «Con este cambio», «Se perdió un celular», cambiar el nombre y el correo, dar de baja,
+  «Cerrar todas» y «Confirmá que sos vos». Lo pide la pestaña con `open` y lo dibuja `UsersSheets`, que la
+  pestaña monta; en la computadora, cambiar el nombre no se abre encima: la tarjeta pone `NameEdit` en
+  su cabecera. Los modelos de hoy siguen; lo que la 1.5 dibuja de más lo suman los de `modules/users/sheets/`:
+  el ícono y los permisos de cada rol, el candado con el porqué (lo cerrado, E83, y el Superadministrador
+  propio, R7.15), lo que suma y lo que pierde, «Igual que alguien» (sin copiar lo cerrado), cuánto puede
+  de cada parte, y lo que no se manda (sin roles, o sacarse lo que la deja administrar, R7.5). «Se perdió
+  un celular» arranca en la persona abierta y, al cortar, queda abierto con lo que cortó en lugar de la
+  tostada.
 - **El teclado** de las dos pestañas (§ 20) pasa a `modules/users/shortcuts/keys.ts`
   (keyboard-shortcuts.md § 7.3), con el nombre de cada acción; la O sigue siendo del modo.
 - **Los textos** que nombran permisos usan el nombre del catálogo, nunca uno escrito a mano.

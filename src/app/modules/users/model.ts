@@ -27,7 +27,7 @@ export {
   sinceOf,
   wayNames,
 } from './logic.ts';
-export { type Owner, useLost } from './lost.ts';
+export { type Owner, type Receipt, useLost } from './lost.ts';
 export type { Act, CardView, CutView, MenuEntry } from './people/card.ts';
 export type { PersonRowView } from './people/list.ts';
 export { peopleTexts, personTexts } from './people/texts.ts';
@@ -70,5 +70,9 @@ export {
   useRoleList,
   useRolesTab,
 } from './roles/useRoles.ts';
+export { cutLines, offLines, phoneBits, receiptLines } from './sheets/lines.ts';
+export type { RoleOption } from './sheets/options.ts';
+export { sheetTexts } from './sheets/texts.ts';
+export { useAuthorizeSheet, useChangeSheet, useRolesSheet } from './sheets/use-sheets.ts';
 export { type Users, UsersContext, useUsers, useUsersContext } from './state.ts';
 export { cardTexts, dialogTexts, refusalTexts, somethingFailed, texts } from './texts.ts';
