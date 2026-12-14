@@ -8,18 +8,11 @@ import {
 } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { RoleRow } from '@ferrebress/shared/contracts/roles';
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
-import { render, screen } from '@testing-library/preact';
-import { person as me } from '../../../modules/sign-in/index.ts';
-import { navigate } from '../../../platform/router.ts';
-import { online } from '../../../platform/server/api.ts';
-import { syncServerTime } from '../../../platform/server/clock.ts';
-import { fakeServer, type Reply } from '../../../testing/fake-server.ts';
-import { stubMedia } from '../../../testing/media.ts';
-import { administrator } from '../../../testing/person.ts';
+import { screen } from '@testing-library/preact';
+import type { Reply } from '../../../testing/fake-server.ts';
+import { mountUsers, now } from './mount-kit.tsx';
 import { Roles } from './roles/Roles.tsx';
 
-// La hora que dice el servidor de mentira en cada respuesta.
-const now = 1_700_000_000_000;
 const everything = catalog.permissions.map((one) => one.id);
 const own = catalog.permissions.filter((one) => one.superadmin).map((one) => one.id);
 
@@ -95,13 +88,6 @@ export const people = [
   person('gustavo', 'Gustavo Ibáñez', ['buyer'], false),
 ];
 
-const viewer = {
-  userId: 'lucia',
-  name: 'Lucía Ferreyra',
-  email: 'lucia@example.com',
-  ...administrator,
-};
-
 // `phone`: menos de 900 px, con las tarjetas en lugar de la tabla.
 export function openRoles({
   routes = {},
@@ -112,27 +98,16 @@ export function openRoles({
   phone?: boolean;
   path?: string;
 } = {}) {
-  syncServerTime(now);
-  online.set(true);
-  me.set(viewer);
-  stubMedia((query) => query.includes('max-width') === phone);
-  navigate(path, { replace: true, force: true });
-  const server = fakeServer({
-    '/api/users': {
-      body: {
-        people,
-        roles: roles.map(({ id, name, description }) => ({ id, name, description })),
-      },
+  const summaries = roles.map(({ id, name, description }) => ({ id, name, description }));
+  return mountUsers(Roles, {
+    phone,
+    path,
+    routes: {
+      '/api/users': { body: { people, roles: summaries } },
+      '/api/roles': { body: { roles } },
+      ...routes,
     },
-    '/api/roles': { body: { roles } },
-    ...routes,
   });
-  render(
-    <div id="app" data-layer="">
-      <Roles />
-    </div>,
-  );
-  return server;
 }
 
 // Las partes que las pruebas miran (ADR-019).

@@ -22,8 +22,9 @@ export type PhoneFrameProps = {
   back?: Back | undefined;
   // Lo que se desplaza: la cabecera, las pestañas y la pantalla.
   children: ComponentChildren;
-  // Lo de la barra de la acción principal; sin nada, no se ve.
+  // Lo de la barra de la acción principal; sin nada, no se ve. `barSpot`: dónde la pone la pantalla.
   bar?: ComponentChildren;
+  barSpot?: ((element: HTMLElement | null) => void) | undefined;
   // El menú de abajo (no va en el manual).
   nav?: ComponentChildren;
   over?: ComponentChildren;
@@ -48,7 +49,7 @@ function useCover() {
   return { cover, place: open > 0 ? 'is-behind' : left && 'is-back' };
 }
 
-export function PhoneFrame({ title, back, children, bar, nav, over }: PhoneFrameProps) {
+export function PhoneFrame({ title, back, children, bar, barSpot, nav, over }: PhoneFrameProps) {
   const { cover, place } = useCover();
   const [compact, setCompact] = useState(false); // vista: la barra chica, según cuánto se bajó
   return (
@@ -62,7 +63,7 @@ export function PhoneFrame({ title, back, children, bar, nav, over }: PhoneFrame
           >
             {children}
           </div>
-          <ActionBar>{bar}</ActionBar>
+          <ActionBar spot={barSpot}>{bar}</ActionBar>
           {nav}
         </div>
         {over}

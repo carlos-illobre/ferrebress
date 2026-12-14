@@ -77,7 +77,14 @@ function Desk({ list }: List) {
         <NewRole list={list} />
       </ScreenActions>
       <div class="roles-top">
-        <Search size="lg" label={t.searchWide} value={list.query} onInput={list.setQuery} />
+        <Search
+          size="lg"
+          label={t.searchWide}
+          value={list.query}
+          onInput={list.setQuery}
+          private
+          keys={{ autofocus: true, slash: true, clear: true }}
+        />
         <span class="t-detail">{list.total}</span>
       </div>
       <Card bare className="roles-table">
@@ -118,6 +125,8 @@ function Phone({ list }: List) {
           value={list.query}
           onInput={list.setQuery}
           clear={{ label: t.clearSearch, onPress: () => list.setQuery('') }}
+          private
+          keys={{ slash: true, clear: true }}
         />
         <NewRole list={list} />
       </div>

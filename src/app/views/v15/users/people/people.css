@@ -1,0 +1,19 @@
+/* La hoja de la pestaña Usuarios de la 1.5: la copia de la maqueta de lo que comparten Usuarios y Roles, cada
+   una en su ancho, como v15.css y phone.css. Va para toda la aplicación y no dentro de @scope, como la de
+   Roles: lo que se abre encima de Usuarios (autorizar, los roles de una persona, «Se perdió un celular»)
+   vive en la capa de arriba, fuera de la pantalla, y usa sus clases. Después, lo propio. */
+@import "../../mockup/users/users.css" (min-width: 900px);
+@import "../../mockup/users/users-phone.css" (max-width: 899px);
+
+/* En la computadora, el renglón de una persona es un botón (se toca y se marca con el teclado): sin el
+   texto centrado que le pone el navegador. */
+button.p-row {
+  width: 100%;
+  text-align: left;
+}
+
+/* La marca del teclado sobre una sesión o un celular de la tarjeta es la `.is-marked` de la maqueta, que la
+   aplicación pone como `.marked` (v15-components.md § 4.8). */
+.dev-row.marked {
+  background: var(--pine-soft);
+}

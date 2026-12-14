@@ -81,6 +81,7 @@ export type IconName =
   | 'lock-keyhole'
   | 'log-in'
   | 'log-out'
+  | 'mail'
   | 'menu'
   | 'message-circle'
   | 'minus'

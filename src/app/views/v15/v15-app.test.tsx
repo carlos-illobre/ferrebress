@@ -43,7 +43,7 @@ describe('la 1.5 con ?view=v15 (ADR-026; 00 · R1.1)', () => {
   it('00 · E01: en la computadora, el marco con Vender · Caja · Catálogo · Depósito · Negocio · Más, y abre la primera opción que existe', async () => {
     const menu = await open();
     expect(shownParts(menu)).toEqual(['Vender', 'Caja', 'Catálogo', 'Depósito', 'Negocio', 'Más']);
-    expect(frameKit.title()).toBe('Roles');
+    expect(frameKit.title()).toBe('Usuarios');
   });
 
   it('00 · E01: en el celular, las cinco partes de abajo, con Caja como pestaña de Vender', async () => {

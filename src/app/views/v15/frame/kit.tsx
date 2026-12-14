@@ -86,6 +86,8 @@ export const frameKit = {
   title: () => screen.getByRole('heading', { level: 1 }).textContent,
   workArea: () => screen.getByRole('main', { name: 'Área de trabajo' }),
   workIsGrey: () => frameKit.workArea().inert,
+  // La barra de la acción principal del celular, abajo.
+  actionBar: () => document.querySelector('.ph-actionbar') as HTMLElement,
   // El aviso de «Sin conexión» lleva su nombre; la tostada, ninguno.
   offlineNotice: () => screen.queryByRole('status', { name: 'Sin conexión' })?.textContent ?? '',
   // El menú minimizado: solo íconos (E03b).

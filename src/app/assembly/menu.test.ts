@@ -39,8 +39,8 @@ describe('el menú registrado de la ferretería (00 · R1 y R12)', () => {
       'Presupuestos',
       'Pedidos de clientes',
     ]);
-    // Las partes de la ferretería todavía dicen «Pronto»: la primera que existe es Roles, en Usuarios.
-    expect(firstTab(menu)?.id).toBe('roles');
+    // Las partes de la ferretería todavía dicen «Pronto»: la primera que existe es Usuarios.
+    expect(firstTab(menu)?.id).toBe('users');
   });
 
   it('00 · E01b: con todo, las pestañas de Vender y de Depósito en el orden de R1.2', () => {

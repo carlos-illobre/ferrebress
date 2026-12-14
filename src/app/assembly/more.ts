@@ -1,8 +1,8 @@
 // Las opciones de Más (00 · R1.2; frame.md § 7.1), con el permiso y el texto de hoy
-// (`modules/frame/menu.ts`). Una pestaña sin pantalla en la 1.5 va sin dirección («Pronto»: Usuarios
-// hasta E1a.47, Configuración hasta E1b); la que ya la tiene lleva su dirección y su `import()`, y se baja
-// al abrirla: Roles (users.md § 22), Quién hizo qué (audit-log.md § 10) y Administración (E1a.32). El
-// marco las ordena.
+// (`modules/frame/menu.ts`). Una pestaña sin pantalla en la 1.5 va sin dirección («Pronto»: Configuración
+// hasta E1b); la que ya la tiene lleva su dirección y su `import()`, y se baja al abrirla: Usuarios y Roles
+// (users.md § 22, § 25.7), Quién hizo qué (audit-log.md § 10) y Administración (E1a.32). El marco las
+// ordena.
 import type { MenuTab, MoreOption } from '../modules/frame/registry/registry.ts';
 import { soon } from './menu.ts';
 
@@ -38,6 +38,17 @@ const administration: MenuTab = {
     ),
 };
 
+// La lista de personas y su tarjeta; lo que se abre encima es de la misma pantalla (`users`).
+const people: MenuTab = {
+  id: 'users',
+  name: { short: 'Usuarios', long: 'Usuarios' },
+  path: '/users',
+  need: 'users.view',
+  screens: ['users'],
+  offline: 'needs-internet',
+  lazy: () => import('../views/v15/users/people/People.tsx').then((loaded) => loaded.People),
+};
+
 // Sus pantallas: la lista (`users-roles`) y la de un rol (`role`, con su «¿Descartar…?»).
 const roles: MenuTab = {
   id: 'roles',
@@ -67,11 +78,7 @@ export const more: MoreOption[] = [
     // Lo nuevo en Mejoras y errores no suma a Más: no pide hacer algo (00 · R1.9).
     soon('tickets', 'Mejoras y errores', { need: 'session', count: { field: 'n', toPart: false } }),
   ]),
-  option('users', 'Usuarios', 'users', 'Quién entra y desde dónde', [
-    soon('users', 'Usuarios', { need: 'users.view' }),
-    roles,
-    auditLog,
-  ]),
+  option('users', 'Usuarios', 'users', 'Quién entra y desde dónde', [people, roles, auditLog]),
   option('deviceSettings', 'Configuración', 'settings', 'Lo tuyo, en este dispositivo', [
     soon('deviceSettings', 'Configuración', {
       need: 'session',

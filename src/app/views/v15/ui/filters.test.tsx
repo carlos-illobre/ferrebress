@@ -80,6 +80,34 @@ describe('el buscador y los filtros de la 1.5 (C5, v15-components.md § 4.6)', (
     expect(classOf(box.previousElementSibling)).toBe('icon-s');
   });
 
+  it('Search: lo buscado, privado, y las marcas del teclado (T196): el cursor al abrir, la / y Esc', () => {
+    const props = { value: '', label: 'Buscar a una persona', onInput: () => {} };
+    const { rerender } = render(<Search {...props} />);
+    const box = screen.getByRole('searchbox', { name: 'Buscar a una persona' });
+    const marks = () =>
+      ['data-autofocus', 'data-slash', 'data-clear'].filter((one) => box.hasAttribute(one));
+    expect(marks()).toEqual([]);
+    expect(box.parentElement?.hasAttribute('data-private')).toBe(false);
+    rerender(<Search {...props} private keys={{ autofocus: true, slash: true, clear: true }} />);
+    expect(marks()).toEqual(['data-autofocus', 'data-slash', 'data-clear']);
+    expect(box.parentElement?.hasAttribute('data-private')).toBe(true);
+  });
+
+  it('Search en el celular: el cursor no arranca en la caja, así el teclado no tapa la pantalla', () => {
+    stubMedia(narrowOnly);
+    render(
+      <Search
+        value=""
+        label="Buscar a una persona"
+        onInput={() => {}}
+        keys={{ autofocus: true, slash: true }}
+      />,
+    );
+    const box = screen.getByRole('searchbox', { name: 'Buscar a una persona' });
+    expect(box.hasAttribute('data-autofocus')).toBe(false);
+    expect(box.hasAttribute('data-slash')).toBe(true);
+  });
+
   it('Chip y Chips: elegido, con el ícono, cuántos hay y la letra; avisa que se tocó', () => {
     shortcutHints.set({ stock: { low: 'J' } });
     const onPress = vi.fn();

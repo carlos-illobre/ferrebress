@@ -2,6 +2,7 @@ import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { fireEvent, screen, within } from '@testing-library/preact';
 import { describe, expect, it } from 'vitest';
 import { route } from '../../platform/router.ts';
+import { isPrivate, keyMarks } from '../../views/v15/users/people-kit.tsx';
 import { all, hasLock, openRoles, roleBox } from '../../views/v15/users/roles-list-kit.tsx';
 
 const total = catalog.permissions.length;
@@ -63,6 +64,13 @@ describe('la lista de roles de la 1.5 (02 · R7.12; maqueta desktop/roles y phon
     type('marcos@');
     expect(all('rows')).toHaveLength(1);
     expect(within(roleBox('Encargado')).getByText('Lo tiene Marcos Paz')).toBeTruthy();
+  });
+
+  it('T196: el buscador es privado (busca personas) y lleva las marcas del teclado', async () => {
+    openRoles();
+    await screen.findByText('5 roles');
+    expect(isPrivate(search())).toBe(true);
+    expect(keyMarks(search())).toEqual(['autofocus', 'slash', 'clear']);
   });
 
   it('02 · R7.12, E60: una persona dada de baja no hace coincidir su rol', async () => {

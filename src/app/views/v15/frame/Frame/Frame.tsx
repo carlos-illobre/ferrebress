@@ -32,7 +32,7 @@ import { AppFrame } from '../AppFrame/AppFrame.tsx';
 import { BottomBar } from '../BottomBar/BottomBar.tsx';
 import { ConnectionCard, Light } from '../ConnectionCard/ConnectionCard.tsx';
 import { Header } from '../Header/Header.tsx';
-import { HeaderSpot } from '../Header/ScreenActions.tsx';
+import { BarSpot, HeaderSpot } from '../Header/ScreenActions.tsx';
 import { NoLongerAllowed } from '../NoLongerAllowed/NoLongerAllowed.tsx';
 import { NoPermission } from '../NoPermission/NoPermission.tsx';
 import { Notices, NoticeToast } from '../Notices/Notices.tsx';
@@ -105,16 +105,20 @@ function Layout({
   const phone = useNarrow();
   // vista: el lugar de la cabecera donde la pantalla abierta pone sus botones (ScreenActions.tsx).
   const [spot, setSpot] = useState<HTMLElement | null>(null);
+  // vista: la barra de abajo del celular, donde la pantalla abierta pone su acción principal.
+  const [bar, setBar] = useState<HTMLElement | null>(null);
   const area = frame.area(blocked);
   const { title } = area;
   const work = (
     <HeaderSpot.Provider value={spot}>
-      <Work frame={frame} area={area} />
+      <BarSpot.Provider value={phone ? bar : null}>
+        <Work frame={frame} area={area} />
+      </BarSpot.Provider>
     </HeaderSpot.Provider>
   );
   if (phone)
     return (
-      <PhoneFrame title={title} nav={<BottomBar frame={frame} />}>
+      <PhoneFrame title={title} barSpot={setBar} nav={<BottomBar frame={frame} />}>
         <Header
           frame={frame}
           phone

@@ -82,7 +82,7 @@ describe('la base de la biblioteca de la 1.5 (C1, v15-components.md § 4.1)', ()
         <Thumb />
         <Thumb icon="tag" size="sm" />
         <Avatars>
-          <Avatar initials="CR" size="xs" tone="pine" />
+          <Avatar initials="CR" size="xs" tone="pine" name="Carlos Ruiz" />
           <Avatar icon="users" />
         </Avatars>
       </>,
@@ -94,6 +94,9 @@ describe('la base de la biblioteca de la 1.5 (C1, v15-components.md § 4.1)', ()
     const avatars = container.querySelector('.avatars') as HTMLElement;
     expect([...avatars.children].map(classOf)).toEqual(['avatar xs pine', 'avatar']);
     expect(avatars.children[0]?.textContent).toBe('CR');
+    // El nombre entero, al pasar el mouse; sin nombre, nada.
+    expect(avatars.children[0]?.getAttribute('title')).toBe('Carlos Ruiz');
+    expect(avatars.children[1]?.hasAttribute('title')).toBe(false);
     expect(classOf(avatars.children[1]?.querySelector('svg'))).toBe('icon-s');
   });
   it('Tile, TypeIco y Meter: el ícono en su cuadro, el del tipo y la barra que llena el modelo', () => {

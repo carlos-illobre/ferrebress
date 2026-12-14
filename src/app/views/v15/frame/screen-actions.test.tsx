@@ -6,7 +6,7 @@ import { registeredMenu } from '../../../modules/frame/registry/registry.ts';
 import { forgetFields, readFields } from '../../../platform/server/fields.ts';
 import { part, tab } from '../../../testing/menu-registry/menus.ts';
 import { administrator } from '../../../testing/person.ts';
-import { ScreenActions } from './Header/ScreenActions.tsx';
+import { ScreenActions, ScreenBar } from './Header/ScreenActions.tsx';
 import { frameKit as kit, openFrame } from './kit.tsx';
 
 const admin: Person = {
@@ -58,6 +58,44 @@ describe('el marco de la 1.5: los botones de la pantalla en la cabecera y los n�
       </ScreenActions>,
     );
     expect(screen.getByRole('button', { name: 'Cobrar' })).toBeTruthy();
+  });
+
+  it('E1a.47: en el celular, la pantalla abierta pone su acción principal en la barra de abajo, y se va con ella', async () => {
+    function Users() {
+      return (
+        <ScreenBar>
+          <button type="button">Autorizar a alguien</button>
+        </ScreenBar>
+      );
+    }
+    openFrame({
+      who: admin,
+      phone: true,
+      path: '/sell',
+      parts: [
+        part('sell', 'Vender', [{ ...tab('sell', 'Vender'), lazy: async () => Users }]),
+        part('catalog', 'Catálogo', [tab('products', 'Productos')]),
+      ],
+    });
+    await kit.settle();
+    expect(
+      within(kit.workArea()).queryByRole('button', { name: 'Autorizar a alguien' }),
+    ).toBeNull();
+    expect(
+      within(kit.actionBar()).getByRole('button', { name: 'Autorizar a alguien' }),
+    ).toBeTruthy();
+    kit.tapPart('Catálogo');
+    await kit.settle();
+    expect(screen.queryByRole('button', { name: 'Autorizar a alguien' })).toBeNull();
+  });
+
+  it('E1a.47: sin el marco, la acción principal queda donde la pantalla la pone', () => {
+    render(
+      <ScreenBar>
+        <button type="button">Autorizar a alguien</button>
+      </ScreenBar>,
+    );
+    expect(screen.getByRole('button', { name: 'Autorizar a alguien' })).toBeTruthy();
   });
 
   it('en el celular, la pestaña también lleva su número', async () => {

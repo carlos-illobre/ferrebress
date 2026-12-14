@@ -403,12 +403,14 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   salvo el Superadministrador. Hasta que decida, la 1.5 dibuja el escudo en el Superadministrador y la
   persona en los demás (lo de un rol nuevo en la maqueta). Recomiendo la (a): no suma un paso al armar un
   rol y los fijos se reconocen de un vistazo.
-- [ ] T196 [agente] El buscador de la 1.5 (`ui/search/Search.tsx`) no deja marcar su caja: lo buscado como
-  privado (`privateProps`, users.md § 20: el buscador de la lista de roles) ni las marcas de la navegación
-  (`data-autofocus`, `data-slash`, `data-clear`; 21 · R2, users.md § 20: en la lista de roles el cursor
-  arranca en el buscador, / lleva a él y Esc lo vacía). La lista de roles de la 1.5 (E1a.39) ya pone
-  `data-default` en el primer rol, así Enter lo abre; lo demás espera a que `Search` reciba esas marcas,
-  en el paquete que lo tome.
+- [x] T196 [agente] El buscador de la 1.5 (`ui/search/Search.tsx`) marca su caja: `private` (lo buscado como
+  privado) y `keys` (`data-autofocus`, `data-slash`, `data-clear`; 21 · R2), con su prueba; Usuarios y la
+  lista de Roles los usan. Lo hace E1a.47.
+- [ ] T197 [carlos] Borrar y Dar de baja a la vez: la maqueta de Usuarios (`v15/desktop|phone/users/`) muestra
+  los dos en la tarjeta de quien nunca entró, pero comparten la tecla (Alt+B, `shortcuts/keys.ts`) y 02 ·
+  R3.7 dice que a quien nunca entró se lo borra. Opciones: (a) como hoy, a quien nunca entró solo Borrar y a
+  quien entró solo Dar de baja; (b) los dos, y Dar de baja lleva otra tecla. Recomiendo la (a): una tecla por
+  acción visible y menos que leer en la tarjeta.
 
 ## Tareas futuras
 

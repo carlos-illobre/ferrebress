@@ -253,6 +253,8 @@ a § 5.
   el importe del modelo. Lo tapa con `amount.css`, con `span.num.amount` y el «$» chico también en «$ ••••».
 - **Decorativos:** `Avatar`, `Tile`, `TypeIco`, `Dot`, `Meter`, `Skeleton` y `Spinner` llevan `aria-hidden`: lo
   que significan lo dice el texto de al lado.
+- **`Avatar` con el nombre:** con `name`, el círculo de iniciales lo muestra al pasar el mouse (`title`); sigue
+  siendo decorativo para el lector de pantalla, que lee el nombre de al lado.
 
 ### 4.2 La ayuda y el desplegable
 
@@ -476,6 +478,9 @@ celular), detrás de `div.backdrop.is-in`; las tostadas, en `div.toast-stack`. E
 - **Los botones de la pantalla en la cabecera (T184):** la pantalla los pone dentro de `ScreenActions`, que
   los lleva a la cabecera (`HeaderSpot`), después del ojo y antes del «…»; se van con la pantalla. Sin marco
   quedan donde la pantalla los pone.
+- **La acción principal abajo, en el celular:** lo mismo con `ScreenBar`, que la lleva a la barra de abajo
+  (`.ph-actionbar`, `BarSpot`) mientras la pantalla está abierta; en la computadora no se dibuja (allá va en
+  la cabecera). Sin marco, queda donde la pantalla la pone.
 - **La pestaña de una dirección:** si una dirección está dentro de dos pestañas, es de la más larga
   (`/users/roles` es de Roles, no de Usuarios).
 - **El menú minimizado:** al lado del ícono va solo el número, arriba como en la maqueta; «Pronto» y «Sin
@@ -636,6 +641,10 @@ nav.ph-nav`, y `div.layer-root`, `div.toast-stack`.
   nombre (`label`) es obligatorio y, sin `placeholder`, también lo que se ve vacío. El botón de adentro
   (`action`) es cualquiera de la maqueta: la cámara de buscar con una foto o «Mandar» del lector. Buscar con
   una foto en la computadora lo pone quien lo tiene, adentro (`children`).
+  Lo buscado puede nombrar personas: con `private`, la caja va en una parte privada (`privateProps`), que no se
+  ve al compartir la pantalla. Las marcas de la navegación (21 · R2) las pide la pantalla con `keys`:
+  `autofocus` (el cursor arranca en la caja; nunca en el celular, que abriría el teclado), `slash` (/ lleva a
+  ella) y `clear` (Esc la vacía). Usuarios y Roles las usan.
 - **`Chip` y `Segmented`:** el elegido lleva `is-selected` y `aria-pressed`. `Segmented` avisa también la
   opción que se mira con el mouse o el foco (`onLook`), para mostrar lo que haría (Administración). El
   `role="radiogroup"` que la maqueta de Administración le pone no se toma: las demás pantallas no lo llevan.

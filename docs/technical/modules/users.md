@@ -974,6 +974,20 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
   búsqueda: una persona dada de baja no hace coincidir su rol (E60), aunque la maqueta la muestre. La
   pestaña de una dirección es la más larga que la contiene (`/users/roles` es de Roles). Hasta la
   pantalla de un rol de la 1.5, `/users/roles/<id>` dice «Próximamente» y vuelve a la lista.
+- **La pestaña Usuarios** (`views/v15/users/people/`, maqueta `…/users/`) se arma con `usePeople()`
+  (`modules/users/people/`), sobre el modelo de siempre (`state.ts`): `list.ts` resuelve la lista (los
+  grupos: la propia sola arriba, «Activas» y «Dadas de baja»; Todas · Activas · De baja con sus cuentas;
+  el filtro por rol solo con `roles.manage`; lo puesto, para sacarlo de un toque en el celular) y `card.ts`
+  la tarjeta (lo que se le puede hacer, los avisos de una línea con su porqué en «?», los roles y, según
+  quién mira, lo suyo). La propia no muestra sus sesiones: lleva a Configuración (`/device-settings`, 02 ·
+  R5.1); con `users.cut`, las de las demás con «Cerrar», «Quitar» y «Cerrar todas»; sin él, nada, y no se
+  piden (E85). La cuenta «Sin entrar aún» y su filtro van plegados (constitución XV). **Borrar** y **Dar de
+  baja** no se ofrecen juntos: borrar es de quien nunca entró y dar de baja, de quien entró (comparten
+  Alt+B, `shortcuts/keys.ts`). Lo que se abre encima lo pide la pestaña con `open` (`overlay.ts`: además de
+  los de siempre, `rename`, `email` y `roles`, con la persona) y lo dibuja quien lo tiene. En la computadora
+  «Se perdió un celular» y «Autorizar a alguien» van en la cabecera (`ScreenActions`); en el celular,
+  «Autorizar a alguien» va en la barra de abajo (`ScreenBar`) y «Se perdió un celular», en su fila arriba
+  de la lista. El buscador es privado y lleva las marcas del teclado (§ 20).
 - **El teclado** de las dos pestañas (§ 20) pasa a `modules/users/shortcuts/keys.ts`
   (keyboard-shortcuts.md § 7.3), con el nombre de cada acción; la O sigue siendo del modo.
 - **Los textos** que nombran permisos usan el nombre del catálogo, nunca uno escrito a mano.

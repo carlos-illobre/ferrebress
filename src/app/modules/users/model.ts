@@ -28,6 +28,10 @@ export {
   wayNames,
 } from './logic.ts';
 export { type Owner, useLost } from './lost.ts';
+export type { Act, CardView, CutView, MenuEntry } from './people/card.ts';
+export type { PersonRowView } from './people/list.ts';
+export { peopleTexts, personTexts } from './people/texts.ts';
+export { type PeopleModel, usePeople } from './people/usePeople.ts';
 export { saveRoles } from './person-roles.ts';
 export { useAuthorize, usePersonRoles } from './person-roles-model.ts';
 export { personRoleTexts } from './person-roles-texts.ts';
