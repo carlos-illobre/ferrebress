@@ -1,0 +1,5 @@
+/* La hoja de la familia de Cobrar (10; v15-components.md § 4.12): las copias de la maqueta, cada una en su
+   ancho, como v15.css y phone.css. La carga cada pantalla que cobra o muestra los medios de pago, y la
+   parte «Cobrar» de la página del kit; la página de muestra las pone en sus secciones (§ 8). */
+@import "../mockup/desktop/charge/charge.css" (min-width: 900px);
+@import "../mockup/phone/charge/charge.css" (max-width: 899px);

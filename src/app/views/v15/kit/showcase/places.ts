@@ -12,6 +12,8 @@ export type ShowcasePiece = {
   desktop?: Place;
   phone?: Place;
   sample?: (() => ComponentChildren) | undefined;
+  // La hoja de su familia en cada dispositivo (el texto de la copia), que vale solo en su muestra (§ 8.3).
+  sheets?: { desktop?: string; phone?: string } | undefined;
 };
 
 export const kit = (piece: string, near?: string): Place => ({

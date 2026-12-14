@@ -1,22 +1,24 @@
 // Las partes de la página del kit con los colores con significado (00 · R11.10,
-// R11.11): los cuatro medios de pago junto a la acción principal, las señales (bien, aviso, mal), cada
-// texto sobre cada fondo y los importes que tapa el ojo (00 · R1.13).
+// R11.11): los medios de pago de Cobrar junto a la acción principal, con la hoja de su familia, las señales
+// (bien, aviso, mal), cada texto sobre cada fondo y los importes que tapa el ojo (00 · R1.13).
 import { formatExact } from '@ferrebress/shared/money/format';
+import { PayMethod, PayMethods } from '../charge/PayMethod.tsx';
+import type { PayKind } from '../charge/pay-kind.ts';
 import { Amount } from '../ui/amount/Amount.tsx';
 import { Button } from '../ui/button/Button.tsx';
-import { PaymentMethod } from '../ui/payment-method/PaymentMethod.tsx';
 import { Pill } from '../ui/pill/Pill.tsx';
 import { Stat, Stats } from '../ui/stat/Stat.tsx';
 import { Part } from './Part.tsx';
-import { none, ok } from './sample.ts';
+import { none } from './sample.ts';
+import '../charge/charge.css';
 
 // Los medios de pago de la ferretería, cada uno con su color.
-export const paymentMethods = [
-  { method: 'cash', label: 'Efectivo' },
-  { method: 'transfer', label: 'Transferencia' },
-  { method: 'card', label: 'Tarjeta' },
-  { method: 'account', label: 'Cuenta corriente' },
-] as const;
+export const paymentMethods: readonly { kind: PayKind; label: string; tag?: string }[] = [
+  { kind: 'cash', label: 'Efectivo' },
+  { kind: 'transfer', label: 'Transferencia o QR' },
+  { kind: 'debit', label: 'Débito', tag: '+5 %' },
+  { kind: 'account', label: 'Cuenta corriente' },
+];
 
 const grounds = ['background', 'surface', 'sunken'] as const;
 const inks = [
@@ -33,18 +35,11 @@ const signals = [
 export function ChargePart() {
   return (
     <Part name="Cobrar">
-      <div class="kit-row">
+      <PayMethods>
         {paymentMethods.map((one, index) => (
-          <PaymentMethod
-            key={one.method}
-            {...one}
-            amount="$ 12.500"
-            selected={index === 0}
-            onPick={none}
-            ok={ok}
-          />
+          <PayMethod key={one.kind} {...one} used={index === 0} onPick={none} />
         ))}
-      </div>
+      </PayMethods>
       <div class="kit-row">
         <Button doing="Cobrando" onPress={none} look="primary" icon="check" size="lg">
           Cobrar

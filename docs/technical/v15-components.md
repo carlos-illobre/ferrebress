@@ -744,8 +744,8 @@ el celular `roles`), `div.section-title` (del celular: 13 pantallas; en la compu
 - **`Pager`:** es `nav.pager` (la maqueta, `div.pager`) para que el lector de pantalla lo encuentre; los dos
   botones llevan `data-page`, así RePág y AvPág los tocan. En el celular dibuja la forma de
   `phone/audit-log`, sin teclas.
-- **Las hojas de familia:** `list-foot`, `sec-title` y las cuentas de `ListFoot` son de hojas de familia que
-  se copian con su familia (C9a y C9b); hasta entonces la página de muestra las dibuja sin ellas.
+- **Las hojas de familia:** `list-foot`, `sec-title` y las cuentas de `ListFoot` son de hojas de familia; la
+  página de muestra dibuja `ListFoot` con la de Mejoras y la de las listas en sus secciones (C9b, § 8).
 
 ### 4.9 Los números de arriba y los resúmenes
 
@@ -817,9 +817,9 @@ Los números de arriba que filtran una lista. Hay seis formas (§ 5, I2); la del
   (`FB.track`, `.track .seg b`) no se dibuja.
 - **El ícono que baja:** `trending-down` entra al contrato de los íconos y a la base de las dos vistas;
   `trending-up` y `calendar` los suma cada componente que los usa.
-- **Las hojas de familia:** `compact`, `pl-stat` y los pasos numerados de la computadora llegan con su familia o
-  su pantalla (C9b); hasta entonces la página de muestra los dibuja sin ellas. El `Kpi` de la computadora se ve
-  con la hoja de Negocio (`business.css`, C9a).
+- **Las hojas de familia:** `compact` y los pasos numerados de la computadora se ven con la hoja de Ventas y
+  Clientes, y `pl-stat` con la de las listas y la de Mejoras, cada uno en su sección de la página de muestra
+  (C9b). El `Kpi` de la computadora se ve con la hoja de Negocio (`business.css`, C9a).
 
 ### 4.10 Cómo se arma una pantalla de lista (computadora)
 
@@ -945,6 +945,55 @@ lado de su familia (por ejemplo `views/v15/depot/`), no en `ui/`.
   `dp-chipsel`; en Negocio, `prod-cell`, `rank`, `proposed` y `prop`, `bz-prop`, `bz-doc`, `bz-out`,
   `bz-section`, `bz-note` y los ajustes de cada pestaña (`sales-grid`, `exp-*`, `acc-*`).
 
+#### Lo que precisó el código de ventas, cobrar, listas y mejoras (C9b)
+
+- **Las hojas:** copiadas tal cual (I11) en `views/v15/mockup/desktop/<familia>/` y
+  `views/v15/mockup/phone/<familia>/`, con la carpeta de la maqueta, porque la de Cobrar se llama igual en los
+  dos (`charge.css`): `customers/sales-customers.css` y `customers/sc.css`, `charge/charge.css`,
+  `price-lists/lists.css` y `tickets/tickets.css`. Dos cambios: en la de Mejoras de la computadora la píldora
+  que filtra es la de las listas (`tk-stat` pasa a `pl-stat`, elegida con `is-selected` y el rojo `error`, como
+  `StatPill`, I2), y la del celular no trae la captura de mentira (`mock-shot`), que es solo de la maqueta. Los
+  colores de los medios de pago siguen en `palette.css`. La hoja de Cobrar la carga `charge/charge.css`, cada
+  copia en su ancho, como la del depósito; la de las otras tres la suma la primera pantalla que se rehace.
+- **Cobrar (`views/v15/charge/`):** `PayMethod`, `PayMethods` (`methods` o `ch-methods`) y `PayTitle`;
+  `ChargeTotal` (`charge-sum` con `acc-line`, o `ch-total` con `line`; la factura va adentro en la
+  computadora y aparte en el celular); `Pay` (`pay` con la raya, el importe y «Quitar», o el hueco donde iría;
+  el recién sumado, `enter-row`); `Coverage` (`coverage` con el ícono de cada tono, `role=status`) y `Change`
+  (el vuelto). El medio de pago (`PayKind`: efectivo, débito, crédito, transferencia, cuenta corriente, saldo
+  a favor) da el ícono, la clase (`m-cash`…), el color en línea de un pago (`--c`) y el punto de Ventas y
+  Clientes (`pay-cash`…, donde débito y crédito son la tarjeta): `pay-kind.ts`. **El medio que no se puede
+  elegir no es un botón:** la maqueta lo dibuja como un `button.method` con la «?» adentro, un botón dentro de
+  otro; acá es `div.method[aria-disabled=true]`, y la «?» es lo único que se toca. En la computadora el nombre
+  va en `span.mt` y lleva la letra con Alt (`ShortcutKey`); en el celular, en el `span` con el estilo en línea
+  de la maqueta, sin letra. `ui/payment-method/` se borró: la parte «Cobrar» de la página del kit usa
+  `PayMethods`, así que sus capturas (`tests/screens/`) cambian y se regeneran donde haya Docker.
+- **Ventas y Clientes (`views/v15/customers/`):** `MiniLines` y `MiniLine` (`mini-lines`, tachado el que ya
+  no está, `is-gone`), `Kv` y `KvLine` (`kv` con `ln`; `tot`, y `neg` y `pos` del celular), `PayDot` y
+  `PayDots` (`mp` con `pay-*` en la computadora y `m-*` en el celular; `ink` lo deja del color del texto),
+  `History`, `Choice` (`label.choice` con su radio; la que no se puede, `aria-disabled`), y del celular
+  `DetailHead` (`dh`), `PageFoot` (`pf` con `pf-why`) y `ScCount` (`sc-count`). La barra de arriba (`toolbar`),
+  los números chicos (`compact`), la cuenta al pie y los pasos son las piezas de la biblioteca con esta hoja;
+  `split` con `detail` es `Split` (C8). El renglón del celular (`sc-row`) es un `PhoneItem` con su clase.
+- **Las listas (`views/v15/price-lists/`):** del celular, `ReviewRow` (`item.rv-row`, la raya del que hay que
+  revisar `is-review`), `CostButton` (el costo que abre su cuenta), `ReviewChange` (`chg` que sube o baja) y
+  `ReviewGroup` (`rv-group`, en rojo el de revisar). `pl-top` es `ListTopBar`, `pl-stat` es `StatPill` y
+  `pl-count` es `ListFoot`.
+- **Mejoras y errores (`views/v15/tickets/`):** `TicketType` (`tk-type.bug` o `.idea`, sin ícono con `bare`),
+  `TicketBlocks` (la mano, con «·» antes en la tabla), `TicketHead` (`tkt-head` con el `TypeIco` del tipo) y,
+  del celular, `TicketRow` (`item.tk-row`, con `has-news`, `is-unsent` e `is-picked`; el que no se mandó no se
+  abre y lleva su botón en lugar de la flecha). En la computadora el aviso es un renglón de la tabla, con
+  `TicketSummary` (`tk-text` y `tk-sub`). `tk-stat` es `StatPill` y `tk-count`, `ListFoot`.
+- **Los íconos:** `credit-card` (débito y crédito), `hand` (lo que frena) y `lightbulb` (una mejora) entran al
+  contrato de los íconos y a las dos vistas, en su propio archivo (`ui/icon/sales-shapes.tsx`).
+- **Lo que no entra:** lo que dibuja una sola pantalla o su par se copia con ella (§ 4.11): en Cobrar, la
+  factura y el padrón (`invoice-box`, `padron`, `ch-invoice`, `ch-padron`), lo que queda en la cuenta
+  (`acct-*`, `unpaid`, `ch-unpaid`) y la cabecera y el pie del celular (`ch-head`, `ch-tosale`); en las listas,
+  las demás piezas de «Ver qué cambia» (`rv-*`, salvo `rv-row` y `rv-group`) y las de proveedores, subir una
+  lista y la conversación (`sp-*`, `up-*`, `rc-*`, `of-*`, `calc-card`), y la tabla de la computadora
+  (`pl-table`, `pl-name`…); en Ventas y Clientes del celular, la búsqueda y sus resultados (`sc-box`,
+  `sc-results`, `sc-chips`); en Mejoras, la conversación, las fotos y el estado de un aviso (`thread`, `msg`,
+  `composer`, `media`, `photo`, `state-pick`, `tkt-card`) y los errores sin mandar (`ue-*`).
+
 ## 5. Las inconsistencias y cómo quedan
 
 La misma pieza, dibujada con otro HTML u otras clases en dos pantallas. Todas se unifican en la copia: el
@@ -1028,7 +1077,8 @@ están en `v15.css` y otra vez en `depot.css`, con otro alto; `.table .group-row
 `.split`, `.list-col` y `.steps` en el kit (o en `block.css`) y en `sales-customers.css`. La copia es tal cual
 y cada pantalla carga sus hojas: el componente se ve según la hoja que cargó la pantalla, y la página de
 muestra (§ 8) muestra la pieza con cada hoja. Ninguna pantalla cambia (C9a y C9b). La página de muestra carga
-todas las hojas de familia a la vez, así que ahí la pieza del kit se ve con la última que cargó.
+a la vez las hojas del depósito y de Negocio, así que ahí la pieza del kit se ve con la última que cargó; las de
+C9b, en cambio, valen solo dentro de su sección (§ 8.3).
 
 **I12 · La columna de un número va a la derecha en todas,** con `th.r` y `td.r`, como en 25 pantallas. Las de
 `sales-customers` (`customer`, `customers`, `free-items`, `not-sold`, `to-remember`) usan hoy `th.num` y
@@ -1064,7 +1114,7 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/setting-row/SettingRow` | `div.setting > span.s-name, span.s-range, span.s-ctl` | `div.setting > div.s-name, div.s-what, div.s-ctl > span.s-range + control, div.s-msg` | **Hecho** (C8): `ui/settings/`, con `Settings` |
 | `ui/split/Split` | `div.split > div.split-list + aside.split-card` | `div.split > div.list-col + aside.detail-pane` o `aside.card.detail` (I4) | **Hecho** (C8), con `DetailPane` |
 | `ui/amount/Amount`, `ui/hidden/Hidden` | `span.amount` con `amount-value` y `amount-mask` | la maqueta cambia el texto | **Se quedan**: es lo que la regla pide (R1.13) y la maqueta resuelve con JS |
-| `ui/payment-method/PaymentMethod` | `div.pay-method > button.pay-pick > pay-dot, pay-name, pay-amount` | los medios de `charge.css` | **Se reemplaza** por la pieza de la familia Cobrar |
+| `ui/payment-method/PaymentMethod` | `div.pay-method > button.pay-pick > pay-dot, pay-name, pay-amount` | los medios de `charge.css` | **Hecho** (C9b): se borró; es `PayMethod`, de la familia de Cobrar |
 | `ui/progress-wait/ProgressWait` | sin medida, `ProgressNote`; con medida, `div.progress-wait > progress` | `span.progress-note > span.spinner` (la maqueta no dibuja la barra de avance) | **Hecho** (C1); la barra con avance y «Listo» van en su hoja (R7.3) |
 | `ui/palette-pick/PalettePick` | `palette-pick`, `pal-*` | igual | **Se queda** |
 | `ui/row-action/RowAction` | un `Button` | — | **Se queda** |
@@ -1144,6 +1194,14 @@ Sin prueba de fidelidad automática: se mira, en el momento.
 3. **Las mismas hojas.** La página carga las hojas copiadas, no hojas propias; una sección que muestra una
    pieza de familia carga la hoja de su familia, y la que retoca una pantalla (§ 2.2) se muestra con esa
    hoja.
+
+   Lo que precisó el código: una sección dice su hoja en `sheets` (la de la computadora y la del celular,
+   el texto de la copia, que Vite da con `?raw`), y la página la pone en un `<style>` al lado de la muestra,
+   dentro de `@scope ([data-sheet="…"])`, con la muestra marcada con ese `data-sheet` (`scope-sheet.ts`; los
+   `@keyframes` quedan afuera, porque `@scope` no los toma). Así dos familias que definen distinto las mismas
+   clases (`.split` y `.steps` en el kit y en Ventas y Clientes, I11) se ven cada una en su sección. Las
+   secciones de Ventas y Clientes cargan también la de Cobrar, como sus pantallas, y las de Mejoras del
+   celular la de las listas, de donde toman `pl-stat`. Las de C9a cargan su hoja en toda la página.
 4. **Quién lo mira.** Cada paquete termina con su sección de la página de muestra completa; quien coordina la
    ola la abre y la mira en claro y en oscuro, en los dos anchos, antes de cerrar el paquete. Las capturas de
    `tests/screens/` siguen cuidando que un cambio sin querer se note después (ADR-034).

@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/preact';
 import { describe, expect, it, vi } from 'vitest';
 import { PalettePick } from './palette-pick/PalettePick.tsx';
-import { PaymentMethod } from './payment-method/PaymentMethod.tsx';
 import { ProgressWait } from './progress-wait/ProgressWait.tsx';
 
 describe('las piezas de la 1.5, segunda parte', () => {
@@ -15,39 +14,6 @@ describe('las piezas de la 1.5, segunda parte', () => {
     expect((screen.getByRole('radio', { name: 'Lavanda' }) as HTMLInputElement).checked).toBe(true);
     fireEvent.click(screen.getByRole('radio', { name: 'Arcilla' }));
     expect(onPick).toHaveBeenCalledWith('clay');
-  });
-
-  it('00 · R11.10: el medio de pago toma su color por su nombre; apagado, el motivo corto y la ayuda', () => {
-    const onPick = vi.fn();
-    render(
-      <>
-        <PaymentMethod
-          method="cash"
-          label="Efectivo"
-          amount="$ 500"
-          selected
-          onPick={onPick}
-          ok="Entendido"
-        />
-        <PaymentMethod
-          method="account"
-          label="Cuenta corriente"
-          onPick={onPick}
-          off={{ short: 'Pasa el límite', long: 'La cuenta de Juan tiene un límite de $ 10.000.' }}
-          ok="Entendido"
-        />
-      </>,
-    );
-    const cash = screen.getByRole('button', { name: /Efectivo/ });
-    expect((cash.parentElement as HTMLElement).style.getPropertyValue('--pay')).toBe('var(--cash)');
-    expect(cash.getAttribute('aria-pressed')).toBe('true');
-    fireEvent.click(cash);
-    expect(onPick).toHaveBeenCalledOnce();
-    const account = screen.getByRole('button', { name: /Cuenta corriente/ }) as HTMLButtonElement;
-    expect(account.disabled).toBe(true);
-    expect(screen.getByText('Pasa el límite')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Pasa el límite' }));
-    expect(screen.getByRole('tooltip').textContent).toContain('límite de $ 10.000');
   });
 
   it('00 · R7.3: la espera dice qué hace, cuánto lleva si se mide, que sigue si no, y «Listo»', () => {

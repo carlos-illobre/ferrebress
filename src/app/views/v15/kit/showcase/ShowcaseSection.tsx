@@ -3,8 +3,9 @@
 // «Ver el HTML» pone uno al lado del otro el HTML de los dos (diseño de los componentes, § 8.2): es para
 // quien revisa, no es una prueba.
 import type { RefObject } from 'preact';
-import { useRef, useState } from 'preact/hooks';
+import { useId, useRef, useState } from 'preact/hooks';
 import { htmlText } from './html-text.ts';
+import { scopeSheet } from './scope-sheet.ts';
 import type { Place, ShowcasePiece } from './sections.ts';
 
 const widths = { desktop: 1366, phone: 390 };
@@ -76,6 +77,10 @@ export function ShowcaseSection({ piece, place, device, src }: SectionProps) {
     setHtml([ours, found ? htmlText([found]) : notThere]);
   };
   const framed = place && src ? place : undefined;
+  // La hoja de la familia, solo en la muestra de esta sección: las de dos familias definen distinto las
+  // mismas clases (I11).
+  const sheet = piece.sheets?.[device];
+  const scope = useId();
   return (
     <section class="card kit-showcase-section" aria-label={piece.name}>
       <div class="card-head">
@@ -92,8 +97,9 @@ export function ShowcaseSection({ piece, place, device, src }: SectionProps) {
         )}
       </div>
       <div class="card-body kit-showcase-sides">
+        {sheet && <style>{scopeSheet(sheet, `[data-sheet="${scope}"]`)}</style>}
         {piece.sample ? (
-          <div ref={sample} class="kit-showcase-sample">
+          <div ref={sample} class="kit-showcase-sample" data-sheet={sheet && scope}>
             {piece.sample()}
           </div>
         ) : (

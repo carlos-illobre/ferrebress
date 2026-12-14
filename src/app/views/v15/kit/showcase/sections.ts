@@ -11,6 +11,7 @@ import { listLayoutSections } from './list-layout-sections.ts';
 import { numberSections } from './number-sections.ts';
 import { phoneFrameSections } from './phone-frame-sections.ts';
 import { desktop, kit, phone, phoneKit, type ShowcasePiece } from './places.ts';
+import { salesFamilySections } from './sales-families/sections.ts';
 import { ButtonSample, IconSample, KeySample } from './samples/buttons.tsx';
 import { CheckSample, FieldSample } from './samples/fields.tsx';
 import { ChipSample, PickButtonSample, SearchSample, SegmentedSample } from './samples/filters.tsx';
@@ -25,7 +26,6 @@ import {
 const c1 = 'C1 (E1a.60)';
 const c4 = 'C4 (E1a.63)';
 const c5 = 'C5 (E1a.64)';
-const c9b = 'C9b (E1a.69)';
 
 export type { Place, ShowcasePiece } from './places.ts';
 
@@ -129,18 +129,5 @@ export const sections: readonly ShowcasePiece[] = [
   ...listLayoutSections,
   ...depotSections,
   ...businessSections,
-  {
-    name: 'Familia de Ventas y Clientes',
-    pack: c9b,
-    desktop: desktop('customers'),
-    phone: phone('customers'),
-  },
-  { name: 'Familia de Cobrar', pack: c9b, desktop: desktop('charge'), phone: phone('charge') },
-  {
-    name: 'Familia de las listas',
-    pack: c9b,
-    desktop: desktop('price-lists'),
-    phone: phone('price-lists'),
-  },
-  { name: 'Familia de Mejoras', pack: c9b, desktop: desktop('tickets'), phone: phone('tickets') },
+  ...salesFamilySections,
 ];

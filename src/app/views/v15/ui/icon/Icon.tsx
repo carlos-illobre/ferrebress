@@ -13,9 +13,10 @@ import type { permissionShapes } from './permission-shapes.tsx';
 import type { phoneShapes } from './phone-shapes.tsx';
 import type { priceListsShapes } from './price-lists-shapes.tsx';
 import type { rolesShapes } from './roles-shapes.tsx';
+import { salesShapes } from './sales-shapes.tsx';
 import { shapes } from './shapes.tsx';
 
-const all: Record<string, VNode> = { ...shapes, ...menuShapes };
+const all: Record<string, VNode> = { ...shapes, ...menuShapes, ...salesShapes };
 
 import type { IconName } from '../../../../platform/view/icon-name.ts';
 
@@ -34,7 +35,8 @@ type Drawn =
   | keyof typeof administrationShapes
   | keyof typeof catalogShapes
   | keyof typeof permissionShapes
-  | keyof typeof phoneShapes;
+  | keyof typeof phoneShapes
+  | keyof typeof salesShapes;
 export const drawsEveryIcon: [IconName] extends [Drawn]
   ? [Drawn] extends [IconName]
     ? true

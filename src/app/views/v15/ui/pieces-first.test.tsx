@@ -12,6 +12,7 @@ import { permissionShapes } from './icon/permission-shapes.tsx';
 import { phoneShapes } from './icon/phone-shapes.tsx';
 import { priceListsShapes } from './icon/price-lists-shapes.tsx';
 import { rolesShapes } from './icon/roles-shapes.tsx';
+import { salesShapes } from './icon/sales-shapes.tsx';
 import { shapes } from './icon/shapes.tsx';
 
 describe('las piezas de la 1.5, primera parte', () => {
@@ -29,7 +30,7 @@ describe('las piezas de la 1.5, primera parte', () => {
       rolesShapes,
     ];
     for (const more of lazy) addShapes(more);
-    const names = [shapes, menuShapes, ...lazy].flatMap((drawn) => Object.keys(drawn));
+    const names = [shapes, menuShapes, salesShapes, ...lazy].flatMap((drawn) => Object.keys(drawn));
     for (const name of names) {
       const { container, unmount } = render(<Icon name={name as IconName} />);
       expect(container.firstElementChild?.childElementCount).toBeGreaterThan(0);
