@@ -16,7 +16,7 @@ import { Search } from '../ui/search/Search.tsx';
 import { SectionHead } from '../ui/section-head/SectionHead.tsx';
 import { Row } from './Row.tsx';
 import '../mockup/keyboard-shortcuts/shortcuts.css';
-import './motion.css';
+import './row.css';
 
 addShapes({
   'rotate-ccw': deviceSettingsShapes['rotate-ccw'],
@@ -33,8 +33,18 @@ export function KeyboardShortcuts() {
         </Notice>
       )}
       <div class="ks-top">
-        <Search label={listTexts.search} value={list.term} onInput={list.search} />
-        <HelpQ label={listTexts.helpTitle} body={listTexts.help} ok={listTexts.ok} />
+        <Search
+          label={listTexts.searchLabel}
+          placeholder={listTexts.search}
+          value={list.term}
+          onInput={list.search}
+        />
+        <HelpQ
+          label={listTexts.helpLabel}
+          title={listTexts.helpTitle}
+          body={listTexts.help}
+          ok={listTexts.ok}
+        />
         <span class="grow" />
         {list.anyChanged && !list.offline && (
           <Button

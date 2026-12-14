@@ -44,6 +44,7 @@ function rowOf(
     ...(detail && { detail }),
     key,
     changed: changed(keymap, defaultsNow(), command),
+    restoreTo: listTexts.restoreTo(keyWords(defaultsNow()[command] as string)),
     waiting: state.waiting === command,
     ...(state.note?.command === command && { note: state.note.text }),
     ...(pending && {

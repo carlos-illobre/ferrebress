@@ -49,7 +49,7 @@ describe('Configuración → Atajos de teclado en la 1.5', () => {
       'Más · Roles',
     ]);
     expect(within(rowOf('Guardar')).getByText('Alt + G')).toBeTruthy();
-    fireEvent.input(screen.getByRole('searchbox', { name: 'Buscá una acción o una tecla' }), {
+    fireEvent.input(screen.getByRole('searchbox', { name: 'Buscar un atajo' }), {
       target: { value: 'alt + z' },
     });
     expect(screen.getAllByRole('heading').map((one) => one.textContent)).toEqual([
@@ -77,16 +77,6 @@ describe('Configuración → Atajos de teclado en la 1.5', () => {
     act(() => alt('Y'));
     expect(within(rowOf('Guardar')).getByText('Alt + Y')).toBeTruthy();
     await vi.waitFor(() => expect(server.bodies(path)).toHaveLength(1));
-  });
-
-  it('R5.1: con el teclado, Enter o Espacio en el renglón espera la tecla nueva, y otra tecla no', () => {
-    open();
-    fireEvent.keyDown(rowOf('Guardar'), { key: 'a' });
-    expect(screen.queryByText('Apretá la tecla nueva')).toBeNull();
-    fireEvent.keyDown(rowOf('Guardar'), { key: 'Enter' });
-    expect(within(rowOf('Guardar')).getByText('Apretá la tecla nueva')).toBeTruthy();
-    fireEvent.keyDown(rowOf('Buscar'), { key: ' ' });
-    expect(within(rowOf('Buscar')).getByText('Apretá la tecla nueva')).toBeTruthy();
   });
 
   it('R5.5: tocar el aviso de por qué no se pudo elegir no vuelve a esperar la tecla', () => {

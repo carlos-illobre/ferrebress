@@ -1,5 +1,0 @@
-/* Lo que la maqueta no dibuja (ADR-034): la tecla que espera deja de latir también cuando la persona
-   apagó las animaciones en Configuración (04 · R1.9), no solo cuando lo pide el sistema. */
-html[data-motion="off"] .ks-row.is-wait .kcap {
-  animation: none;
-}

@@ -32,6 +32,8 @@ export const listTexts = {
   swap: 'Cambiarlas de lugar',
   cancel: 'Cancelar',
   restore: 'Volver a como viene',
+  // Lo que dice «Volver a como viene» de un renglón al dejar el puntero encima.
+  restoreTo: (key: string) => `Vuelve a ${key}`,
   restoredAll: 'Volvieron todos a como vienen',
   undo: 'Deshacer',
   offline: 'Sin conexión: los atajos andan, pero se cambian con conexión',
@@ -39,5 +41,7 @@ export const listTexts = {
   lostPermission: 'Ya no tenés «Atajos de teclado»: no se cambió.',
   help: 'Tocá una acción y apretá la tecla nueva: queda en el momento, en todas tus computadoras. Esc la deja como estaba. Las flechas, Enter, Esc y Tab no se cambian. No va a Quién hizo qué.',
   helpTitle: 'Cambiar un atajo',
+  // El nombre de la «?».
+  helpLabel: 'Cómo se cambia',
   ok: 'Entendido',
 };

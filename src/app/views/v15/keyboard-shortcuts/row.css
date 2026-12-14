@@ -1,0 +1,32 @@
+/* Lo que la maqueta no dibuja (ADR-034). El renglón sin un botón dentro de otro (keyboard-shortcuts.md
+   § 7.5; como `cover.css` de los números de Negocio): `button.ks-pick` tapa el renglón entero, con su
+   relleno, y reparte el nombre y la tecla en las columnas del renglón (subgrid); «Volver a como viene» va
+   en la columna del medio, encima. Se ve igual que el `div.ks-row` de la maqueta y no pisa ninguna de sus
+   reglas. Además, la tecla que espera deja de latir con las animaciones apagadas (04 · R1.9). */
+.ks-pick {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  margin: -10px -20px;
+  padding: 10px 20px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ks-pick .kcap {
+  grid-column: 3;
+}
+.ks-row .reset {
+  grid-row: 1;
+  grid-column: 2;
+  position: relative;
+  z-index: 1;
+}
+html[data-motion="off"] .ks-row.is-wait .kcap {
+  animation: none;
+}

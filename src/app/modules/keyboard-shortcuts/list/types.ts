@@ -9,6 +9,8 @@ export type ShortcutRow = {
   // La tecla como se dice («Alt + G»); nula es «Sin tecla» (21 · R5.9).
   key: string | null;
   changed: boolean;
+  // «Vuelve a Alt + G»: la tecla de arranque, en «Volver a como viene» del renglón.
+  restoreTo: string;
   waiting: boolean;
   // Por qué no se pudo elegir la tecla apretada (R5.5).
   note?: string;

@@ -1,8 +1,10 @@
 // Un renglón del mapa de atajos (21 · R5.1, R5.4 a R5.6, R5.9; maqueta desktop/keyboard-shortcuts,
-// shortcuts.css): `div.ks-row` es el botón que espera la tecla nueva, con el nombre (`span.nm`), «Volver a
-// como viene» si cambió (`button.reset`, o un `span` vacío que guarda su lugar) y la tecla (`span.kcap`);
-// debajo, por qué no se pudo elegir la apretada o con qué choca, con «Cambiarlas de lugar» o «Cancelar».
-// Como en la maqueta, tocar el aviso no vuelve a esperar.
+// shortcuts.css): `div.ks-row` con el nombre (`span.nm`), «Volver a como viene» si cambió (`button.reset`)
+// y la tecla (`span.kcap`); debajo, por qué no se pudo elegir la apretada o con qué choca, con «Cambiarlas
+// de lugar» o «Cancelar». La maqueta hace del renglón entero un botón con «Volver a como viene» adentro;
+// acá, sin un botón dentro de otro (como la tarjeta y el número de Negocio), esperar la tecla es un botón
+// propio, `button.ks-pick`, que tapa el renglón y lleva el nombre y la tecla, y «Volver a como viene» queda
+// aparte, encima (row.css). Tocar el aviso no vuelve a esperar, como en la maqueta.
 import type { ShortcutRow } from '../../../modules/keyboard-shortcuts/model.ts';
 import { listTexts } from '../../../modules/keyboard-shortcuts/model.ts';
 import { Button } from '../ui/button/Button.tsx';
@@ -38,46 +40,35 @@ function Clash({ text, actions }: { text: string; actions: RowActions }) {
 }
 
 function Restore({ row, actions }: { row: ShortcutRow; actions: RowActions }) {
-  if (!row.changed) return <span />;
+  if (!row.changed) return null;
   return (
     <button
       type="button"
       class="reset"
-      onClick={(event) => {
-        event.stopPropagation();
-        actions.restore(row.command);
-      }}
+      title={row.restoreTo}
+      onClick={() => actions.restore(row.command)}
     >
       {listTexts.restore}
     </button>
   );
 }
 
-const inMessage = (event: Event) => (event.target as Element).closest('.ks-msg') !== null;
-
 export function Row({ row, actions }: { row: ShortcutRow; actions: RowActions }) {
-  const pick = () => actions.wait(row.command);
   return (
-    // biome-ignore lint/a11y/useSemanticElements: la maqueta lo dibuja con un div, con el botón de volver adentro.
-    <div
-      class={row.waiting ? 'ks-row is-wait' : 'ks-row'}
-      role="button"
-      tabIndex={0}
-      aria-label={`${row.name}: ${row.key ?? listTexts.noKey}`}
-      onClick={(event) => !inMessage(event) && pick()}
-      onKeyDown={(event) => {
-        if (event.target !== event.currentTarget || (event.key !== 'Enter' && event.key !== ' '))
-          return;
-        event.preventDefault();
-        pick();
-      }}
-    >
-      <span class="nm">
-        {row.name}
-        {row.detail && <small>{row.detail}</small>}
-      </span>
+    <div class={row.waiting ? 'ks-row is-wait' : 'ks-row'}>
+      <button
+        type="button"
+        class="ks-pick"
+        aria-label={`${row.name}: ${row.key ?? listTexts.noKey}`}
+        onClick={() => actions.wait(row.command)}
+      >
+        <span class="nm">
+          {row.name}
+          {row.detail && <small>{row.detail}</small>}
+        </span>
+        <Cap row={row} />
+      </button>
       <Restore row={row} actions={actions} />
-      <Cap row={row} />
       {row.note && (
         <div class="ks-msg bad" role="alert">
           <Icon name="ban" size="s" />
