@@ -51,6 +51,8 @@ export function useScanner(scanner: Scanner = appScanner, phone = isPhone()) {
     // propia con la cámara apagada al ocultarse la pestaña.
     says: t.says[view.state as keyof typeof t.says],
     askedTitle: local.own ? t.title : t.asked.title,
+    // Y su dibujo: la cámara propia, o la computadora que la pide.
+    askedIcon: local.own ? ('camera' as const) : ('monitor' as const),
     typingMax: platformSettings.scanner.codeMax,
     camera: {
       title: t.title,

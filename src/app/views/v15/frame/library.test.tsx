@@ -36,8 +36,9 @@ describe('el marco de la computadora de la biblioteca de la 1.5 (C3, v15-compone
       'count',
     ]);
     expect(screen.getByRole('tab', { name: 'Vender' }).getAttribute('href')).toBe('/sell');
-    fireEvent.click(screen.getByRole('tab', { name: 'Vender' }));
-    expect(onPick).toHaveBeenCalledWith('sale');
+    const sale = screen.getByRole('tab', { name: 'Vender' });
+    fireEvent.click(sale);
+    expect(onPick).toHaveBeenCalledWith('sale', sale);
     const ink = container.querySelector('.tab-ink') as HTMLElement;
     expect(ink.hidden).toBe(false);
     rerender(<Tabs label="Vender" tabs={tabs} selected={undefined} onPick={onPick} />);

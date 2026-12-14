@@ -3,7 +3,6 @@
 // CSS. Sus colores son los de la marca, fijos: no son variables de la paleta (E127).
 import { product } from '@ferrebress/shared/contracts/product';
 import { brandColors, ribbons, screw, wordmark } from './shapes.ts';
-import './brand.css';
 
 // Las medidas de la maqueta: el logo, 40 px de alto con su proporción; el isotipo, 34.
 export const versions = [

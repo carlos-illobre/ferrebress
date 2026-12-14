@@ -76,7 +76,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.49 | Roles en la 1.5: la pantalla de un rol | 12 | E1a.39, E1a.62, E1a.63, E1a.65 | Libre | alto |
 | E1a.50 | La base: el kit común de la maqueta, copiado y cargado en la 1.5 | 7 | E1a.34, E1a.35 | Hecho | medio |
 | E1a.51 | El catálogo de los componentes de la 1.5 | 7 | E1a.35 | Hecho (69d2c63) | alto |
-| E1a.54 | El marco y Más, armados con la biblioteca | 12 | E1a.37, E1a.62, E1a.63 | En curso | alto |
+| E1a.54 | El marco y Más, armados con la biblioteca | 12 | E1a.37, E1a.62, E1a.63 | Hecho | alto |
 | E1a.55 | Quién hizo qué y la cinta, armados con la biblioteca | 14 | E1a.46, E1a.62, E1a.63, E1a.67 | Libre | alto |
 | E1a.56 | Administración, armada con la biblioteca | 14 | E1a.45, E1a.62, E1a.63, E1a.67 | Libre | medio |
 | E1a.57 | Configuración → Atajos de teclado, armada con la biblioteca | 12 | E1a.40, E1a.62, E1a.64, E1a.65 | Hecho | medio |
@@ -1653,6 +1653,9 @@ Roles (E1a.47 a E1a.49) nacen así.
   2. Arquitectura, «El marco»; `frame.md` § 7.2, § 7.5 y § 7.7.
   3. Maqueta: `desktop/soon/` y `phone/soon/` (el marco y Más), `common/frame.js` y `common/phone-frame.js`.
   4. Reutiliza: el modelo del marco (`src/app/modules/frame/`) y los componentes de E1a.62 y E1a.63.
+  5. `docs/chapters/03-device-link/rules.md` R9 (el lector) y R10 (la foto); la vista de hoy,
+     `views/basic/frame/scanner/` y `views/basic/frame/photo-request/`; maqueta, `common/phone-frame.js`
+     (`scanner`, `photoRequest`).
 - **Entrega:** el marco de la 1.5 armado con los componentes de E1a.62 y E1a.63, en la computadora y en el celular,
   conectado al modelo del marco: las partes y sus números, la cabecera con los botones de la pantalla y el
   «…», Más, el menú de la persona, la tarjeta de la conexión, el sol y la luna y la cinta de obra; en el

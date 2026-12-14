@@ -7,7 +7,6 @@ import { Disclosure } from '../../ui/disclosure/Disclosure.tsx';
 import { HelpQ } from '../../ui/help/HelpQ.tsx';
 import { addShapes, Icon } from '../../ui/icon/Icon.tsx';
 import { phoneShapes } from '../../ui/icon/phone-shapes.tsx';
-import './no-permission.css';
 
 addShapes({ 'clipboard-copy': phoneShapes['clipboard-copy'] });
 

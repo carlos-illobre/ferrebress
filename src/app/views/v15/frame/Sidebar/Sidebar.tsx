@@ -5,7 +5,7 @@
 // accesible sigue siendo el de la parte. Es una región con letras propias para el teclado (21 · R2.7):
 // cada botón lleva su letra (`letter`) y la marca (`data-mark`). Qué parte está abierta, su número y qué
 // hace cada botón lo da quien lo usa.
-import type { ComponentChildren } from 'preact';
+import type { ComponentChildren, Ref } from 'preact';
 import { useState } from 'preact/hooks';
 import type { IconName } from '../../../../platform/view/icon-name.ts';
 import { Avatar } from '../../ui/figure/Avatar.tsx';
@@ -31,12 +31,15 @@ export type NavPartProps = {
   menu?: { open: boolean };
   // Minimizado, el nombre no se ve: lo lleva el botón.
   collapsed?: boolean;
+  // El botón, para abrir su menú al lado.
+  buttonRef?: Ref<HTMLButtonElement>;
 };
 
 export function NavPart(props: NavPartProps) {
   const { icon, label, active, closed, mark, letter, menu, collapsed } = props;
   return (
     <button
+      {...(props.buttonRef && { ref: props.buttonRef })}
       type="button"
       class={active ? 'nav-part is-active' : 'nav-part'}
       aria-current={active && !menu ? 'page' : undefined}
@@ -64,6 +67,7 @@ export type PersonButtonProps = {
   onPress: () => void;
   letter?: string | undefined;
   collapsed?: boolean;
+  buttonRef?: Ref<HTMLButtonElement>;
 };
 
 // La persona que entró, al pie: abre su menú (00 · R1.10).
@@ -71,6 +75,7 @@ export function PersonButton(props: PersonButtonProps) {
   const { initials, name, roles, open, letter, collapsed } = props;
   return (
     <button
+      {...(props.buttonRef && { ref: props.buttonRef })}
       type="button"
       class="person"
       aria-haspopup="dialog"

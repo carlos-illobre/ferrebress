@@ -3,7 +3,7 @@
 // pestañas) con un `a.tab` por pestaña, su número (`span.count`)
 // y la píldora (`span.tab-ink`) detrás de la elegida, medida en su lugar y su ancho; se desliza solo con
 // transform, y su ancho cambia sin animarse. Qué pestañas, cuál está elegida y qué hace tocarla lo da
-// quien la usa.
+// quien la usa; con la que se toca va su lugar, para abrir un menú al lado.
 import { useInk } from '../../ui/tabs/ink.ts';
 
 export type FrameTab = { id: string; label: string; count?: number | undefined; href?: string };
@@ -12,7 +12,7 @@ export type TabsProps = {
   label: string;
   tabs: readonly FrameTab[];
   selected: string | undefined;
-  onPick: (id: string) => void;
+  onPick: (id: string, tab: HTMLElement) => void;
 };
 
 export function Tabs({ label, tabs, selected, onPick }: TabsProps) {
@@ -34,7 +34,7 @@ export function Tabs({ label, tabs, selected, onPick }: TabsProps) {
             }}
             onClick={(event) => {
               event.preventDefault();
-              onPick(tab.id);
+              onPick(tab.id, event.currentTarget);
             }}
           >
             {tab.label}

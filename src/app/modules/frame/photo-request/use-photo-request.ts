@@ -45,6 +45,9 @@ export function usePhotoRequest(request: PhotoRequest = appRequest, phone = isPh
     // En el celular, para qué es, como lo dice la pantalla que la pidió (R10.1).
     title: phone ? [t.asked, view.what].filter(Boolean).join(' ') : t.title,
     says: photoRequestSays(view, phone),
+    // Mientras se manda, lo que dice y cuánto va, aparte: el celular los muestra con la barra.
+    sending:
+      view.state === 'sending' ? { label: t.sendingNow, percent: view.percent ?? 0 } : undefined,
     // El que dice el estado es un aviso si algo salió mal.
     alert: view.state === 'refused' || view.state === 'failed',
     // Las formas de elegirla, en orden: las dos avisan antes de abrirse (`openingCamera`).

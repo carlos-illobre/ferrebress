@@ -1,7 +1,7 @@
-/* La tira de pestañas (maqueta: v15.css «Las pestañas» en la computadora, phone.css «.ph-tabs» en el
-   celular): lo que pide la regla de «Más» (00 · R1.11) y la maqueta no dibuja. En la computadora, la tira
-   es la de la maqueta (`nav.tabs`, con su lugar) y la fila que mide va escondida detrás, del ancho que le
-   queda a la tira: sin el borde ni el relleno de la píldora, sin cortar ni correr nada. */
+/* La tira de pestañas de la computadora (maqueta: v15.css «Las pestañas»): lo que pide la regla de «Más»
+   (00 · R1.11) y la maqueta no dibuja. La tira es la de la maqueta (`.tabs`, con su lugar) y la fila que
+   mide va escondida detrás, del ancho que le queda a la tira: sin el borde ni el relleno de la píldora,
+   sin cortar ni correr nada. Lo de «Más» es el menú flotante de la biblioteca. */
 .tab-strip {
   position: relative;
   display: flex;
@@ -23,12 +23,6 @@
   flex: none;
   white-space: nowrap;
 }
-.tab-strip:not(.is-phone) .tabs {
+.tab-strip .tabs {
   max-width: calc(100% - 2 * var(--s8));
-}
-.tab-more-pop {
-  top: calc(100% + 6px);
-  left: auto;
-  right: var(--s8);
-  width: 260px;
 }

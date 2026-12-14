@@ -15,6 +15,7 @@ export const photoRequestTexts = {
   close: 'Cerrar',
   resume: 'Reanudar',
   link: 'Vincular el celular',
+  sendingNow: 'Mandando la foto…',
   sending: (percent: number) => `Mandando la foto… ${percent} %`,
   // Lo que dice cada estado (R10.3 a R10.6).
   says: {

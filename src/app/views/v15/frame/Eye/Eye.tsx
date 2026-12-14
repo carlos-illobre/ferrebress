@@ -5,7 +5,6 @@
 import { useEye } from '../../../../modules/frame/model.ts';
 import { person } from '../../../../modules/sign-in/model.ts';
 import { useNarrow } from '../../../../platform/view/space/narrow.ts';
-import './eye.css';
 
 // Los dibujos de la maqueta: el ojo abierto y el tachado.
 const open = (

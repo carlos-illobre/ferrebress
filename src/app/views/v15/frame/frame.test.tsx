@@ -31,7 +31,7 @@ function narrowStrip(room: number) {
   sized('offsetWidth', () => widths.each);
 }
 
-describe('el marco de la 1.5: Más, la barra de abajo, la tira y «Próximamente»', () => {
+describe('el marco de la 1.5: Más, la barra de abajo y la tira', () => {
   afterEach(() => {
     widths.room = 0;
     widths.each = 0;
@@ -78,9 +78,15 @@ describe('el marco de la 1.5: Más, la barra de abajo, la tira y «Próximamente
   });
 
   it('en el celular: la barra de abajo abre su parte, y Más es una hoja con la persona y las opciones', () => {
-    openFrame({ who: admin, phone: true });
+    const { onSignOut } = openFrame({ who: admin, phone: true });
     kit.tapPart('Catálogo');
     expect(kit.title()).toBe('Productos');
+    kit.openMore();
+    expect(screen.getByRole('dialog', { name: 'Más' }).textContent).toContain('Lucía Ferreyra');
+    expect(kit.personOptions()).toEqual(['AvisarUn error o una mejora', 'Salir']);
+    fireEvent.click(kit.personOption('Salir'));
+    expect(onSignOut).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('dialog', { name: 'Más' })).toBeNull();
     kit.openMore();
     expect(kit.moreOptions()).toContain('Usuarios');
     kit.chooseInMore('Usuarios');
@@ -168,42 +174,6 @@ describe('el marco de la 1.5: Más, la barra de abajo, la tira y «Próximamente
       parts: [part('catalog', 'Catálogo', [tab('products', 'Productos')])],
     });
     expect(screen.queryByRole('tablist')).toBeNull();
-  });
-
-  it('«Próximamente»: lo que no está todavía, y sin nada para abrir', () => {
-    const soonOnly = [part('soon', 'Lo que viene', [tab('later', 'Después', { path: null })])];
-    const { unmount } = openFrame({
-      who: admin,
-      parts: soonOnly,
-      more: [
-        option('deviceSettings', 'Configuración', [
-          tab('deviceSettings', 'Configuración', { path: null }),
-        ]),
-      ],
-    });
-    expect(screen.getByRole('heading', { name: 'Próximamente' })).toBeTruthy();
-    unmount();
-    openFrame({ who: admin, parts: [], more: [] });
-    expect(screen.getByRole('heading', { name: 'Próximamente' })).toBeTruthy();
-  });
-
-  it('una pantalla que no se puede bajar sin red dice «Próximamente», con dos partes adonde ir', async () => {
-    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
-    openFrame({
-      who: admin,
-      parts: [
-        part('sell', 'Vender', [
-          { ...tab('sell', 'Vender'), lazy: () => Promise.reject(new Error('sin red')) },
-          tab('later', 'Después', { path: null }),
-        ]),
-        part('catalog', 'Catálogo', [tab('products', 'Productos')]),
-      ],
-    });
-    await kit.settle();
-    expect(screen.getByRole('heading', { name: 'Próximamente' })).toBeTruthy();
-    expect(kit.tabs()).toEqual(['Vender', 'Después · Pronto']);
-    fireEvent.click(within(kit.workArea()).getByRole('button', { name: 'Catálogo' }));
-    expect(kit.title()).toBe('Productos');
   });
 
   it('la cabecera pone los botones de la pantalla, su «…» y, en el celular, lo de abajo del título', () => {

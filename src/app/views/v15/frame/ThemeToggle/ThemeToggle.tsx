@@ -5,7 +5,6 @@
 // la barra que aparece al bajar y en las páginas del celular.
 import { useThemeToggle } from '../../../../modules/frame/model.ts';
 import { Key } from '../../ui/key/Key.tsx';
-import './theme-toggle.css';
 
 const draw = {
   sun: (

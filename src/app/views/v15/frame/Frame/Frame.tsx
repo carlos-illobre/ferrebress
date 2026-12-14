@@ -5,8 +5,10 @@
 // solo con la conexión (R4.4 a R4.6). Una dirección de una pestaña que la persona no ve dice «Sin
 // permiso»; si se lo sacan con la pantalla abierta, «Ya no tenés permiso» (02 · R7.7, R7.8). Abajo
 // van los avisos y, en el ambiente de pruebas, su marco (00 · R5, R9, R10); lo que se abre encima y las
-// tostadas, en `LayerRoot`. La computadora se arma con la biblioteca del marco (`AppFrame`, `ScreenArea`,
-// `OfflineBanner`, `TestFrame`), y la pantalla abierta pone sus botones en la cabecera (`ScreenActions`).
+// tostadas, en `LayerRoot`, con el lector de códigos y, en el celular, el pedido de foto de la computadora,
+// uno solo de cada uno (03 · R9, R10). Se arma con la biblioteca del marco (`AppFrame` o `PhoneFrame`,
+// `ScreenArea`, `OfflineBanner`, `TestFrame`), y la pantalla abierta pone sus botones en la cabecera
+// (`ScreenActions`).
 import type { ComponentChildren, ComponentType } from 'preact';
 import { useState } from 'preact/hooks';
 import {
@@ -36,12 +38,13 @@ import { NoPermission } from '../NoPermission/NoPermission.tsx';
 import { Notices, NoticeToast } from '../Notices/Notices.tsx';
 import { OfflineBanner } from '../OfflineBanner/OfflineBanner.tsx';
 import { PhoneStatus } from '../PhoneStatus/PhoneStatus.tsx';
+import { OpenPhotoAsk } from '../phone/OpenPhotoAsk.tsx';
 import { PhoneFrame } from '../phone/PhoneFrame.tsx';
+import { OpenScanner } from '../Scanner/OpenScanner.tsx';
 import { ScreenArea } from '../ScreenArea/ScreenArea.tsx';
 import { Side } from '../Side/Side.tsx';
 import { Soon } from '../Soon/Soon.tsx';
 import { TestFrame } from '../TestFrame/TestFrame.tsx';
-import './frame.css';
 
 // `testing`: el ambiente de pruebas. `link`: el indicador del vínculo, que pone el armado, en la tarjeta
 // de la computadora y debajo del título en el celular, y si pide abrir la tarjeta (device-link.md § 13).
@@ -148,6 +151,8 @@ export function Frame(props: FrameProps) {
     <LayerRoot closeLabel={texts.close} doneLabel={texts.wait.done} toasts={<NoticeToast />}>
       <Layout frame={frame} connection={connection} blocked={blocked} link={props.link} />
       {lost && <NoLongerAllowed lost={lost} />}
+      <OpenScanner />
+      <OpenPhotoAsk />
       <Notices />
       {props.testing && <TestFrame text={layoutTexts.testing} />}
     </LayerRoot>

@@ -1,66 +1,80 @@
-// El menú de la persona (00 · R1.10; frame.md § 7.2): quién entró, con sus roles, «Avisar» y
-// «Salir», en cualquier pantalla y tenga los permisos que tenga (E01d). En la computadora se abre al
-// tocar su nombre, al pie del menú; en el celular, lo mismo va en la hoja de Más.
+// El menú de la persona (00 · R1.10; frame.md § 7.2; maqueta, common/frame.js `openPerson` y
+// phone-frame.js `openMore`): quién entró, con sus roles, «Avisar» y «Salir», en cualquier pantalla y
+// tenga los permisos que tenga (E01d). En la computadora es el menú flotante (`Popover`) al lado de su
+// nombre, al pie del menú; en el celular, lo mismo va en la hoja de Más (`More/`). Elegir una opción
+// cierra el menú, como en la maqueta.
 import type { FrameModel } from '../../../../modules/frame/model.ts';
 import { layoutTexts, texts } from '../../../../modules/frame/model.ts';
-import { Icon } from '../../ui/icon/Icon.tsx';
-import './person-menu.css';
+import { Avatar } from '../../ui/figure/Avatar.tsx';
+import { addShapes } from '../../ui/icon/Icon.tsx';
+import { permissionShapes } from '../../ui/icon/permission-shapes.tsx';
+import { Pill } from '../../ui/pill/Pill.tsx';
+import { MenuItem, MenuList, MenuSep } from '../../ui/popover/MenuList.tsx';
+import { Popover } from '../../ui/popover/Popover.tsx';
 
-export function Avatar({ initials, large }: { initials: string; large?: boolean }) {
-  return (
-    <span class={large ? 'avatar avatar-large' : 'avatar'} aria-hidden="true">
-      {initials}
-    </span>
-  );
-}
-
-export function Roles({ roles }: { roles: readonly string[] }) {
-  return (
-    <div class="pills">
-      {roles.map((role) => (
-        <span key={role} class="pill">
-          {role}
-        </span>
-      ))}
-    </div>
-  );
-}
+addShapes({ 'message-circle': permissionShapes['message-circle'] });
 
 type Actions = { frame: FrameModel; onDone: () => void };
 
-// «Avisar» (sin permiso) y «Salir». Elegir una cierra el menú, como en la maqueta.
-export function PersonActions({ frame, onDone }: Actions) {
+// Los roles en pastillas verdes; en el celular, chicas.
+export function Roles({ roles, size }: { roles: readonly string[]; size?: 'sm' }) {
+  return (
+    <>
+      {roles.map((role) => (
+        <Pill key={role} tone="pine" {...(size && { size })}>
+          {role}
+        </Pill>
+      ))}
+    </>
+  );
+}
+
+// «Avisar» (sin permiso) y «Salir». En la computadora, la línea chica de «Avisar» es la de la maqueta
+// (`t-detail` en su renglón); en el celular, la de la lista (`small`).
+export function PersonActions({ frame, onDone, phone }: Actions & { phone?: boolean }) {
   const pick = (run: () => void) => () => {
     onDone();
     run();
   };
+  const detail = layoutTexts.reportDetail;
   return (
-    <div class="menu-list" role="menu" aria-label={layoutTexts.person}>
-      <button type="button" role="menuitem" class="menu-item" onClick={pick(frame.report)}>
-        <Icon name="message-circle" />
-        <span class="grow">
-          {layoutTexts.report}
-          <small>{layoutTexts.reportDetail}</small>
-        </span>
-      </button>
-      <button type="button" role="menuitem" class="menu-item danger" onClick={pick(frame.signOut)}>
-        <Icon name="log-out" />
-        <span class="grow">{texts.signOut.short}</span>
-      </button>
-    </div>
+    <MenuList label={layoutTexts.person}>
+      <MenuItem
+        icon="message-circle"
+        onPick={pick(frame.report)}
+        small={phone ? detail : undefined}
+      >
+        {layoutTexts.report}
+        {!phone && (
+          <span class="t-detail" style="display:block">
+            {detail}
+          </span>
+        )}
+      </MenuItem>
+      <MenuItem icon="log-out" danger onPick={pick(frame.signOut)}>
+        {texts.signOut.short}
+      </MenuItem>
+    </MenuList>
   );
 }
 
-export function PersonMenu({ frame, onDone }: Actions) {
+export function PersonMenu({ frame, onDone, anchor }: Actions & { anchor: HTMLElement }) {
+  const { initials, name, roles } = frame.person;
   return (
-    <div class="side-pop person-pop" role="dialog" aria-label={layoutTexts.person} data-person="">
-      <div class="person-head">
-        <Avatar initials={frame.person.initials} />
-        <b>{frame.person.name}</b>
+    <Popover anchor={anchor} role="dialog" label={layoutTexts.person} side="right" onClose={onDone}>
+      <div style="width:280px">
+        <div class="pad" style="display:flex;gap:12px;align-items:center">
+          <Avatar initials={initials} />
+          <div>
+            <b>{name}</b>
+          </div>
+        </div>
+        <div class="pad" style="padding-top:0;display:flex;gap:6px;flex-wrap:wrap">
+          <Roles roles={roles} />
+        </div>
+        <MenuSep />
+        <PersonActions frame={frame} onDone={onDone} />
       </div>
-      <Roles roles={frame.person.roles} />
-      <div class="menu-sep" />
-      <PersonActions frame={frame} onDone={onDone} />
-    </div>
+    </Popover>
   );
 }

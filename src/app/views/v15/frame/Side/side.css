@@ -1,9 +1,0 @@
-/* Lo que pide el menú conectado y la maqueta no dibuja: Más y la persona van dentro de un ancla, para que su
-   menú flotante se abra a su lado; la persona ocupa el pie como en la maqueta («.foot-row .person»). */
-.side-anchor {
-  position: relative;
-}
-.person-anchor {
-  flex: 1;
-  min-width: 0;
-}

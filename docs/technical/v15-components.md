@@ -484,9 +484,17 @@ celular), detrás de `div.backdrop.is-in`; las tostadas, en `div.toast-stack`. E
   `@keyframes`, que no está en la hoja copiada).
 - **La tarjeta de la conexión:** la línea de la conexión no abre nada todavía: no hay modelo para lo que falta
   enviar.
-- **Las hojas viejas:** las de `frame/` que el celular todavía usa (el ojo, el sol y la luna, «Sin
-  permiso», «Próximamente») quedan solo debajo de 900 px; `frame/Frame/frame.css` deja que la
-  pantalla haga scroll hasta que cada pantalla se rehaga. Las borra E1a.54.
+- **Sin hojas propias:** el marco no trae hojas que reescriban la maqueta; quedan solo las de lo que la
+  maqueta no dibuja (la fila que mide la tira, el video de la cámara, «Ya no tenés permiso» y los avisos).
+  El lugar de la pantalla es `.screen` de la maqueta, que no corre entero: cada pantalla mueve lo suyo, como
+  en su maqueta; las nueve que en la maqueta corren enteras (`.screen.scroll`) lo suman al rehacerse
+  (`ScreenArea` ya recibe `scroll`).
+- **Más y el menú de la persona:** son el menú flotante de la biblioteca (`Popover` con `MenuItem`) al
+  costado de su botón, que el menú le da a quien lo abre (`buttonRef`); la lista de «Más» de la tira se abre
+  debajo de su pestaña (`Tabs` avisa cuál se tocó y dónde está). En el celular, Más es la hoja de la maqueta
+  (la persona arriba, las opciones y «Avisar» y «Salir» en dos `div.list`). La línea «Entró con …» de la
+  maqueta no se dibuja: el modelo no la da.
+- **«Próximamente»:** en el celular, la tarjeta va sola y las salidas sin ícono, como `phone/soon/`.
 
 ### 4.5 El marco del celular (`PhoneFrame`)
 
@@ -540,8 +548,11 @@ nav.ph-nav`, y `div.layer-root`, `div.toast-stack`.
 - **La cámara (`Camera`) y la foto (`PhotoAsk`):** solo dibujan; lo leído, lo escrito, los permisos y lo que se
   manda los pone quien los abre. `cam-bottom` es un `form`, así Enter en la caja manda el código; las formas
   de escanear son botones con `aria-pressed`. La foto elige con un `input[type=file]` escondido
-  (`capture=environment` para la cámara). Todavía nadie los abre en la 1.5: los conecta el paquete de las
-  pantallas que escanean y el del vínculo.
+  (`capture=environment` para la cámara). Los abre el marco, uno de cada uno, conectados a sus modelos
+  como en la vista de hoy: `Scanner/OpenScanner` (en la computadora el diálogo `Scanner`; en el celular
+  `Camera`, con lo que ve la cámara en `CameraFeed`, la pregunta de abrirla o por qué no se puede) y
+  `phone/OpenPhotoAsk`. La caja para tipear está siempre, también en la pregunta (03 · R9.3, como la
+  maqueta). En la computadora, el pedido de foto no se dibuja: la maqueta no tiene su franja.
 - **Los íconos:** los del marco del celular (`camera-off`, `circle-check`, `clipboard-copy`, `flashlight`,
   `images`, `keyboard`, `vibrate`) están en `ui/icon/phone-shapes.tsx` y se suman donde se usan.
 - **Administración en el celular:** el redondeo y las horas sin conexión se eligen con `PickButton` y `Choose`
@@ -1128,7 +1139,7 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `frame/NoPermission` | `card no-permission > door, np-body, np-acts, np-who` | igual (c); la forma plana en el celular | **Hecho** (C3 en la computadora, `NoPermissionCard`; C4 en el celular, `PhoneNoPermission`) |
 | `frame/NoLongerAllowed` | `lost-*` | la maqueta no lo dibuja | **Se queda**, con hoja propia (02 · R7.8) |
 | `frame/Notices` | `version-notice`, `update-block`, `crash-detail`, `wait-float` | `Toast` (versión nueva), `div.blocker > div.card.raised` (actualizar), `Dialog` «Algo salió mal» | **Hecho** el bloqueo (C3, `Blocker`); la espera del marco se borró: la dice el botón (`ProgressNote`) |
-| `frame/More`, `frame/PersonMenu` | `more-pop`, `side-pop`, `person-pop`, `menu-list` | `Popover` + `MenuList` (c), `MenuSheet` (p) | **Se ajustan** sobre las piezas comunes |
+| `frame/More`, `frame/PersonMenu` | `more-pop`, `side-pop`, `person-pop`, `menu-list` | `Popover` + `MenuList` (c), la hoja con `div.list` (p) | **Hecho** (E1a.54): sobre las piezas comunes, sin hoja propia |
 | `frame/Soon`, `frame/TestRibbon`, `frame/brand/Logo` | `soon-page`, `test-frame` con `test-sign`/`test-tape`, el logo | `soon-page`, `div.test-frame > span`, `img.logo…` | **Hecho** (C3): `Soon` y `TestFrame`; `TestRibbon` se borró |
 
 Las hojas propias de `ui/` y `frame/` (unas 3.700 líneas, contando `styles/`) se borran a medida que cada

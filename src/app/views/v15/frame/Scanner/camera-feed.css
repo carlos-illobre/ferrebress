@@ -1,0 +1,9 @@
+/* El video de la cámara (lo que la maqueta no dibuja: en phone.css «.cam-view .feed» lleva una foto de
+   muestra): llena el fondo de la cámara, recortado, detrás del recuadro y la raya. */
+.cam-view .feed video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
