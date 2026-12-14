@@ -90,7 +90,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.65 | La biblioteca C6: tarjetas, listas y avisos | 11 | E1a.60, E1a.64 | Hecho | alto |
 | E1a.66 | La biblioteca C7: los números | 12 | E1a.65 | Hecho | alto |
 | E1a.67 | La biblioteca C8: cómo se arma una lista | 13 | E1a.64, E1a.65, E1a.66 | Hecho | alto |
-| E1a.68 | La biblioteca C9a: las familias del depósito y del negocio | 14 | E1a.65, E1a.66, E1a.67 | En curso | alto |
+| E1a.68 | La biblioteca C9a: las familias del depósito y del negocio | 14 | E1a.65, E1a.66, E1a.67 | Hecho | alto |
 | E1a.69 | La biblioteca C9b: las familias de ventas, cobrar, listas y mejoras | 14 | E1a.65, E1a.66, E1a.67 | En curso | alto |
 
 La ruta más larga dentro de la entrega (16 pasos, en 17 olas): E1a.01 → E1a.11 → E1a.15 → E1a.25 → E1a.34 → E1a.50 → E1a.59 → E1a.60 → E1a.64 → E1a.65 → E1a.66 → E1a.67 → E1a.55 → E1a.58 → E1a.44 → E1a.43.
@@ -1748,6 +1748,8 @@ Roles (E1a.47 a E1a.49) nacen así.
   2. ADR-034; ADR-019.
   3. Maqueta: `desktop/stock/depot.css`, `phone/stock/depot-phone.css` y `overview/business.css` (en `desktop/`
      y `phone/`), con las pantallas de esas familias que da el catálogo.
+  4. Los segmentos de `Track`, un botón por paso en todas las pantallas: `desktop/manual/manual.css` y
+     `phone/manual/manual.css` («.track», «.seg»).
 - **Entrega:** las piezas de `depot.css`, `depot-phone.css` y `business.css` como componentes al lado de su
   familia, con el HTML de la maqueta; sus hojas de familia, copiadas tal cual (I11).
 - **Terminado cuando:** sus componentes, con todas sus variantes y estados, en la página de muestra al lado de

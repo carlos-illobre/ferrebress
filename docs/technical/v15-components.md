@@ -776,9 +776,12 @@ Los números de arriba que filtran una lista. Hay seis formas (§ 5, I2); la del
 #### `Steps` y `Track`
 
 - **Dibujan:** los pasos numerados (`div.steps > span.st[.on|.done] > b` + texto, `span.sep`) y los pasos en
-  segmentos (`button.track > span.seg > b` o `div.track > button.seg[.on|.done]`).
+  segmentos, un botón por paso (`div.track > button.seg[.on|.done]`, la forma de `manual`).
 - **Dónde:** `Steps` en `close-register`, `ticket`, `today-sales` y la entrada (c), `customer` y la entrada
-  (p); `Track` en `manual` y `receive-goods` (p). Cuatro formas (§ 5, I9).
+  (p); `Track` en `manual` y `receive-goods` (p). Cuatro formas de `Steps` (§ 5, I9). La maqueta dibuja `Track`
+  de dos maneras: en `receive-goods` un solo botón que abre los pasos (`button.track > span.seg > b`, el del
+  kit); en `manual`, un botón por paso. **Queda un botón por paso en todas las pantallas, también en Recibir
+  mercadería**: es la forma de `manual`.
 
 #### Lo que precisó el código de los números
 
@@ -793,23 +796,30 @@ Los números de arriba que filtran una lista. Hay seis formas (§ 5, I2); la del
   malo o «sin datos» (`none`); contra qué llega escrito. El número es un `Explain`: en la computadora,
   `button.explain.num` dentro de `span.k-value`; en el celular, `button.explain.k-value.num` con
   `span.explain` adentro (la clase `explain` del botón no tiene reglas en `phone.css`). Sin cuenta, el número
-  no se toca: `span.num` o `span.k-value.num`. En la computadora, la tarjeta que lleva a otra pestaña es un
-  `button.kpi` con el `Explain` adentro, como en la maqueta: tocar el número abre la cuenta y no lleva. La
-  comparación con el año pasado que la computadora esconde en la tarjeta (`div.cmp-year`) no se dibuja: la
+  no se toca: `span.num` o `span.k-value.num`. **En la computadora la tarjeta y el número van separados**, así
+  no queda un botón dentro de otro: la maqueta dibuja la tarjeta que lleva a otra pestaña como un `button.kpi`
+  con el número adentro; acá es `div.kpi.has-cover`, y la flecha de su título (`span.go` en la maqueta) es el
+  botón que lleva (`button.go.cover`, nombrado con la pestaña y con `data-mark`), que tapa la tarjeta entera con
+  su `::after`; el número y la «?» quedan encima y abren lo suyo. Se ve casi igual que la maqueta: el fondo al
+  pasar el mouse es el de `button.kpi:hover`, y no achica al tocar. Las reglas, en `ui/kpi/cover.css`, que
+  `Figures` también usa. La comparación con el año pasado que la computadora esconde en la tarjeta (`div.cmp-year`) no se dibuja: la
   da el modelo en la nota de la cuenta. `wide` solo existe en el celular; `Kpis` con `columns` pone las
   columnas en línea, como `overview`.
 - **`PeriodBar`:** solo del celular. Los períodos son un `Segmented` (`block period-seg`), sin el
   `role="radiogroup"` de la maqueta, como en C5.
 - **`Steps`:** el de ahora lleva `aria-current="step"`. En la computadora `v15.css` no tiene reglas de
   `.steps`: las da la hoja de Ventas y Clientes o la de cada pantalla, que se ajusta al rehacerla.
-- **`Track`:** los dos dibujos de la maqueta. Con una acción, el del kit (`button.track`, que abre los
-  pasos, `receive-goods`); con una acción por paso, el de `manual` (`div.track > button.seg`), cuyas reglas
-  son de `manual.css`. I9 no unifica `Track`.
+- **`Track`:** un solo dibujo, el de `manual`, en todas las pantallas: `div.track[role=group]` con su nombre y un
+  `button.seg` por paso, con el nombre de cada uno, `done` en los hechos y `on` (y `aria-current="step"`) en el
+  de ahora; tocar uno avisa a qué paso ir. Sus reglas son las de `manual.css`, copiadas en `ui/steps/track.css`:
+  en la computadora, la fila, el segmento de 8 px y el paso bajo el mouse; en el celular el kit pone la fila,
+  el alto y el fondo (`phone.css`, que pesan más), como queda `manual` del celular. El botón único del kit
+  (`FB.track`, `.track .seg b`) no se dibuja.
 - **El ícono que baja:** `trending-down` entra al contrato de los íconos y a la base de las dos vistas;
   `trending-up` y `calendar` los suma cada componente que los usa.
-- **Las hojas de familia:** `compact`, `pl-stat`, el `Kpi` de la computadora (`business.css`) y los pasos de
-  la computadora llegan con su familia o su pantalla (C9a, C9b); hasta entonces la página de muestra los
-  dibuja sin ellas.
+- **Las hojas de familia:** `compact`, `pl-stat` y los pasos numerados de la computadora llegan con su familia o
+  su pantalla (C9b); hasta entonces la página de muestra los dibuja sin ellas. El `Kpi` de la computadora se ve
+  con la hoja de Negocio (`business.css`, C9a).
 
 ### 4.10 Cómo se arma una pantalla de lista (computadora)
 
@@ -897,6 +907,44 @@ lado de su familia (por ejemplo `views/v15/depot/`), no en `ui/`.
 | Listas (08) | `price-lists/lists.css` | 11 | `pl-top`, `pl-stat`, `pl-count`, `rv-*` (ver qué cambia) |
 | Mejoras y errores (12) | `tickets/tickets.css` | 10 | `tk-stat`, `tk-row`, `tk-count`, `tkt-head` |
 
+#### Lo que precisó el código del depósito y de Negocio (C9a)
+
+- **Las hojas:** la de cada familia está copiada tal cual (I11) en `views/v15/mockup/stock/` (`depot.css`,
+  `depot-phone.css`) y `views/v15/mockup/overview/` (`business.css` y la del celular, `business-phone.css`); la
+  carga la hoja de la familia (`depot/depot.css`, `business/business.css`), cada copia en su ancho, como
+  `v15.css` y `phone.css`. La cargan cada pantalla de la familia, cuando se rehace, y la página de muestra.
+  `body.show-keys .tcard.is-chosen` (el anillo de la tarjeta elegida con las letras a la vista) queda como en
+  la maqueta: la capa de los atajos pone `show-keys` en la capa de arriba, no en `<body>` (§ 4.1), y lo pasa a
+  `ui/key/keyboard.css` el paquete de las pestañas de Negocio.
+- **El depósito (`views/v15/depot/`):** `DepotGroup` (`dp-group` con `dp-group-head` en la computadora; la
+  tarjeta `dp-group.card` con `dp-ghead` y el pie `dp-gfoot`, que solo tiene el celular), `DepotProduct`
+  (`dp-prod`, de la computadora: en el celular el producto es un `PhoneItem` con `dp-row`), `DepotQty`
+  (`dp-qty` o `dp-q`, con lo de abajo), `SelectionBar` (`dp-selbar` con su ícono, o `dp-ab-sel` en la barra
+  de abajo), `DepotHero` (el rótulo y `dp-hero-n`, el chico `dp-hero-n.sm` de una fila, o `dp-hero`),
+  `Results` (`dp-find` con `results`, de la computadora), `AccountLines` (`acc`), `Abc` y `AbcSplit` y
+  `DepotActionBar` (`dp-ab`, del celular). La barra de arriba (`dp-top`) es `ListTopBar` (C8). El título de un
+  grupo es un título para el lector de pantalla (`role="heading"`, como `SectionHead`).
+- **`Results`:** la lista es un `listbox` con su nombre y cada resultado una `option` (`aria-selected` en el
+  marcado), sin foco propio: las flechas y Enter son del buscador y el marcado lo decide el modelo. Con el
+  mouse se elige al apretar, sin sacarle el cursor al buscador. Cerrado (sin lista), queda vacío y escondido
+  para el lector de pantalla.
+- **Negocio (`views/v15/business/`):** `BusinessBar` (`biz-bar`, la barra del período de la computadora; elige lo
+  mismo que `PeriodBar`, el tipo `PeriodChoice`), `StampHead`, `TableCard` (`tcard` o `card.bz-card`),
+  `ChartCard` (la `TableCard` del gráfico, con la elección de gráfico o tabla, la planilla y la leyenda de las
+  tres series), `Figures` (`figs` o `bz-rows`), `Words` (`words` o `bz-words`) y `BusinessLoading`
+  (`loading-note` con `sk-kpi` y `sk-card`, o `bz-loading`). El `Kpi` sigue en `ui/kpi/` (C7) y se ve con
+  esta hoja. El dibujo del único gráfico (`chart`, `bz-chart`) es de la pantalla que lo tiene: `ChartCard` lo
+  recibe adentro.
+- **`Figures`:** el renglón que lleva a otra pestaña y tiene un número que abre su cuenta (`overview`) es como
+  el `Kpi`: en la computadora el rótulo es el botón (`button.cover` dentro del `span`, con el `data-row` de la
+  maqueta), en el celular la flecha (`button.cover > svg.chev`, la maqueta hace `button.bz-r`), y los dos tapan
+  el renglón. El tono del número (`success`, `error`) es el color en línea de la maqueta. `sub` y `muted` son
+  del celular; `total` y `big`, de los dos.
+- **Lo que no entra:** lo que dibuja una sola pantalla o su par se copia con ella (§ 4.11): la ficha del stock
+  (`st-*`), la historia (`hist`, `hs`), los motivos, `ck`, `done`, `msg-out`, `pdf-out`, `dp-chips`, `dp-count`,
+  `dp-chipsel`; en Negocio, `prod-cell`, `rank`, `proposed` y `prop`, `bz-prop`, `bz-doc`, `bz-out`,
+  `bz-section`, `bz-note` y los ajustes de cada pestaña (`sales-grid`, `exp-*`, `acc-*`).
+
 ## 5. Las inconsistencias y cómo quedan
 
 La misma pieza, dibujada con otro HTML u otras clases en dos pantallas. Todas se unifican en la copia: el
@@ -979,7 +1027,8 @@ cada uno en sus piezas):
 están en `v15.css` y otra vez en `depot.css`, con otro alto; `.table .group-row` dos veces en `depot.css`;
 `.split`, `.list-col` y `.steps` en el kit (o en `block.css`) y en `sales-customers.css`. La copia es tal cual
 y cada pantalla carga sus hojas: el componente se ve según la hoja que cargó la pantalla, y la página de
-muestra (§ 8) muestra la pieza con cada hoja. Ninguna pantalla cambia (C9a y C9b).
+muestra (§ 8) muestra la pieza con cada hoja. Ninguna pantalla cambia (C9a y C9b). La página de muestra carga
+todas las hojas de familia a la vez, así que ahí la pieza del kit se ve con la última que cargó.
 
 **I12 · La columna de un número va a la derecha en todas,** con `th.r` y `td.r`, como en 25 pantallas. Las de
 `sales-customers` (`customer`, `customers`, `free-items`, `not-sold`, `to-remember`) usan hoy `th.num` y
@@ -1010,7 +1059,7 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/stat-pill/StatPills` | `fieldset.stat-pills` | ninguna pantalla lo usa (I1) | **Borrado** (C8) |
 | `ui/search-top/SearchTop` | `search-top > label.search-box`, `scan-btn` | ninguna pantalla lo usa (I1) | **Borrado** (C8); `Search` lo reemplaza |
 | `ui/go-row/GoRow` | `button.go-row > span.grow > span.go-title` | ninguna pantalla lo usa (I1) | **Borrado** (C8); Administración del celular usa `PhoneItem` |
-| `ui/hero/Hero` | `div.hero > span.hero-label, span.hero-n, span.hero-line` | ninguna pantalla lo usa (I1); la pieza real es `dp-hero-n` | **Borrado** (C8); va a la familia del depósito |
+| `ui/hero/Hero` | `div.hero > span.hero-label, span.hero-n, span.hero-line` | ninguna pantalla lo usa (I1); la pieza real es `dp-hero-n` | **Borrado** (C8); es `DepotHero`, de la familia del depósito (C9a) |
 | `ui/group-head/GroupHead` | `div.group-head` | igual | **Hecho** (C6): es `SectionHead` |
 | `ui/setting-row/SettingRow` | `div.setting > span.s-name, span.s-range, span.s-ctl` | `div.setting > div.s-name, div.s-what, div.s-ctl > span.s-range + control, div.s-msg` | **Hecho** (C8): `ui/settings/`, con `Settings` |
 | `ui/split/Split` | `div.split > div.split-list + aside.split-card` | `div.split > div.list-col + aside.detail-pane` o `aside.card.detail` (I4) | **Hecho** (C8), con `DetailPane` |

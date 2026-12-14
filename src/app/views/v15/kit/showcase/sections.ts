@@ -2,7 +2,9 @@
 // § 3 y § 7), con el paquete que la llena y dónde está la misma pieza en la maqueta, en la computadora y
 // en el celular: la vitrina del kit (`common/index.html`, `common/phone.html`) o la pantalla donde
 // aparece. Cada paquete de la biblioteca le pone a su sección la muestra (`sample`) y ajusta el lugar.
+import { businessSections } from './business-sections.ts';
 import { cardSections } from './card-sections.ts';
+import { depotSections } from './depot-sections.ts';
 import { frameSections } from './frame-sections.ts';
 import { layerSections } from './layer-sections.ts';
 import { listLayoutSections } from './list-layout-sections.ts';
@@ -23,7 +25,6 @@ import {
 const c1 = 'C1 (E1a.60)';
 const c4 = 'C4 (E1a.63)';
 const c5 = 'C5 (E1a.64)';
-const c9a = 'C9a (E1a.68)';
 const c9b = 'C9b (E1a.69)';
 
 export type { Place, ShowcasePiece } from './places.ts';
@@ -126,8 +127,8 @@ export const sections: readonly ShowcasePiece[] = [
   ...cardSections,
   ...numberSections,
   ...listLayoutSections,
-  { name: 'Familia del depósito', pack: c9a, desktop: desktop('stock'), phone: phone('stock') },
-  { name: 'Familia de Negocio', pack: c9a, desktop: desktop('overview'), phone: phone('overview') },
+  ...depotSections,
+  ...businessSections,
   {
     name: 'Familia de Ventas y Clientes',
     pack: c9b,

@@ -1,0 +1,5 @@
+/* La hoja de la familia del depósito (09 Stock, 11 Compras, 16 Conteos; v15-components.md § 4.12): las
+   copias de la maqueta, cada una en su ancho, como v15.css y phone.css. La carga cada pantalla de la
+   familia y la página de muestra; si una regla está también en el kit (`.adj-qty`), vale la de acá (I11). */
+@import "../mockup/stock/depot.css" (min-width: 900px);
+@import "../mockup/stock/depot-phone.css" (max-width: 899px);

@@ -1,0 +1,40 @@
+/* Los pasos en segmentos, un botón por paso (v15-components.md § 4.9): las reglas de `manual.css` de la maqueta,
+   la forma que eligió Carlos para todas las pantallas, copiadas con sus valores. En el celular el kit pone la
+   fila, el alto y el fondo (`phone.css`, «.track» y «.track .seg», que pesan más), como queda en `manual` del
+   celular; la fila de la computadora y el paso bajo el mouse son de `manual.css` de la computadora. Cuando se
+   rehaga `manual`, su hoja no las repite. */
+.seg {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--sunken);
+  overflow: hidden;
+  position: relative;
+}
+.seg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pine);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform var(--time-nav) var(--ease);
+}
+.seg.done::after,
+.seg.on::after {
+  transform: scaleX(1);
+}
+.seg.done::after {
+  opacity: 0.45;
+}
+@media (min-width: 900px) {
+  .track {
+    flex: 1;
+    display: flex;
+    gap: 6px;
+  }
+  .seg:hover::after {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+}

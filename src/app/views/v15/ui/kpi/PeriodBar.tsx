@@ -11,15 +11,16 @@ import { type Segment, Segmented } from '../segmented/Segmented.tsx';
 addShapes({ calendar: linkShapes.calendar });
 
 // Los períodos para elegir y contra qué se compara; o el período fijo de una pestaña que no lo elige
-// («Diciembre de 2026»); o lo que la pestaña pone en su lugar.
-type Left<T> =
+// («Diciembre de 2026»); o lo que la pestaña pone en su lugar. La barra de la computadora (`BusinessBar`, de
+// la familia de Negocio) elige lo mismo.
+export type PeriodChoice<T> =
   | { options: readonly Segment<T>[]; onChoose: (value: T) => void; against?: ComponentChildren }
   | { fixed: string }
   | { left: ComponentChildren };
 
-export type PeriodBarProps<T> = Left<T> & { stamp?: string | undefined };
+export type PeriodBarProps<T> = PeriodChoice<T> & { stamp?: string | undefined };
 
-function Periods<T extends string>(props: Left<T>) {
+function Periods<T extends string>(props: PeriodChoice<T>) {
   if ('left' in props) return <>{props.left}</>;
   if ('fixed' in props)
     return (

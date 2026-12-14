@@ -1,9 +1,9 @@
 // Las muestras de los números de la biblioteca (C7): los números de arriba que filtran, la píldora chica,
 // los números de Negocio con la barra del período, y los pasos, con cada variante de v15-components.md
 // § 4.9, como los dibuja la maqueta (common/index.html, common/phone.html, `customers`, `cash-register`,
-// `price-lists`, `overview`, `receive-goods` y `manual`). Angosta, la misma muestra es la del celular. Lo
-// que dibujan las hojas de familia (`compact`, `pl-stat`, el `Kpi` y los pasos de la computadora,
-// `manual.css`) llega con su familia o su pantalla: acá se ve sin ellas.
+// `price-lists`, `overview` y `manual`). Angosta, la misma muestra es la del celular. Lo que dibujan las
+// hojas de familia (`compact`, `pl-stat`, los pasos numerados de la computadora) llega con su familia o su
+// pantalla: acá se ve sin ellas; el `Kpi` de la computadora, con la hoja de Negocio (C9a).
 import { useState } from 'preact/hooks';
 import { shortcutHints } from '../../../../../platform/view/shortcut-hints.ts';
 import { useNarrow } from '../../../../../platform/view/space/narrow.ts';
@@ -193,7 +193,9 @@ export function KpiSample() {
       {phone ? <Periods /> : note('En la computadora la barra del período es de Negocio (C9a).')}
       <BusinessKpis />
       {!phone &&
-        note('El Kpi de la computadora es de la hoja de Negocio (C9a): acá se ve sin ella.')}
+        note(
+          'El Kpi de la computadora es de la hoja de Negocio, que la página carga con su familia (C9a).',
+        )}
     </div>
   );
 }
@@ -204,10 +206,15 @@ export function StepsSample() {
   return (
     <div class="kit-showcase-rows">
       <Steps steps={['El otro', 'Cuál queda', 'Cómo queda']} at={1} />
-      <Track count={6} at={3} label="Ir a un paso" onPress={none} />
-      <Track count={5} at={at} stepLabel={(index) => `Paso ${index + 1}`} onStep={setAt} />
+      <Track
+        count={5}
+        at={at}
+        label="Pasos"
+        stepLabel={(index) => `Paso ${index + 1}`}
+        onStep={setAt}
+      />
       {note(
-        'En la computadora los pasos son de las hojas de sus pantallas, y el segmento de cada paso, de «manual»: acá se ven sin ellas.',
+        'En la computadora los pasos numerados son de las hojas de sus pantallas: acá se ven sin ellas. Los segmentos, un botón por paso, son los de «manual» en todas las pantallas.',
       )}
     </div>
   );

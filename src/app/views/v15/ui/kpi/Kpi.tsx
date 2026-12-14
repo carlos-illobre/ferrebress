@@ -1,10 +1,11 @@
 // Los números de Negocio (14; v15-components.md § 4.9 y § 5, I6): `div.kpis` con un `Kpi` por número. El
 // rótulo con su ícono, el número que dice de dónde sale (`Explain`, 00 · R8.1), lo de al lado (`small`),
 // lo de abajo (`k-sub`) y las comparaciones (`Compare`). Dos dibujos, cada uno el de su hoja: en la
-// computadora (business.css) la tarjeta entera lleva a otra pestaña (`button.kpi`, con la flecha en el
-// rótulo) y el número va en `span.k-value`; en el celular (phone.css) el número es el botón
-// (`button.k-value.num`) y lo que lleva a otra pestaña es `button.k-go`, abajo. Qué número, con qué tono y
-// adónde lleva lo decide el modelo.
+// computadora (business.css) el número va en `span.k-value` y la tarjeta que lleva a otra pestaña lo hace
+// desde la flecha de su título (`button.go`), que la tapa entera (`cover.css`): la tarjeta y el número van
+// separados, sin un botón dentro de otro, y se ve como el `button.kpi` de la maqueta; en el celular
+// (phone.css) el número es el botón (`button.k-value.num`) y lo que lleva a otra pestaña es `button.k-go`,
+// abajo. Qué número, con qué tono y adónde lleva lo decide el modelo.
 import type { ComponentChildren } from 'preact';
 import type { IconName } from '../../../../platform/view/icon-name.ts';
 import { useNarrow } from '../../../../platform/view/space/narrow.ts';
@@ -13,6 +14,7 @@ import type { CalcProps } from '../explain/Calc.tsx';
 import { Explain } from '../explain/Explain.tsx';
 import { Icon } from '../icon/Icon.tsx';
 import { Compare, type Comparison } from './Compare.tsx';
+import './cover.css';
 
 export type KpiProps = {
   label: string;
@@ -31,7 +33,8 @@ export type KpiProps = {
   compare?: readonly Comparison[] | undefined;
   // La «?» del rótulo, de la computadora: el porqué de lo que va aparte.
   help?: ComponentChildren;
-  // Lo que lleva a otra pestaña; `label` es el texto del botón del celular («Ventas»).
+  // Lo que lleva a otra pestaña; `label` es el texto del botón del celular («Ventas») y el nombre de la
+  // flecha de la computadora.
   go?: { label: string; onPress: () => void } | undefined;
 };
 
@@ -76,9 +79,15 @@ function Content(props: KpiProps & { phone: boolean }) {
         {props.label}
         {!props.phone && props.help && [' ', props.help]}
         {!props.phone && props.go && (
-          <span class="go">
+          <button
+            type="button"
+            class="go cover"
+            aria-label={props.go.label}
+            data-mark=""
+            onClick={props.go.onPress}
+          >
             <Icon name="chevron-right" size="s" />
-          </span>
+          </button>
         )}
       </span>
       <Value {...props} />
@@ -90,32 +99,23 @@ function Content(props: KpiProps & { phone: boolean }) {
 
 export function Kpi(props: KpiProps) {
   const phone = useNarrow();
+  const { go } = props;
   const look = classes(
     'kpi',
     props.tone && `tone-${props.tone}`,
     props.apart && 'apart',
     phone && props.wide && 'wide',
+    !phone && go && 'has-cover',
   );
-  const { go } = props;
-  if (phone || !go)
-    return (
-      <div class={look}>
-        <Content {...props} phone={phone} />
-        {go && (
-          <button type="button" class="k-go" onClick={go.onPress}>
-            {go.label}
-            <Icon name="chevron-right" size="s" />
-          </button>
-        )}
-      </div>
-    );
-  // La tarjeta entera lleva a otra pestaña, salvo el número, que abre su cuenta (como en la maqueta).
-  const press = (event: MouseEvent) => {
-    if (!(event.target as Element).closest('.explain')) go.onPress();
-  };
   return (
-    <button type="button" class={look} data-mark="" onClick={press}>
-      <Content {...props} phone={false} />
-    </button>
+    <div class={look}>
+      <Content {...props} phone={phone} />
+      {phone && go && (
+        <button type="button" class="k-go" onClick={go.onPress}>
+          {go.label}
+          <Icon name="chevron-right" size="s" />
+        </button>
+      )}
+    </div>
   );
 }

@@ -1,0 +1,21 @@
+/* Lo que lleva a otro lado con algo que se toca adentro, sin un botón dentro de otro (v15-components.md § 4.9):
+   la tarjeta de un número de Negocio o el renglón de una cuenta que lleva a su pestaña y cuyo número abre su
+   cuenta. La maqueta los dibuja como un botón entero; acá la pieza lleva `has-cover`, su botón `cover` (la
+   flecha del título, el rótulo) la tapa entera con su `::after`, y el número y la «?» quedan encima. El
+   fondo al pasar es el de `button.kpi:hover` de la maqueta. No pisa ninguna regla de la maqueta. */
+.has-cover {
+  position: relative;
+}
+.has-cover .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.has-cover .explain,
+.has-cover .help-q {
+  position: relative;
+  z-index: 1;
+}
+.has-cover:has(.cover:hover) {
+  background: var(--surface-hover);
+}

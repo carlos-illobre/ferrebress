@@ -1,7 +1,7 @@
 // Las muestras de la barra de arriba de una lista (C8, v15-components.md § 4.10 y § 5, I3): las cuatro
 // familias como las dibuja la maqueta (desktop/customers, faulty, price-lists y all-tickets). En el celular,
-// la de Anomalías. `toolbar`, `dp-top` y `pl-top` son de hojas de familia que llegan con ella (C9a, C9b): acá
-// se ven sin ellas.
+// la de Anomalías. `toolbar` y `pl-top` son de hojas de familia que llegan con ella (C9b): acá se ven sin
+// ellas; `dp-top`, con la del depósito (C9a).
 import { useState } from 'preact/hooks';
 import { useNarrow } from '../../../../../platform/view/space/narrow.ts';
 import { Button } from '../../../ui/button/Button.tsx';
@@ -130,7 +130,7 @@ export function ListTopBarSample() {
       <ListsTop />
       <FiltersTop />
       {note(
-        '«toolbar», «dp-top» y «pl-top» son de las hojas de sus familias (C9a, C9b): acá se ven sin ellas.',
+        '«toolbar» y «pl-top» son de las hojas de sus familias (C9b): acá se ven sin ellas; «dp-top», con la del depósito (C9a).',
       )}
     </div>
   );

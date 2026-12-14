@@ -137,30 +137,32 @@ describe('los números de arriba y los pasos de la 1.5 (C7, v15-components.md §
     expect(steps.children[0]?.getAttribute('aria-current')).toBeNull();
   });
 
-  it('Track: los pasos en segmentos, el de ahora a medias, que abre los pasos o lleva a uno', () => {
-    const open = vi.fn();
+  it('Track: un botón por paso, en todas las pantallas, los hechos y el de ahora llenos, que lleva a ese paso', () => {
     const step = vi.fn();
     render(
-      <>
-        <Track count={3} at={1} label="Ir a un paso" onPress={open} />
-        <Track count={4} at={2} stepLabel={(index) => `Paso ${index + 1}`} onStep={step} />
-      </>,
+      <Track
+        count={4}
+        at={2}
+        label="Pasos"
+        stepLabel={(index) => `Paso ${index + 1}`}
+        onStep={step}
+      />,
     );
-    const track = screen.getByRole('button', { name: 'Ir a un paso' });
+    const track = screen.getByRole('group', { name: 'Pasos' });
     expect(classOf(track)).toBe('track');
+    expect(track.tagName).toBe('DIV');
+    const names = ['Paso 1', 'Paso 2', 'Paso 3', 'Paso 4'];
+    expect(names.map((name) => classOf(screen.getByRole('button', { name })))).toEqual([
+      'seg done',
+      'seg done',
+      'seg on',
+      'seg',
+    ]);
     expect(
-      [...track.querySelectorAll('.seg > b')].map((fill) => (fill as HTMLElement).style.transform),
-    ).toEqual(['scaleX(1)', 'scaleX(0.5)', 'scaleX(0)']);
-    fireEvent.click(track);
-    expect(open).toHaveBeenCalledOnce();
+      names.map((name) => screen.getByRole('button', { name }).getAttribute('aria-current')),
+    ).toEqual([null, null, 'step', null]);
     const first = screen.getByRole('button', { name: 'Paso 1' });
-    expect(classOf(first.parentElement)).toBe('track');
-    expect(first.parentElement?.tagName).toBe('DIV');
-    expect(
-      ['Paso 1', 'Paso 2', 'Paso 3', 'Paso 4'].map((name) =>
-        classOf(screen.getByRole('button', { name })),
-      ),
-    ).toEqual(['seg done', 'seg done', 'seg on', 'seg']);
+    expect(first.parentElement).toBe(track);
     fireEvent.click(first);
     expect(step).toHaveBeenCalledWith(0);
   });

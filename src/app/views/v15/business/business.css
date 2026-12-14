@@ -1,0 +1,4 @@
+/* La hoja de la familia de Negocio (14, las seis pestañas; v15-components.md § 4.12): las copias de la
+   maqueta, cada una en su ancho, como v15.css y phone.css. La carga cada pestaña y la página de muestra. */
+@import "../mockup/overview/business.css" (min-width: 900px);
+@import "../mockup/overview/business-phone.css" (max-width: 899px);

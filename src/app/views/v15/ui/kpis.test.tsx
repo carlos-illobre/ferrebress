@@ -27,7 +27,7 @@ const sold = {
 } as const;
 
 describe('los números de Negocio de la 1.5 (C7, v15-components.md § 4.9)', () => {
-  it('Kpi (I6): en la computadora, el número que se explica, sus comparaciones y lo que lleva a otra pestaña', () => {
+  it('Kpi (I6): en la computadora, la tarjeta y el número van separados: la flecha del título lleva a otra pestaña y el número abre su cuenta', () => {
     desk();
     const go = vi.fn();
     const { container } = render(
@@ -47,16 +47,21 @@ describe('los números de Negocio de la 1.5 (C7, v15-components.md § 4.9)', () 
     const kpis = container.firstElementChild as HTMLElement;
     expect(classOf(kpis)).toBe('kpis');
     expect(kpis.style.gridTemplateColumns).toBe('repeat(3,minmax(0,1fr))');
-    const total = screen.getByRole('button', { name: /^Total vendido/ });
-    expect(classOf(total)).toBe('kpi');
-    expect(total.querySelector('.k-label .go > svg')).not.toBeNull();
+    const arrow = screen.getByRole('button', { name: 'Ventas' });
+    expect(classOf(arrow)).toBe('go cover');
+    expect(arrow.hasAttribute('data-mark')).toBe(true);
+    expect(classOf(arrow.parentElement)).toBe('k-label');
+    const total = arrow.closest('.kpi') as HTMLElement;
+    expect(total.tagName).toBe('DIV');
+    expect(classOf(total)).toBe('kpi has-cover');
     const number = within(total).getByRole('button', { name: '$ 7.412.000' });
     expect(classOf(number)).toBe('explain num');
     expect(classOf(number.parentElement)).toBe('k-value');
+    expect(arrow.contains(number) || number.contains(arrow)).toBe(false);
     fireEvent.click(number);
     expect(go).not.toHaveBeenCalled();
     expect(screen.getByRole('dialog', { name: 'Así se calcula' })).toBeTruthy();
-    fireEvent.click(total);
+    fireEvent.click(arrow);
     expect(go).toHaveBeenCalledOnce();
     const lines = total.querySelectorAll('.cmp > .cmp-line');
     expect([...lines].map((line) => classOf(line.firstElementChild))).toEqual([

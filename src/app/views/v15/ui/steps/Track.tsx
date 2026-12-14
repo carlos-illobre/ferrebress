@@ -1,23 +1,17 @@
-// Los pasos en segmentos que se llenan (v15-components.md § 4.9), con los dos dibujos de la maqueta. El
-// del kit (phone.css, `FB.track`; `receive-goods`): un solo botón (`button.track`) que abre los pasos, con
-// un `span.seg` por paso y su relleno (`b`), lleno en los hechos y a medias en el de ahora. El de
-// `manual`: `div.track` con un botón por paso (`button.seg`, `done` y `on`) que lleva a ese paso; sus
-// reglas son de la hoja de esa pantalla. En qué paso va y adónde lleva lo decide el modelo.
-type Common = {
+// Los pasos en segmentos que se llenan (v15-components.md § 4.9): un botón por paso, en todas las pantallas
+// (la forma de `manual`, también en Recibir mercadería): `div.track[role=group]` con un `button.seg` por paso,
+// lleno en los hechos (`done`) y en el de ahora (`on`), que lleva a ese paso. Sus reglas son las de
+// `manual.css`, en `track.css`. En qué paso va, cómo se llama cada uno y adónde lleva lo decide el modelo.
+import './track.css';
+
+export type TrackProps = {
   count: number;
   // El de ahora, desde 0.
   at: number;
-};
-
-export type TrackProps = Common &
-  (
-    | { label: string; onPress: () => void }
-    | { stepLabel: (index: number) => string; onStep: (index: number) => void }
-  );
-
-const fill = (index: number, at: number) => {
-  if (index === at) return 0.5;
-  return index < at ? 1 : 0;
+  // El nombre de la fila («Pasos») y el de cada paso («Paso 2: Cuánto llegó»).
+  label: string;
+  stepLabel: (index: number) => string;
+  onStep: (index: number) => void;
 };
 
 const segState = (index: number, at: number) => {
@@ -27,24 +21,16 @@ const segState = (index: number, at: number) => {
 
 export function Track(props: TrackProps) {
   const steps = Array.from({ length: props.count }, (_, index) => index);
-  if ('onPress' in props)
-    return (
-      <button type="button" class="track" aria-label={props.label} onClick={props.onPress}>
-        {steps.map((index) => (
-          <span class="seg" key={index}>
-            <b style={{ transform: `scaleX(${fill(index, props.at)})` }} />
-          </span>
-        ))}
-      </button>
-    );
   return (
-    <div class="track">
+    // biome-ignore lint/a11y/useSemanticElements: la maqueta lo dibuja con un div (`manual`).
+    <div class="track" role="group" aria-label={props.label}>
       {steps.map((index) => (
         <button
           type="button"
           class={segState(index, props.at)}
           key={index}
           aria-label={props.stepLabel(index)}
+          aria-current={index === props.at ? 'step' : undefined}
           onClick={() => props.onStep(index)}
         />
       ))}

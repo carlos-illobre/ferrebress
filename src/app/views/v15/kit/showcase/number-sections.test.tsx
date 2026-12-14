@@ -55,7 +55,9 @@ describe('la página de muestra: los números (C7)', () => {
       kpis.getByText('En la computadora la barra del período es de Negocio (C9a).'),
     ).toBeTruthy();
     expect(
-      kpis.getByRole('button', { name: /^Total vendido/ }).parentElement?.style.gridTemplateColumns,
+      // La flecha de la tarjeta, en su rótulo, en su tarjeta, en la fila de los números.
+      kpis.getByRole('button', { name: 'Ventas' }).parentElement?.parentElement?.parentElement
+        ?.style.gridTemplateColumns,
     ).toBe('repeat(3,minmax(0,1fr))');
   });
 
